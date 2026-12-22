@@ -319,6 +319,11 @@ alter table public.player_stats
 alter table public.player_stats
   add column if not exists weekly_rounds int not null default 0;
 alter table public.player_stats add column if not exists last_play_date date;
+-- Raridade por progresso (22/12/2026): partidas concluídas + cravados exatos
+alter table public.player_stats
+  add column if not exists matches_played int not null default 0;
+alter table public.player_stats
+  add column if not exists exact_guesses int not null default 0;
 alter table public.player_stats
   add column if not exists updated_at timestamptz not null default now();
 

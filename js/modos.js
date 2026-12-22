@@ -12,7 +12,8 @@
   /* ---------- Estatísticas / conquistas ---------- */
   function localStats(){
     return store.get("stats", {totalGuesses:0, closeGuesses:0, duelWins:0, duelPlayed:0,
-      flashWins:0, flashPlayed:0, weeklyWins:0, dailyRounds:0});
+      flashWins:0, flashPlayed:0, weeklyWins:0, dailyRounds:0,
+      matchesPlayed:0, exactGuesses:0, freeGuesses:0});
   }
   function saveLocalStats(s){ store.set("stats", s); }
   let statsSyncTimer = null;
@@ -33,25 +34,57 @@
           best_streak: Math.max(player().bestStreak||0, remote?remote.best_streak||0:0),
           weekly_wins: Math.max(local.weeklyWins||0, remote?remote.weekly_wins||0:0),
           total_points: Math.max(player().totalPoints||0, remote?remote.total_points||0:0),
-          daily_rounds: Math.max(local.dailyRounds||0, remote?remote.daily_rounds||0:0)
+          daily_rounds: Math.max(local.dailyRounds||0, remote?remote.daily_rounds||0:0),
+          matches_played: Math.max(local.matchesPlayed||0, remote?remote.matches_played||0:0),
+          exact_guesses: Math.max(local.exactGuesses||0, remote?remote.exact_guesses||0:0)
         };
         await TQ_AUTH.saveMyStats(merged);
         saveLocalStats({ totalGuesses:merged.total_guesses, closeGuesses:merged.close_guesses,
           duelWins:merged.duel_wins, duelPlayed:merged.duel_played, flashWins:merged.flash_wins,
           flashPlayed:merged.flash_played, weeklyWins:merged.weekly_wins,
-          dailyRounds: local.dailyRounds||0 });
+          dailyRounds: local.dailyRounds||0,
+          matchesPlayed:merged.matches_played, exactGuesses:merged.exact_guesses,
+          freeGuesses: local.freeGuesses||0 });
         renderProfile();
       }catch(e){/* stats são bônus; jogo não quebra */}
     }, 600);
   }
-  window.TQ_recordGuess = function(guessCents, priceCents){
+  window.TQ_recordGuess = function(guessCents, priceCents, context){
     const s = localStats();
     s.totalGuesses = (s.totalGuesses||0) + 1;
     if(priceCents && Math.abs(guessCents-priceCents)/priceCents <= 0.05)
       s.closeGuesses = (s.closeGuesses||0) + 1;
+    if(priceCents && guessCents === priceCents)
+      s.exactGuesses = (s.exactGuesses||0) + 1;
+    // Modo livre é infinito: cada 5 produtos concluídos = 1 partida.
+    if(context === "free"){
+      s.freeGuesses = (s.freeGuesses||0) + 1;
+      if(s.freeGuesses % 5 === 0) s.matchesPlayed = (s.matchesPlayed||0) + 1;
+    }
     saveLocalStats(s);
     syncStatsToAccount();
+    if(window.TQ_checkIconUnlocks) TQ_checkIconUnlocks(profileStatsSnapshot());
   };
+  /* Partida válida concluída (rodada do dia/semana/história/duelo/
+     relâmpago). dedupeKey evita contar a mesma partida 2x ao
+     re-renderizar; treino da semana NÃO chama isto. */
+  window.TQ_recordMatch = function(mode, dedupeKey){
+    if(dedupeKey){
+      const flag = "match_counted_" + dedupeKey;
+      if(store.get(flag,false)) return;
+      store.set(flag, true);
+    }
+    const s = localStats();
+    s.matchesPlayed = (s.matchesPlayed||0) + 1;
+    saveLocalStats(s);
+    syncStatsToAccount();
+    if(window.TQ_checkIconUnlocks) TQ_checkIconUnlocks(profileStatsSnapshot());
+  };
+  function profileStatsSnapshot(){
+    const s = localStats(), p = player();
+    return { ...s, totalPoints:p.totalPoints||0,
+             bestStreak: Math.max(p.bestStreak||0, p.streak||0) };
+  }
   window.TQ_recordDuelResult = function(duel, cPts, gPts){
     const flag = "duel_counted_" + duel.code;
     if(store.get(flag,false)) return;
@@ -62,6 +95,7 @@
     const pl = player(); pl.totalPoints=(pl.totalPoints||0)+myPts; savePlayer(pl);
     const s = localStats();
     s.duelPlayed = (s.duelPlayed||0) + 1;
+    s.matchesPlayed = (s.matchesPlayed||0) + 1;
     const iWon = (mine.role==="creator" && cPts>gPts) || (mine.role==="guest" && gPts>cPts);
     if(iWon) s.duelWins = (s.duelWins||0) + 1;
     saveLocalStats(s);
@@ -202,6 +236,8 @@
       // Anúncio premiado ainda não existe; a stat fica pronta pro
       // ícone "Estrela Premiada" quando o formato oficial aprovar.
       rewardedAds: Math.max(s.rewardedAds||0, remote?remote.rewarded_ads||0:0),
+      matchesPlayed: Math.max(s.matchesPlayed||0, remote?remote.matches_played||0:0),
+      exactGuesses: Math.max(s.exactGuesses||0, remote?remote.exact_guesses||0:0),
       totalPoints
     };
     return { totalPoints, stats, level: M.levelFor(totalPoints),
@@ -387,6 +423,7 @@
     if(scoring){
       store.set("weekly_progress_"+currency+"_"+wk.weekKey, null);
       store.set("weekly_"+currency+"_"+wk.weekKey, {done:true, score, theme:wk.theme});
+      TQ_recordMatch("weekly", "weekly_"+currency+"_"+wk.weekKey);
       const p = player(); p.totalPoints=(p.totalPoints||0)+score; savePlayer(p);
       if(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.saveWeekly){
         try{ await TQ_AUTH.saveWeekly(score, currency, wk.weekKey, wk.theme); }catch(e){}
@@ -467,6 +504,7 @@
   function playHistory(picks, i, guesses){
     if(i>=picks.length){
       const score = guesses.reduce((s,g,j)=>s+scoreFor(g, picks[j].target.priceCents),0);
+      TQ_recordMatch("history");
       const p = player(); p.totalPoints=(p.totalPoints||0)+score; savePlayer(p); renderProfile();
       $("#screen").innerHTML = `<div class="card"><div class="mode-hero"><div class="mode-big">🕰️</div>
         <h2>História do preço feita!</h2><div class="bigq">${score.toLocaleString("pt-BR")} pts</div>
@@ -881,6 +919,7 @@
       flashState.counted = true;
       const s = localStats();
       s.flashPlayed = (s.flashPlayed||0)+1;
+      s.matchesPlayed = (s.matchesPlayed||0)+1;
       if(winner===role) s.flashWins = (s.flashWins||0)+1;
       saveLocalStats(s);
       const pl = player(); pl.totalPoints=(pl.totalPoints||0)+scoreFor(role==="a"?match.guess_a_cents:match.guess_b_cents, match.price_cents); savePlayer(pl);

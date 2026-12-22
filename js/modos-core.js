@@ -842,7 +842,31 @@
    * "assistiu 3 anúncios premiados = desbloqueia" — basta a stat
    * rewardedAds passar a ser alimentada e tirar o comingSoon.
    */
+
+  /* Raridade por progresso (missão do Shi 22/12/2026) — AJUSTE AQUI:
+     um lugar só. Comum: desde o início. Raro/Épico: partidas válidas
+     concluídas (matchesPlayed). Lendário: preços cravados exatos
+     (exactGuesses). Cada ícone novo só declara rarity; meta/métrica
+     saem daqui. */
+  var RARITY_CONFIG = {
+    comum:    { label: 'Comum',    metric: null,           goal: 0 },
+    raro:     { label: 'Raro',     metric: 'matchesPlayed', goal: 50 },
+    epico:    { label: 'Épico',    metric: 'matchesPlayed', goal: 150 },
+    lendario: { label: 'Lendário', metric: 'exactGuesses',  goal: 10 }
+  };
+  function rarityUnlock(rarity) {
+    var r = RARITY_CONFIG[rarity];
+    return r && r.metric ? { metric: r.metric, goal: r.goal, rarity: rarity } : null;
+  }
   var SPECIAL_PROFILE_ICONS = [
+    // Coleção rara por progresso (arte chapada simples, 22/12/2026)
+    { id: 'raro-panda', emoji: '🐼', label: 'Panda da Bolsa', color: '#101410', tier: 'raro', rarity: 'raro' },
+    { id: 'raro-dino', emoji: '🦕', label: 'Dino do Tesouro', color: '#1c0b33', tier: 'raro', rarity: 'raro' },
+    { id: 'raro-fantasma', emoji: '👻', label: 'Fantasma da Moeda', color: '#0a1622', tier: 'raro', rarity: 'raro' },
+    { id: 'epico-pinguim', emoji: '🐧', label: 'Pinguim dos Louros', color: '#0a1428', tier: 'epico', rarity: 'epico' },
+    { id: 'epico-garoto', emoji: '🧑', label: 'Garoto da Moeda Rara', color: '#170d24', tier: 'epico', rarity: 'epico' },
+    { id: 'epico-garota', emoji: '👩', label: 'Garota da Moeda Rara', color: '#240a38', tier: 'epico', rarity: 'epico' },
+    { id: 'lendario-raposa', emoji: '🦊', label: 'Raposa de Olhos Dourados', color: '#2b060a', tier: 'lendario', rarity: 'lendario' },
     // Títulos da escada
     { id: 'cerebro-ouro', emoji: '🧠', label: 'Cérebro de Ouro',
       color: '#3a2a5c', tier: 'raro', img: 'img/icons/coruja-lupa.webp',
@@ -957,7 +981,9 @@
     closeGuesses: { unit: 'chutes quentíssimos ou cravados', verb: 'acertar' },
     duelPlayed: { unit: 'duelo jogado', verb: 'jogar' },
     flashPlayed: { unit: 'duelo relâmpago jogado', verb: 'jogar' },
-    rewardedAds: { unit: 'anúncios premiados assistidos', verb: 'assistir' }
+    rewardedAds: { unit: 'anúncios premiados assistidos', verb: 'assistir' },
+    matchesPlayed: { unit: 'partidas concluídas', verb: 'concluir' },
+    exactGuesses: { unit: 'preços cravados exatamente', verb: 'cravar' }
   };
 
   function fmtNum(n) {
@@ -985,16 +1011,22 @@
         progress0a1: isOwner ? 1 : 0
       };
     }
-    if (!icon || !icon.unlock) {
+    var rarityU = icon && icon.rarity ? rarityUnlock(icon.rarity) : null;
+    if (!icon || (!icon.unlock && !rarityU)) {
       return { unlocked: true, comingSoon: false, current: 0, goal: 0,
                missing: 0, requirement: '', missingText: '', progress0a1: 1 };
     }
-    var u = icon.unlock;
+    var u = icon.unlock || rarityU;
     var text = UNLOCK_METRIC_TEXT[u.metric] || { unit: '', verb: '' };
     var current = nonNegative(stats[u.metric]);
     var goal = u.goal;
     var missing = Math.max(0, goal - current);
-    var requirement = u.title
+    var requirement = u.rarity
+      ? RARITY_CONFIG[u.rarity].label + ' — ' +
+        (u.metric === 'exactGuesses'
+          ? 'cravar exatamente o preço de ' + fmtNum(goal) + ' produtos'
+          : 'concluir ' + fmtNum(goal) + ' partidas')
+      : u.title
       ? 'Virar ' + u.title + ' (' + fmtNum(goal) + ' pontos acumulados)'
       : (u.metric === 'bestStreak'
           ? 'Jogar ' + fmtNum(goal) + ' dias seguidos (foguinho)'
@@ -1288,6 +1320,8 @@
     PROFILE_ICONS: PROFILE_ICONS,
     LEGACY_ICON_ALIASES: LEGACY_ICON_ALIASES,
     SPECIAL_PROFILE_ICONS: SPECIAL_PROFILE_ICONS,
+    RARITY_CONFIG: RARITY_CONFIG,
+    rarityUnlock: rarityUnlock,
     ALL_PROFILE_ICONS: ALL_PROFILE_ICONS,
     PROFILE_ICON_IDS: PROFILE_ICON_IDS,
     profileIconById: profileIconById,

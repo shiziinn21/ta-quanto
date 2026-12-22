@@ -84,7 +84,7 @@
         ${icon.fav?`<span class="icon-fav" aria-hidden="true" title="Favorito">⭐</span>`:""}
         ${locked?`<span class="icon-lock" aria-hidden="true">${state.comingSoon?"⏳":"🔒"}</span>`:""}
         <span>${mystery?"???":esc(icon.label)}</span>
-        <span class="icon-req">${state.comingSoon?"em breve":mystery?"exclusivo do criador":locked?esc(state.missingText):"desbloqueado ✅"}</span>
+        <span class="icon-req">${icon.rarity?esc(M.RARITY_CONFIG[icon.rarity].label)+" · ":""}${state.comingSoon?"em breve":mystery?"exclusivo do criador":locked?esc(state.missingText):"desbloqueado ✅"}</span>
       </button>`;
   }
 
@@ -122,7 +122,9 @@
       <div class="icon-preview" aria-live="polite">
         ${preview}
         <div><strong>${esc(name)}</strong><br>
-        <span class="muted small">${esc(selLabel)}${dirty && !peek?" · toque em Salvar pra confirmar":""}</span></div>
+        <span class="muted small">${esc(selLabel)}${dirty && !peek?" · toque em Salvar pra confirmar":""}</span>
+        ${peek && !peek.ownerOnly ? `<span class="icon-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${peekState.goal}" aria-valuenow="${Math.min(peekState.current,peekState.goal)}" aria-label="Progresso: ${peekState.current} de ${peekState.goal}"><i style="width:${Math.round(peekState.progress0a1*100)}%"></i></span><span class="muted small">${peekState.current.toLocaleString("pt-BR")} / ${peekState.goal.toLocaleString("pt-BR")}</span>` : ""}
+        </div>
       </div>
       <div class="icon-grid" role="group" aria-label="Ícones de perfil">
         ${googleBtn}
@@ -155,7 +157,7 @@
     // Bloqueado não seleciona (nem por chamada direta): especial só
     // com o requisito cumprido; criador só com is_owner na conta.
     const def = M.profileIconById(icon);
-    if(def && (def.unlock || def.ownerOnly) &&
+    if(def && (def.unlock || def.rarity || def.ownerOnly) &&
        !M.iconUnlockState(def, lastStats, {isOwner:isOwner()}).unlocked){
       previewLockedId = icon;
       if(window.TQ_renderProfile) TQ_renderProfile();
@@ -397,7 +399,8 @@
     toast.setAttribute("role", "status");
     toast.innerHTML = `${avatarHtml({icon:fresh[0].id, size:52})}
       <div><strong>🎉 Ícone desbloqueado!</strong><br>
-      <span>${fresh.map(i=>esc(i.label)).join(" · ")} — já dá pra escolher no perfil.</span></div>
+      <span>${fresh.map(i=>esc(i.label)).join(" · ")}</span><br>
+      <button type="button" class="icon-unlock-equip">Usar agora</button></div>
       <button type="button" class="icon-unlock-close" aria-label="Fechar aviso">✕</button>`;
     document.body.appendChild(toast);
     if(!reduced){
@@ -417,6 +420,8 @@
     }
     const dismiss = ()=>{ toast.remove(); celebrating = false; };
     toast.querySelector(".icon-unlock-close").onclick = dismiss;
+    const equip = toast.querySelector(".icon-unlock-equip");
+    if(equip) equip.onclick = ()=>{ dismiss(); chooseIcon(fresh[0].id); };
     setTimeout(dismiss, 7000);
   }
   window.TQ_checkIconUnlocks = checkIconUnlocks;

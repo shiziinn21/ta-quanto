@@ -480,6 +480,7 @@ function renderDaily(){
     if(i>=products.length){
       const score = guesses.reduce((s,g,j)=>s+scoreFor(g,products[j].priceCents),0);
       store.set(key,{done:true,guesses,score});
+      if(window.TQ_recordMatch) TQ_recordMatch("daily", key);
       const p = player();
       const yStr = (window.TQ_MODOS && TQ_MODOS.addDaysKey)
         ? TQ_MODOS.addDaysKey(dayKey,-1) : yesterdayStr();

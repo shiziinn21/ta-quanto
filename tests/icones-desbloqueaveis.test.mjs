@@ -8,15 +8,15 @@ const M = require("../js/modos-core.js");
 const byId = id => M.profileIconById(id);
 const state = (id, stats, opts) => M.iconUnlockState(byId(id), stats, opts);
 
-test("especiais: 13, ids únicos, sem colidir com os 29 comuns", () => {
+test("especiais: 20, ids únicos, sem colidir com os 29 comuns", () => {
   assert.equal(M.PROFILE_ICONS.length, 29);
-  assert.equal(M.SPECIAL_PROFILE_ICONS.length, 13);
-  assert.equal(M.ALL_PROFILE_ICONS.length, 42);
-  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 42);
+  assert.equal(M.SPECIAL_PROFILE_ICONS.length, 20);
+  assert.equal(M.ALL_PROFILE_ICONS.length, 49);
+  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 49);
   for (const i of M.SPECIAL_PROFILE_ICONS) {
     assert.match(i.id, /^[a-z0-9-]+$/);
     assert.ok(i.emoji && i.label && i.color && i.tier && i.img, i.id);
-    assert.ok(i.unlock || i.ownerOnly, i.id);
+    assert.ok(i.unlock || i.rarity || i.ownerOnly, i.id);
   }
 });
 
@@ -122,4 +122,43 @@ test("SQL: check com todos os ids, is_owner, trigger e marcação comentada", ()
   const auth = readFileSync(new URL("../js/auth.js", import.meta.url), "utf8");
   assert.match(auth, /avatar_icon,is_owner/);
   assert.match(auth, /valid === "criador" && !\(profile && profile\.is_owner\)/);
+});
+
+test("raridade por progresso: metas na constante, libera na meta certa", () => {
+  assert.equal(M.RARITY_CONFIG.raro.goal, 50);
+  assert.equal(M.RARITY_CONFIG.epico.goal, 150);
+  assert.equal(M.RARITY_CONFIG.lendario.goal, 10);
+  for (const id of ["raro-panda","raro-dino","raro-fantasma"]) {
+    assert.equal(state(id,{matchesPlayed:49}).unlocked,false,id);
+    assert.equal(state(id,{matchesPlayed:50}).unlocked,true,id);
+  }
+  for (const id of ["epico-pinguim","epico-garoto","epico-garota"]) {
+    assert.equal(state(id,{matchesPlayed:149}).unlocked,false,id);
+    assert.equal(state(id,{matchesPlayed:150}).unlocked,true,id);
+  }
+  assert.equal(state("lendario-raposa",{exactGuesses:9,matchesPlayed:9999}).unlocked,false);
+  assert.equal(state("lendario-raposa",{exactGuesses:10}).unlocked,true);
+  const peek = state("epico-garota",{matchesPlayed:75});
+  assert.equal(peek.progress0a1, 0.5);
+  assert.match(peek.requirement, /Épico/);
+  // Persistência: desbloqueio derivado das stats da conta — sair/entrar
+  // relê as mesmas stats e continua liberado; newlyUnlocked não repete.
+  const stats = { matchesPlayed:150, exactGuesses:10 };
+  assert.ok(M.newlyUnlockedIcons(stats,[]).some(i=>i.id==="lendario-raposa"));
+  assert.ok(!M.newlyUnlockedIcons(stats,["lendario-raposa"]).some(i=>i.id==="lendario-raposa"));
+  assert.equal(state("epico-pinguim",stats).unlocked,true);
+});
+
+test("contagem: partidas/exatos gravados e sincronizados com a conta", () => {
+  const modos = readFileSync(new URL("../js/modos.js", import.meta.url), "utf8");
+  assert.match(modos, /guessCents === priceCents/);
+  assert.match(modos, /matches_played/);
+  assert.match(modos, /exact_guesses/);
+  assert.match(modos, /TQ_recordMatch/);
+  const sql = readFileSync(new URL("../supabase/schema-modos.sql", import.meta.url), "utf8");
+  assert.match(sql, /add column if not exists matches_played/);
+  assert.match(sql, /add column if not exists exact_guesses/);
+  const perfil = readFileSync(new URL("../js/perfil.js", import.meta.url), "utf8");
+  assert.match(perfil, /icon-progress/);
+  assert.match(perfil, /Usar agora/);
 });
