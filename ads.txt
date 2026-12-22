@@ -1,2 +1,1 @@
-# Preencher após a aprovação do AdSense, no formato:
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-9197068154425454, DIRECT, f08c47fec0942fa0
