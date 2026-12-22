@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "arroz-5kg",
+    "name": "Arroz pacote de 5 kg",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 1156,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 1241,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 2021,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 1945,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 2198,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "feijao-carioquinha-1kg",
+    "name": "Feijão carioquinha 1 kg",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 431,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 535,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 819,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 609,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 827,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "acucar-refinado-5kg",
+    "name": "Açúcar refinado pacote de 5 kg",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 1171,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 1116,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 2022,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 2126,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 1778,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "cafe-em-po-500g",
+    "name": "Café em pó pacote de 500 g",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 646,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 739,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 1548,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 2901,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 2440,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "oleo-de-soja-900ml",
+    "name": "Óleo de soja garrafa de 900 ml",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 311,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 360,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 860,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 853,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 786,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "leite-uht-1l",
+    "name": "Leite UHT 1 litro",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2018,
+        "priceCents": 240,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2018)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 285,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 461,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 446,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 571,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ovos-brancos-duzia",
+    "name": "Ovos brancos dúzia",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 497,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 661,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 1063,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 1004,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 1010,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "pao-frances-kg",
+    "name": "Pão francês 1 kg",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2018,
+        "priceCents": 1159,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2018)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 1195,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 1621,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 1754,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 1807,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "carne-de-primeira-kg",
+    "name": "Carne de primeira 1 kg",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 2252,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 2999,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 4201,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 4829,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 5316,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "frango-inteiro-kg",
+    "name": "Frango resfriado inteiro 1 kg",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 606,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 746,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 1186,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 1201,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 1117,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "batata-kg",
+    "name": "Batata 1 kg",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 483,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 369,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 694,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 516,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 775,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "macarrao-com-ovos-500g",
+    "name": "Macarrão com ovos pacote de 500 g",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 207,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 231,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 351,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 343,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 345,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "margarina-250g",
+    "name": "Margarina pote de 250 g",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 147,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 206,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 410,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 360,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 397,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "queijo-mucarela-kg",
+    "name": "Queijo muçarela fatiado 1 kg",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 2323,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 2892,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 5231,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 4596,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 5664,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "leite-em-po-400g",
+    "name": "Leite em pó integral 400 g",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 823,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 970,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 1793,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 1697,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 1771,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "papel-higienico-4un",
+    "name": "Papel higiênico fino branco pacote com 4 unidades",
+    "category": "Casa e higiene",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 362,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 449,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 667,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 613,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 735,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "sabao-em-po-1kg",
+    "name": "Sabão em pó 1 kg",
+    "category": "Casa e higiene",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 538,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 667,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 1107,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 1133,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 1138,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "creme-dental-90g",
+    "name": "Creme dental tubo de 90 g",
+    "category": "Casa e higiene",
+    "imageUrl": null,
+    "note": "Preço médio pesquisado pelo Procon-SP/DIEESE na cidade de São Paulo.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 191,
+        "source": "Procon-SP/DIEESE — preço médio em SP (30/12/2015)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/files/28122015-30122015.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 274,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2019)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2020/01/dezembro_2019_a.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 405,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2022)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2023/01/CB_dezembro_2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 479,
+        "source": "Procon-SP/DIEESE — preço médio em SP (dez/2025)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 541,
+        "source": "Procon-SP/DIEESE — preço médio em SP (out/2026)",
+        "sourceUrl": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf"
+      }
+    ]
+  },
+  {
+    "id": "gasolina-comum-litro",
+    "name": "Gasolina comum 1 litro",
+    "category": "Combustível",
+    "imageUrl": null,
+    "note": "Preço médio nacional ao consumidor (ANP); pontos de jul/2001, dez/2002, dez/2010, ago/2016, dez/2018, dez/2022 e nov/2026.",
+    "prices": [
+      {
+        "year": 2001,
+        "priceCents": 168,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/gasolina-comum"
+      },
+      {
+        "year": 2002,
+        "priceCents": 200,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/gasolina-comum"
+      },
+      {
+        "year": 2010,
+        "priceCents": 260,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/gasolina-comum"
+      },
+      {
+        "year": 2016,
+        "priceCents": 365,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/gasolina-comum"
+      },
+      {
+        "year": 2018,
+        "priceCents": 437,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/gasolina-comum"
+      },
+      {
+        "year": 2022,
+        "priceCents": 497,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/gasolina-comum"
+      },
+      {
+        "year": 2026,
+        "priceCents": 647,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/gasolina-comum"
+      }
+    ]
+  },
+  {
+    "id": "etanol-hidratado-litro",
+    "name": "Etanol hidratado 1 litro",
+    "category": "Combustível",
+    "imageUrl": null,
+    "note": "Preço médio nacional ao consumidor (ANP); mesmos meses de referência da gasolina.",
+    "prices": [
+      {
+        "year": 2001,
+        "priceCents": 101,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/etanol-hidratado"
+      },
+      {
+        "year": 2002,
+        "priceCents": 131,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/etanol-hidratado"
+      },
+      {
+        "year": 2010,
+        "priceCents": 178,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/etanol-hidratado"
+      },
+      {
+        "year": 2016,
+        "priceCents": 249,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/etanol-hidratado"
+      },
+      {
+        "year": 2018,
+        "priceCents": 283,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/etanol-hidratado"
+      },
+      {
+        "year": 2022,
+        "priceCents": 384,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/etanol-hidratado"
+      },
+      {
+        "year": 2026,
+        "priceCents": 426,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/etanol-hidratado"
+      }
+    ]
+  },
+  {
+    "id": "diesel-comum-litro",
+    "name": "Óleo diesel comum (não S10) 1 litro",
+    "category": "Combustível",
+    "imageUrl": null,
+    "note": "Diesel comum (S500), não o S10. Preço médio nacional ao consumidor (ANP).",
+    "prices": [
+      {
+        "year": 2001,
+        "priceCents": 83,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/oleo-diesel"
+      },
+      {
+        "year": 2002,
+        "priceCents": 139,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/oleo-diesel"
+      },
+      {
+        "year": 2010,
+        "priceCents": 200,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/oleo-diesel"
+      },
+      {
+        "year": 2016,
+        "priceCents": 301,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/oleo-diesel"
+      },
+      {
+        "year": 2018,
+        "priceCents": 350,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/oleo-diesel"
+      },
+      {
+        "year": 2022,
+        "priceCents": 636,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/oleo-diesel"
+      },
+      {
+        "year": 2026,
+        "priceCents": 699,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/oleo-diesel"
+      }
+    ]
+  },
+  {
+    "id": "glp-botijao-13kg",
+    "name": "Gás de cozinha GLP botijão de 13 kg",
+    "category": "Casa e higiene",
+    "imageUrl": null,
+    "note": "Preço médio nacional do botijão de 13 kg (ANP); jul/2001, dez/2005, dez/2010, dez/2015, dez/2019, dez/2022 e nov/2026.",
+    "prices": [
+      {
+        "year": 2001,
+        "priceCents": 1719,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/glp-botijao"
+      },
+      {
+        "year": 2005,
+        "priceCents": 3050,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/glp-botijao"
+      },
+      {
+        "year": 2010,
+        "priceCents": 3817,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/glp-botijao"
+      },
+      {
+        "year": 2015,
+        "priceCents": 5407,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/glp-botijao"
+      },
+      {
+        "year": 2019,
+        "priceCents": 6924,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/glp-botijao"
+      },
+      {
+        "year": 2022,
+        "priceCents": 10918,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/glp-botijao"
+      },
+      {
+        "year": 2026,
+        "priceCents": 11523,
+        "source": "Brasil Medido (série mensal da ANP) — preço médio nacional de revenda",
+        "sourceUrl": "https://brasilmedido.vercel.app/indicadores/glp-botijao"
+      }
+    ]
+  },
+  {
+    "id": "onibus-municipal-sp",
+    "name": "Passagem de ônibus municipal de São Paulo (tarifa básica)",
+    "category": "Transporte",
+    "imageUrl": null,
+    "note": "Tarifa básica do ônibus municipal paulistano; R$ 4,40 vigorou de 2020 a 2024 e R$ 5,30 desde 06/01/2026.",
+    "prices": [
+      {
+        "year": 2011,
+        "priceCents": 300,
+        "source": "SPTrans / Prefeitura de São Paulo — tabela de tarifas",
+        "sourceUrl": "https://www.sptrans.com.br/tarifas"
+      },
+      {
+        "year": 2015,
+        "priceCents": 350,
+        "source": "SPTrans / Prefeitura de São Paulo — tabela de tarifas",
+        "sourceUrl": "https://www.sptrans.com.br/tarifas"
+      },
+      {
+        "year": 2016,
+        "priceCents": 380,
+        "source": "SPTrans / Prefeitura de São Paulo — tabela de tarifas",
+        "sourceUrl": "https://www.sptrans.com.br/tarifas"
+      },
+      {
+        "year": 2018,
+        "priceCents": 400,
+        "source": "SPTrans / Prefeitura de São Paulo — tabela de tarifas",
+        "sourceUrl": "https://www.sptrans.com.br/tarifas"
+      },
+      {
+        "year": 2019,
+        "priceCents": 430,
+        "source": "SPTrans / Prefeitura de São Paulo — tabela de tarifas",
+        "sourceUrl": "https://www.sptrans.com.br/tarifas"
+      },
+      {
+        "year": 2020,
+        "priceCents": 440,
+        "source": "SPTrans / Prefeitura de São Paulo — tabela de tarifas",
+        "sourceUrl": "https://www.sptrans.com.br/tarifas"
+      },
+      {
+        "year": 2025,
+        "priceCents": 500,
+        "source": "SPTrans / Prefeitura de São Paulo — tabela de tarifas",
+        "sourceUrl": "https://www.sptrans.com.br/tarifas"
+      },
+      {
+        "year": 2026,
+        "priceCents": 530,
+        "source": "SPTrans / Prefeitura de São Paulo — tabela de tarifas",
+        "sourceUrl": "https://www.sptrans.com.br/tarifas"
+      }
+    ]
+  },
+  {
+    "id": "onibus-municipal-rj",
+    "name": "Passagem de ônibus municipal do Rio de Janeiro",
+    "category": "Transporte",
+    "imageUrl": null,
+    "note": "Tarifa do ônibus municipal carioca.",
+    "prices": [
+      {
+        "year": 2013,
+        "priceCents": 295,
+        "source": "Post Literal (gráfico com dados da Prefeitura do Rio/Rio Ônibus)",
+        "sourceUrl": "https://www.postliteral.com.br/2026/12/o-movimento-passe-livre-transporte.html"
+      },
+      {
+        "year": 2016,
+        "priceCents": 380,
+        "source": "Post Literal (gráfico com dados da Prefeitura do Rio/Rio Ônibus)",
+        "sourceUrl": "https://www.postliteral.com.br/2026/12/o-movimento-passe-livre-transporte.html"
+      },
+      {
+        "year": 2019,
+        "priceCents": 405,
+        "source": "Post Literal (gráfico com dados da Prefeitura do Rio/Rio Ônibus)",
+        "sourceUrl": "https://www.postliteral.com.br/2026/12/o-movimento-passe-livre-transporte.html"
+      },
+      {
+        "year": 2022,
+        "priceCents": 430,
+        "source": "Post Literal (gráfico com dados da Prefeitura do Rio/Rio Ônibus)",
+        "sourceUrl": "https://www.postliteral.com.br/2026/12/o-movimento-passe-livre-transporte.html"
+      },
+      {
+        "year": 2025,
+        "priceCents": 470,
+        "source": "Decreto Rio nº 55.631/2025 (tarifa desde 05/01/2025)",
+        "sourceUrl": "https://www.normasbrasil.com.br/norma/decreto-55631-2025-rio-de-janeiro-rj_471584.html"
+      },
+      {
+        "year": 2026,
+        "priceCents": 500,
+        "source": "Decreto Rio nº 57.473/2025, via OtimizaPro (tarifa desde 04/01/2026)",
+        "sourceUrl": "https://otimizapro.com/artigo-valor-metro-trem-vlt-brt-rio-de-janeiro"
+      }
+    ]
+  },
+  {
+    "id": "metro-rj",
+    "name": "Passagem do Metrô do Rio de Janeiro (tarifa autorizada, sem tarifa social)",
+    "category": "Transporte",
+    "imageUrl": null,
+    "note": "Tarifa autorizada/efetiva sem a tarifa social de R$ 5,00 existente desde 2023.",
+    "prices": [
+      {
+        "year": 2018,
+        "priceCents": 430,
+        "source": "Dados abertos RJ — tabela de tarifas autorizadas do MetrôRio",
+        "sourceUrl": "https://dadosabertos.rj.gov.br/dataset/42a41a51-9fc7-4712-a181-2499b0aa3a1c/resource/bb5659cd-a2cb-4759-be87-6445caacec5d/download/metrorio-tabela-2-tarifas-autorizadas_v1_20260508.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 460,
+        "source": "Dados abertos RJ — tabela de tarifas autorizadas do MetrôRio",
+        "sourceUrl": "https://dadosabertos.rj.gov.br/dataset/42a41a51-9fc7-4712-a181-2499b0aa3a1c/resource/bb5659cd-a2cb-4759-be87-6445caacec5d/download/metrorio-tabela-2-tarifas-autorizadas_v1_20260508.pdf"
+      },
+      {
+        "year": 2020,
+        "priceCents": 500,
+        "source": "Dados abertos RJ — tabela de tarifas autorizadas do MetrôRio",
+        "sourceUrl": "https://dadosabertos.rj.gov.br/dataset/42a41a51-9fc7-4712-a181-2499b0aa3a1c/resource/bb5659cd-a2cb-4759-be87-6445caacec5d/download/metrorio-tabela-2-tarifas-autorizadas_v1_20260508.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 650,
+        "source": "Dados abertos RJ — tabela de tarifas autorizadas do MetrôRio",
+        "sourceUrl": "https://dadosabertos.rj.gov.br/dataset/42a41a51-9fc7-4712-a181-2499b0aa3a1c/resource/bb5659cd-a2cb-4759-be87-6445caacec5d/download/metrorio-tabela-2-tarifas-autorizadas_v1_20260508.pdf"
+      },
+      {
+        "year": 2023,
+        "priceCents": 690,
+        "source": "Dados abertos RJ — tabela de tarifas autorizadas do MetrôRio",
+        "sourceUrl": "https://dadosabertos.rj.gov.br/dataset/42a41a51-9fc7-4712-a181-2499b0aa3a1c/resource/bb5659cd-a2cb-4759-be87-6445caacec5d/download/metrorio-tabela-2-tarifas-autorizadas_v1_20260508.pdf"
+      },
+      {
+        "year": 2026,
+        "priceCents": 790,
+        "source": "Dados abertos RJ — tabela de tarifas autorizadas do MetrôRio",
+        "sourceUrl": "https://dadosabertos.rj.gov.br/dataset/42a41a51-9fc7-4712-a181-2499b0aa3a1c/resource/bb5659cd-a2cb-4759-be87-6445caacec5d/download/metrorio-tabela-2-tarifas-autorizadas_v1_20260508.pdf"
+      }
+    ]
+  },
+  {
+    "id": "big-mac",
+    "name": "Big Mac avulso (McDonald's)",
+    "category": "Comida",
+    "imageUrl": null,
+    "note": "Preço do sanduíche avulso no Índice Big Mac (The Economist), não um cardápio único nacional.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 1350,
+        "source": "Estruturando Ideias (Índice Big Mac, The Economist)",
+        "sourceUrl": "https://estruturandoideias.blogspot.com/2015/01/brasil-tem-4-big-mac-mais-caro-do-mundo.html"
+      },
+      {
+        "year": 2019,
+        "priceCents": 1690,
+        "source": "Dicionário Financeiro (Índice Big Mac, jan/2019)",
+        "sourceUrl": "https://www.dicionariofinanceiro.com/big-mac-index/"
+      },
+      {
+        "year": 2020,
+        "priceCents": 1990,
+        "source": "Dicionário Financeiro (Índice Big Mac, jan/2020)",
+        "sourceUrl": "https://www.dicionariofinanceiro.com/big-mac-index/"
+      },
+      {
+        "year": 2021,
+        "priceCents": 2190,
+        "source": "Dicionário Financeiro (Índice Big Mac, jan/2021)",
+        "sourceUrl": "https://www.dicionariofinanceiro.com/big-mac-index/"
+      },
+      {
+        "year": 2022,
+        "priceCents": 2290,
+        "source": "Dicionário Financeiro (Índice Big Mac, jan/2022)",
+        "sourceUrl": "https://www.dicionariofinanceiro.com/big-mac-index/"
+      },
+      {
+        "year": 2026,
+        "priceCents": 2390,
+        "source": "BigMacIndex.app (Índice Big Mac, jul/2026)",
+        "sourceUrl": "https://bigmacindex.app/pt/"
+      }
+    ]
+  },
+  {
+    "id": "cesta-basica-sp",
+    "name": "Cesta básica de alimentos de São Paulo (13 itens, DIEESE)",
+    "category": "Mercado",
+    "imageUrl": null,
+    "note": "Mesma metodologia DIEESE (13 itens); desde 2024 em parceria Conab/DIEESE.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 41212,
+        "source": "DIEESE — cesta básica de alimentos, São Paulo (dez/2015)",
+        "sourceUrl": "https://pagliacci.dieese.org.br/analisecestabasica/2015/201512cestabasica.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 50650,
+        "source": "DIEESE — cesta básica de alimentos, São Paulo (dez/2019)",
+        "sourceUrl": "https://staging.dieese.org.br/analisecestabasica/2019/201912cestabasica.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 79129,
+        "source": "DIEESE via CUT — cesta básica, São Paulo (dez/2022)",
+        "sourceUrl": "https://www.cut.org.br/noticias/preco-da-cesta-basica-aumentou-nas-17-capitais-pesquisadas-pelo-dieese-em-2022-bce9/amp"
+      },
+      {
+        "year": 2026,
+        "priceCents": 101849,
+        "source": "DIEESE — cesta básica de alimentos, São Paulo (nov/2026)",
+        "sourceUrl": "https://www.dieese.org.br/analisecestabasica/2026/202611cestabasica/4.html"
+      }
+    ]
+  },
+  {
+    "id": "ingresso-cinema",
+    "name": "Ingresso de cinema no Brasil (preço médio)",
+    "category": "Lazer",
+    "imageUrl": null,
+    "note": "Preço médio do ingresso (PMI) da ANCINE: média nacional incluindo meia-entrada e promoções.",
+    "prices": [
+      {
+        "year": 2015,
+        "priceCents": 1359,
+        "source": "ANCINE — Anuário Estatístico do Cinema Brasileiro 2015 (preço médio do ingresso)",
+        "sourceUrl": "https://www.gov.br/ancine/pt-br/oca/publicacoes/arquivos.pdf/anuario_2015.pdf/@@display-file/file"
+      },
+      {
+        "year": 2017,
+        "priceCents": 1500,
+        "source": "ANCINE — Informe Anual do Mercado Cinematográfico 2022 (PMI nominal)",
+        "sourceUrl": "https://www.gov.br/ancine/pt-br/oca/publicacoes/arquivos.pdf/informe-mercado-cinematografico-2022.pdf"
+      },
+      {
+        "year": 2019,
+        "priceCents": 1581,
+        "source": "ANCINE — Informe Anual do Mercado Cinematográfico 2022 (PMI nominal)",
+        "sourceUrl": "https://www.gov.br/ancine/pt-br/oca/publicacoes/arquivos.pdf/informe-mercado-cinematografico-2022.pdf"
+      },
+      {
+        "year": 2022,
+        "priceCents": 1748,
+        "source": "ANCINE — Informe Anual do Mercado Cinematográfico 2022 (PMI nominal)",
+        "sourceUrl": "https://www.gov.br/ancine/pt-br/oca/publicacoes/arquivos.pdf/informe-mercado-cinematografico-2022.pdf"
+      },
+      {
+        "year": 2025,
+        "priceCents": 2040,
+        "source": "ANCINE — Informe Anual do Mercado Cinematográfico 2025 (PMI)",
+        "sourceUrl": "https://www.gov.br/ancine/pt-br/oca/publicacoes/mercado-audiovisual-brasileiro/cinema/arquivos-pdf/informe-mercado-cinematografico-2025r-1.pdf/@@display-file/file"
+      }
+    ]
+  },
+  {
+    "id": "coca-cola-2l",
+    "name": "Coca-Cola Original 2 litros",
+    "category": "Bebida",
+    "imageUrl": "img/brl-coca-2l.webp",
+    "note": "2014: preço de tabloide de supermercado; 2015: média levantada por blog; 2026: catálogo do jogo (Assaí).",
+    "prices": [
+      {
+        "year": 2014,
+        "priceCents": 339,
+        "source": "Tabloide Supershow (jan/2014)",
+        "sourceUrl": "https://viewer.joomag.com/tabloide-supershow-132-janeiro-2014/0030711001389211465/p2"
+      },
+      {
+        "year": 2015,
+        "priceCents": 613,
+        "source": "Só no Brasil (preço médio levantado em set/2015)",
+        "sourceUrl": "http://somentenobrasil.blogspot.com/2015/09/preco-da-coca-cola-coke-prices-2015.html"
+      },
+      {
+        "year": 2026,
+        "priceCents": 1149,
+        "source": "Assaí Atacadista",
+        "sourceUrl": "https://dev.shopping.assai.pr.gov.br/produto/6"
+      }
+    ]
+  },
+  {
+    "id": "dualshock-4",
+    "name": "Controle DualShock 4 (PlayStation 4)",
+    "category": "Games",
+    "imageUrl": null,
+    "note": "2019 e 2025: preço sugerido; 2026: oferta com desconto em loja online.",
+    "prices": [
+      {
+        "year": 2019,
+        "priceCents": 26900,
+        "source": "Canaltech (preço sugerido dos novos modelos, 2019)",
+        "sourceUrl": "https://canaltech.com.br/consoles/novos-modelos-do-dualshock-4-ja-podem-ser-comprados-no-brasil-155235/"
+      },
+      {
+        "year": 2025,
+        "priceCents": 34990,
+        "source": "Canaltech (preço sugerido, 2025)",
+        "sourceUrl": "https://canaltech.com.br/games/quanto-vale-a-pena-pagar-no-dualshock-4-na-black-friday-2025/"
+      },
+      {
+        "year": 2026,
+        "priceCents": 19999,
+        "source": "Mercado de TI (oferta Amazon, dez/2026)",
+        "sourceUrl": "https://mercadodeti.com.br/reviews/controle-dualshock-4-preto-review"
+      }
+    ]
+  },
+  {
+    "id": "ps5-com-leitor",
+    "name": "PlayStation 5 com leitor de disco",
+    "category": "Games",
+    "imageUrl": null,
+    "note": "Mesma versão com leitor: lançamento em 2020 e preço sugerido após o reajuste de 2026.",
+    "prices": [
+      {
+        "year": 2020,
+        "priceCents": 469900,
+        "source": "Oficina da Net (preço de lançamento no Brasil, 2020)",
+        "sourceUrl": "https://www.oficinadanet.com.br/playstation5/75029-sony-diz-que-nao-tem-pressa-para-lancar-o-ps6-apos-vender-100-milhoes-de-ps5"
+      },
+      {
+        "year": 2026,
+        "priceCents": 509990,
+        "source": "Oficina da Net (preço sugerido Sony após reajuste de abr/2026)",
+        "sourceUrl": "https://www.oficinadanet.com.br/playstation5/75029-sony-diz-que-nao-tem-pressa-para-lancar-o-ps6-apos-vender-100-milhoes-de-ps5"
+      }
+    ]
+  },
+  {
+    "id": "xbox-series-s-512gb",
+    "name": "Xbox Series S 512 GB",
+    "category": "Games",
+    "imageUrl": null,
+    "note": "Mesmo modelo 512 GB: lançamento em 2020 e preço de loja via agregador em 2026.",
+    "prices": [
+      {
+        "year": 2020,
+        "priceCents": 279900,
+        "source": "Tecnoblog (lançamento no Brasil, 2020)",
+        "sourceUrl": "https://tecnoblog.net/noticias/xbox-series-x-e-s-sao-lancados-no-brasil-confira-os-detalhes/"
+      },
+      {
+        "year": 2026,
+        "priceCents": 492998,
+        "source": "Magalu via agregador Runzos (dez/2026)",
+        "sourceUrl": "https://gta.runzos.com/p/microsoft-xbox-series-s/"
+      }
+    ]
+  },
+  {
+    "id": "natura-kaiak-100ml",
+    "name": "Deo colônia Natura Kaiak masculino 100 ml",
+    "category": "Beleza",
+    "imageUrl": null,
+    "note": "Mesmo perfume e volume: revista Natura de 2017 e preço atual do catálogo.",
+    "prices": [
+      {
+        "year": 2017,
+        "priceCents": 11490,
+        "source": "Revista Natura ciclo 08/2017 (reproduzida no AnyFlip)",
+        "sourceUrl": "http://anyflip.com/tesj/cocp/basic/51-100"
+      },
+      {
+        "year": 2026,
+        "priceCents": 18990,
+        "source": "Natura (catálogo do jogo, 2026)",
+        "sourceUrl": "https://beautylove.app.br/blog/presentes-natura"
+      }
+    ]
+  }
+]

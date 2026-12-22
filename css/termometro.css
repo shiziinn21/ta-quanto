@@ -1,0 +1,41 @@
+/* Tá Quanto? — termômetro visual quente/frio (Lima 4)
+   Tubo flat: gelo-azul → amarelo → laranja → vermelho-fogo.
+   Carregado depois de polish.css. Não altera lógica nem dados. */
+
+.tq-termo{display:flex;align-items:center;gap:8px;margin:10px 0 2px;max-width:420px}
+.tq-termo .tq-termo-ico{font-size:16px;line-height:1;flex:none;filter:saturate(.9)}
+.tq-termo .tq-termo-tubo{
+  position:relative;flex:1;height:12px;border-radius:999px;
+  background:#1a1a1a;border:1px solid var(--line,#2a2a2a);overflow:hidden}
+.tq-termo .tq-termo-liquido{
+  position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#7ac7ff 0%,#b4ff39 38%,#ffd23f 58%,#ff7847 80%,#ff3b30 100%);
+  background-size:420px 100%;
+  transition:width .6s cubic-bezier(.22,1,.36,1)}
+.tq-termo .tq-termo-rotulo{
+  flex:none;font-size:12px;font-weight:800;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--muted,#999);min-width:74px}
+.tq-termo[data-faixa="cravou"] .tq-termo-rotulo,
+.tq-termo[data-faixa="quentissimo"] .tq-termo-rotulo{color:#ff7847}
+.tq-termo[data-faixa="quente"] .tq-termo-rotulo{color:#ffb347}
+.tq-termo[data-faixa="morno"] .tq-termo-rotulo{color:#ffd23f}
+.tq-termo[data-faixa="frio"] .tq-termo-rotulo{color:#7ac7ff}
+.tq-termo[data-faixa="congelando"] .tq-termo-rotulo{color:#a8dcff}
+.tq-termo[data-faixa="quentissimo"] .tq-termo-ico:last-of-type,
+.tq-termo[data-faixa="cravou"] .tq-termo-ico:last-of-type{animation:tq-flame 1s ease-in-out infinite}
+.tq-termo[data-faixa="congelando"] .tq-termo-ico:first-of-type{animation:tq-shake .5s ease-in-out 2}
+
+/* Versão grande p/ modos futuros (Termômetro/Sobrevivência) */
+.tq-termo.tq-termo-grande{max-width:560px;margin:16px auto}
+.tq-termo.tq-termo-grande .tq-termo-tubo{height:20px}
+.tq-termo.tq-termo-grande .tq-termo-ico{font-size:24px}
+.tq-termo.tq-termo-grande .tq-termo-rotulo{font-size:15px;min-width:96px}
+
+@media(max-width:480px){
+  .tq-termo{gap:6px}
+  .tq-termo .tq-termo-rotulo{min-width:64px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tq-termo .tq-termo-liquido{transition:none}
+  .tq-termo .tq-termo-ico{animation:none!important}
+}

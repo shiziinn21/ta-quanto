@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/auth.css">
 <link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/termometro.css">
+<link rel="stylesheet" href="css/modos.css">
 </head>
 <body>
 <div class="wrap">
@@ -54,6 +56,11 @@
     <input type="text" id="player-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:18px">
     <button class="btn secondary" id="save-name">Salvar nome</button>
   </section>
+
+  <section class="card" id="profile-card">
+    <h2 style="margin-top:0">Meu perfil</h2>
+    <div id="profile"><p class="muted small">Entre com o Google para ver seu nível, título e medalhas.</p></div>
+  </section>
   </div>
 
   <div class="col-main">
@@ -71,10 +78,13 @@
   <div style="height:14px"></div>
   </div>
 
-  <nav class="modes">
-    <button id="tab-daily" class="active">Rodada do dia</button>
-    <button id="tab-free">Modo livre</button>
-    <button id="tab-duel">Duelo</button>
+  <nav class="modes" aria-label="Modos de jogo" role="tablist">
+    <button id="tab-daily" role="tab" aria-selected="true" class="active"><span class="mode-ico">📅</span>Rodada do dia<span class="mode-sub">5 produtos · ranking</span></button>
+    <button id="tab-weekly" role="tab" aria-selected="false"><span class="mode-ico">🏆</span>Desafio da semana<span class="mode-sub">tema fechado</span></button>
+    <button id="tab-free" role="tab" aria-selected="false"><span class="mode-ico">🎲</span>Modo livre<span class="mode-sub">você escolhe</span></button>
+    <button id="tab-duel" role="tab" aria-selected="false"><span class="mode-ico">⚔️</span>Duelo<span class="mode-sub">com código</span></button>
+    <button id="tab-flash" role="tab" aria-selected="false"><span class="mode-ico">⚡</span>Relâmpago<span class="mode-sub">pessoa aleatória</span></button>
+    <button id="tab-history" role="tab" aria-selected="false"><span class="mode-ico">🕰️</span>História do preço<span class="mode-sub">quanto custava?</span></button>
   </nav>
 
   <main id="screen"><div class="card"><p class="muted">Carregando produtos…</p></div></main>
@@ -86,7 +96,7 @@
   <section class="prose">
     <h2>Como jogar</h2>
     <p>Todo dia entram 5 produtos reais — de um café de mercado a um carro. Você vê o produto, a loja de onde o valor foi tirado e a data da conferência, mas não o preço. Chute quanto custa: quanto mais perto do preço real, mais pontos (até 1.000 por produto).</p>
-    <p>No modo livre você escolhe as categorias — games, carros, mercado, perfume e muito mais. No duelo, você cria a partida, manda o link para um amigo e quem chegar mais perto em cada rodada ganha. Troque a moeda para jogar com produtos e preços dos Estados Unidos, do Japão, de Portugal e do Reino Unido.</p>
+    <p>No modo livre você escolhe as categorias. No desafio da semana, o tema é fechado e vale ranking próprio. No duelo, você manda o código para um amigo; no relâmpago, enfrenta uma pessoa aleatória em um produto só. Na História do preço, você chuta quanto um produto custava em outro ano — ou quanto custa hoje. Troque a moeda para jogar com produtos e preços dos Estados Unidos, do Japão, de Portugal e do Reino Unido.</p>
   </section>
 
   <div class="ad-slot" data-ad-slot="footer">Publicidade</div>
@@ -108,7 +118,7 @@
         <h3>Moedas / países</h3>
         <p class="footer-countries">🇧🇷 Brasil · R$<br>🇺🇸 Estados Unidos · US$<br>🇯🇵 Japão · ¥<br>🇵🇹 Portugal · €<br>🇬🇧 Reino Unido · £</p>
       </div>
-      <div class="footer-seal" aria-hidden="true"><b>?</b>em breve, mais jogos por aqui</div>
+      <div class="footer-seal"><b>tá quanto?</b>um jogo diário de chutar preços</div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Tá Quanto? · feito no Brasil 🇧🇷</span>
@@ -119,7 +129,10 @@
 <script src="js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
+<script src="js/modos-core.js"></script>
 <script src="js/app.js"></script>
+<script src="js/modos.js"></script>
 <script src="js/polish.js"></script>
+<script src="js/termometro.js"></script>
 </body>
 </html>

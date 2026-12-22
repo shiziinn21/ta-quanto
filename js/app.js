@@ -38,6 +38,39 @@ function parseGuess(str){
   if(!isFinite(v) || v<=0) return null;
   return Math.round(v*100);
 }
+/* Máscara de valor estilo Pix/banco: só digitar números, cada dígito entra
+   pela direita como centavos e a vírgula/milhar se preenchem sozinhos.
+   BRL/EUR/JPY: 1.234,56 · USD/GBP: 1,234.56 · JPY sem centavos: 12.800. */
+const MASK_SEP = {
+  BRL:{group:".", dec:","}, EUR:{group:".", dec:","}, JPY:{group:".", dec:","},
+  USD:{group:",", dec:"."}, GBP:{group:",", dec:"."}
+};
+function maskGroup(intPart, sep){
+  return intPart.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+}
+function formatMaskDigits(digits, cur=currency){
+  const sep = MASK_SEP[cur] || MASK_SEP.BRL;
+  if(CUR[cur].decimals===0){
+    const intPart = digits.replace(/^0+(?=\d)/,"") || "0";
+    return maskGroup(intPart, sep.group);
+  }
+  const padded = digits.padStart(3,"0");
+  const intPart = padded.slice(0,-2).replace(/^0+(?=\d)/,"") || "0";
+  return maskGroup(intPart, sep.group) + sep.dec + padded.slice(-2);
+}
+function maskCentsFromDigits(digits, cur=currency){
+  if(!digits) return 0;
+  const n = parseInt(digits,10);
+  if(!isFinite(n)) return 0;
+  return CUR[cur].decimals===0 ? n*100 : n;
+}
+function applyGuessMask(input){
+  const digits = String(input.value||"").replace(/\D/g,"").slice(0,12);
+  input.dataset.cents = String(maskCentsFromDigits(digits));
+  input.value = digits ? formatMaskDigits(digits) : "";
+  try{ input.setSelectionRange(input.value.length, input.value.length); }catch(e){}
+  return digits;
+}
 function scoreFor(guessCents, priceCents){
   if(!guessCents || !priceCents) return 0;
   const ratio = Math.abs(Math.log(guessCents/priceCents));
@@ -102,16 +135,31 @@ function revealHtml(p, guessCents){
     <p class="source">Seu chute: ${fmt(guessCents)} · ${esc(p.store)} · conferido em ${fmtDate(p.collectedAt)}${p.priceNote?` · ${esc(p.priceNote)}`:""}
     ${p.sourceUrl?` · <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener nofollow">Ver fonte</a>`:""}</p></div>`;
 }
-function guessFormHtml(btnLabel){
-  return `<label class="f">Seu chute em ${CUR[currency].symbol}</label>
-    <input type="text" inputmode="decimal" id="guess" placeholder="0" autocomplete="off">
+function guessFormHtml(btnLabel, cur=currency){
+  const ph = CUR[cur].decimals===0 ? "0" : "0" + MASK_SEP[cur].dec + "00";
+  return `<label class="f">Seu chute em ${CUR[cur].symbol}</label>
+    <input type="text" inputmode="numeric" id="guess" placeholder="${ph}" autocomplete="off" aria-label="Seu chute em ${CUR[cur].symbol}">
     <button class="btn" id="guess-btn">${btnLabel}</button>`;
 }
-function bindGuess(onGuess){
-  const go = ()=>{ const g = parseGuess($("#guess").value); if(!g){ $("#guess").focus(); return; } onGuess(g); };
+function bindGuess(onGuess, opts={}){
+  const cur = typeof opts==="string" ? opts : (opts.cur || currency);
+  const input = $("#guess");
+  const go = ()=>{
+    const g = input.dataset.cents!==undefined ? Number(input.dataset.cents) : parseGuess(input.value);
+    if(!g){ input.focus(); return; }
+    if(opts && opts.priceCents && window.TQ_recordGuess)
+      TQ_recordGuess(g, opts.priceCents, opts.context || mode);
+    onGuess(g);
+  };
   $("#guess-btn").onclick = go;
-  $("#guess").addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
-  $("#guess").focus();
+  input.addEventListener("input", ()=>{
+    const digits = String(input.value||"").replace(/\D/g,"").slice(0,12);
+    input.dataset.cents = String(maskCentsFromDigits(digits, cur));
+    input.value = digits ? formatMaskDigits(digits, cur) : "";
+    try{ input.setSelectionRange(input.value.length, input.value.length); }catch(e){}
+  });
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
+  input.focus();
 }
 function shareText(lines){
   const txt = lines.join("\n") + "\n" + (CFG.SITE_URL || location.origin);
@@ -169,8 +217,17 @@ async function renderRanking(){
   }
   if(!rows.length){ el.innerHTML = '<p class="muted small">Ninguém no ranking de hoje ainda. Seja o primeiro!</p>'; return; }
   const medal = i => ["🥇","🥈","🥉"][i] || (i+1);
+  if(window.TQ_MODOS && window.TQ_AUTH && TQ_AUTH.fetchRanking){
+    try{
+      const geral = await TQ_AUTH.fetchRanking(currency, todayStr(), true);
+      const byName = {};
+      (geral||[]).forEach(r=>{ byName[r.name] = r.score; });
+      rows.forEach(r=>{ const pts = rankingGeral ? r.score : byName[r.name];
+        if(pts!=null) r.title = TQ_MODOS.levelFor(pts).title; });
+    }catch(e){}
+  }
   el.innerHTML = `<table class="rank"><tr><th>#</th><th>Jogador</th><th>Pontos</th></tr>` +
-    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="">`:""}${esc(r.name)}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
+    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="">`:""}${esc(r.name)}${r.title?` <span class="rank-title">${esc(r.title)}</span>`:""}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
     (window.TQ_AUTH && TQ_AUTH.loggedIn ? "" : '<p class="muted small" style="margin-top:8px">Entre com o Google para sua pontuação ficar salva na sua conta.</p>');
 }
 
@@ -185,7 +242,15 @@ function renderDaily(){
       <button class="btn" id="share-daily">Compartilhar resultado</button>
       <button class="btn secondary" id="go-free">Jogar modo livre</button></div>
       <div class="ad-slot" data-ad-slot="result">Publicidade</div>`;
-    $("#share-daily").onclick = ()=>shareText([`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`]);
+    $("#share-daily").onclick = ()=>{
+      if(window.TQ_shareResult) TQ_shareResult({modeLabel:"Rodada do dia", score:saved.score, max:5000,
+        text:`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`});
+      else shareText([`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`]);
+    };
+    const dl = document.createElement("button");
+    dl.className = "btn secondary"; dl.textContent = "Baixar imagem do resultado";
+    dl.onclick = ()=>{ if(window.TQ_shareResult) TQ_shareResult({modeLabel:"Rodada do dia", score:saved.score, max:5000, downloadOnly:true}); };
+    $("#share-daily").after(dl);
     $("#go-free").onclick = ()=>setMode("free");
     initAds(); return;
   }
@@ -216,7 +281,7 @@ function renderDaily(){
         <button class="btn" id="next">${i>=5?"Ver resultado":"Próximo produto"}</button></div>
         <div class="ad-slot" data-ad-slot="daily-reveal">Publicidade</div>`;
       $("#next").onclick = step; initAds();
-    });
+    }, {priceCents:p.priceCents, context:"daily"});
   };
   step();
 }
@@ -258,7 +323,7 @@ function renderFreeNext(){
     $("#next").onclick = renderFreeNext;
     $("#change-cats").onclick = renderFreeSetup;
     initAds();
-  });
+  }, {priceCents:p.priceCents, context:"free"});
 }
 
 /* ---------- Duelo ----------
@@ -480,7 +545,7 @@ function playDuel(duel, role, products){
       $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(p.name)}</div>
         ${revealHtml(p,g)}<button class="btn" id="next">${i>=products.length?"Fechar duelo":"Próximo"}</button></div>`;
       $("#next").onclick = step;
-    });
+    }, {priceCents:p.priceCents, context:"duel"});
   };
   step();
 }
@@ -567,7 +632,13 @@ function renderDuelResult(duel, products){
     <button class="btn secondary" id="duel-share-result">Compartilhar resultado</button></div>
     <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
   $("#duel-rematch").onclick = ()=>{ history.replaceState(null,"",location.pathname); setMode("duel"); };
-  $("#duel-share-result").onclick = ()=>shareText([`Duelo no Tá Quanto? ⚔️ ${duel.creator} ${cPts} × ${gPts} ${duel.guest} — ${champ==="Empate"?"empate!":champ+" ganhou!"}`]);
+  $("#duel-share-result").onclick = ()=>{
+    const text = `Duelo no Tá Quanto? ⚔️ ${duel.creator} ${cPts} × ${gPts} ${duel.guest} — ${champ==="Empate"?"empate!":champ+" ganhou!"}`;
+    if(window.TQ_shareResult) TQ_shareResult({modeLabel:"Duelo ⚔️", score:Math.max(cPts,gPts), max:products.length*1000,
+      subtitle:`${duel.creator} ${cPts.toLocaleString("pt-BR")} × ${gPts.toLocaleString("pt-BR")} ${duel.guest}`, text});
+    else shareText([text]);
+  };
+  if(window.TQ_recordDuelResult) TQ_recordDuelResult(duel, cPts, gPts);
   initAds();
 }
 async function openDuelFromUrl(){
@@ -673,10 +744,14 @@ function initAds(){
 
 /* ---------- Navegação / boot ---------- */
 function syncTabs(){
-  ["daily","free","duel"].forEach(m=>$("#tab-"+m).classList.toggle("active", m===mode));
+  ["daily","weekly","free","duel","flash","history"].forEach(m=>{
+    const el = $("#tab-"+m); if(el){ el.classList.toggle("active", m===mode);
+      el.setAttribute("aria-selected", m===mode ? "true" : "false"); }
+  });
 }
 async function setMode(m){
   if(typeof stopDuelPoll==="function") stopDuelPoll();
+  if(window.TQ_stopFlash) TQ_stopFlash();
   mode = m; syncTabs();
   $("#screen").innerHTML = '<div class="card"><p class="muted">Carregando produtos…</p></div>';
   try{ catalog = await loadCatalog(currency); }
@@ -684,7 +759,9 @@ async function setMode(m){
   $("#hero-sub").textContent = `${catalog.length} produtos reais de ${CUR[currency].label}, preços com loja e fonte. Chute perto e faça pontos.`;
   if(m==="daily") renderDaily();
   else if(m==="free") renderFreeSetup();
-  else renderDuelSetup();
+  else if(m==="duel") renderDuelSetup();
+  else if(window.TQ_MODOS_UI) TQ_MODOS_UI.render(m);
+  else renderDaily();
   renderRanking();
 }
 async function boot(){
@@ -696,9 +773,9 @@ async function boot(){
     history.replaceState(null,"",location.pathname);
     setMode(mode);
   };
-  $("#tab-daily").onclick = ()=>setMode("daily");
-  $("#tab-free").onclick = ()=>setMode("free");
-  $("#tab-duel").onclick = ()=>setMode("duel");
+  ["daily","weekly","free","duel","flash","history"].forEach(m=>{
+    const el = $("#tab-"+m); if(el) el.onclick = ()=>setMode(m);
+  });
   $("#save-name").onclick = async ()=>{
     const name = $("#player-name").value.trim();
     if(window.TQ_AUTH && TQ_AUTH.loggedIn){

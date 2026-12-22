@@ -122,6 +122,57 @@
     });
   })().catch(()=>{ renderBar(); });
 
+  /* Acesso ao client para os novos modos (semana/stats/relâmpago):
+     as chamadas passam pelo token da sessão, então o RLS enxerga o dono. */
+  function getClient(){ return client; }
+  async function fetchMyStats(){
+    if(!client || !user) return null;
+    const { data, error } = await client.from("player_stats").select("*").eq("user_id", user.id).maybeSingle();
+    return error ? null : data;
+  }
+  async function saveMyStats(stats){
+    if(!client || !user) return false;
+    const { error } = await client.from("player_stats").upsert(
+      { user_id:user.id, ...stats, updated_at:new Date().toISOString() }, { onConflict:"user_id" });
+    if(error) throw error;
+    return true;
+  }
+  async function saveWeekly(score, currency, weekKey, theme){
+    if(!client || !user) return false;
+    const { error } = await client.from("weekly_results").upsert(
+      { user_id:user.id, player_name:profile?profile.display_name:"Jogador",
+        currency, week_key:weekKey, theme, score },
+      { onConflict:"user_id,currency,week_key" });
+    if(error) throw error;
+    return true;
+  }
+  async function fetchWeekly(currency, weekKey){
+    if(!client) return null;
+    const { data, error } = await client.from("ranking_weekly")
+      .select("user_id,display_name,avatar_url,score,theme")
+      .eq("currency", currency).eq("week_key", weekKey)
+      .order("score",{ascending:false}).limit(20);
+    if(error) return null;
+    return (data||[]).map(r=>({ name:r.display_name, score:r.score, avatar:r.avatar_url,
+      theme:r.theme, me: !!(user && r.user_id === user.id) }));
+  }
+  async function myWeekly(currency, weekKey){
+    if(!client || !user) return null;
+    const { data, error } = await client.from("weekly_results").select("score,theme")
+      .eq("user_id", user.id).eq("currency", currency).eq("week_key", weekKey).maybeSingle();
+    return error ? null : data;
+  }
+  async function accountTotals(){
+    if(!client || !user) return null;
+    const [daily, weekly] = await Promise.all([
+      client.from("daily_results").select("score").eq("user_id", user.id),
+      client.from("weekly_results").select("score").eq("user_id", user.id).then(r=>r, ()=>({data:[]}))
+    ]);
+    const sum = rows => (rows||[]).reduce((a,r)=>a+(r.score||0),0);
+    return { dailyRounds:(daily.data||[]).length,
+             totalPoints: sum(daily.data) + sum(weekly && weekly.data) };
+  }
+
   window.TQ_AUTH = {
     ready,
     get user(){ return user; },
@@ -130,7 +181,7 @@
     displayName(){ return profile ? profile.display_name : ""; },
     accessToken(){ return null; }, // supabase-js cuida do token nas chamadas dele
     onChange(fn){ listeners.push(fn); },
-    signIn, signOut, rename, saveDaily, fetchRanking
+    signIn, signOut, rename, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
   };
   document.addEventListener("DOMContentLoaded", renderBar);
 })();
