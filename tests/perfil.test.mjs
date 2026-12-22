@@ -6,9 +6,9 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const M = require("../js/modos-core.js");
 
-test("grade de ícones: 21 artes Dark Cute + 10 especiais, ids únicos, imagem em todos", () => {
-  assert.equal(M.PROFILE_ICONS.length, 21);
-  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 31); // 21 comuns + 10 especiais
+test("grade de ícones: 22 artes da coleção simples + 10 especiais, ids únicos, imagem em todos", () => {
+  assert.equal(M.PROFILE_ICONS.length, 22);
+  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 32); // 22 comuns + 10 especiais
   for (const i of M.ALL_PROFILE_ICONS) {
     assert.match(i.id, /^[a-z0-9-]+$/);
     assert.ok(i.emoji && i.label && /^#[0-9a-f]{6}$/i.test(i.color), i.id);
@@ -16,7 +16,7 @@ test("grade de ícones: 21 artes Dark Cute + 10 especiais, ids únicos, imagem e
     assert.ok(existsSync(new URL("../" + i.img, import.meta.url)), i.img);
   }
   assert.equal(M.PROFILE_ICONS[0].id, "dc-pinguim-moeda");
-  assert.equal(M.PROFILE_ICONS[20].id, "dc-monstrinho");
+  assert.equal(M.PROFILE_ICONS[21].id, "dc-raposa-sombria");
   // Franquia fora: nada de Minecraft na grade.
   for (const id of M.PROFILE_ICON_IDS)
     assert.doesNotMatch(id, /creeper|minecraft/);

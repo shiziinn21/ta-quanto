@@ -789,30 +789,31 @@
   /* Ícones de perfil (estilo Netflix: bichinhos pré-definidos)          */
   /* ------------------------------------------------------------------ */
 
-  // Coleção Dark Cute (21): folha do Shi + complemento; capivara, axolote,
-  // morcego e raposa sombria removidos a pedido dele (22/12/2026), sem substitutos.
+  // Coleção simples aprovada pelo Shi (22, 22/12/2026): vetor chapado,
+  // sem cara de IA; garota com moeda na mão (sem saco de dinheiro).
   var PROFILE_ICONS = [
-    { id: 'dc-pinguim-moeda', emoji: '🐧', label: 'Pinguim da Moeda', color: '#23405c', fav: true },
-    { id: 'dc-raposa-confiante', emoji: '🦊', label: 'Raposa Confiante', color: '#5c1220', fav: true },
-    { id: 'dc-coelho-curioso', emoji: '🐰', label: 'Coelho Curioso', color: '#8f2f5c', fav: true },
-    { id: 'dc-raposa-dormindo', emoji: '🦊', label: 'Raposinha Dormindo', color: '#6b3410', fav: true },
-    { id: 'dc-panda-dinheiro', emoji: '🐼', label: 'Panda do Dinheiro', color: '#1d4e2a', fav: true },
-    { id: 'dc-dino-moeda', emoji: '🦕', label: 'Dino da Moeda', color: '#33511f', fav: true },
-    { id: 'dc-fantasma-curioso', emoji: '👻', label: 'Fantasminha Curioso', color: '#3b2f63', fav: true },
-    { id: 'dc-guaxinim-moedas', emoji: '🦝', label: 'Guaxinim das Moedas', color: '#1d4e2a', fav: true },
-    { id: 'dc-sapo-desconfiado', emoji: '🐸', label: 'Sapo Desconfiado', color: '#1d4e2a', fav: true },
-    { id: 'dc-hamster-moeda', emoji: '🐹', label: 'Hamster da Moeda', color: '#6b3410', fav: true },
-    { id: 'dc-coruja-misteriosa', emoji: '🦉', label: 'Coruja Misteriosa', color: '#1d2440', fav: true },
-    { id: 'dc-gato-preto', emoji: '🐈‍⬛', label: 'Gato Preto', color: '#3b2f63', fav: true },
-    { id: 'dc-polvo-moedas', emoji: '🐙', label: 'Polvo das Moedas', color: '#23405c', fav: true },
-    { id: 'dc-porquinho-cofrinho', emoji: '🐷', label: 'Porquinho Cofrinho', color: '#1d4e2a', fav: true },
-    { id: 'dc-dragao-tesouro', emoji: '🐉', label: 'Dragãozinho do Tesouro', color: '#5c1220', fav: true },
-    { id: 'dc-tubarao-travesso', emoji: '🦈', label: 'Tubarão Travesso', color: '#23405c', fav: true },
-    { id: 'dc-ursinho-sonolento', emoji: '🐻', label: 'Ursinho Sonolento', color: '#6b4e10', fav: true },
-    { id: 'dc-preguica-moedas', emoji: '🦥', label: 'Preguiça das Moedas', color: '#6b3410', fav: true },
-    { id: 'dc-corvo-moeda', emoji: '🐦‍⬛', label: 'Corvo da Coroa', color: '#23405c', fav: true },
-    { id: 'dc-coelho-orelha-caida', emoji: '🐰', label: 'Coelho Orelha Caída', color: '#8f2f5c', fav: true },
-    { id: 'dc-monstrinho', emoji: '👾', label: 'Monstrinho', color: '#1d4e4a', fav: true },
+    { id: 'dc-pinguim-moeda', emoji: '🐧', label: 'Pinguim da Moeda', color: '#14406e', fav: true },
+    { id: 'dc-raposa-confiante', emoji: '🦊', label: 'Raposa Confiante', color: '#a31621', fav: true },
+    { id: 'dc-coelho-curioso', emoji: '🐰', label: 'Coelho Curioso', color: '#5a7d1e', fav: true },
+    { id: 'dc-raposa-dormindo', emoji: '🦊', label: 'Raposinha Dormindo', color: '#5b2a86', fav: true },
+    { id: 'dc-panda-dinheiro', emoji: '🐼', label: 'Panda do Dinheiro', color: '#0b5a4a', fav: true },
+    { id: 'dc-dino-moeda', emoji: '🦕', label: 'Dino da Moeda', color: '#d96c1e', fav: true },
+    { id: 'dc-fantasma-curioso', emoji: '👻', label: 'Fantasminha Curioso', color: '#5b2a86', fav: true },
+    { id: 'dc-capivara-coroa', emoji: '👑', label: 'Capivara de Coroa', color: '#14406e', fav: true },
+    { id: 'dc-guaxinim-moedas', emoji: '🦝', label: 'Guaxinim das Moedas', color: '#5a7d1e', fav: true },
+    { id: 'dc-sapo-desconfiado', emoji: '🐸', label: 'Sapo Desconfiado', color: '#0b5a4a', fav: true },
+    { id: 'dc-hamster-moeda', emoji: '🐹', label: 'Hamster da Moeda', color: '#a31621', fav: true },
+    { id: 'dc-coruja-misteriosa', emoji: '🦉', label: 'Coruja Misteriosa', color: '#14406e', fav: true },
+    { id: 'dc-gato-preto', emoji: '🐈‍⬛', label: 'Gato Preto', color: '#d96c1e', fav: true },
+    { id: 'dc-morcego', emoji: '🦇', label: 'Morceguinho Sonolento', color: '#5a7d1e', fav: true },
+    { id: 'dc-porquinho-cofrinho', emoji: '🐷', label: 'Porquinho Cofrinho', color: '#0b5a4a', fav: true },
+    { id: 'dc-dragao-tesouro', emoji: '🐉', label: 'Dragãozinho do Tesouro', color: '#5b2a86', fav: true },
+    { id: 'dc-garoto', emoji: '🧑', label: 'Garoto da Moeda', color: '#a31621', fav: true },
+    { id: 'dc-ursinho-sonolento', emoji: '🐻', label: 'Ursinho Sonolento', color: '#14406e', fav: true },
+    { id: 'dc-garota', emoji: '👩', label: 'Garota da Moeda', color: '#d96c1e', fav: true },
+    { id: 'dc-coelho-orelha-caida', emoji: '🐰', label: 'Coelho Orelha Caída', color: '#0b5a4a', fav: true },
+    { id: 'dc-monstrinho', emoji: '👾', label: 'Monstrinho', color: '#a31621', fav: true },
+    { id: 'dc-raposa-sombria', emoji: '🦊', label: 'Raposa Sombria', color: '#14406e', fav: true }
   ];
   /*
    * Ícones especiais desbloqueáveis (ideia do Shi: brincar com
@@ -898,7 +899,7 @@
     'cerebro-moeda': 'cerebro-ouro', 'olho-preco': 'cerebro-ouro',
     'bau-tesouro': 'dc-pinguim-moeda', 'caixa-registradora': 'dc-coruja-misteriosa',
     'chave-preco': 'dc-gato-preto', carteira: 'dc-pinguim-moeda',
-    'foguete-preco': 'dc-coruja-misteriosa', 'astronauta-etiqueta': 'dc-hamster-moeda', 'capivara-coroa': 'dc-hamster-moeda',
+    'foguete-preco': 'dc-coruja-misteriosa', 'astronauta-etiqueta': 'dc-hamster-moeda', 'capivara-coroa': 'dc-capivara-coroa',
     // Removidos na curadoria final do Shi -> selecionado mais próximo
     pinguim: 'dc-pinguim-moeda', sapo: 'medalha-semana', raposa: 'dc-coruja-misteriosa',
     panda: 'dc-pinguim-moeda', demonio: 'dc-gato-preto', tubarao: 'dc-pinguim-moeda',
@@ -914,10 +915,11 @@
     'luva-ouro': 'trofeu-preco', 'disco-mil': 'alvo-cifrao',
     'alvo-perfeito': 'alvo-cifrao', 'primeiro-duelo': 'tempestade',
     'pato-oculos': 'dc-pinguim-moeda', 'coelho-fofo': 'dc-coelho-curioso', 'coelho-sacola': 'dc-coelho-orelha-caida', 'raposa-calculadora': 'dc-coruja-misteriosa', 'pinguim-carrinho': 'dc-pinguim-moeda', 'urso-cofrinho': 'dc-pinguim-moeda', 'demonio-moeda': 'dc-gato-preto', 'caveira-laco': 'dc-gato-preto', 'guaxinim-nota': 'dc-pinguim-moeda', 'pato-sacola': 'dc-coelho-orelha-caida', 'etiqueta-ouro': 'dc-pinguim-moeda', 'trofeu-campeao': 'trofeu-preco', 'cabra-lendaria': 'dc-gato-preto', 'centenario': 'alvo-cifrao', 'diamante-50k': 'dc-pinguim-moeda', 'raio-duelo': 'tempestade', 'foguinho-coroa': 'vulcao',
-    'gato-preto': 'dc-gato-preto', gato: 'dc-gato-preto', ninja: 'dc-gato-preto', astronauta: 'dc-coruja-misteriosa', garoto: 'dc-gato-preto', coelho: 'dc-coelho-curioso', 'pinguim-moeda': 'dc-pinguim-moeda', 'dino-moeda': 'dc-dino-moeda', corgi: 'dc-hamster-moeda', cachorro: 'dc-raposa-dormindo', 'gato-laranja': 'dc-raposa-confiante', 'gato-interrogacao': 'dc-gato-preto', 'gato-etiqueta': 'dc-gato-preto', 'shiba-feliz': 'dc-hamster-moeda', 'sacola-compras': 'dc-coelho-orelha-caida', calculadora: 'dc-coruja-misteriosa', 'moeda-pergunta': 'dc-pinguim-moeda',
-    // Dark Cute removidos pelo Shi -> mais próximo
-    'dc-capivara-coroa': 'dc-hamster-moeda', 'dc-axolote': 'dc-polvo-moedas',
-    'dc-morcego': 'dc-gato-preto', 'dc-raposa-sombria': 'dc-gato-preto'
+    'gato-preto': 'dc-gato-preto', gato: 'dc-gato-preto', ninja: 'dc-gato-preto', astronauta: 'dc-coruja-misteriosa', garoto: 'dc-garoto', coelho: 'dc-coelho-curioso', 'pinguim-moeda': 'dc-pinguim-moeda', 'dino-moeda': 'dc-dino-moeda', corgi: 'dc-hamster-moeda', cachorro: 'dc-raposa-dormindo', 'gato-laranja': 'dc-raposa-confiante', 'gato-interrogacao': 'dc-gato-preto', 'gato-etiqueta': 'dc-gato-preto', 'shiba-feliz': 'dc-hamster-moeda', 'sacola-compras': 'dc-coelho-orelha-caida', calculadora: 'dc-coruja-misteriosa', 'moeda-pergunta': 'dc-pinguim-moeda',
+    // Fora da coleção simples final -> mais próximo
+    'dc-axolote': 'dc-hamster-moeda', 'dc-polvo-moedas': 'dc-pinguim-moeda',
+    'dc-tubarao-travesso': 'dc-gato-preto', 'dc-preguica-moedas': 'dc-ursinho-sonolento',
+    'dc-corvo-moeda': 'dc-coruja-misteriosa'
   };
   var PROFILE_ICON_IDS = ALL_PROFILE_ICONS.map(function (i) { return i.id; });
 
