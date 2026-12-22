@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tá Quanto? — jogo de adivinhar o preço de produtos reais</title>
+<meta name="description" content="Jogue o Tá Quanto?: adivinhe o preço real de produtos de verdade, com loja e fonte. Rodada diária, modo livre, duelo com amigos e ranking. Sem cadastro.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ta-quanto.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tá Quanto?">
+<meta property="og:title" content="Tá Quanto? — jogo de adivinhar o preço de produtos reais">
+<meta property="og:description" content="Quanto custa de verdade? Chute o preço, acerte perto e suba no ranking. Rodada nova todo dia.">
+<meta property="og:url" content="https://ta-quanto.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tá Quanto? — jogo de adivinhar o preço de produtos reais">
+<meta name="twitter:description" content="Quanto custa de verdade? Chute o preço de produtos reais e duele com amigos.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tá Quanto?","url":"https://ta-quanto.vercel.app/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Jogo diário de adivinhar o preço real de produtos, com loja e fonte, modo livre, duelo com amigos e ranking.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./">tá quanto<b>?</b></a>
+    <div class="pills">
+      <span class="pill" id="pill-streak">🔥 <strong>0</strong> dias</span>
+      <span class="pill" id="pill-points"><strong>0</strong> pts</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="q">?</div>
+    <div>
+      <h1>quanto custa<br>de verdade?</h1>
+      <p id="hero-sub">Produtos reais, preços reais, com loja e fonte. Chute perto e faça pontos.</p>
+    </div>
+  </div>
+
+  <label class="f" for="currency">Moeda / país</label>
+  <select id="currency">
+    <option value="BRL">🇧🇷 Real (R$) — Brasil</option>
+    <option value="USD">🇺🇸 Dólar (US$) — Estados Unidos</option>
+    <option value="JPY">🇯🇵 Iene (¥) — Japão</option>
+    <option value="EUR">🇵🇹 Euro (€) — Portugal</option>
+    <option value="GBP">🇬🇧 Libra (£) — Reino Unido</option>
+  </select>
+  <div style="height:14px"></div>
+
+  <nav class="modes">
+    <button id="tab-daily" class="active">Rodada do dia</button>
+    <button id="tab-free">Modo livre</button>
+    <button id="tab-duel">Duelo</button>
+  </nav>
+
+  <main id="screen"><div class="card"><p class="muted">Carregando produtos…</p></div></main>
+
+  <div class="ad-slot" data-ad-slot="home">Publicidade</div>
+
+  <section class="card" id="ranking-card">
+    <h2 style="margin-top:0">Ranking</h2>
+    <div id="ranking"><p class="muted small">Jogue a rodada do dia para entrar no ranking.</p></div>
+    <label class="f" for="player-name">Seu nome no ranking</label>
+    <input type="text" id="player-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:18px">
+    <button class="btn secondary" id="save-name">Salvar nome</button>
+  </section>
+
+  <section class="prose">
+    <h2>Como jogar</h2>
+    <p>Todo dia entram 5 produtos reais — de um café de mercado a um carro. Você vê o produto, a loja de onde o valor foi tirado e a data da conferência, mas não o preço. Chute quanto custa: quanto mais perto do preço real, mais pontos (até 1.000 por produto).</p>
+    <p>No modo livre você escolhe as categorias — games, carros, mercado, perfume e muito mais. No duelo, você cria a partida, manda o link para um amigo e quem chegar mais perto em cada rodada ganha. Troque a moeda para jogar com produtos e preços dos Estados Unidos, do Japão, de Portugal e do Reino Unido.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="footer">Publicidade</div>
+
+  <footer>
+    <a href="sobre.html">Sobre</a> · <a href="contato.html">Contato</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a><br>
+    Tá Quanto? — preços coletados nas lojas indicadas, na data mostrada em cada produto. Preço pode mudar depois da coleta.
+  </footer>
+</div>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

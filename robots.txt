@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ta-quanto.vercel.app/sitemap.xml
