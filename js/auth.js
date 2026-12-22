@@ -12,6 +12,13 @@
   const listeners = [];
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const cleanName = v => [...String(v ?? "")
+    .replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"")
+    .replace(/\s+/g," ").trim()].slice(0,24).join("").trim();
+  const safeAvatar = u => {
+    try{ const url = new URL(String(u ?? "")); return url.protocol==="https:" ? url.href : ""; }
+    catch(e){ return ""; }
+  };
 
   function emit(){ listeners.forEach(fn=>{ try{ fn(user, profile); }catch(e){} }); renderBar(); syncLocalName(); }
   function syncLocalName(){
@@ -26,9 +33,11 @@
   function renderBar(){
     const bar = $("#auth-bar"); if(!bar) return;
     if(user && profile){
+      const avatar = safeAvatar(profile.avatar_url);
+      const displayName = cleanName(profile.display_name) || "Jogador";
       bar.innerHTML = `<div class="auth-user">
-        ${profile.avatar_url?`<img class="auth-avatar" src="${esc(profile.avatar_url)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<span class="auth-avatar auth-avatar-fallback">${esc((profile.display_name||"?").slice(0,1).toUpperCase())}</span>`}
-        <span class="auth-hello">Olá, <strong>${esc(profile.display_name)}</strong><br><span class="muted small">pontuação salva na sua conta</span></span>
+        ${avatar?`<img class="auth-avatar" src="${esc(avatar)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="auth-avatar auth-avatar-fallback">${esc(displayName.slice(0,1).toUpperCase())}</span>`}
+        <span class="auth-hello">Olá, <strong>${esc(displayName)}</strong><br><span class="muted small">pontuação salva na sua conta</span></span>
         <button class="auth-btn secondary" id="auth-signout">Sair</button></div>`;
       $("#auth-signout").onclick = signOut;
     } else {
@@ -42,15 +51,21 @@
   async function ensureProfile(){
     if(!client || !user) { profile = null; return; }
     const meta = user.user_metadata || {};
-    const fallbackName = (meta.full_name || meta.name || (user.email||"Jogador").split("@")[0] || "Jogador").slice(0,24);
+    const fallbackName = cleanName(meta.full_name || meta.name ||
+      (user.email||"Jogador").split("@")[0]) || "Jogador";
     // Cria o perfil na primeira entrada (trigger no banco também faz isso;
     // aqui é a garantia pelo front). ignoreDuplicates: nunca sobrescreve
     // um nome que o jogador já editou.
-    await client.from("profiles").upsert(
-      { id:user.id, display_name:fallbackName, avatar_url:meta.avatar_url || meta.picture || null },
-      { onConflict:"id", ignoreDuplicates:true });
-    const { data } = await client.from("profiles").select("id,display_name,avatar_url").eq("id", user.id).single();
-    profile = data || { id:user.id, display_name:fallbackName, avatar_url:null };
+    try{
+      await client.from("profiles").upsert(
+        { id:user.id, display_name:fallbackName,
+          avatar_url:safeAvatar(meta.avatar_url || meta.picture) || null },
+        { onConflict:"id", ignoreDuplicates:true });
+      const { data } = await client.from("profiles").select("id,display_name,avatar_url").eq("id", user.id).maybeSingle();
+      profile = data || { id:user.id, display_name:fallbackName, avatar_url:null };
+    }catch(e){
+      profile = { id:user.id, display_name:fallbackName, avatar_url:null };
+    }
   }
 
   let signingIn = false;
@@ -69,19 +84,22 @@
       provider:"google",
       options:{ redirectTo: location.origin + location.pathname + location.search }
     });
-    if(error){ signingIn = false; if(btn){ btn.disabled = false; btn.removeAttribute("aria-busy"); } alert("Não consegui abrir o login do Google: " + error.message); }
+    if(error){ signingIn = false; if(btn){ btn.disabled = false; btn.removeAttribute("aria-busy"); }
+      alert(navigator.onLine===false
+        ? "Você está offline. Confere a conexão e tenta entrar de novo."
+        : "Não consegui abrir o login do Google agora. Tenta de novo em instantes — o jogo funciona sem login."); }
   }
   async function signOut(){
     const btn = $("#auth-signout");
     if(btn && btn.disabled) return;
     if(btn) btn.disabled = true;
-    if(client) await client.auth.signOut();
+    try{ if(client) await client.auth.signOut(); }catch(e){/* sai local mesmo assim */}
     user = null; profile = null; emit();
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
   }
 
   async function rename(name){
-    name = String(name||"").trim().slice(0,24);
+    name = cleanName(name);
     if(!name) throw new Error("Nome vazio");
     if(!client || !user) return null;
     const { data, error } = await client.from("profiles")
@@ -125,9 +143,13 @@
     const { data } = await client.auth.getSession();
     user = data && data.session ? data.session.user : null;
     await ensureProfile(); emit();
+    let authSeq = 0;
     client.auth.onAuthStateChange(async (_event, session)=>{
+      const seq = ++authSeq;
       user = session ? session.user : null;
-      await ensureProfile(); emit();
+      await ensureProfile();
+      if(seq!==authSeq) return;
+      emit();
       if(window.TQ_refreshRanking) window.TQ_refreshRanking();
     });
   })().catch(()=>{ renderBar(); });

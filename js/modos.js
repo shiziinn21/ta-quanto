@@ -89,19 +89,24 @@
     x.fillText("de " + (opts.max||5000).toLocaleString("pt-BR") + " pontos", W/2, 930);
     const p = player();
     x.font = "600 48px system-ui, Arial, sans-serif"; x.fillStyle = "#d8d8d8";
-    if(opts.subtitle) x.fillText(opts.subtitle, W/2, 1020);
+    if(opts.subtitle){
+      let sub = String(opts.subtitle);
+      while(sub.length>4 && x.measureText(sub).width > W-140) sub = sub.slice(0,-2);
+      if(sub!==String(opts.subtitle)) sub = sub.trim()+"…";
+      x.fillText(sub, W/2, 1020);
+    }
     else if(p.streak) x.fillText("🔥 " + p.streak + (p.streak===1?" dia":" dias") + " seguidos", W/2, 1020);
     x.fillStyle = "#9a9a9a"; x.font = "600 42px system-ui, Arial, sans-serif";
     x.fillText("Quanto custa de verdade? Vem chutar também!", W/2, 1160);
     x.fillStyle = "#b4ff39"; x.font = "800 44px system-ui, Arial, sans-serif";
-    x.fillText((CFG.SITE_URL || location.origin).replace(/^https?:\/\//,""), W/2, 1240);
+    x.fillText(siteUrl().replace(/^https?:\/\//,""), W/2, 1240);
     return c;
   }
   window.TQ_shareResult = function(opts){
     opts = opts || {};
     const canvas = resultCanvas(opts);
     const text = (opts.text || `Fiz ${(opts.score||0).toLocaleString("pt-BR")} pontos no Tá Quanto?`) +
-      "\n" + (CFG.SITE_URL || location.origin);
+      "\n" + siteUrl();
     canvas.toBlob(async blob=>{
       if(!blob){ shareText([opts.text || "Joguei o Tá Quanto?"]); return; }
       const file = new File([blob], "ta-quanto-resultado.png", {type:"image/png"});
@@ -112,7 +117,7 @@
       a.href = URL.createObjectURL(blob); a.download = "ta-quanto-resultado.png";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
-      if(!opts.downloadOnly && navigator.clipboard)
+      if(!opts.downloadOnly && navigator.clipboard && navigator.clipboard.writeText)
         navigator.clipboard.writeText(text).then(()=>alert("Imagem baixada e texto copiado! Cola onde quiser.")).catch(()=>{});
     }, "image/png");
   };
@@ -175,7 +180,7 @@
     const data = await profileData();
     const lv = data.level;
     const head = logged && TQ_AUTH.profile
-      ? `<div class="profile-head">${TQ_AUTH.profile.avatar_url?`<img src="${esc(TQ_AUTH.profile.avatar_url)}" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}
+      ? `<div class="profile-head">${safeUrl(TQ_AUTH.profile.avatar_url)?`<img src="${esc(safeUrl(TQ_AUTH.profile.avatar_url))}" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}
          <div><strong>${esc(TQ_AUTH.profile.display_name)}</strong><br>
          <span class="muted small">${data.totalPoints.toLocaleString("pt-BR")} pts acumulados na conta</span></div></div>`
       : `<p class="muted small">Entre com o Google para seu nível, título e medalhas ficarem salvos na sua conta. Jogando sem entrar, vale neste aparelho.</p>`;
@@ -200,32 +205,29 @@
   window.TQ_renderProfile = renderProfile;
 
   /* ---------- Desafio da semana ---------- */
-  function eligibleCategories(){
-    const counts = {};
-    catalog.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
-    const big = Object.keys(counts).filter(c=>counts[c]>=8).sort();
-    return big.length ? big : Object.keys(counts).sort();
-  }
   async function renderWeekly(){
-    const wk = M.weeklyProducts(catalog, new Date(), currency, 10);
+    const cur = currency;
+    const wk = M.weeklyProducts(catalog, new Date(), cur, 10);
     const products = wk.products;
-    const localKey = "weekly_"+currency+"_"+wk.weekKey;
+    const localKey = "weekly_"+cur+"_"+wk.weekKey;
     const localDone = store.get(localKey, null);
     let accountDone = null, ranking = null;
     if(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.myWeekly){
-      try{ accountDone = await TQ_AUTH.myWeekly(currency, wk.weekKey); }catch(e){}
+      try{ accountDone = await TQ_AUTH.myWeekly(cur, wk.weekKey); }catch(e){}
     }
     if(window.TQ_AUTH && TQ_AUTH.fetchWeekly){
-      try{ ranking = await TQ_AUTH.fetchWeekly(currency, wk.weekKey); }catch(e){}
+      try{ ranking = await TQ_AUTH.fetchWeekly(cur, wk.weekKey); }catch(e){}
     }
-    const done = accountDone || localDone;
+    let done = accountDone || localDone;
+    if(done && !isFinite(Number(done.score))) done = null;
+    if(done) done = {score:Math.floor(Number(done.score))};
     // Campeão da semana: se semana passada terminei em 1º, conta a medalha (uma vez).
     if(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.fetchWeekly){
       try{
-        const prevKey = M.isoWeekKey(new Date(Date.now()-7*864e5));
-        const flag = "weekly_win_counted_"+currency+"_"+prevKey;
+        const prevKey = M.isoWeekKey(M.addDaysKey(M.spDateKey(),-7));
+        const flag = "weekly_win_counted_"+cur+"_"+prevKey;
         if(!store.get(flag,false)){
-          const prev = await TQ_AUTH.fetchWeekly(currency, prevKey);
+          const prev = await TQ_AUTH.fetchWeekly(cur, prevKey);
           if(prev && prev.length && prev[0].me){
             store.set(flag,true);
             const st = localStats(); st.weeklyWins=(st.weeklyWins||0)+1;
@@ -234,9 +236,14 @@
         }
       }catch(e){}
     }
+    if(mode!=="weekly" || currency!==cur) return; // trocou de aba/moeda no meio
+    ranking = (Array.isArray(ranking)?ranking:[])
+      .filter(r=>r && isFinite(Number(r.score)))
+      .map(r=>({name:cleanName(r.name)||"Jogador", score:Math.floor(Number(r.score)),
+                avatar:safeUrl(r.avatar), me:!!r.me}));
     const rankHtml = ranking && ranking.length
       ? `<div class="week-rank"><h3>Ranking da semana</h3><table class="rank">
-         <tr><th>#</th><th>Jogador</th><th>Pontos</th></tr>
+         <tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Pontos</th></tr>
          ${ranking.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${["🥇","🥈","🥉"][i]||i+1}</td>
            <td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}${esc(r.name)}${r.me?' <span class="you">você</span>':""}</td>
            <td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("")}</table></div>`
@@ -249,7 +256,7 @@
       ${done?`<p>Você já fez <strong style="color:var(--lime)">${done.score.toLocaleString("pt-BR")} pts</strong> valendo nesta semana.</p>
         ${shareButtonsHtml("weekly")}
         <button class="btn secondary" id="weekly-train">Treinar sem valer</button>`
-      :`<button class="btn" id="weekly-start">Jogar valendo</button>
+      :`<button class="btn" id="weekly-start">${(store.get("weekly_progress_"+cur+"_"+wk.weekKey,null)||[]).length?"Continuar valendo":"Jogar valendo"}</button>
         <button class="btn secondary" id="weekly-train">Treinar antes (sem valer)</button>`}
       ${rankHtml}</div></div>
       <div class="ad-slot" data-ad-slot="weekly">Publicidade</div>`;
@@ -262,7 +269,12 @@
     document.getElementById("weekly-train").onclick = ()=>playWeekly(wk, products, false);
   }
   function playWeekly(wk, products, scoring){
-    let i=0; const guesses=[];
+    const progKey = "weekly_progress_"+currency+"_"+wk.weekKey;
+    const savedProg = scoring ? store.get(progKey, null) : null;
+    const guesses = (Array.isArray(savedProg) && savedProg.length<products.length &&
+        savedProg.every(g=>isFinite(Number(g)) && Number(g)>0))
+      ? savedProg.map(Number) : [];
+    let i=guesses.length;
     const step = ()=>{
       if(i>=products.length){ finishWeekly(wk, products, guesses, scoring); return; }
       const p = products[i];
@@ -270,6 +282,7 @@
         ${dotsHtml(products.length,i)}${productCard(p)}${guessFormHtml("Chutar")}</div>`;
       bindGuess(g=>{
         guesses.push(g); i++;
+        if(scoring) store.set(progKey, guesses);
         $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(p.name)}</div>
           ${revealHtml(p,g)}<button class="btn" id="next">${i>=products.length?"Ver resultado":"Próximo produto"}</button></div>
           <div class="ad-slot" data-ad-slot="weekly-reveal">Publicidade</div>`;
@@ -281,6 +294,7 @@
   async function finishWeekly(wk, products, guesses, scoring){
     const score = guesses.reduce((s,g,j)=>s+scoreFor(g,products[j].priceCents),0);
     if(scoring){
+      store.set("weekly_progress_"+currency+"_"+wk.weekKey, null);
       store.set("weekly_"+currency+"_"+wk.weekKey, {done:true, score, theme:wk.theme});
       const p = player(); p.totalPoints=(p.totalPoints||0)+score; savePlayer(p);
       if(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.saveWeekly){
@@ -311,11 +325,14 @@
   let historyItems = null;
   async function loadHistory(){
     if(historyItems) return historyItems;
-    const r = await fetch("data/historia-precos.json");
+    const r = await fetchTimeout("data/historia-precos.json");
     if(!r.ok) throw new Error("historia-precos.json não encontrado");
     const data = await r.json();
     const items = Array.isArray(data) ? data : (data.items || []);
-    historyItems = items.filter(it=>it && Array.isArray(it.prices) && it.prices.length>=2);
+    historyItems = items.filter(it=>it && Array.isArray(it.prices) &&
+      it.prices.filter(x=>x && isFinite(Number(x.year)) && Number(x.priceCents)>0).length>=2)
+      .map(it=>({...it, prices:it.prices.filter(x=>x && isFinite(Number(x.year)) && Number(x.priceCents)>0)}));
+    if(!historyItems.length) throw new Error("história vazia");
     return historyItems;
   }
   function pickHistoryRound(items, count){
@@ -332,12 +349,14 @@
     let items;
     try{ items = await loadHistory(); }
     catch(e){
+      if(mode!=="history") return;
       $("#screen").innerHTML = `<div class="card" role="alert"><h2 style="margin-top:0">🕰️ História do preço</h2>
         <p class="muted">Não consegui carregar os preços históricos agora. Confere a internet e tenta de novo.</p>
         <button class="btn" id="history-retry">Tentar de novo</button></div>`;
       document.getElementById("history-retry").onclick = renderHistory;
       return;
     }
+    if(mode!=="history") return; // trocou de aba enquanto carregava
     const points = items.reduce((n,it)=>n+it.prices.length,0);
     const years = items.flatMap(it=>it.prices.map(p=>p.year));
     $("#screen").innerHTML = `<div class="card"><div class="mode-hero"><div class="mode-big">🕰️</div>
@@ -352,7 +371,7 @@
   }
   function historyPriceBox(label, point){
     return `<div><div class="muted small">${esc(label)}</div><div class="hp">${fmt(point.priceCents,"BRL")}</div>
-      <div class="source">${esc(point.source||"")}${point.sourceUrl?` · <a href="${esc(point.sourceUrl)}" target="_blank" rel="noopener nofollow">fonte</a>`:""}</div></div>`;
+      <div class="source">${esc(point.source||"")}${safeUrl(point.sourceUrl)?` · <a href="${esc(safeUrl(point.sourceUrl))}" target="_blank" rel="noopener noreferrer nofollow">fonte</a>`:""}</div></div>`;
   }
   function playHistory(picks, i, guesses){
     if(i>=picks.length){
@@ -374,12 +393,12 @@
     $("#screen").innerHTML = `<div class="card"><div class="muted small">🕰️ História do preço · produto ${i+1} de ${picks.length}</div>
       ${dotsHtml(picks.length,i)}
       <div class="cat">${esc(item.category||"História")}</div>
-      ${item.imageUrl?`<img class="pimg" src="${esc(item.imageUrl)}" alt="${esc(item.name)}" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
+      ${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
       <div class="pname">${esc(item.name)}</div>
       ${item.note?`<p class="source">${esc(item.note)}</p>`:""}
       <div class="history-then"><div class="muted small">Em ${origin.year} custava</div>
         <div class="then-price">${fmt(origin.priceCents,"BRL")}</div>
-        <div class="source">Fonte: ${esc(origin.source||"")}${origin.sourceUrl?` · <a href="${esc(origin.sourceUrl)}" target="_blank" rel="noopener nofollow">Ver fonte</a>`:""}</div></div>
+        <div class="source">Fonte: ${esc(origin.source||"")}${safeUrl(origin.sourceUrl)?` · <a href="${esc(safeUrl(origin.sourceUrl))}" target="_blank" rel="noopener noreferrer nofollow">Ver fonte</a>`:""}</div></div>
       <div class="pname" style="text-align:center">Quanto custava em ${target.year}?</div>
       <div class="bigq" style="text-align:center">R$ ?</div>
       ${guessFormHtml("Chutar","BRL")}</div>`;
@@ -404,8 +423,37 @@
 
   /* ---------- Duelo relâmpago (pessoa real, sem bot) ---------- */
   let flashTimer = null, flashState = null;
-  function stopFlash(){ if(flashTimer){ clearInterval(flashTimer); flashTimer=null; } }
-  window.TQ_stopFlash = stopFlash;
+  function stopFlashTimer(){ if(flashTimer){ clearInterval(flashTimer); flashTimer=null; } }
+  /* Sair de verdade (trocar de modo/aba, fechar a página): cancela a
+     linha na fila pra não parear com um fantasma. Só cancela se ainda
+     estiver procurando — partida já pareada não é desfeita aqui. */
+  function leaveFlash(){
+    stopFlashTimer();
+    const st = flashState;
+    flashState = null;
+    if(window.TQ_setCurrencyLocked) TQ_setCurrencyLocked(false);
+    if(st && st.phase==="searching" && sbOn()){
+      const key = flashKey();
+      try{
+        fetch(CFG.SUPABASE_URL + "/rest/v1/flash_queue?player_key=eq." +
+          encodeURIComponent(key) + "&status=eq.waiting", {
+          method:"PATCH", keepalive:true,
+          headers:{ apikey:CFG.SUPABASE_ANON_KEY,
+            Authorization:"Bearer " + CFG.SUPABASE_ANON_KEY,
+            "Content-Type":"application/json" },
+          body: JSON.stringify({status:"cancelled"})
+        }).catch(()=>{});
+      }catch(e){}
+    }
+  }
+  window.TQ_stopFlash = leaveFlash;
+  document.addEventListener("visibilitychange", ()=>{
+    if(document.visibilityState==="hidden" && flashState && flashState.phase==="searching"){
+      leaveFlash();
+      if(mode==="flash") renderFlash("Busca cancelada porque você saiu da aba — assim ninguém pareia com uma fila vazia. Toca em procurar quando voltar.");
+    }
+  });
+  window.addEventListener("pagehide", leaveFlash);
   let flashKeyCache = null;
   function flashKey(){
     if(!flashKeyCache)
@@ -417,15 +465,17 @@
     if(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.profile) return TQ_AUTH.profile.display_name;
     return player().name || "";
   }
-  function renderFlash(){
-    stopFlash(); flashState = null;
+  function renderFlash(message){
+    stopFlashTimer();
+    if(!flashState || flashState.phase!=="searching") flashState = null;
+    if(window.TQ_setCurrencyLocked) TQ_setCurrencyLocked(false);
     $("#screen").innerHTML = `<div class="card"><div class="mode-hero"><div class="mode-big">⚡</div>
       <h2>Duelo relâmpago</h2>
       <p class="muted">Um produto só, contra uma <strong style="color:#fff">pessoa aleatória de verdade</strong> (sem robô). Você entra na fila e, quando outra pessoa clicar também, vocês jogam em tempo real. Quem chegar mais perto ganha.</p></div>
       <label class="f" for="flash-name">Seu nome no relâmpago</label>
       <input type="text" id="flash-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(myName())}">
       <button class="btn" id="flash-go">⚡ Procurar adversário</button>
-      <p class="muted small" id="flash-error" role="alert" style="color:#ff7a7a"></p></div>
+      <p class="muted small" id="flash-error" role="alert" style="color:#ff7a7a">${message?esc(message):""}</p></div>
       <div class="ad-slot" data-ad-slot="flash">Publicidade</div>`;
     initAds();
     document.getElementById("flash-go").onclick = startFlashSearch;
@@ -435,7 +485,7 @@
       user_id: (window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.user) ? TQ_AUTH.user.id : null,
       expires_at: new Date(Date.now()+90000).toISOString() };
     // upsert pela chave do aparelho: voltar pra fila reaproveita a linha
-    const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/flash_queue?on_conflict=player_key", {
+    const r = await fetchTimeout(CFG.SUPABASE_URL + "/rest/v1/flash_queue?on_conflict=player_key", {
       method:"POST",
       headers:{ apikey:CFG.SUPABASE_ANON_KEY,
         Authorization:"Bearer "+(await authToken() || CFG.SUPABASE_ANON_KEY),
@@ -455,7 +505,7 @@
     }catch(e){ return null; }
   }
   async function flashFetch(path){
-    const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/" + path, {
+    const r = await fetchTimeout(CFG.SUPABASE_URL + "/rest/v1/" + path, {
       headers:{ apikey:CFG.SUPABASE_ANON_KEY,
         Authorization:"Bearer "+(await authToken() || CFG.SUPABASE_ANON_KEY) }
     });
@@ -463,7 +513,7 @@
     return r.json();
   }
   async function flashPatch(path, body){
-    const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/" + path, {
+    const r = await fetchTimeout(CFG.SUPABASE_URL + "/rest/v1/" + path, {
       method:"PATCH",
       headers:{ apikey:CFG.SUPABASE_ANON_KEY,
         Authorization:"Bearer "+(await authToken() || CFG.SUPABASE_ANON_KEY),
@@ -480,7 +530,7 @@
       player_a_name:flashState.name, player_b_name:partner.player_name,
       player_a_user:(window.TQ_AUTH&&TQ_AUTH.loggedIn&&TQ_AUTH.user)?TQ_AUTH.user.id:null,
       player_b_user:partner.user_id||null, status:"playing" };
-    const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/flash_matches", {
+    const r = await fetchTimeout(CFG.SUPABASE_URL + "/rest/v1/flash_matches", {
       method:"POST",
       headers:{ apikey:CFG.SUPABASE_ANON_KEY,
         Authorization:"Bearer "+(await authToken() || CFG.SUPABASE_ANON_KEY),
@@ -498,7 +548,7 @@
     const goBtn = document.getElementById("flash-go");
     if(goBtn){ goBtn.disabled = true; goBtn.textContent = "Entrando na fila…"; }
     const nameInput = document.getElementById("flash-name");
-    const name = (nameInput && nameInput.value.trim()) || myName() || "Jogador";
+    const name = cleanName(nameInput && nameInput.value) || cleanName(myName()) || "Jogador";
     const err = document.getElementById("flash-error");
     if(!sbOn()){
       flashStarting = false;
@@ -507,15 +557,24 @@
       return;
     }
     newFlashKey();
-    flashState = { name, startedAt:Date.now(), matchId:null, role:null, counted:false };
+    const st = { name, startedAt:Date.now(), matchId:null, role:null,
+                 counted:false, phase:"searching", currency };
+    flashState = st;
+    if(window.TQ_setCurrencyLocked) TQ_setCurrencyLocked(true);
     try{ await flashInsertQueue(name); }
     catch(e){
       flashStarting = false;
-      if(goBtn){ goBtn.disabled = false; goBtn.textContent = "⚡ Procurar adversário"; }
-      err.textContent = "Não consegui entrar na fila agora. Confere a internet e tenta de novo.";
+      if(flashState===st) flashState = null;
+      if(window.TQ_setCurrencyLocked) TQ_setCurrencyLocked(false);
+      if(goBtn && document.body.contains(goBtn)){ goBtn.disabled = false; goBtn.textContent = "⚡ Procurar adversário"; }
+      if(err && document.body.contains(err))
+        err.textContent = navigator.onLine===false
+          ? "Você está offline. Confere a conexão e tenta de novo."
+          : "Não consegui entrar na fila agora. Confere a internet e tenta de novo.";
       return;
     }
     flashStarting = false;
+    if(flashState!==st || mode!=="flash"){ leaveFlash(); return; }
     renderFlashSearching();
     flashTimer = setInterval(flashTick, 2000);
     flashTick();
@@ -527,61 +586,68 @@
       <p class="muted">${message || "Assim que outra pessoa clicar no relâmpago, vocês caem na mesma partida. Pessoa de verdade, sem robô."}</p>
       <p class="muted small" id="flash-wait-time" role="status" aria-live="polite"></p>
       <button class="btn secondary" id="flash-cancel">Cancelar busca</button></div></div>`;
-    document.getElementById("flash-cancel").onclick = async (e)=>{
+    document.getElementById("flash-cancel").onclick = (e)=>{
       if(e.currentTarget.disabled) return;
       e.currentTarget.disabled = true;
-      stopFlash();
-      try{ await flashPatch(`flash_queue?player_key=eq.${encodeURIComponent(flashKey())}`,
-        {status:"cancelled"}); }catch(e){}
+      leaveFlash();
       renderFlash();
     };
   }
+  let flashTicking = false;
   async function flashTick(){
-    if(!flashState) return;
+    if(!flashState || flashState.phase!=="searching" || flashTicking) return;
+    flashTicking = true;
+    try{ await flashTickInner(); } finally{ flashTicking = false; }
+  }
+  async function flashTickInner(){
+    const st = flashState;
+    if(!st) return;
     const waitEl = document.getElementById("flash-wait-time");
-    const waited = Math.floor((Date.now()-flashState.startedAt)/1000);
+    const waited = Math.floor((Date.now()-st.startedAt)/1000);
     if(waitEl) waitEl.textContent = waited>=5 ? `Esperando há ${waited}s…` : "";
-    if(waited >= 60 && !flashState.timeoutShown){
-      flashState.timeoutShown = true;
+    if(waited >= 60 && !st.timeoutShown){
+      st.timeoutShown = true;
       renderFlashSearching("Ainda não apareceu ninguém. O relâmpago só pareia com pessoa real — continua esperando, cancela, ou chama um amigo pelo duelo com código.");
       const again = document.createElement("button");
       again.className = "btn"; again.textContent = "Continuar esperando";
       again.onclick = async ()=>{
-        flashState.startedAt = Date.now(); flashState.timeoutShown = false;
-        try{ await flashInsertQueue(flashState.name); }catch(e){}
-        renderFlashSearching();
+        if(flashState!==st) return;
+        st.startedAt = Date.now(); st.timeoutShown = false;
+        try{ await flashInsertQueue(st.name); }catch(e){}
+        if(flashState===st) renderFlashSearching();
       };
       const cancel = document.getElementById("flash-cancel");
       if(cancel) cancel.before(again);
       const duelBtn = document.createElement("button");
       duelBtn.className = "btn secondary"; duelBtn.textContent = "Chamar amigo no duelo com código";
-      duelBtn.onclick = async ()=>{
-        stopFlash();
-        try{ await flashPatch(`flash_queue?player_key=eq.${encodeURIComponent(flashKey())}`,
-          {status:"cancelled"}); }catch(e){}
-        setMode("duel");
+      duelBtn.onclick = ()=>{
+        leaveFlash();
+        setMode("duel",{push:true});
       };
       if(cancel) cancel.before(duelBtn);
     }
     let rows;
     try{
-      rows = await flashFetch(`flash_queue?currency=eq.${currency}&status=in.(waiting,matched)&order=created_at.asc&select=*`);
+      rows = await flashFetch(`flash_queue?currency=eq.${st.currency}&status=in.(waiting,matched)&order=created_at.asc&select=*`);
     }catch(e){ return; }
+    if(flashState!==st) return; // cancelou/trocou de modo durante a busca
     const now = Date.now();
     const decision = M.nextMatchAction(rows, flashKey(), now);
     if(decision.action === "expired"){
-      try{ await flashInsertQueue(flashState.name); }catch(e){}
+      try{ await flashInsertQueue(st.name); }catch(e){}
       return;
     }
     if(decision.action === "matched" && decision.matchId){
-      stopFlash();
+      stopFlashTimer();
+      st.phase = "playing";
       await openFlashMatch(decision.matchId);
       return;
     }
     if(decision.action === "pair"){
       const partner = rows.find(r=>r.player_key===decision.partnerKey);
       if(!partner) return;
-      stopFlash();
+      stopFlashTimer();
+      st.phase = "playing";
       try{
         // Cria a partida e reivindica o parceiro só se ele ainda estiver
         // waiting (corrida: se outra pessoa pareou antes, o update
@@ -593,12 +659,16 @@
         if(!claimed.length){
           try{ await flashPatch(`flash_matches?id=eq.${encodeURIComponent(match.id)}`,
             {status:"done"}); }catch(e){}
+          if(flashState!==st) return;
+          st.phase = "searching";
           flashTimer = setInterval(flashTick, 2000); return;
         }
         await flashPatch(`flash_queue?player_key=eq.${encodeURIComponent(flashKey())}`,
           {status:"matched", match_id:match.id});
         await openFlashMatch(match.id);
       }catch(e){
+        if(flashState!==st) return;
+        st.phase = "searching";
         flashTimer = setInterval(flashTick, 2000);
       }
     }
@@ -610,39 +680,73 @@
     const match = rows && rows[0];
     if(!match){ renderFlash(); return; }
     const role = match.player_a_key===flashKey() ? "a" : "b";
-    flashState = { ...(flashState||{}), matchId, role, counted:false };
+    if(!CUR[match.currency]) match.currency = currency;
+    flashState = { ...(flashState||{}), matchId, role, counted:false,
+                   phase:"playing", currency:match.currency };
+    if(window.TQ_setCurrencyLocked) TQ_setCurrencyLocked(true);
     const product = catalog.find(p=>p.slug===match.product_slug) ||
       {slug:match.product_slug, name:"Produto misterioso", category:"Relâmpago",
        store:"loja", collectedAt:"", priceCents:match.price_cents};
-    const rivalName = role==="a" ? match.player_b_name : match.player_a_name;
-    const myNameNow = role==="a" ? match.player_a_name : match.player_b_name;
+    const rivalName = cleanName(role==="a" ? match.player_b_name : match.player_a_name) || "Adversário";
+    const myNameNow = cleanName(role==="a" ? match.player_a_name : match.player_b_name) || "Você";
     $("#screen").innerHTML = `<div class="card"><div class="muted small">⚡ Duelo relâmpago · 1 produto · quem chegar mais perto ganha</div>
       <div class="flash-vs"><div class="who">${esc(myNameNow)}<br><span class="muted small">você</span></div>
       <div class="vs">×</div><div class="who">${esc(rivalName)}</div></div>
-      ${productCard(product)}${guessFormHtml("Chutar e torcer")}</div>`;
+      ${productCard(product, match.currency)}${guessFormHtml("Chutar e torcer", match.currency)}</div>`;
     bindGuess(async g=>{
       const col = role==="a" ? "guess_a_cents" : "guess_b_cents";
+      if(flashState) { flashState.myGuess = g; flashState.phase = "waitingGuess";
+                        flashState.guessSentAt = Date.now(); }
       try{ await flashPatch(`flash_matches?id=eq.${encodeURIComponent(matchId)}`, {[col]:g}); }catch(e){}
       renderFlashWaitingGuess(match, product, role, g);
+      stopFlashTimer();
       flashTimer = setInterval(()=>flashResultTick(matchId, product, role), 2000);
       flashResultTick(matchId, product, role);
-    }, {priceCents:match.price_cents, context:"flash"});
+    }, {cur:match.currency, priceCents:match.price_cents, context:"flash"});
   }
   function renderFlashWaitingGuess(match, product, role, myGuess){
-    const rivalName = role==="a" ? match.player_b_name : match.player_a_name;
+    const rivalName = cleanName(role==="a" ? match.player_b_name : match.player_a_name) || "seu adversário";
     $("#screen").innerHTML = `<div class="card"><div class="flash-search">
       <div class="flash-radar">⚡</div><h2>Chute enviado!</h2>
       <p class="muted">Seu chute: <strong style="color:var(--lime)">${fmt(myGuess, match.currency)}</strong></p>
-      <p class="muted">⏳ Aguardando ${esc(rivalName)} chutar… o resultado aparece aqui sozinho.</p></div></div>`;
+      <p class="muted" role="status" aria-live="polite">⏳ Aguardando ${esc(rivalName)} chutar… o resultado aparece aqui sozinho.</p>
+      <p class="muted small" id="flash-guess-wait"></p></div></div>`;
   }
+  let flashResultTicking = false;
   async function flashResultTick(matchId, product, role){
+    if(flashResultTicking || !flashState || flashState.matchId!==matchId) return;
+    flashResultTicking = true;
+    try{ await flashResultTickInner(matchId, product, role); }
+    finally{ flashResultTicking = false; }
+  }
+  async function flashResultTickInner(matchId, product, role){
+    const st = flashState;
     let rows;
     try{ rows = await flashFetch(`flash_matches?id=eq.${encodeURIComponent(matchId)}&select=*`); }
     catch(e){ return; }
+    if(flashState!==st) return;
     const match = rows && rows[0];
     if(!match) return;
-    if(match.guess_a_cents==null || match.guess_b_cents==null) return;
-    stopFlash();
+    const myCol = role==="a" ? "guess_a_cents" : "guess_b_cents";
+    const rivalCol = role==="a" ? "guess_b_cents" : "guess_a_cents";
+    // Meu chute não chegou ao banco (rede caiu no envio): reenvia.
+    if(match[myCol]==null && st.myGuess){
+      try{ await flashPatch(`flash_matches?id=eq.${encodeURIComponent(matchId)}`,
+        {[myCol]:st.myGuess}); }catch(e){}
+      return;
+    }
+    if(match[rivalCol]==null){
+      const waited = Math.floor((Date.now()-(st.guessSentAt||Date.now()))/1000);
+      const waitEl = document.getElementById("flash-guess-wait");
+      if(waitEl && waited>=10)
+        waitEl.textContent = `Esperando há ${waited}s… se o adversário não chutar em 2 minutos, a partida fecha e você vence por W.O.`;
+      if(waited < 120) return;
+      // Rival sumiu: fecha a partida (flashWinner trata chute ausente).
+      match[rivalCol] = null;
+    }
+    stopFlashTimer();
+    st.phase = "done";
+    if(window.TQ_setCurrencyLocked) TQ_setCurrencyLocked(false);
     const winner = M.flashWinner(match.guess_a_cents, match.guess_b_cents, match.price_cents);
     if(match.status!=="done"){
       const winnerKey = winner==="tie" ? null :
@@ -661,16 +765,17 @@
     }
     const myGuess = role==="a" ? match.guess_a_cents : match.guess_b_cents;
     const rivalGuess = role==="a" ? match.guess_b_cents : match.guess_a_cents;
-    const myNameNow = role==="a" ? match.player_a_name : match.player_b_name;
-    const rivalName = role==="a" ? match.player_b_name : match.player_a_name;
+    const rivalWo = !(Number(rivalGuess)>0);
+    const myNameNow = cleanName(role==="a" ? match.player_a_name : match.player_b_name) || "Você";
+    const rivalName = cleanName(role==="a" ? match.player_b_name : match.player_a_name) || "Adversário";
     const title = winner==="tie" ? "Empate! 🤝" : winner===role ? "🏆 Você ganhou o relâmpago!" : `⚡ ${esc(rivalName)} ganhou dessa vez`;
     $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">${title}</h2>
       <div class="cat">${esc(product.category)}</div><div class="pname">${esc(product.name)}</div>
       <div class="reveal" role="status" aria-live="polite"><div class="price">${fmt(match.price_cents, match.currency)}</div>
       <p class="source">Preço real · ${esc(product.store||"")}${product.collectedAt?` · conferido em ${fmtDate(product.collectedAt)}`:""}</p></div>
-      <table class="rank"><tr><th>Jogador</th><th>Chute</th><th>Pontos</th></tr>
+      <table class="rank"><tr><th scope="col">Jogador</th><th scope="col">Chute</th><th scope="col">Pontos</th></tr>
       <tr class="me"><td>${esc(myNameNow)} <span class="you">você</span></td><td>${fmt(myGuess,match.currency)}</td><td>${scoreFor(myGuess,match.price_cents)}</td></tr>
-      <tr><td>${esc(rivalName)}</td><td>${fmt(rivalGuess,match.currency)}</td><td>${scoreFor(rivalGuess,match.price_cents)}</td></tr></table>
+      <tr><td>${esc(rivalName)}</td><td>${rivalWo?"não chutou (W.O.)":fmt(rivalGuess,match.currency)}</td><td>${scoreFor(rivalGuess,match.price_cents)}</td></tr></table>
       ${shareButtonsHtml("flash")}
       <button class="btn" id="flash-again">⚡ Buscar outro adversário</button>
       <button class="btn secondary" id="flash-back">Voltar</button></div>
@@ -679,16 +784,21 @@
     bindShareButtons("flash", {modeLabel:"Duelo relâmpago ⚡",
       score:scoreFor(myGuess,match.price_cents), max:1000,
       subtitle:`${myNameNow} × ${rivalName}`,
-      text:`Duelo relâmpago no Tá Quanto? ⚡ ${myNameNow} ${fmt(myGuess,match.currency)} × ${fmt(rivalGuess,match.currency)} ${rivalName} (preço: ${fmt(match.price_cents,match.currency)})`});
+      text:`Duelo relâmpago no Tá Quanto? ⚡ ${myNameNow} ${fmt(myGuess,match.currency)} × ${rivalWo?"W.O.":fmt(rivalGuess,match.currency)} ${rivalName} (preço: ${fmt(match.price_cents,match.currency)})`});
     document.getElementById("flash-again").onclick = (e)=>{
       if(e.currentTarget.disabled) return;
       e.currentTarget.disabled = true; e.currentTarget.textContent = "Entrando na fila…";
       newFlashKey();
-      flashState = { name:myNameNow, startedAt:Date.now(), matchId:null, role:null, counted:false };
+      const st = { name:myNameNow, startedAt:Date.now(), matchId:null, role:null,
+                   counted:false, phase:"searching", currency };
+      flashState = st;
+      if(window.TQ_setCurrencyLocked) TQ_setCurrencyLocked(true);
       flashInsertQueue(myNameNow).then(()=>{
+        if(flashState!==st || mode!=="flash"){ leaveFlash(); return; }
         renderFlashSearching();
+        stopFlashTimer();
         flashTimer = setInterval(flashTick, 2000); flashTick();
-      }).catch(()=>renderFlash());
+      }).catch(()=>{ if(flashState===st) flashState=null; renderFlash(); });
     };
     document.getElementById("flash-back").onclick = renderFlash;
   }

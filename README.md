@@ -15,7 +15,10 @@ e sequência ficam no aparelho e o duelo viaja codificado no próprio link.
 ## Modos de jogo
 
 - **Rodada do dia** — 5 produtos novos por dia, valendo ranking
-  (abas Hoje/Geral) e sequência de dias jogados (🔥).
+  (abas Hoje/Geral) e sequência de dias jogados (🔥). O dia do jogo é
+  o de **America/Sao_Paulo**: rodada e desafio da semana viram à
+  meia-noite de São Paulo para todo mundo, em qualquer fuso do aparelho
+  (`spDateKey`/`isoWeekKey` em `js/modos-core.js`).
 - **Desafio da semana** — tema fechado (categoria da semana), 10
   produtos, ranking próprio da semana.
 - **Modo livre** — você escolhe as categorias e joga sem pressa.
@@ -124,7 +127,7 @@ Para recriar do zero:
    preset: *Other*. Sem build command, sem output directory (raiz do
    repositório é a raiz do site). Deploy. Se o subdomínio mudar,
    atualizar `SITE_URL` em `js/config.js`, canonical/OG das páginas,
-   `robots.txt` e `sitemap.xml` para o endereço real.
+   `robots.txt`, `sitemap.xml` e o `CANONICAL_URL` em `js/app.js` para o endereço real.
 3. **Supabase** — New project gratuito (região São Paulo, sa-east-1).
    No SQL Editor, rodar os arquivos **nesta ordem** (todos aditivos e
    idempotentes — pode rodar de novo sem apagar dados):
@@ -229,9 +232,12 @@ da loja estar no ar.
 
 - **Login com Google** — código pronto (`js/auth.js` +
   `supabase/schema-auth.sql` + `supabase/AUTH-GOOGLE.md`), mas o OAuth
-  ainda aguarda a verificação em duas etapas (2SV) da conta Google do
-  dono para concluir a configuração. Sem isso, o botão não entra;
-  o jogo sem login funciona normalmente.
+  ainda não entra: a conta Google da empresa está em criação/verificação
+  e o provedor ainda não foi ligado nela. Sem isso, o botão avisa e o
+  jogo sem login funciona normalmente. Antes de publicar qualquer
+  mudança, conferir `js/config.js`: `SUPABASE_URL`/`SUPABASE_ANON_KEY`
+  preenchidos e `SITE_URL` igual ao endereço canônico
+  (https://ta-quanto-inky.vercel.app) — compartilhar usa esse endereço.
 - **AdSense** — conta criada e revisão pedida em 21/12/2026;
   aprovação (e receita) ainda pendentes.
 - **Domínio próprio** — hoje o site vive no subdomínio gratuito

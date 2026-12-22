@@ -5,7 +5,7 @@
   "category": "Mercado",
   "currency": "JPY",
   "store": "珈琲問屋",
-  "sourceUrl": "https://www.tonya.co.jp/shop/g/g79266/?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.tonya.co.jp/shop/g/g79266/",
   "collectedAt": "2026-12-21",
   "priceCents": 405000,
   "priceNote": null,
@@ -17,11 +17,11 @@
   "category": "Mercado",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0689702228&sku=0689702228&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0689702228&sku=0689702228",
   "collectedAt": "2026-12-21",
   "priceCents": 480000,
   "priceNote": null,
-  "imageUrl": "https://dshopping.docomo.ne.jp/images/product/068/971n/large/9702228_1_1n.jpg"
+  "imageUrl": "img/jpy-jpy-lindt-23.webp"
  },
  {
   "slug": "jpy-inaudi-500ml6-v1",
@@ -29,7 +29,7 @@
   "category": "Mercado",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=433t3ab-2266072&sku=433t3ab-2266072&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=433t3ab-2266072&sku=433t3ab-2266072",
   "collectedAt": "2026-12-21",
   "priceCents": 4497300,
   "priceNote": null,
@@ -41,7 +41,7 @@
   "category": "Bebida",
   "currency": "JPY",
   "store": "カクヤス",
-  "sourceUrl": "https://www.kakuyasu.co.jp/products/00041907?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.kakuyasu.co.jp/products/00041907",
   "collectedAt": "2026-12-21",
   "priceCents": 23000,
   "priceNote": null,
@@ -53,7 +53,7 @@
   "category": "Bebida",
   "currency": "JPY",
   "store": "楽天市場 (Rakuten)",
-  "sourceUrl": "https://grp08.ias.rakuten.co.jp/ur/?ultra_crid=mikanjuice1l-6&r=https%3A%2F%2Fitem.rakuten.co.jp%2Fshizaiyasan%2Fmikanjuice1l-6%2F%3FvariantId%3Dmikanjuice1l-6%26scid%3Dwe_ich_tdaexpmeta_%7B%7Bsite_source_name%7D%7D&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://item.rakuten.co.jp/shizaiyasan/mikanjuice1l-6/?variantId=mikanjuice1l-6",
   "collectedAt": "2026-12-21",
   "priceCents": 530000,
   "priceNote": null,
@@ -65,11 +65,11 @@
   "category": "Bebida",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0055000277000937&sku=0055000277000937&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0055000277000937&sku=0055000277000937",
   "collectedAt": "2026-12-21",
   "priceCents": 2223400,
   "priceNote": null,
-  "imageUrl": "https://dshopping.docomo.ne.jp/images/product/005/50_d/large/5000277000906_d.jpg"
+  "imageUrl": "img/jpy-jpy-700ml-40-12.webp"
  },
  {
   "slug": "jpy-3coins",
@@ -77,11 +77,11 @@
   "category": "Games",
   "currency": "JPY",
   "store": "PAL CLOSET",
-  "sourceUrl": "https://www.palcloset.jp/display/item/2625-3C2M168-00/?cl=11&b=3coins&utm_source=IGShopping&utm_medium=Social&utm_campaign=palcloset_tag",
+  "sourceUrl": "https://www.palcloset.jp/display/item/2625-3C2M168-00/?cl=11&b=3coins",
   "collectedAt": "2026-12-21",
   "priceCents": 440000,
   "priceNote": null,
-  "imageUrl": "https://contents.palcloset.jp/static/images/item/758634_3109380_1.jpg"
+  "imageUrl": "img/jpy-jpy-3coins.webp"
  },
  {
   "slug": "jpy-astro-bot-ps5-playstation5",
@@ -89,11 +89,11 @@
   "category": "Games",
   "currency": "JPY",
   "store": "モリモリ商店",
-  "sourceUrl": "https://morimoristore.jp/products/4948872017183?variant=49848616059202&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://morimoristore.jp/products/4948872017183?variant=49848616059202",
   "collectedAt": "2026-12-21",
   "priceCents": 509800,
   "priceNote": null,
-  "imageUrl": "https://morimoristore.jp/cdn/shop/files/4948872017183_1bc0636b-8b33-4452-90b2-32a147f857be.jpg?v=1729085167"
+  "imageUrl": "img/jpy-jpy-astro-bot-ps5-playstation5.webp"
  },
  {
   "slug": "jpy-soppy-2nintendo-switch-el-nintendo-switch-pro",
@@ -101,7 +101,7 @@
   "category": "Games",
   "currency": "JPY",
   "store": "楽天市場 (Rakuten)",
-  "sourceUrl": "https://hb.afl.rakuten.co.jp/hgc/2168ad85.d1a2ead9.2168ad85.d1a2ead9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsoppy%2Fy302112-02%2F%3FvariantId%3D1276&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://hb.afl.rakuten.co.jp/hgc/2168ad85.d1a2ead9.2168ad85.d1a2ead9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsoppy%2Fy302112-02%2F%3FvariantId%3D1276",
   "collectedAt": "2026-12-21",
   "priceCents": 598000,
   "priceNote": null,
@@ -113,11 +113,11 @@
   "category": "Games",
   "currency": "JPY",
   "store": "モリモリ商店",
-  "sourceUrl": "https://morimoristore.jp/products/4948872416306?variant=49848620941634&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://morimoristore.jp/products/4948872416306?variant=49848620941634",
   "collectedAt": "2026-12-21",
   "priceCents": 1679900,
   "priceNote": null,
-  "imageUrl": "https://morimoristore.jp/cdn/shop/files/4948872416306_ce5020ea-ee3c-44bf-a40f-3b28542ada0a.jpg?v=1729085283"
+  "imageUrl": "img/jpy-jpy-playstation-dualsense-cfi-zct1jz3-ps5.webp"
  },
  {
   "slug": "jpy-powera-for-xboxseries-x-s-se-jp",
@@ -125,11 +125,11 @@
   "category": "Games",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0494995364310987&sku=0494995364310987&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0494995364310987&sku=0494995364310987",
   "collectedAt": "2026-12-21",
   "priceCents": 1430000,
   "priceNote": null,
-  "imageUrl": "https://dshopping.docomo.ne.jp/images/product/049/4901/large/4995364310987n01.jpg"
+  "imageUrl": "img/jpy-jpy-powera-for-xboxseries-x-s-se-jp.webp"
  },
  {
   "slug": "jpy-nintendo-switch-2-40",
@@ -137,7 +137,7 @@
   "category": "Games",
   "currency": "JPY",
   "store": "トイザらス (Toys R Us)",
-  "sourceUrl": "https://www.toysrus.co.jp/ja-jp/8385556-10171036.html?utm_medium=social&utm_source=instagram&utm_campaign=ig_shopfeed_tru",
+  "sourceUrl": "https://www.toysrus.co.jp/ja-jp/8385556-10171036.html",
   "collectedAt": "2026-12-21",
   "priceCents": 6297900,
   "priceNote": null,
@@ -149,11 +149,11 @@
   "category": "Games",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=37260040-2111&sku=37260040-2111&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=37260040-2111&sku=37260040-2111",
   "collectedAt": "2026-12-21",
   "priceCents": 7000000,
   "priceNote": null,
-  "imageUrl": "https://dshopping.docomo.ne.jp/images/product/372/6001/large/60040-2111_01.jpg"
+  "imageUrl": "img/jpy-jpy-nintendo-switch-2-2-bee-s-kb6ca.webp"
  },
  {
   "slug": "jpy-topologie-siurana-phone-case-dirt-bag-iphone",
@@ -161,11 +161,11 @@
   "category": "Celular",
   "currency": "JPY",
   "store": "Topologie",
-  "sourceUrl": "https://topologie.jp/products/siurana-phone-case-dirt-bag-iphone-18-pro?variant=57423820390566&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://topologie.jp/products/siurana-phone-case-dirt-bag-iphone-18-pro?variant=57423820390566",
   "collectedAt": "2026-12-21",
   "priceCents": 484000,
   "priceNote": null,
-  "imageUrl": "https://topologie.jp/cdn/shop/files/iPhone_17_Pro_-_Dirt_Bag_b48bb876-4a3d-434c-9af2-adf16971b90b.jpg?v=1789635344"
+  "imageUrl": "img/jpy-jpy-topologie-siurana-phone-case-dirt-bag-iphone.webp"
  },
  {
   "slug": "jpy-swarovski-high-iphone-15-pro",
@@ -173,7 +173,7 @@
   "category": "Celular",
   "currency": "JPY",
   "store": "Swarovski",
-  "sourceUrl": "https://www.swarovski.com/ja-JP/p-M5682965/High-スマートフォンケース-フラットバック・クリスタル-iPhone-15-Pro-ブラック?variantID=5682965&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.swarovski.com/ja-JP/p-M5682965/High-スマートフォンケース-フラットバック・クリスタル-iPhone-15-Pro-ブラック?variantID=5682965",
   "collectedAt": "2026-12-21",
   "priceCents": 1540000,
   "priceNote": "preço promocional na loja",
@@ -185,7 +185,7 @@
   "category": "Celular",
   "currency": "JPY",
   "store": "Bottegaveneta",
-  "sourceUrl": "https://www.bottegaveneta.com/ja-jp/pr/-iphone-16-pro--813974044.html?utm_medium=social&utm_campaign=instagram_shopping_jp&utm_source=ig_shopping_jp&utm_content=organic813974044",
+  "sourceUrl": "https://www.bottegaveneta.com/ja-jp/pr/-iphone-16-pro--813974044.html",
   "collectedAt": "2026-12-21",
   "priceCents": 7920000,
   "priceNote": null,
@@ -201,7 +201,7 @@
   "collectedAt": "2026-12-21",
   "priceCents": 13980000,
   "priceNote": null,
-  "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-finish-select-202409-6-1inch-pink?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1723677131415"
+  "imageUrl": "img/jpy-jpy-apple-iphone-16-128gb.webp"
  },
  {
   "slug": "jpy-apple-iphone16-pro-myn03ja-256gb-sim",
@@ -209,11 +209,11 @@
   "category": "Celular",
   "currency": "JPY",
   "store": "モリモリ商店",
-  "sourceUrl": "https://morimoristore.jp/products/4549995532661?variant=49848386126146&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://morimoristore.jp/products/4549995532661?variant=49848386126146",
   "collectedAt": "2026-12-21",
   "priceCents": 24609800,
   "priceNote": null,
-  "imageUrl": "https://morimoristore.jp/cdn/shop/files/4549995532661_de93e23c-24a6-4220-8bba-2296d6548f13.jpg?v=1729082317"
+  "imageUrl": "img/jpy-jpy-apple-iphone16-pro-myn03ja-256gb-sim.webp"
  },
  {
   "slug": "jpy-toys-r-us-g40-100hd-movie",
@@ -221,7 +221,7 @@
   "category": "Eletrônico",
   "currency": "JPY",
   "store": "トイザらス (Toys R Us)",
-  "sourceUrl": "https://www.toysrus.co.jp/ja-jp/7856830-785683000.html?utm_medium=social&utm_source=instagram&utm_campaign=ig_shopfeed_tru",
+  "sourceUrl": "https://www.toysrus.co.jp/ja-jp/7856830-785683000.html",
   "collectedAt": "2026-12-21",
   "priceCents": 999900,
   "priceNote": null,
@@ -233,11 +233,11 @@
   "category": "Eletrônico",
   "currency": "JPY",
   "store": "Holy Stone公式",
-  "sourceUrl": "https://holystone.co.jp/products/holy-stone-ドローン-100g未満-カメラ付き-申請不用-こども向け-おもちゃ-小型-1080pカメラ-室内-バッテリー3個-39分飛行時間-トイドローン-折りたたみ-初心者向け-子供-手投げテイクオフ-高速旋回モード-ヘッドレスモード-高度維持-2-4ghz-4ch-モード1-2自由転換可-国内認証済み-hs430-グレー?variant=40040912126087&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://holystone.co.jp/products/holy-stone-ドローン-100g未満-カメラ付き-申請不用-こども向け-おもちゃ-小型-1080pカメラ-室内-バッテリー3個-39分飛行時間-トイドローン-折りたたみ-初心者向け-子供-手投げテイクオフ-高速旋回モード-ヘッドレスモード-高度維持-2-4ghz-4ch-モード1-2自由転換可-国内認証済み-hs430-グレー?variant=40040912126087",
   "collectedAt": "2026-12-21",
   "priceCents": 985600,
   "priceNote": null,
-  "imageUrl": "https://holystone.co.jp/cdn/shop/files/1_aa5525e9-6e16-4683-bfc8-951a4be6234c_1200x1200.jpg?v=1723885059"
+  "imageUrl": "img/jpy-jpy-holy-stone-100g-1080p-3-39.webp"
  },
  {
   "slug": "jpy-iris-ohyama-led-8-5-cea-2108dlsp",
@@ -245,7 +245,7 @@
   "category": "Eletrônico",
   "currency": "JPY",
   "store": "アイリスプラザ",
-  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=H576897&utm_content=H576897&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=H576897",
   "collectedAt": "2026-12-21",
   "priceCents": 1580000,
   "priceNote": null,
@@ -257,11 +257,11 @@
   "category": "Eletrônico",
   "currency": "JPY",
   "store": "Holy Stone公式",
-  "sourceUrl": "https://holystone.co.jp/products/ドローン-カメラ付き-holy-stone-小型-1080p-飛行時間40分-折り畳み-バッテリー2個-収納ケース付き-ヘッドレスモード-高速旋回モード-高度維持-2-4ghz-モード1-2自由転換可-国内認証済み-クリスマスプレゼント-hs440?variant=40287646318727&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://holystone.co.jp/products/ドローン-カメラ付き-holy-stone-小型-1080p-飛行時間40分-折り畳み-バッテリー2個-収納ケース付き-ヘッドレスモード-高速旋回モード-高度維持-2-4ghz-モード1-2自由転換可-国内認証済み-クリスマスプレゼント-hs440?variant=40287646318727",
   "collectedAt": "2026-12-21",
   "priceCents": 1538900,
   "priceNote": null,
-  "imageUrl": "https://holystone.co.jp/cdn/shop/products/01_1200x1200.jpg?v=1668515040"
+  "imageUrl": "img/jpy-jpy-holy-stone-1080p-40-2-2-4ghz.webp"
  },
  {
   "slug": "jpy-beats-by-dr-dre-beats-pill-bluetooth",
@@ -273,7 +273,7 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2680000,
   "priceNote": null,
-  "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MWQW3?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1716251412396"
+  "imageUrl": "img/jpy-jpy-beats-by-dr-dre-beats-pill-bluetooth.webp"
  },
  {
   "slug": "jpy-marshall-stockwell-iii-black-and-brassbluetooth",
@@ -281,11 +281,11 @@
   "category": "Eletrônico",
   "currency": "JPY",
   "store": "Marshall",
-  "sourceUrl": "https://www.marshall.com/jp/ja/product/stockwell-iii?pid=1009317&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.marshall.com/jp/ja/product/stockwell-iii?pid=1009317",
   "collectedAt": "2026-12-21",
   "priceCents": 3999000,
   "priceNote": null,
-  "imageUrl": "https://images.ctfassets.net/javen7msabdh/5oZ2rtCaQCFN84cD18kpI9/a6dea731eb903ed00770b42e8eb77fae/Stockwell_III_Black.jpg"
+  "imageUrl": "img/jpy-jpy-marshall-stockwell-iii-black-and-brassbluetooth.webp"
  },
  {
   "slug": "jpy-airpods-pro-3",
@@ -297,7 +297,7 @@
   "collectedAt": "2026-12-21",
   "priceCents": 4280000,
   "priceNote": null,
-  "imageUrl": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-pro-3-hero-select-202509?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1758077264484"
+  "imageUrl": "img/jpy-jpy-airpods-pro-3.webp"
  },
  {
   "slug": "jpy-17620056",
@@ -305,11 +305,11 @@
   "category": "Casa",
   "currency": "JPY",
   "store": "タンスのゲン",
-  "sourceUrl": "https://www.tansu-gen.jp/products/17620056?variant=56695459086502&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://www.tansu-gen.jp/products/17620056?variant=56695459086502",
   "collectedAt": "2026-12-21",
   "priceCents": 2880000,
   "priceNote": null,
-  "imageUrl": "https://www.tansu-gen.jp/cdn/shop/files/2_37844f73-8a60-4f35-9a68-59ccca93f979_1200x1200.jpg?v=1738304513"
+  "imageUrl": "img/jpy-jpy-17620056.webp"
  },
  {
   "slug": "jpy-133l-2-47cm-irsd-13a-b",
@@ -317,7 +317,7 @@
   "category": "Eletrodoméstico",
   "currency": "JPY",
   "store": "アイリスプラザ",
-  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=H104667&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=H104667",
   "collectedAt": "2026-12-21",
   "priceCents": 3280000,
   "priceNote": null,
@@ -329,11 +329,11 @@
   "category": "Eletrodoméstico",
   "currency": "JPY",
   "store": "SwitchBot公式",
-  "sourceUrl": "https://www.switchbot.jp/products/switchbot-robot-vacuum-cleaner?variant=42879266160815&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://www.switchbot.jp/products/switchbot-robot-vacuum-cleaner?variant=42879266160815",
   "collectedAt": "2026-12-21",
   "priceCents": 6480000,
   "priceNote": null,
-  "imageUrl": "https://www.switchbot.jp/cdn/shop/files/output_1_e66dfed1-7fe9-415c-84f5-40f6bbd9ec22.webp?v=1705650488"
+  "imageUrl": "img/jpy-jpy-switchbot-s1-s1-plus-w.webp"
  },
  {
   "slug": "jpy-switchbot-s30",
@@ -341,11 +341,11 @@
   "category": "Eletrodoméstico",
   "currency": "JPY",
   "store": "SwitchBot公式",
-  "sourceUrl": "https://www.switchbot.jp/products/switchbot-robot-vacuum-cleaner-s30?variant=50846192173231&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://www.switchbot.jp/products/switchbot-robot-vacuum-cleaner-s30?variant=50846192173231",
   "collectedAt": "2026-12-21",
   "priceCents": 8980000,
   "priceNote": null,
-  "imageUrl": "https://www.switchbot.jp/cdn/shop/files/S30_JP_Main_Images_1600x1600_01_2x_1.webp?v=1794969922"
+  "imageUrl": "img/jpy-jpy-switchbot-s30.webp"
  },
  {
   "slug": "jpy-ecovacs-deebot-mini-2-pro",
@@ -353,11 +353,11 @@
   "category": "Eletrodoméstico",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=37260040-2997&sku=37260040-2997&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=37260040-2997&sku=37260040-2997",
   "collectedAt": "2026-12-21",
   "priceCents": 11020000,
   "priceNote": null,
-  "imageUrl": "https://dshopping.docomo.ne.jp/images/product/372/B601/large/B60040-2997_01.jpg"
+  "imageUrl": "img/jpy-jpy-ecovacs-deebot-mini-2-pro.webp"
  },
  {
   "slug": "jpy-la-cimbali-m21ju-s-1-enea-od",
@@ -365,11 +365,11 @@
   "category": "Eletrodoméstico",
   "currency": "JPY",
   "store": "コーヒージャパン",
-  "sourceUrl": "https://coffee-japan.com/products/set4-00002?variant=47175947550945&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://coffee-japan.com/products/set4-00002?variant=47175947550945",
   "collectedAt": "2026-12-21",
   "priceCents": 132000000,
   "priceNote": null,
-  "imageUrl": "https://coffee-japan.com/cdn/shop/files/ds_set01.jpg?v=1758779870"
+  "imageUrl": "img/jpy-jpy-la-cimbali-m21ju-s-1-enea-od.webp"
  },
  {
   "slug": "jpy-26cm-ih",
@@ -377,7 +377,7 @@
   "category": "Casa",
   "currency": "JPY",
   "store": "アイリスプラザ",
-  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=H104087&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=H104087",
   "collectedAt": "2026-12-21",
   "priceCents": 360800,
   "priceNote": null,
@@ -389,11 +389,11 @@
   "category": "Casa",
   "currency": "JPY",
   "store": "じぶんまくら",
-  "sourceUrl": "https://jibunmakura.jp/products/detail/1519?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://jibunmakura.jp/products/detail/1519",
   "collectedAt": "2026-12-21",
   "priceCents": 528000,
   "priceNote": null,
-  "imageUrl": "https://jibunmakura.jp//html/upload/save_image/1222104243_6948a213279bc.jpg"
+  "imageUrl": "img/jpy-jpy-jibunmakura-4.webp"
  },
  {
   "slug": "jpy-7575-49600183",
@@ -401,11 +401,11 @@
   "category": "Casa",
   "currency": "JPY",
   "store": "タンスのゲン",
-  "sourceUrl": "https://www.tansu-gen.jp/products/49600183?variant=46825257009318&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://www.tansu-gen.jp/products/49600183?variant=46825257009318",
   "collectedAt": "2026-12-21",
   "priceCents": 1399900,
   "priceNote": null,
-  "imageUrl": "https://www.tansu-gen.jp/cdn/shop/files/1_d75f283a-173d-4c41-952e-2b2ece1b12ec_1200x1200.jpg?v=1745832612"
+  "imageUrl": "img/jpy-jpy-7575-49600183.webp"
  },
  {
   "slug": "jpy-240cm-8-99901172",
@@ -413,11 +413,11 @@
   "category": "Casa",
   "currency": "JPY",
   "store": "タンスのゲン",
-  "sourceUrl": "https://www.tansu-gen.jp/products/99901172?variant=46854170509478&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://www.tansu-gen.jp/products/99901172?variant=46854170509478",
   "collectedAt": "2026-12-21",
   "priceCents": 4299900,
   "priceNote": null,
-  "imageUrl": "https://www.tansu-gen.jp/cdn/shop/files/3_b62dbd80-01d6-4553-b8d6-c5a3400a1259_1200x1200.gif?v=1745831713"
+  "imageUrl": "img/jpy-jpy-240cm-8-99901172.webp"
  },
  {
   "slug": "jpy-crash-gate-outlet",
@@ -425,11 +425,11 @@
   "category": "Casa",
   "currency": "JPY",
   "store": "CRASH GATE",
-  "sourceUrl": "https://crashgate.jp/products/meath-curve?variant=47698592727293&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://crashgate.jp/products/meath-curve?variant=47698592727293",
   "collectedAt": "2026-12-21",
   "priceCents": 10890000,
   "priceNote": null,
-  "imageUrl": "https://crashgate.jp/cdn/shop/files/273720_01_23d752ed-bf25-4345-9672-7575ab20f6e9.jpg?v=1752152766&width=1024"
+  "imageUrl": "img/jpy-jpy-crash-gate-outlet.webp"
  },
  {
   "slug": "jpy-herman-miller",
@@ -437,11 +437,11 @@
   "category": "Casa",
   "currency": "JPY",
   "store": "ハーマンミラー",
-  "sourceUrl": "https://hermanmiller.co.jp/products/eames-soft-pad-office-chair?variant=47553697349804&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://hermanmiller.co.jp/products/eames-soft-pad-office-chair?variant=47553697349804",
   "collectedAt": "2026-12-21",
   "priceCents": 72050000,
   "priceNote": null,
-  "imageUrl": "https://hermanmiller.co.jp/cdn/shop/files/EA435PVDG2G22109_de99161f-9beb-4a31-a1d4-0d68f542de43_grande.jpg?v=1790866031"
+  "imageUrl": "img/jpy-jpy-herman-miller.webp"
  },
  {
   "slug": "jpy-muji-spf50-pa-30g",
@@ -449,7 +449,7 @@
   "category": "Beleza",
   "currency": "JPY",
   "store": "無印良品 (MUJI)",
-  "sourceUrl": "https://www.muji.com/jp/ja/store/cmdty/detail/4550584464942?sc_cid=insta&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.muji.com/jp/ja/store/cmdty/detail/4550584464942?sc_cid=insta",
   "collectedAt": "2026-12-21",
   "priceCents": 59000,
   "priceNote": null,
@@ -461,7 +461,7 @@
   "category": "Beleza",
   "currency": "JPY",
   "store": "ベルメゾン",
-  "sourceUrl": "https://www.bellemaison.jp/shop/commodity/0000/1295323?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.bellemaison.jp/shop/commodity/0000/1295323",
   "collectedAt": "2026-12-21",
   "priceCents": 396000,
   "priceNote": null,
@@ -473,11 +473,11 @@
   "category": "Beleza",
   "currency": "JPY",
   "store": "LOCONDO",
-  "sourceUrl": "https://www.locondo.jp/commodity/SGLR1963D/EP8649DU000014?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.locondo.jp/commodity/SGLR1963D/EP8649DU000014",
   "collectedAt": "2026-12-21",
   "priceCents": 597900,
   "priceNote": null,
-  "imageUrl": "https://sc3.locondo.jp/contents/commodity/shop/SGLR1963D/commodity/EP/EP8649DU000014_1_l.jpg"
+  "imageUrl": "img/jpy-jpy-epeios-1-typc-c-okare-et003.webp"
  },
  {
   "slug": "jpy-femmue",
@@ -485,11 +485,11 @@
   "category": "Beleza",
   "currency": "JPY",
   "store": "Femmue",
-  "sourceUrl": "https://femmue.jp/shop/products/FM20370?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://femmue.jp/shop/products/FM20370",
   "collectedAt": "2026-12-21",
   "priceCents": 1243000,
   "priceNote": null,
-  "imageUrl": "https://d2w53g1q050m78.cloudfront.net/femmuejp/uploads/femmue/assets/images/ogimage-1200_630.jpg"
+  "imageUrl": "img/jpy-femmue.webp"
  },
  {
   "slug": "jpy-refa-s",
@@ -497,11 +497,11 @@
   "category": "Beleza",
   "currency": "JPY",
   "store": "MTG公式ストア",
-  "sourceUrl": "https://www.mtgec.jp/shop/g/g8888880169/?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.mtgec.jp/shop/g/g8888880169/",
   "collectedAt": "2026-12-21",
   "priceCents": 4004000,
   "priceNote": null,
-  "imageUrl": "https://www.mtgec.jp/img/goods/S/8888880169_f3a2a94bc787431e8d3e0a08b9476b04.jpg"
+  "imageUrl": "img/jpy-jpy-refa-s.webp"
  },
  {
   "slug": "jpy-adidas-cloudfoam-go-lounger",
@@ -509,11 +509,11 @@
   "category": "Moda",
   "currency": "JPY",
   "store": "LOCONDO",
-  "sourceUrl": "https://www.locondo.jp/commodity/SMGP2038D/AD381BW111251?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.locondo.jp/commodity/SMGP2038D/AD381BW111251",
   "collectedAt": "2026-12-21",
   "priceCents": 437800,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "https://sc3.locondo.jp/contents/commodity_image/AD/AD381BW111251_1_m.jpg"
+  "imageUrl": "img/jpy-jpy-adidas-cloudfoam-go-lounger.webp"
  },
  {
   "slug": "jpy-randa-salea43way",
@@ -521,11 +521,11 @@
   "category": "Moda",
   "currency": "JPY",
   "store": "RANDA",
-  "sourceUrl": "https://www.randa.jp/shop/g/g2009010259376/?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.randa.jp/shop/g/g2009010259376/",
   "collectedAt": "2026-12-21",
   "priceCents": 1047200,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "https://www.randa.jp/img/goods/S/fb38276_cr1.jpg"
+  "imageUrl": "img/jpy-jpy-randa-salea43way.webp"
  },
  {
   "slug": "jpy-adidas-originals-tobacco-kh9634-mmm",
@@ -533,11 +533,11 @@
   "category": "Moda",
   "currency": "JPY",
   "store": "LOCONDO",
-  "sourceUrl": "https://www.locondo.jp/commodity/SIGW1945D/AD700BW012421?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.locondo.jp/commodity/SIGW1945D/AD700BW012421",
   "collectedAt": "2026-12-21",
   "priceCents": 1771000,
   "priceNote": null,
-  "imageUrl": "https://sc3.locondo.jp/contents/commodity_image/AD/AD700BW012421_1_m.jpg"
+  "imageUrl": "img/jpy-jpy-adidas-originals-tobacco-kh9634-mmm.webp"
  },
  {
   "slug": "jpy-nike-therma-fit",
@@ -545,11 +545,11 @@
   "category": "Moda",
   "currency": "JPY",
   "store": "Nike",
-  "sourceUrl": "https://www.nike.com/jp/t/ナイキ-スポーツウェア-クラブ-メンズ-therma-fit-ダウン-パファー-ジャケット-NgKd6PMh/IB2976-068?cp=jp_brm_br_ho19_10012018_ayl_pd_ins_ban_traffic_mb_kicksloungeomotesandoshop_follower_1015746589-00198481574438_1080x1080_all_pdp&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.nike.com/jp/t/ナイキ-スポーツウェア-クラブ-メンズ-therma-fit-ダウン-パファー-ジャケット-NgKd6PMh/IB2976-068?cp=jp_brm_br_ho19_10012018_ayl_pd_ins_ban_traffic_mb_kicksloungeomotesandoshop_follower_1015746589-00198481574438_1080x1080_all_pdp",
   "collectedAt": "2026-12-21",
   "priceCents": 2992000,
   "priceNote": null,
-  "imageUrl": "https://static.nike.com/a/images/t_default/fb96fb77-e3df-4e6e-9869-073eec17fcf2/AS+M+NK+TF+CLUB+PUFFER+JACKET.png"
+  "imageUrl": "img/jpy-jpy-nike-therma-fit.webp"
  },
  {
   "slug": "jpy-nike",
@@ -557,11 +557,11 @@
   "category": "Moda",
   "currency": "JPY",
   "store": "Nike",
-  "sourceUrl": "https://www.nike.com/jp/t/ナイキ-ウィンドランナー-メンズ-ダウンジャケット-E27yySe6/HQ7791-061?cp=jp_brm_br_ho19_10012018_ayl_pd_ins_ban_traffic_mb_kicksloungeomotesandoshop_follower_1015777786-00198485666023_1080x1080_all_pdp&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.nike.com/jp/t/ナイキ-ウィンドランナー-メンズ-ダウンジャケット-E27yySe6/HQ7791-061?cp=jp_brm_br_ho19_10012018_ayl_pd_ins_ban_traffic_mb_kicksloungeomotesandoshop_follower_1015777786-00198485666023_1080x1080_all_pdp",
   "collectedAt": "2026-12-21",
   "priceCents": 3139900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "https://static.nike.com/a/images/t_default/28f6cf74-d16d-41fd-b1b5-a5cb734c1598/AS+M+NK+WINDRUNNER+STMNT+DWN.png"
+  "imageUrl": "img/jpy-jpy-nike.webp"
  },
  {
   "slug": "jpy-moorer-albini-stp-hooded-down-jacket-men",
@@ -569,7 +569,7 @@
   "category": "Moda",
   "currency": "JPY",
   "store": "Farfetch",
-  "sourceUrl": "https://www.farfetch.com/jp/shopping/men/moorer-albini-stp-item-39954844.aspx?lang=ja-JP&size=6&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.farfetch.com/jp/shopping/men/moorer-albini-stp-item-39954844.aspx?lang=ja-JP&size=6",
   "collectedAt": "2026-12-21",
   "priceCents": 21920000,
   "priceNote": "preço promocional na loja",
@@ -581,11 +581,11 @@
   "category": "Esporte",
   "currency": "JPY",
   "store": "STEADY公式",
-  "sourceUrl": "https://steadyjapan.com/products/st135?variant=51068283617527&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://steadyjapan.com/products/st135?variant=51068283617527",
   "collectedAt": "2026-12-21",
   "priceCents": 159000,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "https://steadyjapan.com/cdn/shop/files/B0GTY1STGS.MAIN_ad8e25ad-721b-47e0-9781-8634a12092aa_grande.jpg?v=1788817030"
+  "imageUrl": "img/jpy-jpy-steady-st135.webp"
  },
  {
   "slug": "jpy-styleboatmarket-5mm-25ss",
@@ -593,11 +593,11 @@
   "category": "Esporte",
   "currency": "JPY",
   "store": "Pura Vida",
-  "sourceUrl": "https://puravida.co.jp/products/401328004?variant=42397891133482&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://puravida.co.jp/products/401328004?variant=42397891133482",
   "collectedAt": "2026-12-21",
   "priceCents": 1210000,
   "priceNote": null,
-  "imageUrl": "https://puravida.co.jp/cdn/shop/files/401328004_9ed1008f-8a8d-4c36-ab9d-53bd97383a44.jpg?v=1750248766"
+  "imageUrl": "img/jpy-jpy-styleboatmarket-5mm-25ss.webp"
  },
  {
   "slug": "jpy-10mizuno-100s-63jth36254",
@@ -605,11 +605,11 @@
   "category": "Esporte",
   "currency": "JPY",
   "store": "Super Sports XEBIO",
-  "sourceUrl": "https://www.supersports.com/ja-jp/xebio/products/A-10835967101?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.supersports.com/ja-jp/xebio/products/A-10835967101",
   "collectedAt": "2026-12-21",
   "priceCents": 2839200,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "https://www.supersports.com/ec/img/1/7310101/8359671_l.jpg"
+  "imageUrl": "img/jpy-jpy-10mizuno-100s-63jth36254.webp"
  },
  {
   "slug": "jpy-ogawa-8-4",
@@ -617,11 +617,11 @@
   "category": "Esporte",
   "currency": "JPY",
   "store": "フィッシングマン",
-  "sourceUrl": "https://fishingman.jp/products/cae-ceto1003?variant=44892420309092&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://fishingman.jp/products/cae-ceto1003?variant=44892420309092",
   "collectedAt": "2026-12-21",
   "priceCents": 7306500,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "https://fishingman.jp/cdn/shop/files/cae-ceto1003.jpg?v=1733726957"
+  "imageUrl": "img/jpy-jpy-ogawa-8-4.webp"
  },
  {
   "slug": "jpy-the-north-face-the-north-face-4",
@@ -629,11 +629,11 @@
   "category": "Esporte",
   "currency": "JPY",
   "store": "LOCONDO",
-  "sourceUrl": "https://www.locondo.jp/commodity/SPHJ1683D/TH426DU015732?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.locondo.jp/commodity/SPHJ1683D/TH426DU015732",
   "collectedAt": "2026-12-21",
   "priceCents": 19800000,
   "priceNote": null,
-  "imageUrl": "https://sc3.locondo.jp/contents/commodity_image/TH/TH426DU015732_1_m.jpg"
+  "imageUrl": "img/jpy-jpy-the-north-face-the-north-face-4.webp"
  },
  {
   "slug": "jpy-lego-60316-6-7-8",
@@ -641,7 +641,7 @@
   "category": "Brinquedo",
   "currency": "JPY",
   "store": "トイザらス (Toys R Us)",
-  "sourceUrl": "https://www.toysrus.co.jp/ja-jp/7183143-718314300.html?utm_medium=social&utm_source=instagram&utm_campaign=ig_shopfeed_tru",
+  "sourceUrl": "https://www.toysrus.co.jp/ja-jp/7183143-718314300.html",
   "collectedAt": "2026-12-21",
   "priceCents": 797700,
   "priceNote": null,
@@ -653,7 +653,7 @@
   "category": "Brinquedo",
   "currency": "JPY",
   "store": "トイザらス (Toys R Us)",
-  "sourceUrl": "https://www.toysrus.co.jp/ja-jp/7717245-771724500.html?utm_medium=social&utm_source=instagram&utm_campaign=ig_shopfeed_tru",
+  "sourceUrl": "https://www.toysrus.co.jp/ja-jp/7717245-771724500.html",
   "collectedAt": "2026-12-21",
   "priceCents": 274900,
   "priceNote": null,
@@ -665,7 +665,7 @@
   "category": "Brinquedo",
   "currency": "JPY",
   "store": "アイリスプラザ",
-  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7340942&utm_content=7340942&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7340942",
   "collectedAt": "2026-12-21",
   "priceCents": 462000,
   "priceNote": null,
@@ -677,7 +677,7 @@
   "category": "Brinquedo",
   "currency": "JPY",
   "store": "ティファニー (Tiffany)",
-  "sourceUrl": "https://www.tiffany.co.jp/gifts/baby-gifts/tiny-tiffany-hopper-the-rabbit-plush-toy-73226791?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.tiffany.co.jp/gifts/baby-gifts/tiny-tiffany-hopper-the-rabbit-plush-toy-73226791",
   "collectedAt": "2026-12-21",
   "priceCents": 5225000,
   "priceNote": null,
@@ -689,11 +689,11 @@
   "category": "Pet",
   "currency": "JPY",
   "store": "サツドラ",
-  "sourceUrl": "https://satudora.co.jp/products/三ツ星グルメ無添加とろリッチ３種のお魚-鶏ささみ味/15180305727792?variant_id=67378007245104&utm_source=facebook&utm_medium=cpc&utm_campaign=Facebook+Shopping",
+  "sourceUrl": "https://satudora.co.jp/products/三ツ星グルメ無添加とろリッチ３種のお魚-鶏ささみ味/15180305727792?variant_id=67378007245104",
   "collectedAt": "2026-12-21",
   "priceCents": 49500,
   "priceNote": null,
-  "imageUrl": "https://cdn.shopify.com/s/files/1/0764/2103/8384/files/61848_202409_gin-spoon_nippon_mutenka_3-shu_magu_katsu_sasa_108g_4520699624937_600x600.jpg?v=1784797829"
+  "imageUrl": "img/jpy-jpy-pet-61.webp"
  },
  {
   "slug": "jpy-backyard-family",
@@ -701,11 +701,11 @@
   "category": "Pet",
   "currency": "JPY",
   "store": "LOCONDO",
-  "sourceUrl": "https://www.locondo.jp/commodity/SEGB0819D/N06002DU114372?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.locondo.jp/commodity/SEGB0819D/N06002DU114372",
   "collectedAt": "2026-12-21",
   "priceCents": 216100,
   "priceNote": null,
-  "imageUrl": "https://sc3.locondo.jp/contents/commodity_image/N0/N06002DU114372_1_m.jpg"
+  "imageUrl": "img/jpy-jpy-backyard-family.webp"
  },
  {
   "slug": "jpy-iris-ohyama-mcct145-mcct145",
@@ -713,7 +713,7 @@
   "category": "Pet",
   "currency": "JPY",
   "store": "アイリスプラザ",
-  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7180946&utm_content=7180946&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7180946",
   "collectedAt": "2026-12-21",
   "priceCents": 1348000,
   "priceNote": null,
@@ -725,11 +725,11 @@
   "category": "Papelaria",
   "currency": "JPY",
   "store": "IKEA",
-  "sourceUrl": "https://www.ikea.com/jp/ja/p/fodertrag-organiser-for-desk-wall-light-grey-40590765/?utm_source=meta&utm_medium=paid-social&utm_campaign=40590765&utm_content=shop_image_40590765",
+  "sourceUrl": "https://www.ikea.com/jp/ja/p/fodertrag-organiser-for-desk-wall-light-grey-40590765/",
   "collectedAt": "2026-12-21",
   "priceCents": 39900,
   "priceNote": null,
-  "imageUrl": "https://www.ikea.com/jp/ja/images/products/fodertrag-organiser-for-desk-wall-light-grey__1369953_pe958411_s5.jpg"
+  "imageUrl": "img/jpy-jpy-ikea-fodertrag.webp"
  },
  {
   "slug": "jpy-no-888-36",
@@ -737,7 +737,7 @@
   "category": "Papelaria",
   "currency": "JPY",
   "store": "ロフト (Loft)",
-  "sourceUrl": "https://www.loft.co.jp/store/g/g4902778203811/?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.loft.co.jp/store/g/g4902778203811/",
   "collectedAt": "2026-12-21",
   "priceCents": 369600,
   "priceNote": null,
@@ -749,7 +749,7 @@
   "category": "Ferramenta",
   "currency": "JPY",
   "store": "楽天市場 (Rakuten)",
-  "sourceUrl": "https://hb.afl.rakuten.co.jp/hgc/1543b93d.8d307647.1543b93d.8d307647/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fryukyumura%2F10000238%2F%3FvariantId%3D10000238&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://hb.afl.rakuten.co.jp/hgc/1543b93d.8d307647.1543b93d.8d307647/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fryukyumura%2F10000238%2F%3FvariantId%3D10000238",
   "collectedAt": "2026-12-21",
   "priceCents": 138300,
   "priceNote": null,
@@ -761,7 +761,7 @@
   "category": "Ferramenta",
   "currency": "JPY",
   "store": "楽天市場 (Rakuten)",
-  "sourceUrl": "https://hb.afl.rakuten.co.jp/hgc/3a428bfa.451cf4ec.3a428bfa.451cf4ec/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhoriku%2F2bj3kqqykj%2F%3FvariantId%3D2bj3kqqykj&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://hb.afl.rakuten.co.jp/hgc/3a428bfa.451cf4ec.3a428bfa.451cf4ec/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhoriku%2F2bj3kqqykj%2F%3FvariantId%3D2bj3kqqykj",
   "collectedAt": "2026-12-21",
   "priceCents": 278000,
   "priceNote": null,
@@ -773,11 +773,11 @@
   "category": "Ferramenta",
   "currency": "JPY",
   "store": "PYKES PEAK",
-  "sourceUrl": "https://pykespeak.jp/products/pykes-peak-パイクスピーク-脚立-折りたたみ-2段-耐荷重150kg-組み立て不要-手すり付き-滑り止め付き-コンパクト-スチール製-持ち運び便利-室内-家庭用-踏み台-はしご-おしゃれ?variant=42485369929937&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://pykespeak.jp/products/pykes-peak-パイクスピーク-脚立-折りたたみ-2段-耐荷重150kg-組み立て不要-手すり付き-滑り止め付き-コンパクト-スチール製-持ち運び便利-室内-家庭用-踏み台-はしご-おしゃれ?variant=42485369929937",
   "collectedAt": "2026-12-21",
   "priceCents": 778000,
   "priceNote": null,
-  "imageUrl": "https://pykespeak.jp/cdn/shop/files/DSC01549.jpg?v=1744700656"
+  "imageUrl": "img/jpy-jpy-pykes-peak-2-3-4-150kg.webp"
  },
  {
   "slug": "jpy-55-offpanasonic-ez1dd2x-b",
@@ -785,11 +785,11 @@
   "category": "Ferramenta",
   "currency": "JPY",
   "store": "ホダカ (DCM)",
-  "sourceUrl": "https://hodaka.dcm-hldgs.co.jp/products/panasonic-充電ドリルドライバー-ez1dd2x-b-黒-本体のみ?variant=46895514255596&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+  "sourceUrl": "https://hodaka.dcm-hldgs.co.jp/products/panasonic-充電ドリルドライバー-ez1dd2x-b-黒-本体のみ?variant=46895514255596",
   "collectedAt": "2026-12-21",
   "priceCents": 2570000,
   "priceNote": null,
-  "imageUrl": "https://hodaka.dcm-hldgs.co.jp/cdn/shop/files/EZ1DD2XB_1604__JAN4549980721124.jpg?v=1761968400"
+  "imageUrl": "img/jpy-jpy-55-offpanasonic-ez1dd2x-b.webp"
  },
  {
   "slug": "jpy-kyocera-dg3600pl2-629804a-1",
@@ -797,11 +797,11 @@
   "category": "Ferramenta",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0014960673605086&sku=0014960673605086&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0014960673605086&sku=0014960673605086",
   "collectedAt": "2026-12-21",
   "priceCents": 5062400,
   "priceNote": null,
-  "imageUrl": "https://dshopping.docomo.ne.jp/images/product/001/4986/large/4960673605086.jpg"
+  "imageUrl": "img/jpy-jpy-kyocera-dg3600pl2-629804a-1.webp"
  },
  {
   "slug": "jpy-lekato",
@@ -809,7 +809,7 @@
   "category": "Instrumento",
   "currency": "JPY",
   "store": "楽天市場 (Rakuten)",
-  "sourceUrl": "https://grp08.ias.rakuten.co.jp/ur/?ultra_crid=lt-m03580-jp&r=https%3A%2F%2Fitem.rakuten.co.jp%2Flekato%2Flt-m03580-jp%2F%3FvariantId%3DM03714BK%26scid%3Dwe_ich_tdaexpmeta_%7B%7Bsite_source_name%7D%7D&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://item.rakuten.co.jp/lekato/lt-m03580-jp/?variantId=M03714BK",
   "collectedAt": "2026-12-21",
   "priceCents": 598000,
   "priceNote": null,
@@ -821,11 +821,11 @@
   "category": "Instrumento",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0494957812497787&sku=0494957812497787&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=0494957812497787&sku=0494957812497787",
   "collectedAt": "2026-12-21",
   "priceCents": 2325000,
   "priceNote": null,
-  "imageUrl": "https://dshopping.docomo.ne.jp/images/product/049/4901/large/4957812497787n01.jpg"
+  "imageUrl": "img/jpy-jpy-yamaha-jr2snt.webp"
  },
  {
   "slug": "jpy-ibanez-rg421ex-bkf",
@@ -833,11 +833,11 @@
   "category": "Instrumento",
   "currency": "JPY",
   "store": "dショッピング (ドコモ)",
-  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=065152013&sku=065152013&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://dshopping.docomo.ne.jp/products?product_code=065152013&sku=065152013",
   "collectedAt": "2026-12-21",
   "priceCents": 5751900,
   "priceNote": null,
-  "imageUrl": "https://dshopping.docomo.ne.jp/images/product/065/1513/large/152013.jpg"
+  "imageUrl": "img/jpy-jpy-ibanez-rg421ex-bkf.webp"
  },
  {
   "slug": "jpy-3coins-kids",
@@ -845,11 +845,11 @@
   "category": "Bebê",
   "currency": "JPY",
   "store": "PAL CLOSET",
-  "sourceUrl": "https://www.palcloset.jp/display/item/2512-3C2K812-00/?cl=19&b=3coins&utm_source=IGShopping&utm_medium=Social&utm_campaign=palcloset_tag",
+  "sourceUrl": "https://www.palcloset.jp/display/item/2512-3C2K812-00/?cl=19&b=3coins",
   "collectedAt": "2026-12-21",
   "priceCents": 33000,
   "priceNote": null,
-  "imageUrl": "https://contents.palcloset.jp/static/images/item/626406_2662230_1.jpg"
+  "imageUrl": "img/jpy-jpy-3coins-kids.webp"
  },
  {
   "slug": "jpy-uv-air",
@@ -857,7 +857,7 @@
   "category": "Bebê",
   "currency": "JPY",
   "store": "ベルメゾン",
-  "sourceUrl": "https://www.bellemaison.jp/shop/commodity/0000/1252263?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.bellemaison.jp/shop/commodity/0000/1252263",
   "collectedAt": "2026-12-21",
   "priceCents": 506000,
   "priceNote": null,
@@ -869,7 +869,7 @@
   "category": "Bebê",
   "currency": "JPY",
   "store": "三越伊勢丹 (MI STORE)",
-  "sourceUrl": "https://www.mistore.jp/shopping/product/900000000000000003558495.html?utm_source=instagram&utm_medium=social&utm_campaign=igshopping",
+  "sourceUrl": "https://www.mistore.jp/shopping/product/900000000000000003558495.html",
   "collectedAt": "2026-12-21",
   "priceCents": 15400000,
   "priceNote": null,
@@ -881,11 +881,11 @@
   "category": "Mobilidade",
   "currency": "JPY",
   "store": "LOCONDO",
-  "sourceUrl": "https://www.locondo.jp/commodity/SCLR0682D/EL3876DU000495?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.locondo.jp/commodity/SCLR0682D/EL3876DU000495",
   "collectedAt": "2026-12-21",
   "priceCents": 455700,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "https://sc3.locondo.jp/contents/commodity_image/EL/EL3876DU000495_1_m.jpg"
+  "imageUrl": "img/jpy-jpy-element.webp"
  },
  {
   "slug": "jpy-jart-skateboards-classic-7-6-complete",
@@ -893,11 +893,11 @@
   "category": "Mobilidade",
   "currency": "JPY",
   "store": "LOCONDO",
-  "sourceUrl": "https://www.locondo.jp/commodity/SCLR0682D/JA8607DU000017?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.locondo.jp/commodity/SCLR0682D/JA8607DU000017",
   "collectedAt": "2026-12-21",
   "priceCents": 909700,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "https://sc3.locondo.jp/contents/commodity_image/JA/JA8607DU000017_1_m.jpg"
+  "imageUrl": "img/jpy-jpy-jart-skateboards-classic-7-6-complete.webp"
  },
  {
   "slug": "jpy-funpark-151fupfus27mov",
@@ -905,11 +905,11 @@
   "category": "Mobilidade",
   "currency": "JPY",
   "store": "Super Sports XEBIO",
-  "sourceUrl": "https://www.supersports.com/ja-jp/victoria/products/D-10901814601?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.supersports.com/ja-jp/victoria/products/D-10901814601",
   "collectedAt": "2026-12-21",
   "priceCents": 1386000,
   "priceNote": null,
-  "imageUrl": "https://www.supersports.com/ec/img/1/5720309/9018146_l.jpg"
+  "imageUrl": "img/jpy-jpy-funpark-151fupfus27mov.webp"
  },
  {
   "slug": "jpy-iris-ohyama-ado-air-20-pro-9",
@@ -917,7 +917,7 @@
   "category": "Mobilidade",
   "currency": "JPY",
   "store": "アイリスプラザ",
-  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7346703&utm_content=7346703&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7346703",
   "collectedAt": "2026-12-21",
   "priceCents": 21800000,
   "priceNote": null,
@@ -929,11 +929,11 @@
   "category": "Luxo",
   "currency": "JPY",
   "store": "LOCONDO",
-  "sourceUrl": "https://www.locondo.jp/commodity/SGLR1963D/RO3330AW006503?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.locondo.jp/commodity/SGLR1963D/RO3330AW006503",
   "collectedAt": "2026-12-21",
   "priceCents": 429000,
   "priceNote": null,
-  "imageUrl": "https://sc3.locondo.jp/contents/commodity_image/RO/RO3330AW006503_1_m.jpg"
+  "imageUrl": "img/jpy-jpy-rootote-a4-sn-3157.webp"
  },
  {
   "slug": "jpy-ete-bijoux-women-k18mpg-11-k18",
@@ -941,7 +941,7 @@
   "category": "Luxo",
   "currency": "JPY",
   "store": "三越伊勢丹 (MI STORE)",
-  "sourceUrl": "https://www.mistore.jp/shopping/product/900000000000000002571235.html?utm_source=instagram&utm_medium=social&utm_campaign=igshopping",
+  "sourceUrl": "https://www.mistore.jp/shopping/product/900000000000000002571235.html",
   "collectedAt": "2026-12-21",
   "priceCents": 10120000,
   "priceNote": null,
@@ -953,7 +953,7 @@
   "category": "Luxo",
   "currency": "JPY",
   "store": "ティファニー (Tiffany)",
-  "sourceUrl": "https://www.tiffany.co.jp/jewelry/rings/elsa-peretti-wedding-band-ring-GRP03339/elsa-peretti-wedding-band-ring-26386985?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.tiffany.co.jp/jewelry/rings/elsa-peretti-wedding-band-ring-GRP03339/elsa-peretti-wedding-band-ring-26386985",
   "collectedAt": "2026-12-21",
   "priceCents": 21010000,
   "priceNote": null,
@@ -965,7 +965,7 @@
   "category": "Luxo",
   "currency": "JPY",
   "store": "ティファニー (Tiffany)",
-  "sourceUrl": "https://www.tiffany.co.jp/jewelry/rings/tiffany-t-t1-ring-GRP11528/tiffany-t-t1-ring-67795504?utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.tiffany.co.jp/jewelry/rings/tiffany-t-t1-ring-GRP11528/tiffany-t-t1-ring-67795504",
   "collectedAt": "2026-12-21",
   "priceCents": 51150000,
   "priceNote": null,
@@ -977,10 +977,10 @@
   "category": "Luxo",
   "currency": "JPY",
   "store": "Cartier",
-  "sourceUrl": "https://www.cartier.com/ja-jp/jewellery/wedding-bands/cartier-d-amour/%E3%82%AB%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A8-%E3%82%BF-%E3%83%A0%E3%83%BC%E3%83%AB-%E3%82%A6%E3%82%A7%E3%83%86-%E3%82%A3%E3%83%B3%E3%82%AF-%E3%83%AA%E3%83%B3%E3%82%AF-%E5%B9%852-3mm-%E3%83%8F-%E3%82%A6-%E3%82%A7%E3%82%BB%E3%83%83%E3%83%86%E3%82%A3%E3%83%B3%E3%82%AF--CRB4093500?variant=CRB4093563&utm_source=meta&utm_medium=social",
+  "sourceUrl": "https://www.cartier.com/ja-jp/jewellery/wedding-bands/cartier-d-amour/%E3%82%AB%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A8-%E3%82%BF-%E3%83%A0%E3%83%BC%E3%83%AB-%E3%82%A6%E3%82%A7%E3%83%86-%E3%82%A3%E3%83%B3%E3%82%AF-%E3%83%AA%E3%83%B3%E3%82%AF-%E5%B9%852-3mm-%E3%83%8F-%E3%82%A6-%E3%82%A7%E3%82%BB%E3%83%83%E3%83%86%E3%82%A3%E3%83%B3%E3%82%AF--CRB4093500?variant=CRB4093563",
   "collectedAt": "2026-12-21",
   "priceCents": 57200000,
   "priceNote": null,
-  "imageUrl": "https://www.cartier.com/dam/rcq/car/22/38/81/0/2238810.jpeg.transform.carprodcard.png"
+  "imageUrl": "img/jpy-jpy-cartier-2-3mm-63.webp"
  }
 ]

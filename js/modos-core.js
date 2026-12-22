@@ -29,10 +29,21 @@
   /* Semana ISO (segunda a domingo)                                      */
   /* ------------------------------------------------------------------ */
 
-  // Aceita Date, timestamp (ms) ou string 'YYYY-MM-DD'. Usa o dia de
-  // calendário LOCAL do aparelho: todo mundo na mesma semana local vê o
-  // mesmo desafio. A conta da semana em si é feita em UTC sobre esse dia,
-  // então fuso/horário de verão não deslocam a virada.
+  // Aceita Date, timestamp (ms) ou string 'YYYY-MM-DD'. O dia de
+  // calendário é SEMPRE o de America/Sao_Paulo: a rodada do dia e o
+  // desafio da semana viram à meia-noite de São Paulo para todo mundo,
+  // esteja o jogador em Tóquio ou em Lisboa. String 'YYYY-MM-DD' já é
+  // um dia de calendário (chave pronta) e passa direto. A conta da
+  // semana em si é feita em UTC sobre esse dia, então horário de verão
+  // não desloca a virada.
+  var spFormatter = null;
+  try {
+    spFormatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+  } catch (e) { spFormatter = null; }
+
   function toYmd(date) {
     if (typeof date === 'string') {
       var m = date.match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -41,7 +52,37 @@
     }
     if (typeof date === 'number') date = new Date(date);
     if (!(date instanceof Date) || isNaN(date.getTime())) date = new Date();
-    return { y: date.getFullYear(), mo: date.getMonth(), d: date.getDate() };
+    if (spFormatter) {
+      var parts = {};
+      spFormatter.formatToParts(date).forEach(function (part) {
+        parts[part.type] = part.value;
+      });
+      if (parts.year && parts.month && parts.day) {
+        return { y: +parts.year, mo: +parts.month - 1, d: +parts.day };
+      }
+    }
+    // Sem Intl com fuso (navegador muito antigo): São Paulo é UTC-3 fixo
+    // desde 2019 (sem horário de verão), então deslocar -3h aproxima bem.
+    var sp = new Date(date.getTime() - 3 * 3600 * 1000);
+    return { y: sp.getUTCFullYear(), mo: sp.getUTCMonth(), d: sp.getUTCDate() };
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // spDateKey(date?) -> 'YYYY-MM-DD' do dia em America/Sao_Paulo.
+  // É a chave da rodada diária (sorteio, localStorage e ranking).
+  function spDateKey(date) {
+    var p = toYmd(date == null ? new Date() : date);
+    return p.y + '-' + pad2(p.mo + 1) + '-' + pad2(p.d);
+  }
+
+  // addDaysKey('YYYY-MM-DD', n) -> outra chave, aritmética de calendário
+  // pura (UTC), imune a fuso: ontem/amanhã/semana passada da chave dada.
+  function addDaysKey(key, days) {
+    var p = toYmd(key);
+    var d = new Date(Date.UTC(p.y, p.mo, p.d) + (Number(days) || 0) * 864e5);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' +
+      pad2(d.getUTCDate());
   }
 
   // Quinta-feira da semana ISO do dia dado (a semana ISO é a do ano que
@@ -440,12 +481,16 @@
   // 1000 pontos cravando, caindo com o erro em escala log: chutar 4x ou
   // 1/4 do preço zera. Piso 0.
   function scoreFor(guessCents, priceCents) {
-    if (!guessCents || !priceCents) return 0;
+    guessCents = Number(guessCents); priceCents = Number(priceCents);
+    if (!isFinite(guessCents) || !isFinite(priceCents) ||
+        guessCents <= 0 || priceCents <= 0) return 0;
     var ratio = Math.abs(Math.log(guessCents / priceCents));
     return Math.max(0, Math.round(1000 * (1 - ratio / Math.log(4))));
   }
 
   return {
+    spDateKey: spDateKey,
+    addDaysKey: addDaysKey,
     isoWeekKey: isoWeekKey,
     weekTheme: weekTheme,
     weeklyProducts: weeklyProducts,

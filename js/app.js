@@ -12,6 +12,36 @@ const CUR = {
   GBP:{symbol:"£", locale:"en-GB", decimals:2, label:"Reino Unido"}
 };
 const $ = s => document.querySelector(s);
+/* URL vinda de catálogo/banco/link: só https ou caminho local img/.
+   esc() não barra "javascript:" em href/src — isto barra. */
+function safeUrl(u){
+  const v = String(u ?? "").trim();
+  if(/^img\/[\w.\/-]+$/i.test(v)) return v;
+  try{ const url = new URL(v); return url.protocol==="https:" ? url.href : ""; }
+  catch(e){ return ""; }
+}
+/* Nome de jogador: sem controle/bidi (quebra layout e finge outro nome),
+   espaços colapsados, até 24 caracteres de verdade (code points). */
+function cleanName(v){
+  return [...String(v ?? "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"")
+    .replace(/\s+/g," ").trim()].slice(0,24).join("").trim();
+}
+/* Endereço público p/ compartilhar: o do config só vale se for https;
+   senão o canônico. (Compartilhar não pode mandar pra domínio errado.) */
+const CANONICAL_URL = "https://ta-quanto-inky.vercel.app";
+function siteUrl(){
+  const v = String(CFG.SITE_URL || "").trim().replace(/\/+$/,"");
+  return /^https:\/\/[\w.-]+(?::\d+)?$/.test(v) && v===CANONICAL_URL ? v : CANONICAL_URL;
+}
+function fetchTimeout(url, opts={}, ms=12000){
+  const ctrl = typeof AbortController!=="undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(()=>ctrl.abort(), ms) : null;
+  return fetch(url, {...opts, ...(ctrl?{signal:ctrl.signal}:{})})
+    .finally(()=>{ if(timer) clearTimeout(timer); });
+}
+const offlineMsg = () => navigator.onLine===false
+  ? "Você está offline. Confere a conexão e tenta de novo."
+  : "Não consegui falar com o servidor agora. Confere a internet e tenta de novo.";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("tq_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
@@ -22,10 +52,20 @@ if(!CUR[currency]) currency = "BRL";
 let catalog = [], categories = [], mode = "daily";
 const catalogCache = {};
 
+/* Formatação manual, igual à máscara de digitação: BRL/EUR/JPY com
+   ponto de milhar e vírgula decimal (1.234,56), USD/GBP com vírgula de
+   milhar e ponto decimal (1,234.56), JPY sem centavos. Intl pt-PT/ja-JP
+   divergia da máscara (sem ponto / com vírgula), então não usamos. */
 function fmt(cents, cur=currency){
-  const c = CUR[cur];
-  const v = cents/100;
-  return v.toLocaleString(c.locale,{style:"currency",currency:cur,minimumFractionDigits:c.decimals,maximumFractionDigits:c.decimals});
+  const c = CUR[cur] || CUR.BRL;
+  const sep = MASK_SEP[cur] || MASK_SEP.BRL;
+  const total = Math.round(Math.abs(Number(cents) || 0));
+  const intPart = c.decimals===0 ? Math.floor(total/100) : Math.floor(total/100);
+  const grouped = maskGroup(String(intPart), sep.group);
+  const num = c.decimals===0 ? grouped
+    : grouped + sep.dec + String(total%100).padStart(2,"0");
+  const sign = Number(cents) < 0 ? "-" : "";
+  return cur==="EUR" ? `${sign}${num} €` : `${sign}${c.symbol}${cur==="BRL"||cur==="USD"?" ":""}${num}`;
 }
 function parseGuess(str){
   if(!str) return null;
@@ -64,19 +104,14 @@ function maskCentsFromDigits(digits, cur=currency){
   if(!isFinite(n)) return 0;
   return CUR[cur].decimals===0 ? n*100 : n;
 }
-function applyGuessMask(input){
-  const digits = String(input.value||"").replace(/\D/g,"").slice(0,12);
-  input.dataset.cents = String(maskCentsFromDigits(digits));
-  input.value = digits ? formatMaskDigits(digits) : "";
-  try{ input.setSelectionRange(input.value.length, input.value.length); }catch(e){}
-  return digits;
-}
 function scoreFor(guessCents, priceCents){
-  if(!guessCents || !priceCents) return 0;
+  guessCents = Number(guessCents); priceCents = Number(priceCents);
+  if(!isFinite(guessCents) || !isFinite(priceCents) || guessCents<=0 || priceCents<=0) return 0;
   const ratio = Math.abs(Math.log(guessCents/priceCents));
   return Math.max(0, Math.round(1000*(1 - ratio/Math.log(4))));
 }
 function bandFor(guessCents, priceCents){
+  if(!(Number(priceCents)>0) || !(Number(guessCents)>0)) return "Congelando 🧊";
   const d = Math.abs(guessCents-priceCents)/priceCents;
   if(d<=0.01) return "Cravou! 🎯";
   if(d<=0.05) return "Quentíssimo 🔥";
@@ -87,14 +122,34 @@ function bandFor(guessCents, priceCents){
 }
 function hashSeed(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
 function rng(seed){ let a=seed; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+/* Dia do jogo = dia em America/Sao_Paulo, para todo mundo: a rodada
+   vira à meia-noite de São Paulo, não à meia-noite do aparelho. */
+function todayStr(){
+  if(window.TQ_MODOS && TQ_MODOS.spDateKey) return TQ_MODOS.spDateKey();
+  try{
+    const parts = {};
+    new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"})
+      .formatToParts(new Date()).forEach(x=>parts[x.type]=x.value);
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  }catch(e){
+    const d = new Date(Date.now()-3*3600*1000);
+    return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+  }
+}
+function yesterdayStr(){
+  if(window.TQ_MODOS && TQ_MODOS.addDaysKey) return TQ_MODOS.addDaysKey(todayStr(),-1);
+  const [y,m,d] = todayStr().split("-").map(Number);
+  const t = new Date(Date.UTC(y,m-1,d)-864e5);
+  return t.toISOString().slice(0,10);
+}
 function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=String(iso).slice(0,10).split("-"); return d&&m&&y?`${d}/${m}/${y}`:iso; }
 
 async function loadCatalog(cur){
   if(catalogCache[cur]) return catalogCache[cur];
-  const r = await fetch(`data/catalog-${cur}.json`);
+  const r = await fetchTimeout(`data/catalog-${cur}.json`);
   if(!r.ok) throw new Error("catálogo "+cur+" não encontrado");
   const data = await r.json();
+  if(!Array.isArray(data) || !data.length) throw new Error("catálogo "+cur+" vazio");
   catalogCache[cur] = data;
   return data;
 }
@@ -110,7 +165,15 @@ function dailyProducts(){
   }
   return picks;
 }
-function player(){ return store.get("player",{name:"",streak:0,bestStreak:0,lastDaily:"",totalPoints:0,freePoints:0}); }
+function player(){
+  const p = store.get("player",null);
+  const base = {name:"",streak:0,bestStreak:0,lastDaily:"",totalPoints:0,freePoints:0};
+  if(!p || typeof p!=="object") return base;
+  const num = v => isFinite(Number(v)) && Number(v)>0 ? Math.floor(Number(v)) : 0;
+  return { name:cleanName(p.name), streak:num(p.streak), bestStreak:num(p.bestStreak),
+    lastDaily:/^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily||"") ? p.lastDaily : "",
+    totalPoints:num(p.totalPoints), freePoints:num(p.freePoints) };
+}
 function savePlayer(p){ store.set("player",p); renderPills(); }
 function renderPills(){
   const p = player();
@@ -122,23 +185,26 @@ function dotsHtml(total, done){
   for(let i=0;i<total;i++) h+=`<span class="${i<done?"done":i===done?"now":""}"></span>`;
   return h+"</div>";
 }
-function productCard(p){
-  const img = p.imageUrl ? `<img class="pimg" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+function productCard(p, cur=currency){
+  const imgUrl = safeUrl(p.imageUrl);
+  const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
   return `<div class="cat">${esc(p.category)}</div>${img}<div class="pname">${esc(p.name)}</div>
+    ${p.priceNote?`<p class="source">Detalhe que muda o preço: <strong style="color:#fff">${esc(p.priceNote)}</strong></p>`:""}
     <div class="source">Valor tirado de: <strong style="color:#fff">${esc(p.store)}</strong> · conferido em ${fmtDate(p.collectedAt)}</div>
-    <div class="bigq">${CUR[currency].symbol} ?</div>`;
+    <div class="bigq">${(CUR[cur]||CUR.BRL).symbol} ?</div>`;
 }
-function revealHtml(p, guessCents){
+function revealHtml(p, guessCents, cur=currency){
   const pts = scoreFor(guessCents, p.priceCents);
+  const src = safeUrl(p.sourceUrl);
   return `<div class="reveal" role="status" aria-live="polite"><div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div>
-    <div class="price">${fmt(p.priceCents)}</div>
-    <p class="source">Seu chute: ${fmt(guessCents)} · ${esc(p.store)} · conferido em ${fmtDate(p.collectedAt)}${p.priceNote?` · ${esc(p.priceNote)}`:""}
-    ${p.sourceUrl?` · <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener nofollow">Ver fonte</a>`:""}</p></div>`;
+    <div class="price">${fmt(p.priceCents,cur)}</div>
+    <p class="source">Seu chute: ${fmt(guessCents,cur)} · ${esc(p.store)} · conferido em ${fmtDate(p.collectedAt)}${p.priceNote?` · ${esc(p.priceNote)}`:""}
+    ${src?` · <a href="${esc(src)}" target="_blank" rel="noopener noreferrer nofollow">Ver fonte</a>`:""}</p></div>`;
 }
 function guessFormHtml(btnLabel, cur=currency){
   const ph = CUR[cur].decimals===0 ? "0" : "0" + MASK_SEP[cur].dec + "00";
   return `<label class="f" for="guess">Seu chute em ${CUR[cur].symbol}</label>
-    <input type="text" inputmode="numeric" id="guess" placeholder="${ph}" autocomplete="off" aria-describedby="guess-hint">
+    <input type="text" inputmode="numeric" id="guess" placeholder="${ph}" autocomplete="off" enterkeyhint="go" aria-describedby="guess-hint">
     <p class="muted small" id="guess-hint" role="status" aria-live="polite"></p>
     <button class="btn" id="guess-btn">${btnLabel}</button>`;
 }
@@ -151,7 +217,9 @@ function bindGuess(onGuess, opts={}){
     const g = input.dataset.cents!==undefined ? Number(input.dataset.cents) : parseGuess(input.value);
     if(!g){
       const hint = $("#guess-hint");
-      if(hint) hint.textContent = "Digita um valor pra chutar — só os números, a vírgula entra sozinha.";
+      if(hint) hint.textContent = input.value
+        ? "O chute precisa ser maior que zero."
+        : "Digita um valor pra chutar — só os números, a vírgula entra sozinha.";
       input.setAttribute("aria-invalid","true"); input.focus(); return;
     }
     sent = true;
@@ -173,17 +241,30 @@ function bindGuess(onGuess, opts={}){
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
   input.focus();
 }
-function shareText(lines){
-  const txt = lines.join("\n") + "\n" + (CFG.SITE_URL || location.origin);
-  if(navigator.share){ navigator.share({text:txt}).catch(()=>{}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(()=>alert("Resultado copiado! Cola onde quiser.")); }
-  else prompt("Copie seu resultado:", txt);
+async function shareText(lines){
+  const txt = lines.join("\n") + "\n" + siteUrl();
+  if(navigator.share){
+    try{ await navigator.share({text:txt}); return; }
+    catch(e){ if(e && e.name==="AbortError") return; }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ await navigator.clipboard.writeText(txt); alert("Resultado copiado! Cola onde quiser."); return; }
+    catch(e){/* cai pro prompt */}
+  }
+  prompt("Copie seu resultado:", txt);
+}
+async function copyText(txt, msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ await navigator.clipboard.writeText(txt); if(msg) alert(msg); return true; }
+    catch(e){/* cai pro prompt */}
+  }
+  prompt("Copie:", txt); return false;
 }
 
 /* ---------- Supabase (opcional) ---------- */
 const sbOn = () => !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
 async function sb(path, opts={}){
-  const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/" + path, {
+  const r = await fetchTimeout(CFG.SUPABASE_URL + "/rest/v1/" + path, {
     ...opts,
     headers:{ apikey:CFG.SUPABASE_ANON_KEY, Authorization:"Bearer "+CFG.SUPABASE_ANON_KEY,
       "Content-Type":"application/json", Prefer:"return=representation", ...(opts.headers||{}) }
@@ -191,23 +272,29 @@ async function sb(path, opts={}){
   if(!r.ok) throw new Error("Supabase "+r.status);
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }
-async function submitDailyToRanking(score){
+async function submitDailyToRanking(score, dayKey=todayStr()){
   const p = player();
   if(window.TQ_AUTH && TQ_AUTH.loggedIn){
     // Logado: pontuação fica na conta do Google (uma linha por dia/moeda).
-    try{ await TQ_AUTH.saveDaily(score, currency, todayStr()); }
+    try{ await TQ_AUTH.saveDaily(score, currency, dayKey); }
     catch(e){/* ranking é bônus; jogo não quebra */}
   } else if(sbOn()){
     try{ await sb("daily_results",{method:"POST",body:JSON.stringify({
-      player_name:p.name||"Jogador anônimo", currency, play_date:todayStr(), score })});
+      player_name:p.name||"Jogador anônimo", currency, play_date:dayKey, score })});
     }catch(e){/* ranking é bônus; jogo não quebra */}
   }
   const local = store.get("ranking_"+currency,[]);
-  local.push({name:p.name||"Você", score, date:todayStr()});
-  store.set("ranking_"+currency, local.sort((a,b)=>b.score-a.score).slice(0,50));
+  if(Array.isArray(local)){
+    local.push({name:p.name||"Você", score, date:dayKey});
+    store.set("ranking_"+currency, local.filter(r=>r&&isFinite(Number(r.score)))
+      .sort((a,b)=>b.score-a.score).slice(0,50));
+  }
 }
 let rankingGeral = false;
+let rankingSeq = 0;
 async function renderRanking(){
+  const seq = ++rankingSeq;
+  const cur = currency, day = todayStr(), geral = rankingGeral;
   const el = $("#ranking");
   const hojeBtn = $("#rank-hoje"), geralBtn = $("#rank-geral");
   if(hojeBtn){ hojeBtn.classList.toggle("active", !rankingGeral); hojeBtn.setAttribute("aria-pressed", String(!rankingGeral)); }
@@ -215,38 +302,65 @@ async function renderRanking(){
   let rows = null;
   // Ranking por conta: nome lido do profiles (renomeou, mudou aqui).
   if(window.TQ_AUTH && TQ_AUTH.fetchRanking){
-    try{ rows = await TQ_AUTH.fetchRanking(currency, todayStr(), rankingGeral); }catch(e){}
+    try{ rows = await TQ_AUTH.fetchRanking(cur, day, geral); }catch(e){}
   }
-  if(!rows && sbOn() && !rankingGeral){
+  let rankingError = false;
+  if(!rows && sbOn() && !geral){
     try{
-      const data = await sb(`daily_results?currency=eq.${currency}&play_date=eq.${todayStr()}&order=score.desc&limit=20&select=player_name,score`);
+      const data = await sb(`daily_results?currency=eq.${cur}&play_date=eq.${day}&order=score.desc&limit=20&select=player_name,score`);
       rows = (data||[]).map(r=>({name:r.player_name, score:r.score}));
-    }catch(e){}
+    }catch(e){ rankingError = true; }
+  } else if(!rows && sbOn()) rankingError = true;
+  if(seq!==rankingSeq) return; // troca de moeda/aba no meio: descarta
+  rows = (Array.isArray(rows)?rows:[])
+    .filter(r=>r && isFinite(Number(r.score)))
+    .map(r=>({name:cleanName(r.name)||"Jogador", score:Math.max(0,Math.floor(Number(r.score))),
+              avatar:safeUrl(r.avatar), me:!!r.me}));
+  if(!rows.length){
+    if(geral){
+      el.innerHTML = '<p class="muted small">' + (rankingError
+        ? "Não consegui carregar o ranking geral agora. Tenta de novo em instantes."
+        : "Ranking geral é de quem entra com o Google — sua pontuação soma dia após dia na sua conta.") + '</p>';
+      return;
+    }
+    const local = store.get("ranking_"+cur,[]);
+    rows = (Array.isArray(local)?local:[])
+      .filter(r=>r && r.date===day && isFinite(Number(r.score)))
+      .map(r=>({name:cleanName(r.name)||"Você", score:Math.floor(Number(r.score))}))
+      .slice(0,20);
   }
-  if(!rows || !rows.length){
-    if(rankingGeral){ el.innerHTML = '<p class="muted small">Ranking geral é de quem entra com o Google — sua pontuação soma dia após dia na sua conta.</p>'; return; }
-    rows = store.get("ranking_"+currency,[]).filter(r=>r.date===todayStr()).slice(0,20);
+  if(!rows.length){
+    el.innerHTML = '<p class="muted small">' + (rankingError
+      ? "Não consegui atualizar o ranking agora — confere a internet. O jogo continua normal."
+      : "Ninguém no ranking de hoje ainda. Seja o primeiro!") + '</p>';
+    return;
   }
-  if(!rows.length){ el.innerHTML = '<p class="muted small">Ninguém no ranking de hoje ainda. Seja o primeiro!</p>'; return; }
   const medal = i => ["🥇","🥈","🥉"][i] || (i+1);
   if(window.TQ_MODOS && window.TQ_AUTH && TQ_AUTH.fetchRanking){
     try{
-      const geral = await TQ_AUTH.fetchRanking(currency, todayStr(), true);
+      const geralRows = await TQ_AUTH.fetchRanking(cur, day, true);
       const byName = {};
-      (geral||[]).forEach(r=>{ byName[r.name] = r.score; });
-      rows.forEach(r=>{ const pts = rankingGeral ? r.score : byName[r.name];
+      (geralRows||[]).forEach(r=>{ byName[cleanName(r.name)] = r.score; });
+      rows.forEach(r=>{ const pts = geral ? r.score : byName[r.name];
         if(pts!=null) r.title = TQ_MODOS.levelFor(pts).title; });
     }catch(e){}
   }
-  el.innerHTML = `<table class="rank"><tr><th>#</th><th>Jogador</th><th>Pontos</th></tr>` +
+  if(seq!==rankingSeq) return;
+  el.innerHTML = `<table class="rank"><tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Pontos</th></tr>` +
     rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}${esc(r.name)}${r.title?` <span class="rank-title">${esc(r.title)}</span>`:""}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
     (window.TQ_AUTH && TQ_AUTH.loggedIn ? "" : '<p class="muted small" style="margin-top:8px">Entre com o Google para sua pontuação ficar salva na sua conta.</p>');
 }
 
 /* ---------- Rodada diária ---------- */
 function renderDaily(){
-  const key = "daily_"+currency+"_"+todayStr();
-  const saved = store.get(key,null);
+  const dayKey = todayStr();
+  const key = "daily_"+currency+"_"+dayKey;
+  let saved = store.get(key,null);
+  if(saved && (!Array.isArray(saved.guesses) ||
+      saved.guesses.some(g=>!isFinite(Number(g)) || Number(g)<=0) ||
+      saved.guesses.length>5)) saved = null;
+  if(saved) saved = {done:!!saved.done, guesses:saved.guesses.map(Number),
+    score:isFinite(Number(saved.score)) ? Math.floor(Number(saved.score)) : 0};
   const products = dailyProducts();
   if(saved && saved.done){
     $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Rodada de hoje feita ✅</h2>
@@ -273,13 +387,16 @@ function renderDaily(){
       const score = guesses.reduce((s,g,j)=>s+scoreFor(g,products[j].priceCents),0);
       store.set(key,{done:true,guesses,score});
       const p = player();
-      const yesterday = new Date(Date.now()-864e5);
-      const yStr = yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");
-      p.streak = (p.lastDaily===yStr || p.lastDaily===todayStr()) ? (p.lastDaily===todayStr()?p.streak:(p.streak||0)+1) : 1;
+      const yStr = (window.TQ_MODOS && TQ_MODOS.addDaysKey)
+        ? TQ_MODOS.addDaysKey(dayKey,-1) : yesterdayStr();
+      const alreadyToday = p.lastDaily===dayKey;
+      p.streak = alreadyToday ? Math.max(1,p.streak||0)
+        : (p.lastDaily===yStr ? (p.streak||0)+1 : 1);
       p.bestStreak = Math.max(p.bestStreak||0,p.streak);
-      p.lastDaily = todayStr(); p.totalPoints = (p.totalPoints||0)+score;
+      p.lastDaily = dayKey;
+      p.totalPoints = (p.totalPoints||0)+score;
       savePlayer(p);
-      submitDailyToRanking(score).then(renderRanking);
+      submitDailyToRanking(score, dayKey).then(renderRanking);
       renderDaily(); return;
     }
     const p = products[i];
@@ -319,6 +436,7 @@ function renderFreeSetup(){
 }
 function renderFreeNext(){
   let pool = catalog.filter(p=>freeCats.size===0 || freeCats.has(p.category));
+  if(!pool.length){ freeCats.clear(); pool = catalog; }
   let fresh = pool.filter(p=>!freeSeen.includes(p.slug));
   if(!fresh.length){ freeSeen=[]; fresh=pool; }
   const p = fresh[Math.floor(Math.random()*fresh.length)];
@@ -349,11 +467,30 @@ function renderFreeNext(){
    o desafiado direto, como antes. */
 const b64e = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
-function duelCode(){ const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<6;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+function duelCode(){
+  const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s="";
+  const buf = new Uint32Array(6);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+  else for(let i=0;i<6;i++) buf[i]=Math.floor(Math.random()*4294967296);
+  for(let i=0;i<6;i++) s+=a[buf[i]%a.length];
+  return s;
+}
 let duelCats = new Set(), duelSize = 5;
 let duelPollTimer = null;
-function stopDuelPoll(){ if(duelPollTimer){ clearInterval(duelPollTimer); duelPollTimer = null; } }
-function duelLink(code){ return `${location.origin}${location.pathname}?duelo=${code}`; }
+let duelPollGen = 0;
+function stopDuelPoll(){
+  duelPollGen++;
+  if(duelPollTimer){ clearInterval(duelPollTimer); duelPollTimer = null; }
+}
+/* Trocar a moeda no meio de duelo/relâmpago destruía a partida (catálogo
+   e máscara trocavam embaixo). Trava o seletor até sair da partida. */
+function setCurrencyLocked(locked){
+  const sel = $("#currency"); if(!sel) return;
+  sel.disabled = !!locked;
+  sel.title = locked ? "Termine ou saia da partida para trocar a moeda" : "";
+}
+window.TQ_setCurrencyLocked = setCurrencyLocked;
+function duelLink(code){ return `${location.origin}${location.pathname}?duelo=${encodeURIComponent(code)}`; }
 function duelRoleKey(code){ return "duel_role_"+code; }
 function rememberDuelRole(code, role, name){ store.set(duelRoleKey(code), {role, name}); }
 function myDuelRole(code){ return store.get(duelRoleKey(code), null); }
@@ -363,9 +500,11 @@ async function fetchDuelRow(code){
   return rows && rows[0] ? rows[0] : null;
 }
 function rowToDuel(r){
-  return { code:r.code, currency:r.currency, creator:r.creator_name, slugs:r.product_slugs||[],
-    creatorGuesses:r.creator_guesses||[], guest:r.guest_name||null, guestGuesses:r.guest_guesses||null,
-    status:r.status||null };
+  const clean = sanitizeDuel({ currency:r.currency, creator:r.creator_name,
+    slugs:r.product_slugs, creatorGuesses:r.creator_guesses,
+    guest:r.guest_name, guestGuesses:r.guest_guesses, status:r.status }, r.code);
+  if(clean) delete clean._fromLink;
+  return clean;
 }
 /* Grava no banco tolerando banco ainda sem a coluna status (migração
    supabase/schema-duelo-fix.sql): se o PostgREST recusar por coluna
@@ -382,7 +521,7 @@ async function duelWrite(path, method, body){
 
 function renderDuelSetup(){
   creatingDuel = false;
-  stopDuelPoll();
+  stopDuelPoll(); setCurrencyLocked(false);
   const counts = {};
   catalog.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
   categories = Object.keys(counts).sort();
@@ -421,9 +560,13 @@ function renderDuelSetup(){
   let joining = false;
   const join = async ()=>{
     if(joining) return;
-    const code = $("#duel-join-code").value.trim().toUpperCase();
+    const code = $("#duel-join-code").value.replace(/[\s-]/g,"").trim().toUpperCase();
     const err = $("#duel-join-error");
     if(!code){ err.textContent = "Digita o código que te mandaram."; $("#duel-join-code").focus(); return; }
+    if(!/^[A-Z0-9]{4,12}$/.test(code)){
+      err.textContent = "Esse código não parece válido — são letras e números, sem espaço. Confere e tenta de novo.";
+      $("#duel-join-code").focus(); return;
+    }
     joining = true; $("#duel-join").disabled = true;
     if(sbOn()){
       err.textContent = "Procurando o duelo…";
@@ -452,8 +595,12 @@ async function createDuel(){
   if(creatingDuel) return;
   creatingDuel = true;
   const products = pickDuelProducts();
+  if(!products.length){ creatingDuel = false;
+    const err0 = $("#duel-create-error");
+    if(err0) err0.textContent = "Nenhum produto nessas categorias. Marca outra categoria e tenta de novo.";
+    return; }
   const nameInput = $("#duel-my-name");
-  const me = (nameInput && nameInput.value.trim()) || player().name || "Desafiante";
+  const me = cleanName(nameInput && nameInput.value) || player().name || "Desafiante";
   const duel = { code:duelCode(), currency, creator:me, slugs:products.map(p=>p.slug),
     creatorGuesses:[], guest:null, guestGuesses:null, status:"waiting" };
   const btn = $("#duel-create"), err = $("#duel-create-error");
@@ -472,7 +619,7 @@ async function createDuel(){
       return;
     }
     rememberDuelRole(duel.code, "creator", me);
-    history.replaceState(null,"",location.pathname+"?duelo="+duel.code);
+    history.pushState({duelo:duel.code},"",location.pathname+"?duelo="+duel.code);
     renderDuelWaiting(duel, "creator", products);
     return;
   }
@@ -484,9 +631,10 @@ async function createDuel(){
 
 /* Sala de espera: código é o herói. Começar só libera com os dois dentro. */
 function renderDuelWaiting(duel, role, products){
-  stopDuelPoll();
+  stopDuelPoll(); setCurrencyLocked(true);
+  if(!duel._waitSince) duel._waitSince = Date.now();
   const link = duel._fromLink || !sbOn()
-    ? `${duelLink(duel.code)}&d=${b64e({...duel, _fromLink:undefined})}`
+    ? `${duelLink(duel.code)}&d=${b64e({...duel, _fromLink:undefined, _waitSince:undefined})}`
     : duelLink(duel.code);
   const meName = role==="creator" ? duel.creator : duel.guest;
   const bothIn = !!(duel.creator && duel.guest);
@@ -514,7 +662,7 @@ function renderDuelWaiting(duel, role, products){
     <button class="btn secondary" id="duel-leave">Voltar</button></div>
     <div class="ad-slot" data-ad-slot="duel-waiting">Publicidade</div>`;
   initAds();
-  const copy = (txt,msg)=>{ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert(msg)); else prompt("Copie:",txt); };
+  const copy = (txt,msg)=>copyText(txt,msg);
   $("#duel-copy-code").onclick = ()=>copy(duel.code, "Código copiado!");
   $("#duel-copy-link").onclick = ()=>copy(link, "Link copiado! Manda pro seu amigo.");
   $("#duel-leave").onclick = ()=>{ stopDuelPoll(); history.replaceState(null,"",location.pathname); setMode("duel"); };
@@ -524,7 +672,7 @@ function renderDuelWaiting(duel, role, products){
     stopDuelPoll();
     if(sbOn() && !duel._fromLink){
       duel.status = "playing";
-      try{ await duelWrite(`duels?code=eq.${duel.code}`,"PATCH",{status:"playing", started_at:new Date().toISOString()}); }catch(e){}
+      try{ await duelWrite(`duels?code=eq.${encodeURIComponent(duel.code)}`,"PATCH",{status:"playing", started_at:new Date().toISOString()}); }catch(e){}
     }
     playDuel(duel, role, products);
   };
@@ -536,11 +684,25 @@ function renderDuelWaiting(duel, role, products){
     return;
   }
   // Polling leve: detecta o adversário entrando e o outro lado começando.
+  const gen = duelPollGen;
+  let polling = false, slowWarned = false;
   duelPollTimer = setInterval(async ()=>{
+    if(polling || gen!==duelPollGen) return;
+    polling = true;
     let row;
-    try{ row = await fetchDuelRow(duel.code); }catch(e){ return; }
-    if(!row) return;
+    try{ row = await fetchDuelRow(duel.code); }catch(e){ polling=false; return; }
+    polling = false;
+    if(gen!==duelPollGen || !row) return;
+    if(!slowWarned && Date.now()-duel._waitSince > 180000){
+      slowWarned = true;
+      const st = $("#duel-status");
+      if(st && !(duel.creator && duel.guest))
+        st.textContent = "Tá demorando — seu adversário pode ter saído. Você pode continuar esperando aqui, mandar o código de novo ou voltar e criar outro duelo.";
+      else if(st)
+        st.textContent = "Tá demorando — o outro jogador pode ter saído. Você pode tocar em Começar mesmo assim ou voltar.";
+    }
     const fresh = rowToDuel(row);
+    if(!fresh) return;
     const guestArrived = !duel.guest && fresh.guest;
     const otherStarted = duel.status!=="playing" && fresh.status==="playing";
     duel.guest = fresh.guest; duel.status = fresh.status;
@@ -555,24 +717,32 @@ function renderDuelWaiting(duel, role, products){
 }
 
 function playDuel(duel, role, products){
-  stopDuelPoll();
-  let i = 0; const guesses = [];
+  stopDuelPoll(); setCurrencyLocked(true);
+  const progKey = "duel_progress_"+duel.code+"_"+role;
+  const savedProg = store.get(progKey, null);
+  const guesses = (Array.isArray(savedProg) &&
+      savedProg.length<products.length &&
+      savedProg.every(g=>isFinite(Number(g)) && Number(g)>0))
+    ? savedProg.map(Number) : [];
+  let i = guesses.length;
   const step = ()=>{
     if(i>=products.length){ finishDuel(duel, role, products, guesses); return; }
     const p = products[i];
     $("#screen").innerHTML = `<div class="card"><div class="muted small">Duelo ${esc(duel.code)} · ${esc(duel.creator)} × ${esc(duel.guest||"…")} · produto ${i+1} de ${products.length}</div>
-      ${dotsHtml(products.length,i)}${productCard(p)}${guessFormHtml("Chutar")}</div>`;
+      ${dotsHtml(products.length,i)}${productCard(p, duel.currency)}${guessFormHtml("Chutar", duel.currency)}</div>`;
     bindGuess(g=>{
       guesses.push(g); i++;
+      store.set(progKey, guesses);
       $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(p.name)}</div>
-        ${revealHtml(p,g)}<button class="btn" id="next">${i>=products.length?"Fechar duelo":"Próximo"}</button></div>`;
+        ${revealHtml(p,g,duel.currency)}<button class="btn" id="next">${i>=products.length?"Fechar duelo":"Próximo"}</button></div>`;
       $("#next").onclick = step;
-    }, {priceCents:p.priceCents, context:"duel"});
+    }, {cur:duel.currency, priceCents:p.priceCents, context:"duel"});
   };
   step();
 }
 async function finishDuel(duel, role, products, guesses){
-  stopDuelPoll();
+  stopDuelPoll(); setCurrencyLocked(true);
+  store.set("duel_progress_"+duel.code+"_"+role, null);
   if(role==="creator") duel.creatorGuesses = guesses; else duel.guestGuesses = guesses;
   const myScore = guesses.reduce((s,g,j)=>s+scoreFor(g,products[j].priceCents),0);
   if(sbOn() && !duel._fromLink){
@@ -583,16 +753,17 @@ async function finishDuel(duel, role, products, guesses){
       ? (duel.guestGuesses && duel.guestGuesses.length===products.length)
       : (duel.creatorGuesses && duel.creatorGuesses.length===products.length);
     if(otherDone) body.status = "done";
-    try{ await duelWrite(`duels?code=eq.${duel.code}`,"PATCH",body); }catch(e){}
+    try{ await duelWrite(`duels?code=eq.${encodeURIComponent(duel.code)}`,"PATCH",body); }catch(e){}
     // Confere se o adversário já terminou; senão espera na tela de placar.
     try{
       const row = await fetchDuelRow(duel.code);
       if(row){ const fresh = rowToDuel(row);
+        if(fresh){
         duel.creatorGuesses = fresh.creatorGuesses.length?fresh.creatorGuesses:duel.creatorGuesses;
-        duel.guestGuesses = fresh.guestGuesses; duel.guest = fresh.guest||duel.guest; }
+        duel.guestGuesses = fresh.guestGuesses; duel.guest = fresh.guest||duel.guest; } }
     }catch(e){}
     if(duel.creatorGuesses.length===products.length && duel.guestGuesses && duel.guestGuesses.length===products.length){
-      try{ await duelWrite(`duels?code=eq.${duel.code}`,"PATCH",{status:"done"}); }catch(e){}
+      try{ await duelWrite(`duels?code=eq.${encodeURIComponent(duel.code)}`,"PATCH",{status:"done"}); }catch(e){}
       renderDuelResult(duel, products); return;
     }
     const otherName = role==="creator" ? (duel.guest||"seu adversário") : duel.creator;
@@ -604,11 +775,21 @@ async function finishDuel(duel, role, products, guesses){
       <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
     initAds();
     $("#duel-leave").onclick = ()=>{ stopDuelPoll(); history.replaceState(null,"",location.pathname); setMode("duel"); };
+    const gen = duelPollGen, waitSince = Date.now();
+    let polling = false, slowWarned = false;
     duelPollTimer = setInterval(async ()=>{
-      let row; try{ row = await fetchDuelRow(duel.code); }catch(e){ return; }
-      if(!row) return;
+      if(polling || gen!==duelPollGen) return;
+      polling = true;
+      let row; try{ row = await fetchDuelRow(duel.code); }catch(e){ polling=false; return; }
+      polling = false;
+      if(gen!==duelPollGen || !row) return;
+      if(!slowWarned && Date.now()-waitSince > 180000){
+        slowWarned = true;
+        const st = document.querySelector(".duel-status");
+        if(st) st.textContent = "Tá demorando — " + otherName + " pode ter saído. O placar fica salvo: reabre este link depois pra ver o resultado, ou volta pro jogo.";
+      }
       const fresh = rowToDuel(row);
-      if(fresh.creatorGuesses.length===products.length && fresh.guestGuesses && fresh.guestGuesses.length===products.length){
+      if(fresh && fresh.creatorGuesses.length===products.length && fresh.guestGuesses && fresh.guestGuesses.length===products.length){
         stopDuelPoll();
         duel.creatorGuesses = fresh.creatorGuesses; duel.guestGuesses = fresh.guestGuesses; duel.guest = fresh.guest;
         renderDuelResult(duel, products);
@@ -618,7 +799,7 @@ async function finishDuel(duel, role, products, guesses){
   }
   // Sem banco: criador manda o link com os chutes; desafiado vê o placar.
   if(role==="creator"){
-    const link = `${duelLink(duel.code)}&d=${b64e({...duel, _fromLink:undefined})}`;
+    const link = `${duelLink(duel.code)}&d=${b64e({...duel, _fromLink:undefined, _waitSince:undefined})}`;
     $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Sua parte foi! ⚔️</h2>
       <p class="muted">Você fez <strong style="color:var(--lime)">${myScore.toLocaleString("pt-BR")} pts</strong>. Manda o link pro seu amigo — ele joga os mesmos ${products.length} produtos e vocês veem quem ganhou.</p>
       <div class="codebox code-hero">${esc(duel.code)}</div>
@@ -626,13 +807,13 @@ async function finishDuel(duel, role, products, guesses){
          href="https://wa.me/?text=${encodeURIComponent(`Te desafio no Tá Quanto? ⚔️ Código ${duel.code} — entra e tenta ganhar de mim: ${link}`)}">Mandar no WhatsApp</a>
       <button class="btn secondary" id="duel-copy">Copiar link</button></div>
       <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
-    $("#duel-copy").onclick = ()=>{ if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>alert("Link copiado!")); };
+    $("#duel-copy").onclick = ()=>copyText(link, "Link copiado!");
     initAds(); return;
   }
   renderDuelResult(duel, products);
 }
 function renderDuelResult(duel, products){
-  stopDuelPoll();
+  stopDuelPoll(); setCurrencyLocked(false);
   let cPts=0,gPts=0,cWins=0,gWins=0;
   const rows = products.map((p,j)=>{
     const cg=duel.creatorGuesses[j], gg=duel.guestGuesses[j];
@@ -649,7 +830,7 @@ function renderDuelResult(duel, products){
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">${champ==="Empate"?"Empate! 🤝":`🏆 ${esc(champ)} ganhou o duelo!`}</h2>
     <p class="muted">${esc(duel.creator)} <strong style="color:#fff">${cPts.toLocaleString("pt-BR")} pts</strong> (${cWins} rodadas) ×
     <strong style="color:#fff">${gPts.toLocaleString("pt-BR")} pts</strong> (${gWins} rodadas) ${esc(duel.guest)}</p>
-    <table class="rank"><tr><th>Produto</th><th>${esc(duel.creator)}</th><th>${esc(duel.guest)}</th></tr>${rows}</table>
+    <table class="rank"><tr><th scope="col">Produto</th><th>${esc(duel.creator)}</th><th>${esc(duel.guest)}</th></tr>${rows}</table>
     <button class="btn" id="duel-rematch">Criar outro duelo</button>
     <button class="btn secondary" id="duel-share-result">Compartilhar resultado</button></div>
     <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
@@ -663,13 +844,38 @@ function renderDuelResult(duel, products){
   if(window.TQ_recordDuelResult) TQ_recordDuelResult(duel, cPts, gPts);
   initAds();
 }
+/* Duelo vindo dentro do link (?d=): valida forma e tipos antes de usar.
+   Link adulterado não pode quebrar a tela nem injetar nome/moeda falsos. */
+function sanitizeDuel(raw, code){
+  if(!raw || typeof raw!=="object") return null;
+  const slugs = Array.isArray(raw.slugs)
+    ? raw.slugs.filter(x=>typeof x==="string" && /^[\w-]{1,120}$/.test(x)).slice(0,10) : [];
+  if(!slugs.length) return null;
+  const guesses = v => Array.isArray(v)
+    ? v.filter(g=>isFinite(Number(g)) && Number(g)>0).map(Number).slice(0,slugs.length) : null;
+  return {
+    code, currency: CUR[raw.currency] ? raw.currency : "BRL",
+    creator: cleanName(raw.creator) || "Desafiante",
+    slugs, creatorGuesses: guesses(raw.creatorGuesses) || [],
+    guest: raw.guest ? (cleanName(raw.guest) || null) : null,
+    guestGuesses: guesses(raw.guestGuesses),
+    status: typeof raw.status==="string" ? raw.status : null,
+    _fromLink: true
+  };
+}
 async function openDuelFromUrl(){
   const q = new URLSearchParams(location.search);
   const rawCode = q.get("duelo"); if(!rawCode) return false;
-  const code = rawCode.trim().toUpperCase();
+  const code = rawCode.replace(/[\s-]/g,"").trim().toUpperCase();
   mode = "duel"; syncTabs();
+  if(!/^[A-Z0-9]{4,12}$/.test(code)){
+    $("#screen").innerHTML = `<div class="card" role="alert"><h2 style="margin-top:0">Código inválido</h2>
+      <p class="muted">Esse link de duelo não parece válido. Confere o código ou pede o link de novo pra quem te desafiou.</p>
+      <button class="btn" onclick="location.href=location.pathname">Voltar pro jogo</button></div>`;
+    return true;
+  }
   let duel = null;
-  if(q.get("d")){ try{ duel = b64d(q.get("d")); duel._fromLink = true; }catch(e){} }
+  if(q.get("d")){ try{ duel = sanitizeDuel(b64d(q.get("d")), code); }catch(e){} }
   if(!duel && sbOn()){
     try{
       const row = await fetchDuelRow(code);
@@ -683,12 +889,25 @@ async function openDuelFromUrl(){
     return true;
   }
   duel.code = code;
+  if(!CUR[duel.currency]) duel.currency = "BRL";
   if(duel.currency !== currency){ currency = duel.currency; store.set("currency",currency); $("#currency").value = currency; }
-  catalog = await loadCatalog(currency);
+  try{ catalog = await loadCatalog(currency); }
+  catch(e){
+    $("#screen").innerHTML = `<div class="card" role="alert"><h2 style="margin-top:0">Não consegui abrir o duelo</h2>
+      <p class="muted">${offlineMsg()}</p>
+      <button class="btn" onclick="location.reload()">Tentar de novo</button></div>`;
+    return true;
+  }
   const bySlug = Object.fromEntries(catalog.map(p=>[p.slug,p]));
   const products = duel.slugs.map(s=>bySlug[s]).filter(Boolean);
-  const creatorDone = duel.creatorGuesses && duel.creatorGuesses.length===products.length;
-  const guestDone = duel.guestGuesses && duel.guestGuesses.length===products.length;
+  if(!products.length){
+    $("#screen").innerHTML = `<div class="card" role="alert"><h2 style="margin-top:0">Duelo indisponível</h2>
+      <p class="muted">Os produtos desse duelo não estão mais no catálogo. Pede um código novo pra quem te desafiou.</p>
+      <button class="btn" onclick="location.href=location.pathname">Voltar pro jogo</button></div>`;
+    return true;
+  }
+  const creatorDone = duel.creatorGuesses && duel.creatorGuesses.length>=products.length;
+  const guestDone = duel.guestGuesses && duel.guestGuesses.length>=products.length;
   if(creatorDone && guestDone){ renderDuelResult(duel, products); return true; }
   const mine = myDuelRole(code);
   // Quem criou reabrindo o link volta pra sala de espera (ou pro placar).
@@ -720,27 +939,41 @@ async function openDuelFromUrl(){
     if(guestJoining) return;
     guestJoining = true;
     const btn = $("#guest-start"); btn.disabled = true;
-    duel.guest = $("#guest-name").value.trim() || "Desafiado";
-    if(creatorDone){ playDuel(duel, "guest", products); return; }
+    duel.guest = cleanName($("#guest-name").value) || "Desafiado";
     if(sbOn() && !duel._fromLink){
       btn.disabled = true; btn.textContent = "Entrando na sala…";
       try{
-        // Reconfere se ninguém entrou na frente.
+        // Claim atômico: só entra se guest_name ainda estiver vazio.
+        // Dois convidados ao mesmo tempo: o segundo recebe lista vazia.
         const row = await fetchDuelRow(code);
-        if(row && row.guest_name && row.guest_name!==duel.guest){
+        if(row && row.guest_name && cleanName(row.guest_name)!==duel.guest){
           $("#guest-error").textContent = "Ops, outra pessoa entrou nesse duelo antes de você. Pede um código novo.";
           guestJoining = false;
-          btn.disabled = false; btn.textContent = "Entrar na sala do duelo";
+          btn.disabled = false; btn.textContent = creatorDone ? "Aceitar e jogar" : "Entrar na sala do duelo";
           return;
         }
-        await duelWrite(`duels?code=eq.${code}`,"PATCH",
-          { guest_name:duel.guest, status:"ready", guest_joined_at:new Date().toISOString() });
+        if(!row || !row.guest_name){
+          const claimed = await duelWrite(
+            `duels?code=eq.${encodeURIComponent(code)}&guest_name=is.null`,"PATCH",
+            { guest_name:duel.guest, status:creatorDone?"playing":"ready",
+              guest_joined_at:new Date().toISOString() });
+          if(Array.isArray(claimed) && !claimed.length){
+            $("#guest-error").textContent = "Ops, outra pessoa entrou nesse duelo antes de você. Pede um código novo.";
+            guestJoining = false;
+            btn.disabled = false; btn.textContent = creatorDone ? "Aceitar e jogar" : "Entrar na sala do duelo";
+            return;
+          }
+        }
       }catch(e){
         $("#guest-error").textContent = "Não consegui entrar na sala agora. Confere a internet e tenta de novo.";
         guestJoining = false;
-        btn.disabled = false; btn.textContent = "Entrar na sala do duelo";
+        btn.disabled = false; btn.textContent = creatorDone ? "Aceitar e jogar" : "Entrar na sala do duelo";
         return;
       }
+    }
+    if(creatorDone){
+      rememberDuelRole(code, "guest", duel.guest);
+      playDuel(duel, "guest", products); return;
     }
     rememberDuelRole(code, "guest", duel.guest);
     renderDuelWaiting(duel, "guest", products);
@@ -755,7 +988,7 @@ function finishDuelWait(duel, role, products){
 
 /* ---------- Anúncios ---------- */
 function initAds(){
-  if(!CFG.ADSENSE_CLIENT) return; // slots ficam marcados como "Publicidade"
+  if(!/^ca-pub-\d{10,}$/.test(String(CFG.ADSENSE_CLIENT||""))) return; // slots ficam "Publicidade"
   if(!document.querySelector('script[data-adsense]')){
     const s = document.createElement("script");
     s.async = true; s.dataset.adsense = "1";
@@ -776,14 +1009,26 @@ function syncTabs(){
       el.setAttribute("aria-pressed", m===mode ? "true" : "false"); }
   });
 }
-async function setMode(m){
+let navSeq = 0;
+async function setMode(m, opts={}){
+  const seq = ++navSeq;
   if(typeof stopDuelPoll==="function") stopDuelPoll();
   if(window.TQ_stopFlash) TQ_stopFlash();
+  if(m!=="duel" && m!=="flash") setCurrencyLocked(false);
   mode = m; syncTabs();
+  if(opts.push){
+    const url = location.pathname + (m==="daily" ? "" : "?modo="+m);
+    history.pushState({modo:m}, "", url);
+  }
   $("#screen").innerHTML = '<div class="card"><p class="muted">Carregando produtos…</p></div>';
   try{ catalog = await loadCatalog(currency); }
-  catch(e){ $("#screen").innerHTML = '<div class="card" role="alert"><p>Não consegui carregar o catálogo. Confere a internet e tenta de novo.</p><button class="btn" id="retry-load">Tentar de novo</button></div>';
+  catch(e){
+    if(seq!==navSeq) return;
+    $("#screen").innerHTML = `<div class="card" role="alert"><p>${navigator.onLine===false
+      ? "Você está offline. Confere a conexão e tenta de novo."
+      : "Não consegui carregar o catálogo. Confere a internet e tenta de novo."}</p><button class="btn" id="retry-load">Tentar de novo</button></div>`;
     const rb = $("#retry-load"); if(rb) rb.onclick = ()=>setMode(m); return; }
+  if(seq!==navSeq) return; // clique rápido em outra aba/moeda: descarta
   $("#hero-sub").textContent = `${catalog.length} produtos reais de ${CUR[currency].label}, preços com loja e fonte. Chute perto e faça pontos.`;
   if(m==="daily") renderDaily();
   else if(m==="free") renderFreeSetup();
@@ -797,17 +1042,38 @@ async function boot(){
   $("#player-name").value = player().name || "";
   renderPills();
   $("#currency").onchange = e=>{
+    if(!CUR[e.target.value]) e.target.value = "BRL";
     currency = e.target.value; store.set("currency",currency);
-    history.replaceState(null,"",location.pathname);
+    // Categorias são da moeda anterior: não vazam pra nova.
+    freeCats.clear(); duelCats.clear(); freeSeen = []; freeScore = 0; freeCount = 0;
+    history.replaceState(null,"",location.pathname + (mode==="daily"?"":"?modo="+mode));
     setMode(mode);
   };
   ["daily","weekly","free","duel","flash","history"].forEach(m=>{
-    const el = $("#tab-"+m); if(el) el.onclick = ()=>setMode(m);
+    const el = $("#tab-"+m); if(el) el.onclick = ()=>{ if(m!==mode) setMode(m,{push:true}); };
   });
+  window.addEventListener("popstate", async ()=>{
+    const q = new URLSearchParams(location.search);
+    if(q.get("duelo")){ const ok = await openDuelFromUrl().catch(()=>false);
+      if(ok){ renderRanking(); return; } }
+    const m = q.get("modo");
+    setMode(["weekly","free","duel","flash","history"].includes(m) ? m : "daily");
+  });
+  const netBanner = $("#net-banner");
+  const syncNet = ()=>{
+    if(!netBanner) return;
+    const off = navigator.onLine===false;
+    netBanner.hidden = !off;
+    if(off) netBanner.textContent = "Você está offline — o jogo continua com o que já carregou, mas ranking, duelo e relâmpago precisam de internet.";
+  };
+  window.addEventListener("offline", syncNet);
+  window.addEventListener("online", syncNet);
+  syncNet();
   $("#save-name").onclick = async (e)=>{
     const btn = e.currentTarget, status = $("#save-name-status");
     if(btn.disabled) return;
-    const name = $("#player-name").value.trim();
+    const name = cleanName($("#player-name").value);
+    $("#player-name").value = name;
     btn.disabled = true;
     try{
       if(window.TQ_AUTH && TQ_AUTH.loggedIn){
@@ -829,6 +1095,9 @@ async function boot(){
   window.TQ_refreshRanking = renderRanking;
   initAds();
   const inDuel = await openDuelFromUrl().catch(()=>false);
-  if(!inDuel) setMode("daily"); else renderRanking();
+  if(!inDuel){
+    const m = new URLSearchParams(location.search).get("modo");
+    setMode(["weekly","free","duel","flash","history"].includes(m) ? m : "daily");
+  } else renderRanking();
 }
 document.addEventListener("DOMContentLoaded", boot);

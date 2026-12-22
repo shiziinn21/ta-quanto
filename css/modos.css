@@ -2,7 +2,7 @@
 nav.modes{grid-template-columns:repeat(3,1fr)}
 nav.modes button{min-height:58px;line-height:1.15;padding:10px 6px}
 nav.modes button .mode-ico{display:block;font-size:20px;margin-bottom:3px}
-nav.modes button .mode-sub{display:block;font-size:11px;font-weight:600;opacity:.72;margin-top:2px}
+nav.modes button .mode-sub{display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:2px}
 @media(min-width:700px){nav.modes{grid-template-columns:repeat(6,1fr)}nav.modes button{font-size:13px}}
 .mode-hero{text-align:center;padding:8px 0 2px}
 .mode-hero .mode-big{font-size:54px;line-height:1}
@@ -21,7 +21,7 @@ nav.modes button .mode-sub{display:block;font-size:11px;font-weight:600;opacity:
 .ach.unlocked{border-color:var(--lime)}
 .ach.unlocked .ach-ico{filter:none;opacity:1}
 .ach .ach-title{font-weight:800;font-size:13px;line-height:1.25;margin-top:6px}
-.ach .ach-desc{color:var(--muted);font-size:11px;line-height:1.35;margin-top:4px}
+.ach .ach-desc{color:var(--muted);font-size:12px;line-height:1.35;margin-top:4px}
 .ach .ach-prog{color:var(--lime);font-size:11px;font-weight:800;margin-top:6px}
 .ach.locked .ach-title{color:#bbb}
 @media(max-width:420px){.ach-grid{grid-template-columns:repeat(2,1fr)}}

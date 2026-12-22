@@ -5,11 +5,11 @@
     "category": "Bebida",
     "currency": "EUR",
     "store": "Continente",
-    "sourceUrl": "https://www.continente.pt/produto/nikka-whisky-the-grain-8847028.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.continente.pt/produto/nikka-whisky-the-grain-8847028.html",
     "collectedAt": "2026-12-21",
     "priceCents": 15500,
     "priceNote": null,
-    "imageUrl": "https://www.continente.pt/on/demandware.static/-/Sites-col-master-catalog/default/dw277533e5/images/col/884/8847028-frente-1.png"
+    "imageUrl": "img/eur-eur-nikka-nikka-whisky-the-grain.webp"
   },
   {
     "slug": "eur-refrigerantes-com-gas-sumol-laranja-1l-sdr",
@@ -17,11 +17,11 @@
     "category": "Bebida",
     "currency": "EUR",
     "store": "Auchan",
-    "sourceUrl": "https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-com-gas/refrigerantes-com-gas-sumol-laranja-1l-%28sdr%29/4020778.html?channable=06eed169640034303230373738fc&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-com-gas/refrigerantes-com-gas-sumol-laranja-1l-%28sdr%29/4020778.html",
     "collectedAt": "2026-12-21",
     "priceCents": 129,
     "priceNote": null,
-    "imageUrl": "https://www.auchan.pt/dw/image/v2/BFRC_PRD/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwc5de46fd/images/hi-res/004020778.jpg?sw=250&sh=250&sm=fit&bgcolor=FFFFFF"
+    "imageUrl": "img/eur-eur-refrigerantes-com-gas-sumol-laranja-1l-sdr.webp"
   },
   {
     "slug": "eur-ballantine-s-finest",
@@ -29,7 +29,7 @@
     "category": "Bebida",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/supermercado/B052018721000117-ballantines-finest-whisky-escoces-garrafa-70-cl?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/supermercado/B052018721000117-ballantines-finest-whisky-escoces-garrafa-70-cl",
     "collectedAt": "2026-12-21",
     "priceCents": 1969,
     "priceNote": null,
@@ -41,7 +41,7 @@
     "category": "Bebê",
     "currency": "EUR",
     "store": "Toys R Us Portugal",
-    "sourceUrl": "https://www.toysrus.pt/MAM-Conjunto-2-biberões-Easy-Active-anticólicos-260-ml-Bege/p/K1070689?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.toysrus.pt/MAM-Conjunto-2-biberões-Easy-Active-anticólicos-260-ml-Bege/p/K1070689",
     "collectedAt": "2026-12-21",
     "priceCents": 1499,
     "priceNote": "preço promocional na loja",
@@ -53,11 +53,11 @@
     "category": "Bebê",
     "currency": "EUR",
     "store": "Wells",
-    "sourceUrl": "https://wells.pt/%C2%A0conjunto-natural-response-biberoes-airfree-7731828.html?utm_campaign=Beb%C3%A9+e+Mam%C3%A3&utm_content=Puericultura&utm_source=facebook&utm_medium=social",
+    "sourceUrl": "https://wells.pt/%C2%A0conjunto-natural-response-biberoes-airfree-7731828.html",
     "collectedAt": "2026-12-21",
     "priceCents": 5679,
     "priceNote": null,
-    "imageUrl": "https://wells.pt/on/demandware.static/-/Sites-wells-master-catalog/default/dwf1c83fee/images/wells/773/7731828-ACESSORIOS-REFEICAO-CONJUNTO-NATURAL-RESPONSE-BIBEROES-AIRFREE-PHILIPS-AVENT-P-01.jpg"
+    "imageUrl": "img/eur-eur-philips-avent-conjunto-natural-response-biberoes-airfree.webp"
   },
   {
     "slug": "eur-beurer-pack-escova-de-dentes-eletrica-tb50",
@@ -65,11 +65,11 @@
     "category": "Beleza",
     "currency": "EUR",
     "store": "Wells",
-    "sourceUrl": "https://wells.pt/pack-escova-de-dentes-eletrica-tb50-8244305.html?utm_campaign=Sa%C3%BAde+e+Higiene&utm_content=Higiene+Oral&utm_source=facebook&utm_medium=social",
+    "sourceUrl": "https://wells.pt/pack-escova-de-dentes-eletrica-tb50-8244305.html",
     "collectedAt": "2026-12-21",
     "priceCents": 4799,
     "priceNote": null,
-    "imageUrl": "https://wells.pt/on/demandware.static/-/Sites-wells-master-catalog/default/dw293a06ab/images/wells/824/8244305-ESCOVAS-DENTES-PACK-ESCOVA-DE-DENTES-ELETRICA-TB50-BEURER-P-01.jpg"
+    "imageUrl": "img/eur-eur-beurer-pack-escova-de-dentes-eletrica-tb50.webp"
   },
   {
     "slug": "eur-dam-escova-de-dentes-eletrica-sonica-38",
@@ -77,7 +77,7 @@
     "category": "Beleza",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/escova-de-dentes-eletrica-sonica-38-000rpm-6-modos-corpo-a-prova-d-agua-ipx8-74153974.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/escova-de-dentes-eletrica-sonica-38-000rpm-6-modos-corpo-a-prova-d-agua-ipx8-74153974.html",
     "collectedAt": "2026-12-21",
     "priceCents": 1999,
     "priceNote": "preço promocional na loja",
@@ -89,7 +89,7 @@
     "category": "Beleza",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/escova-de-dentes-eletrica-zmdecqna-sonica-recarregavel-usb-rosa-mrkean-6098504977397?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/escova-de-dentes-eletrica-zmdecqna-sonica-recarregavel-usb-rosa-mrkean-6098504977397",
     "collectedAt": "2026-12-21",
     "priceCents": 1226,
     "priceNote": "preço promocional na loja",
@@ -101,7 +101,7 @@
     "category": "Beleza",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/escova-de-dentes-eletrica-sonica-com-recarregamento-usb-resistente-a-agua-e-8-cabecas-mrkean-7582190355533?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/escova-de-dentes-eletrica-sonica-com-recarregamento-usb-resistente-a-agua-e-8-cabecas-mrkean-7582190355533",
     "collectedAt": "2026-12-21",
     "priceCents": 8533,
     "priceNote": "preço promocional na loja",
@@ -113,7 +113,7 @@
     "category": "Beleza",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/escova-de-dentes-eletrica-dam-electronics-3-modos-carga-indutiva?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/escova-de-dentes-eletrica-dam-electronics-3-modos-carga-indutiva",
     "collectedAt": "2026-12-21",
     "priceCents": 2999,
     "priceNote": "preço promocional na loja",
@@ -125,7 +125,7 @@
     "category": "Brinquedo",
     "currency": "EUR",
     "store": "Toys R Us Portugal",
-    "sourceUrl": "https://www.toysrus.pt/Clementoni-Puzzle-1000-peças-Panorama-Cãezinhos-Beagle/p/K1098848?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.toysrus.pt/Clementoni-Puzzle-1000-peças-Panorama-Cãezinhos-Beagle/p/K1098848",
     "collectedAt": "2026-12-21",
     "priceCents": 1299,
     "priceNote": null,
@@ -137,7 +137,7 @@
     "category": "Brinquedo",
     "currency": "EUR",
     "store": "Toys R Us Portugal",
-    "sourceUrl": "https://www.toysrus.pt/Educa-Puzzle-1000-peças-Despertar,-Ana-Jarén/p/K1098190?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.toysrus.pt/Educa-Puzzle-1000-peças-Despertar,-Ana-Jarén/p/K1098190",
     "collectedAt": "2026-12-21",
     "priceCents": 1499,
     "priceNote": null,
@@ -149,11 +149,11 @@
     "category": "Brinquedo",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/brinquedos/A52424350-jogo-de-tabuleiro-jurassic-world-t-rex-shock-epoch-games/?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/brinquedos/A52424350-jogo-de-tabuleiro-jurassic-world-t-rex-shock-epoch-games/",
     "collectedAt": "2026-12-21",
     "priceCents": 3599,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "https://dam.elcorteingles.es/producto/www-001097631111784-00.jpg"
+    "imageUrl": "img/eur-eur-jogo-de-tabuleiro-jurassic-world-t-rex.webp"
   },
   {
     "slug": "eur-olivo-puzzle-1000-pecas-palacio-da-pena",
@@ -161,7 +161,7 @@
     "category": "Brinquedo",
     "currency": "EUR",
     "store": "Toys R Us Portugal",
-    "sourceUrl": "https://www.toysrus.pt/Olivo-Puzzle-1000-peças-Palácio-da-Pena/p/K1100650?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.toysrus.pt/Olivo-Puzzle-1000-peças-Palácio-da-Pena/p/K1100650",
     "collectedAt": "2026-12-21",
     "priceCents": 999,
     "priceNote": null,
@@ -173,11 +173,11 @@
     "category": "Brinquedo",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/brinquedos/A200036458-puzzle-livraria-de-1000-pecas/?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/brinquedos/A200036458-puzzle-livraria-de-1000-pecas/",
     "collectedAt": "2026-12-21",
     "priceCents": 1499,
     "priceNote": null,
-    "imageUrl": "https://dam.elcorteingles.es/producto/www-001044838120523-00.jpg"
+    "imageUrl": "img/eur-eur-puzzle-livraria-de-1000-pecas.webp"
   },
   {
     "slug": "eur-candeeiro-de-secretaria-led-cristal-cinzento-900lm",
@@ -185,11 +185,11 @@
     "category": "Casa",
     "currency": "EUR",
     "store": "Manutan",
-    "sourceUrl": "https://www.manutan.pt/pt/map/candeeiro-de-secretaria-led-cristal-unilux-a578571?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.manutan.pt/pt/map/candeeiro-de-secretaria-led-cristal-unilux-a578571",
     "collectedAt": "2026-12-21",
     "priceCents": 19176,
     "priceNote": null,
-    "imageUrl": "https://www.manutan.pt/img/S/GRP/IC/AIG5587176.jpg"
+    "imageUrl": "img/eur-eur-candeeiro-de-secretaria-led-cristal-cinzento-900lm.webp"
   },
   {
     "slug": "eur-forlight-candeeiro-de-secretaria-flexo-led-41cm",
@@ -197,7 +197,7 @@
     "category": "Casa",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/candeeiro-de-secretaria-flexo-led-41cm-branco-88298085.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/candeeiro-de-secretaria-flexo-led-41cm-branco-88298085.html",
     "collectedAt": "2026-12-21",
     "priceCents": 1599,
     "priceNote": null,
@@ -209,7 +209,7 @@
     "category": "Casa",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/jandei-candeeiro-de-mesa-secretaria-flexivel-em-metal-para-lampada-e27-cor-branca-76097594.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/jandei-candeeiro-de-mesa-secretaria-flexivel-em-metal-para-lampada-e27-cor-branca-76097594.html",
     "collectedAt": "2026-12-21",
     "priceCents": 3326,
     "priceNote": "preço promocional na loja",
@@ -221,7 +221,7 @@
     "category": "Casa",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/mesa-de-jantar-70-x-70-cm-de-cozinha-para-4-pessoas-feita-de-madeira-de-seringueira-para-sala-de-natural-mrkean-4440709490911?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/mesa-de-jantar-70-x-70-cm-de-cozinha-para-4-pessoas-feita-de-madeira-de-seringueira-para-sala-de-natural-mrkean-4440709490911",
     "collectedAt": "2026-12-21",
     "priceCents": 12650,
     "priceNote": "preço promocional na loja",
@@ -233,7 +233,7 @@
     "category": "Casa",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/candeeiro-de-secretaria-led-7-5-w-4000-k-ip20-preto-rabalux-93411779.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/candeeiro-de-secretaria-led-7-5-w-4000-k-ip20-preto-rabalux-93411779.html",
     "collectedAt": "2026-12-21",
     "priceCents": 8838,
     "priceNote": "preço promocional na loja",
@@ -245,7 +245,7 @@
     "category": "Casa",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/candeeiro-de-secretaria-led-articulado-5000k-com-braco-flexivel-360deg-e-base-compacta-mrkean-7089485003259?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/candeeiro-de-secretaria-led-articulado-5000k-com-braco-flexivel-360deg-e-base-compacta-mrkean-7089485003259",
     "collectedAt": "2026-12-21",
     "priceCents": 5711,
     "priceNote": null,
@@ -257,7 +257,7 @@
     "category": "Celular",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/smartphone-samsung-galaxy-s25-6-2-12-gb-256-gb-cinzento-8284523?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/smartphone-samsung-galaxy-s25-6-2-12-gb-256-gb-cinzento-8284523",
     "collectedAt": "2026-12-21",
     "priceCents": 69900,
     "priceNote": "preço promocional na loja",
@@ -269,11 +269,11 @@
     "category": "Celular",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/tecnologia/A53919173-smartphone-xiaomi-redmi-note-14-5g-8gb-256gb?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/tecnologia/A53919173-smartphone-xiaomi-redmi-note-14-5g-8gb-256gb",
     "collectedAt": "2026-12-21",
     "priceCents": 30999,
     "priceNote": null,
-    "imageUrl": "https://dam.elcorteingles.es/producto/por-001057063610380-00.jpg"
+    "imageUrl": "img/eur-eur-smartphone-xiaomi-redmi-note-14-5g-8gb.webp"
   },
   {
     "slug": "eur-air-fryer-mpm-fitfryer-mfr-06-4",
@@ -281,7 +281,7 @@
     "category": "Eletrodoméstico",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/mpm-fitfryer-mfr-06-fritadeira-sem-oleo-45-l-1500w?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/mpm-fitfryer-mfr-06-fritadeira-sem-oleo-45-l-1500w",
     "collectedAt": "2026-12-21",
     "priceCents": 4990,
     "priceNote": null,
@@ -293,11 +293,11 @@
     "category": "Eletrodoméstico",
     "currency": "EUR",
     "store": "Rádio Popular",
-    "sourceUrl": "https://www.radiopopular.pt/produto/fritadeira-sem-oleo-air-fryer-beltax-bhf-5048?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.radiopopular.pt/produto/fritadeira-sem-oleo-air-fryer-beltax-bhf-5048",
     "collectedAt": "2026-12-21",
     "priceCents": 13999,
     "priceNote": null,
-    "imageUrl": "https://s3-0-prd.radiopopular.pt/lojae26-files/static/images/products/119215_0.jpg"
+    "imageUrl": "img/eur-eur-fritadeira-sem-oleo-air-fryer-beltax-bhf.webp"
   },
   {
     "slug": "eur-fritadeira-air-fryer-philips-dual-basket-na352",
@@ -305,11 +305,11 @@
     "category": "Eletrodoméstico",
     "currency": "EUR",
     "store": "Auchan",
-    "sourceUrl": "https://www.auchan.pt/pt/eletrodomesticos/pequenos-eletrodomesticos/preparacao-alimentos/fritadeiras/air-fryers/fritadeira-air-fryer-philips-dual-basket-na35200-serie-3000---2-cubas-%286-l-3-l%29---9-l/4037721.html?channable=06eed16964003430333737323164&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.auchan.pt/pt/eletrodomesticos/pequenos-eletrodomesticos/preparacao-alimentos/fritadeiras/air-fryers/fritadeira-air-fryer-philips-dual-basket-na35200-serie-3000---2-cubas-%286-l-3-l%29---9-l/4037721.html",
     "collectedAt": "2026-12-21",
     "priceCents": 21999,
     "priceNote": null,
-    "imageUrl": "https://www.auchan.pt/dw/image/v2/BFRC_PRD/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwed673904/images/hi-res/004037721.jpg?sw=250&sh=250&sm=fit&bgcolor=FFFFFF"
+    "imageUrl": "img/eur-eur-fritadeira-air-fryer-philips-dual-basket-na352.webp"
   },
   {
     "slug": "eur-fritadeira-air-fryer-qilive-q-5131-1",
@@ -317,11 +317,11 @@
     "category": "Eletrodoméstico",
     "currency": "EUR",
     "store": "Auchan",
-    "sourceUrl": "https://www.auchan.pt/pt/eletrodomesticos/pequenos-eletrodomesticos/preparacao-alimentos/fritadeiras/air-fryers/fritadeira-air-fryer-qilive-q.5131---1-cuba-%284.5-l%29/4078316.html?channable=06eed169640034303738333136c7&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.auchan.pt/pt/eletrodomesticos/pequenos-eletrodomesticos/preparacao-alimentos/fritadeiras/air-fryers/fritadeira-air-fryer-qilive-q.5131---1-cuba-%284.5-l%29/4078316.html",
     "collectedAt": "2026-12-21",
     "priceCents": 4499,
     "priceNote": null,
-    "imageUrl": "https://www.auchan.pt/dw/image/v2/BFRC_PRD/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw125aa937/images/hi-res/004078316.jpg?sw=250&sh=250&sm=fit&bgcolor=FFFFFF"
+    "imageUrl": "img/eur-eur-fritadeira-air-fryer-qilive-q-5131-1.webp"
   },
   {
     "slug": "eur-fritadeira-air-fryer-saivod-kb6017e-sem-oleo",
@@ -329,11 +329,11 @@
     "category": "Eletrodoméstico",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/electrodomesticos/A57508798-fritadeira-air-fryer-saivod-kb6017e-sem-oleo-de-65-litros-preto/?parentCategoryId=5007.48929440024&ref=001007742521078&feed=true&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/electrodomesticos/A57508798-fritadeira-air-fryer-saivod-kb6017e-sem-oleo-de-65-litros-preto/?parentCategoryId=5007.48929440024&ref=001007742521078&feed=true",
     "collectedAt": "2026-12-21",
     "priceCents": 6900,
     "priceNote": null,
-    "imageUrl": "https://dam.elcorteingles.es/producto/www-001007742521078-00.jpg"
+    "imageUrl": "img/eur-eur-fritadeira-air-fryer-saivod-kb6017e-sem-oleo.webp"
   },
   {
     "slug": "eur-fritadeira-de-air-fryer-ninja-as101eugy-sem",
@@ -341,11 +341,11 @@
     "category": "Eletrodoméstico",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/electrodomesticos/A200857533-fritadeira-de-air-fryer-ninja-as101eugy-sem-oleo-portatil-7-em-1-de-8-litros-cinzento-cinza/?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/electrodomesticos/A200857533-fritadeira-de-air-fryer-ninja-as101eugy-sem-oleo-portatil-7-em-1-de-8-litros-cinzento-cinza/",
     "collectedAt": "2026-12-21",
     "priceCents": 24900,
     "priceNote": null,
-    "imageUrl": "https://dam.elcorteingles.es/producto/por-001007742521284-00.jpg"
+    "imageUrl": "img/eur-eur-fritadeira-de-air-fryer-ninja-as101eugy-sem.webp"
   },
   {
     "slug": "eur-grunkel-fritadeira-de-ar-blackeasyfryer-4l-1200w",
@@ -353,7 +353,7 @@
     "category": "Eletrodoméstico",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/fritadeira-de-ar-blackeasyfryer-4l-1200w-painel-digital-7-programas-e-cozedura-saudavel-sem-oleo-91729688.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/fritadeira-de-ar-blackeasyfryer-4l-1200w-painel-digital-7-programas-e-cozedura-saudavel-sem-oleo-91729688.html",
     "collectedAt": "2026-12-21",
     "priceCents": 4530,
     "priceNote": null,
@@ -365,7 +365,7 @@
     "category": "Eletrodoméstico",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/maquina-de-lavar-roupa-evvo-nova-q12-12-kg-1400-rpm-classe-a-motor-edrive-eprotect-14-programas-vapor-quick-wash-15-night-wash-branco-97235574.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/maquina-de-lavar-roupa-evvo-nova-q12-12-kg-1400-rpm-classe-a-motor-edrive-eprotect-14-programas-vapor-quick-wash-15-night-wash-branco-97235574.html",
     "collectedAt": "2026-12-21",
     "priceCents": 40990,
     "priceNote": "preço promocional na loja",
@@ -377,11 +377,11 @@
     "category": "Eletrônico",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/tecnologia/A200847873-auscultadores-bluetooth-bowers-and-wilkins-px8-s2-sem-fios-com-cancelamento-de-ruido/?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/tecnologia/A200847873-auscultadores-bluetooth-bowers-and-wilkins-px8-s2-sem-fios-com-cancelamento-de-ruido/",
     "collectedAt": "2026-12-21",
     "priceCents": 72900,
     "priceNote": null,
-    "imageUrl": "https://dam.elcorteingles.es/producto/por-001038545859878-00.jpg"
+    "imageUrl": "img/eur-eur-auscultadores-bluetooth-bowers-wilkins-px8-s2-sem.webp"
   },
   {
     "slug": "eur-auscultadores-bose-quietcomfort-ultra-2a-geracao-com",
@@ -389,11 +389,11 @@
     "category": "Eletrônico",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/tecnologia/A56816373-auscultadores-bose-quietcomfort-ultra-2-geracao-com-cancelamento-de-ruido-sem-fios/?parentCategoryId=5007.18708618024&ref=001038545859068&feed=true&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/tecnologia/A56816373-auscultadores-bose-quietcomfort-ultra-2-geracao-com-cancelamento-de-ruido-sem-fios/?parentCategoryId=5007.18708618024&ref=001038545859068&feed=true",
     "collectedAt": "2026-12-21",
     "priceCents": 39900,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "https://dam.elcorteingles.es/producto/www-001038545859050-00.jpg"
+    "imageUrl": "img/eur-eur-auscultadores-bose-quietcomfort-ultra-2a-geracao-com.webp"
   },
   {
     "slug": "eur-auscultadores-qcy-h3-com-cancelamento-ativo-de",
@@ -401,11 +401,11 @@
     "category": "Eletrônico",
     "currency": "EUR",
     "store": "Decathlon Portugal",
-    "sourceUrl": "https://www.decathlon.pt/p/mp/auscultadores-qcy-h3-com-cancelamento-ativo-de-ruido-azuis/74cff207-d092-4142-b2a3-09ab6e01da45/c5?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.decathlon.pt/p/mp/auscultadores-qcy-h3-com-cancelamento-ativo-de-ruido-azuis/74cff207-d092-4142-b2a3-09ab6e01da45/c5",
     "collectedAt": "2026-12-21",
     "priceCents": 5283,
     "priceNote": null,
-    "imageUrl": "https://contents.mediadecathlon.com/m40568903/k$ac952a4292b1d2df89e7d8e85ca6f16e/picture.jpg"
+    "imageUrl": "img/eur-eur-auscultadores-qcy-h3-com-cancelamento-ativo-de.webp"
   },
   {
     "slug": "eur-jvc-auscultadores-sem-fios-bluetooth-27-horas",
@@ -413,7 +413,7 @@
     "category": "Eletrônico",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/auscultadores-sem-fios-bluetooth-27-horas-de-bateria-ultraleve-com-cancelamento-de-ruido-e-modo-de-corte-de-vento-resistente-ao-suor-sem-mrkean-2903441008070?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/auscultadores-sem-fios-bluetooth-27-horas-de-bateria-ultraleve-com-cancelamento-de-ruido-e-modo-de-corte-de-vento-resistente-ao-suor-sem-mrkean-2903441008070",
     "collectedAt": "2026-12-21",
     "priceCents": 7222,
     "priceNote": null,
@@ -425,7 +425,7 @@
     "category": "Eletrônico",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/auscultadores-circumauriculares-sem-fios-em-caqui-cancelamento-de-ruido-ativo-com-altifalantes-de-40-mm-e-92-horas-de-autonomia-jiapei-mrkean-8581688298962?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/auscultadores-circumauriculares-sem-fios-em-caqui-cancelamento-de-ruido-ativo-com-altifalantes-de-40-mm-e-92-horas-de-autonomia-jiapei-mrkean-8581688298962",
     "collectedAt": "2026-12-21",
     "priceCents": 3325,
     "priceNote": null,
@@ -437,7 +437,7 @@
     "category": "Eletrônico",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/sony-wh1000xm5b-ce7-auscultadores-sem-fios-com-cancelamento-de-ruido-pretos?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/sony-wh1000xm5b-ce7-auscultadores-sem-fios-com-cancelamento-de-ruido-pretos",
     "collectedAt": "2026-12-21",
     "priceCents": 29455,
     "priceNote": null,
@@ -449,7 +449,7 @@
     "category": "Eletrônico",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/soundcore-space-one-auscultadores-sem-fios-com-cancelamento-ativo-de-ruido-azuis?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/soundcore-space-one-auscultadores-sem-fios-com-cancelamento-ativo-de-ruido-azuis",
     "collectedAt": "2026-12-21",
     "priceCents": 8899,
     "priceNote": null,
@@ -461,7 +461,7 @@
     "category": "Esporte",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/tenda-de-campismo-familiar-para-4-pessoas-tenda-dobravel-impermeavel-azul-e-branco-mrkean-7068870091804?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/tenda-de-campismo-familiar-para-4-pessoas-tenda-dobravel-impermeavel-azul-e-branco-mrkean-7068870091804",
     "collectedAt": "2026-12-21",
     "priceCents": 16099,
     "priceNote": "preço promocional na loja",
@@ -473,7 +473,7 @@
     "category": "Esporte",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/tenda-de-campismo-para-4-pessoas-com-mosquiteiro-gancho-e-bolsa-de-transporte-resistente-aos-raios-uv-405-x-305-x-225-cm-verde-72549892.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/tenda-de-campismo-para-4-pessoas-com-mosquiteiro-gancho-e-bolsa-de-transporte-resistente-aos-raios-uv-405-x-305-x-225-cm-verde-72549892.html",
     "collectedAt": "2026-12-21",
     "priceCents": 19047,
     "priceNote": "preço promocional na loja",
@@ -485,7 +485,7 @@
     "category": "Esporte",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/tenda-de-campismo-familiar-tipo-tunel-4-lugares-com-2-quartos-sala-e-claraboias-75187118.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/tenda-de-campismo-familiar-tipo-tunel-4-lugares-com-2-quartos-sala-e-claraboias-75187118.html",
     "collectedAt": "2026-12-21",
     "priceCents": 90113,
     "priceNote": "preço promocional na loja",
@@ -497,11 +497,11 @@
     "category": "Esporte",
     "currency": "EUR",
     "store": "Decathlon Portugal",
-    "sourceUrl": "https://www.decathlon.pt/p/mp/tente-de-camping-bestway-active-ridge-4-turquesa/7cf06144-9497-49e7-9a4b-3a4634e87f50/c238?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.decathlon.pt/p/mp/tente-de-camping-bestway-active-ridge-4-turquesa/7cf06144-9497-49e7-9a4b-3a4634e87f50/c238",
     "collectedAt": "2026-12-21",
     "priceCents": 7749,
     "priceNote": null,
-    "imageUrl": "https://contents.mediadecathlon.com/m19609238/k$54595ff0894c7a8998f79cbdc217a55d/picture.jpg"
+    "imageUrl": "img/eur-eur-tente-de-camping-bestway-active-ridge-4.webp"
   },
   {
     "slug": "eur-vidaxl-tenda-de-campismo-4-pessoas-cinzenta",
@@ -509,11 +509,11 @@
     "category": "Esporte",
     "currency": "EUR",
     "store": "Decathlon Portugal",
-    "sourceUrl": "https://www.decathlon.pt/p/mp/vidaxl-tenda-de-campismo-4-pessoas-cinzenta-e-laranja-poliester-e-aco-275-x-21/eeff821e-eed2-4867-b9a5-778b89efb06f/c251c20?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.decathlon.pt/p/mp/vidaxl-tenda-de-campismo-4-pessoas-cinzenta-e-laranja-poliester-e-aco-275-x-21/eeff821e-eed2-4867-b9a5-778b89efb06f/c251c20",
     "collectedAt": "2026-12-21",
     "priceCents": 12251,
     "priceNote": null,
-    "imageUrl": "https://contents.mediadecathlon.com/m41616360/k$7f8bc7009ed9f3c025e22da091658d40/picture.jpg"
+    "imageUrl": "img/eur-eur-vidaxl-tenda-de-campismo-4-pessoas-cinzenta.webp"
   },
   {
     "slug": "eur-berbequim-aparafusador-bosch-gsr-12v-32-professional",
@@ -521,7 +521,7 @@
     "category": "Ferramenta",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/berbequim-aparafusador-bosch-gsr-12v-32-professional-12-v-2-ah-700-g?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/berbequim-aparafusador-bosch-gsr-12v-32-professional-12-v-2-ah-700-g",
     "collectedAt": "2026-12-21",
     "priceCents": 26904,
     "priceNote": null,
@@ -533,7 +533,7 @@
     "category": "Ferramenta",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/berbequim-aparafusador-dewalt-dcd778d2t-qw-18-v-26-nm?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/berbequim-aparafusador-dewalt-dcd778d2t-qw-18-v-26-nm",
     "collectedAt": "2026-12-21",
     "priceCents": 24375,
     "priceNote": null,
@@ -545,7 +545,7 @@
     "category": "Ferramenta",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/conjunto-de-100-pecas-com-brocas-e-bits-para-perfurar-e-fixar-em-varios-materiais-com-mala-pratica-tekmaquinas-97200281.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/conjunto-de-100-pecas-com-brocas-e-bits-para-perfurar-e-fixar-em-varios-materiais-com-mala-pratica-tekmaquinas-97200281.html",
     "collectedAt": "2026-12-21",
     "priceCents": 2898,
     "priceNote": "preço promocional na loja",
@@ -557,11 +557,11 @@
     "category": "Ferramenta",
     "currency": "EUR",
     "store": "Ferramentas",
-    "sourceUrl": "https://ferramentas.pt/berbequim-aparafusador-ultra-compacto-7-2v-12.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://ferramentas.pt/berbequim-aparafusador-ultra-compacto-7-2v-12.html",
     "collectedAt": "2026-12-21",
     "priceCents": 4752,
     "priceNote": null,
-    "imageUrl": "https://media.ferramentas.pt/catalog/product/b/e/berbequim-aparafusador-7-2v-black-decker-bdcd8-qw.jpg?width=265&height=265&store=default&image-type=image"
+    "imageUrl": "img/eur-eur-ferramentas-pt-berbequim-aparafusador-sem-fio-7.webp"
   },
   {
     "slug": "eur-ferramentas-pt-berbequim-aparafusadora-gsb-12v31-bosch",
@@ -569,11 +569,11 @@
     "category": "Ferramenta",
     "currency": "EUR",
     "store": "Ferramentas",
-    "sourceUrl": "https://ferramentas.pt/berbequim-aparafusadora-gsb-12v-31-bosch-06019s6101.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://ferramentas.pt/berbequim-aparafusadora-gsb-12v-31-bosch-06019s6101.html",
     "collectedAt": "2026-12-21",
     "priceCents": 11700,
     "priceNote": null,
-    "imageUrl": "https://media.ferramentas.pt/catalog/product/b/s/bs06019s6101.jpg?width=265&height=265&store=default&image-type=image"
+    "imageUrl": "img/eur-eur-ferramentas-pt-berbequim-aparafusadora-gsb-12v31-bosch.webp"
   },
   {
     "slug": "eur-auscultadores-gx20-multiplatform-branco",
@@ -581,11 +581,11 @@
     "category": "Games",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/gaming/A200078251-auscultadores-gx20-multiplatform-branco/?parentCategoryId=5007.27990467024&ref=001097581106008&feed=true&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/gaming/A200078251-auscultadores-gx20-multiplatform-branco/?parentCategoryId=5007.27990467024&ref=001097581106008&feed=true",
     "collectedAt": "2026-12-21",
     "priceCents": 1499,
     "priceNote": null,
-    "imageUrl": "https://dam.elcorteingles.es/producto/por-001097581106008-00.jpg"
+    "imageUrl": "img/eur-eur-auscultadores-gx20-multiplatform-branco.webp"
   },
   {
     "slug": "eur-auscultadores-gaming-hyperx-727a9aa-cloud-iii-preto",
@@ -593,11 +593,11 @@
     "category": "Games",
     "currency": "EUR",
     "store": "Auchan",
-    "sourceUrl": "https://www.auchan.pt/pt/tecnologia/gaming/auscultadores-gaming/auscultadores-gaming-hyperx-727a9aa-cloud-iii-pretovermelho/3757550.html?channable=06eed16964003337353735353098&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.auchan.pt/pt/tecnologia/gaming/auscultadores-gaming/auscultadores-gaming-hyperx-727a9aa-cloud-iii-pretovermelho/3757550.html",
     "collectedAt": "2026-12-21",
     "priceCents": 6999,
     "priceNote": null,
-    "imageUrl": "https://www.auchan.pt/dw/image/v2/BFRC_PRD/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwe966c0df/images/hi-res/003757550.jpg?sw=250&sh=250&sm=fit&bgcolor=FFFFFF"
+    "imageUrl": "img/eur-eur-auscultadores-gaming-hyperx-727a9aa-cloud-iii-preto.webp"
   },
   {
     "slug": "eur-auscultadores-gaming-razer-kraken-kitty-v3-x",
@@ -605,11 +605,11 @@
     "category": "Games",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/tecnologia/A57072220-auscultadores-gaming-razer-kraken-kitty-v3-x-quartzo/?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/tecnologia/A57072220-auscultadores-gaming-razer-kraken-kitty-v3-x-quartzo/",
     "collectedAt": "2026-12-21",
     "priceCents": 6999,
     "priceNote": null,
-    "imageUrl": "https://dam.elcorteingles.es/producto/por-001028655612126-00.jpg"
+    "imageUrl": "img/eur-eur-auscultadores-gaming-razer-kraken-kitty-v3-x.webp"
   },
   {
     "slug": "eur-auscultadores-gaming-steelseries-arctis-nova-1-preto",
@@ -617,11 +617,11 @@
     "category": "Games",
     "currency": "EUR",
     "store": "Auchan",
-    "sourceUrl": "https://www.auchan.pt/pt/tecnologia/gaming/auscultadores-gaming/auscultadores-gaming-steelseries-arctis-nova-1-preto/3999975.html?channable=06eed169640033393939393735cf&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.auchan.pt/pt/tecnologia/gaming/auscultadores-gaming/auscultadores-gaming-steelseries-arctis-nova-1-preto/3999975.html",
     "collectedAt": "2026-12-21",
     "priceCents": 3999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dw2ae29412/images/hi-res/003999975.jpg"
+    "imageUrl": "img/eur-eur-auscultadores-gaming-steelseries-arctis-nova-1-preto.webp"
   },
   {
     "slug": "eur-auscultadores-gaming-com-fio-estereo-microfone-cancelame",
@@ -629,7 +629,7 @@
     "category": "Games",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/auriculares-estereo-para-juegos-con-microfono-cancelacion-de-ruido-e-iluminacion-3-5-mm-plus-usb-microfono-e-led?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/auriculares-estereo-para-juegos-con-microfono-cancelacion-de-ruido-e-iluminacion-3-5-mm-plus-usb-microfono-e-led",
     "collectedAt": "2026-12-21",
     "priceCents": 1800,
     "priceNote": null,
@@ -641,7 +641,7 @@
     "category": "Games",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/auscultadores-gioteck-xh50-com-fio-3-5-mm-para-gaming-microfone-verdes?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/auscultadores-gioteck-xh50-com-fio-3-5-mm-para-gaming-microfone-verdes",
     "collectedAt": "2026-12-21",
     "priceCents": 1648,
     "priceNote": null,
@@ -653,7 +653,7 @@
     "category": "Games",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/auscultadores-gaming-subsonic-spectra-com-fios-jack-3-5-mm-rgb-pretos?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/auscultadores-gaming-subsonic-spectra-com-fios-jack-3-5-mm-rgb-pretos",
     "collectedAt": "2026-12-21",
     "priceCents": 4708,
     "priceNote": null,
@@ -665,7 +665,7 @@
     "category": "Games",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/gaming/A55296687-consola-nintendo-switch-2/?parentCategoryId=5007.13479218024&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/gaming/A55296687-consola-nintendo-switch-2/?parentCategoryId=5007.13479218024",
     "collectedAt": "2026-12-21",
     "priceCents": 49999,
     "priceNote": null,
@@ -677,7 +677,7 @@
     "category": "Games",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/comando-sem-fios-3-modos-para-xbox-com-joysticks-de-efeito-hall-e-botoes-traseiros-pro-mrkean-2903441010752?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/comando-sem-fios-3-modos-para-xbox-com-joysticks-de-efeito-hall-e-botoes-traseiros-pro-mrkean-2903441010752",
     "collectedAt": "2026-12-21",
     "priceCents": 11636,
     "priceNote": null,
@@ -689,7 +689,7 @@
     "category": "Games",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/comando-sem-fios-para-consola-fr861noir-com-ligacao-usb-e-tomada-de-3-5-mm-mrkean-2903441009985?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/comando-sem-fios-para-consola-fr861noir-com-ligacao-usb-e-tomada-de-3-5-mm-mrkean-2903441009985",
     "collectedAt": "2026-12-21",
     "priceCents": 8328,
     "priceNote": null,
@@ -701,11 +701,11 @@
     "category": "Instrumento",
     "currency": "EUR",
     "store": "Egitana",
-    "sourceUrl": "https://www.egitana.pt/fender-squier-sonic-stratocaster-pack-black/p/32213?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.egitana.pt/fender-squier-sonic-stratocaster-pack-black/p/32213",
     "collectedAt": "2026-12-21",
     "priceCents": 24600,
     "priceNote": null,
-    "imageUrl": "https://detalhes.egitana.pt/fender-squier-sonic-stratocaster-pack-black_64663632751e4.jpg"
+    "imageUrl": "img/eur-eur-fender-squier-sonic-stratocaster-pack-guitarra-eletrica.webp"
   },
   {
     "slug": "eur-oqan-guitarra-acustica-oqan-qga-16-gb",
@@ -713,11 +713,11 @@
     "category": "Instrumento",
     "currency": "EUR",
     "store": "El Corte Inglés",
-    "sourceUrl": "https://www.elcorteingles.pt/musica/MP_0003937_8435017323958-guitarra-acustica-oqan-qga-16-gb/?parentCategoryId=5007.56512207024&ref=8435017323958&feed=true&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.elcorteingles.pt/musica/MP_0003937_8435017323958-guitarra-acustica-oqan-qga-16-gb/?parentCategoryId=5007.56512207024&ref=8435017323958&feed=true",
     "collectedAt": "2026-12-21",
     "priceCents": 11674,
     "priceNote": null,
-    "imageUrl": "https://dam.elcorteingles.es/producto/por-8435017323958-00.jpg"
+    "imageUrl": "img/eur-eur-oqan-guitarra-acustica-oqan-qga-16-gb.webp"
   },
   {
     "slug": "eur-s-marca-piano-digital-de-61-teclas",
@@ -725,7 +725,7 @@
     "category": "Instrumento",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/piano-digital-de-61-teclas-iluminadas-eletrico-portatil-com-suporte-ajustavel-600-tons-500-ritmos-alto-falantes-integrados-pedal-sustain-mrkean-8462461892143?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/piano-digital-de-61-teclas-iluminadas-eletrico-portatil-com-suporte-ajustavel-600-tons-500-ritmos-alto-falantes-integrados-pedal-sustain-mrkean-8462461892143",
     "collectedAt": "2026-12-21",
     "priceCents": 9290,
     "priceNote": null,
@@ -737,7 +737,7 @@
     "category": "Instrumento",
     "currency": "EUR",
     "store": "Worten",
-    "sourceUrl": "https://www.worten.pt/produtos/piano-digital-dobravel-61-teclas-teclado-eletronico-com-pedal-para-iniciantes-e-musicos-amadores-preto-mrkean-6190405612213?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.worten.pt/produtos/piano-digital-dobravel-61-teclas-teclado-eletronico-com-pedal-para-iniciantes-e-musicos-amadores-preto-mrkean-6190405612213",
     "collectedAt": "2026-12-21",
     "priceCents": 12141,
     "priceNote": "preço promocional na loja",
@@ -749,11 +749,11 @@
     "category": "Luxo",
     "currency": "EUR",
     "store": "Cartier",
-    "sourceUrl": "https://www.cartier.com/pt-pt/jewellery/rings/love/anel-love-unlimited-6-diamantes-CRB4250000?variant=CRB4250061&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.cartier.com/pt-pt/jewellery/rings/love/anel-love-unlimited-6-diamantes-CRB4250000?variant=CRB4250061",
     "collectedAt": "2026-12-21",
     "priceCents": 835000,
     "priceNote": null,
-    "imageUrl": "https://www.cartier.com/dam/rcq/car/Br/8-/AA/YC/QY/qP/f4/wT/ef/rE/ug/Br8-AAYCQYqPf4wTefrEug.jpeg.transform.carprodcard.png"
+    "imageUrl": "img/eur-eur-cartier-anel-love-unlimited-6-diamantes-ouro.webp"
   },
   {
     "slug": "eur-cartier-anel-love-modelo-pequeno-1-diamante",
@@ -761,11 +761,11 @@
     "category": "Luxo",
     "currency": "EUR",
     "store": "Cartier",
-    "sourceUrl": "https://www.cartier.com/pt-pt/jewellery/rings/love/anel-love-modelo-pequeno-1-diamante-CRB4056100?variant=CRB4056153&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.cartier.com/pt-pt/jewellery/rings/love/anel-love-modelo-pequeno-1-diamante-CRB4056100?variant=CRB4056153",
     "collectedAt": "2026-12-21",
     "priceCents": 268000,
     "priceNote": null,
-    "imageUrl": "https://www.cartier.com/dam/rcq/car/RV/5u/Fb/QC/QT/2H/wj/tY/Vc/ZM/3A/RV5uFbQCQT2HwjtYVcZM3A.jpeg.transform.carprodcard.png"
+    "imageUrl": "img/eur-eur-cartier-anel-love-modelo-pequeno-1-diamante.webp"
   },
   {
     "slug": "eur-montblanc-caneta-meisterstuck-platinum-coated",
@@ -773,11 +773,11 @@
     "category": "Luxo",
     "currency": "EUR",
     "store": "Davidrosas",
-    "sourceUrl": "https://davidrosas.pt/products/caneta-meisterstuck-platinum-coated?variant=47573634023763&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+    "sourceUrl": "https://davidrosas.pt/products/caneta-meisterstuck-platinum-coated?variant=47573634023763",
     "collectedAt": "2026-12-21",
     "priceCents": 76000,
     "priceNote": null,
-    "imageUrl": "https://davidrosas.pt/cdn/shop/files/132468.png?v=1705408020"
+    "imageUrl": "img/eur-eur-montblanc-caneta-meisterstuck-platinum-coated.webp"
   },
   {
     "slug": "eur-montblanc-caneta-rollerball-meisterstuck-platinum-coated",
@@ -785,11 +785,11 @@
     "category": "Luxo",
     "currency": "EUR",
     "store": "Davidrosas",
-    "sourceUrl": "https://davidrosas.pt/products/caneta-rollerball-meisterstuck-platinum-coated?variant=47573635400019&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+    "sourceUrl": "https://davidrosas.pt/products/caneta-rollerball-meisterstuck-platinum-coated?variant=47573635400019",
     "collectedAt": "2026-12-21",
     "priceCents": 57000,
     "priceNote": null,
-    "imageUrl": "https://davidrosas.pt/cdn/shop/files/132445.png?v=1705407985"
+    "imageUrl": "img/eur-eur-montblanc-caneta-rollerball-meisterstuck-platinum-coated.webp"
   },
   {
     "slug": "eur-montblanc-caneta-de-tinta-permanente-meisterstuck-classi",
@@ -797,11 +797,11 @@
     "category": "Luxo",
     "currency": "EUR",
     "store": "Torres",
-    "sourceUrl": "https://torres.pt/produto/montblanc-caneta-de-tinta-permanente-meisterstuck-classique-mb132463/?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://torres.pt/produto/montblanc-caneta-de-tinta-permanente-meisterstuck-classique-mb132463/",
     "collectedAt": "2026-12-21",
     "priceCents": 65000,
     "priceNote": null,
-    "imageUrl": "https://torres.pt/wp-content/uploads/2024/01/MB132463.jpg"
+    "imageUrl": "img/eur-eur-montblanc-caneta-de-tinta-permanente-meisterstuck-classi.webp"
   },
   {
     "slug": "eur-wolf-earth-coffee-apple-leather-triple-watch",
@@ -809,11 +809,11 @@
     "category": "Luxo",
     "currency": "EUR",
     "store": "Davidrosas",
-    "sourceUrl": "https://davidrosas.pt/products/earth-triple-watch-winder?variant=53813106901331&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&utm_source=meta",
+    "sourceUrl": "https://davidrosas.pt/products/earth-triple-watch-winder?variant=53813106901331",
     "collectedAt": "2026-12-21",
     "priceCents": 269900,
     "priceNote": null,
-    "imageUrl": "https://davidrosas.pt/cdn/shop/files/190517.png?v=1779376141"
+    "imageUrl": "img/eur-eur-wolf-earth-coffee-apple-leather-triple-watch.webp"
   },
   {
     "slug": "eur-azeite-adega-mayor-virgem-extra-500ml",
@@ -821,11 +821,11 @@
     "category": "Mercado",
     "currency": "EUR",
     "store": "Auchan",
-    "sourceUrl": "https://www.auchan.pt/pt/alimentacao/mercearia/azeite-oleo-e-vinagre/azeite-virgem-e-extra-virgem/azeite-adega-mayor-virgem-extra-500ml/2969479.html?channable=06eed1696400323936393437399e&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.auchan.pt/pt/alimentacao/mercearia/azeite-oleo-e-vinagre/azeite-virgem-e-extra-virgem/azeite-adega-mayor-virgem-extra-500ml/2969479.html",
     "collectedAt": "2026-12-21",
     "priceCents": 1199,
     "priceNote": null,
-    "imageUrl": "https://www.auchan.pt/dw/image/v2/BFRC_PRD/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwafa46145/images/hi-res/002969479.jpg?sw=250&sh=250&sm=fit&bgcolor=FFFFFF"
+    "imageUrl": "img/eur-eur-azeite-adega-mayor-virgem-extra-500ml.webp"
   },
   {
     "slug": "eur-cadbury-tablete-de-chocolate-de-leite-e",
@@ -833,11 +833,11 @@
     "category": "Mercado",
     "currency": "EUR",
     "store": "Continente",
-    "sourceUrl": "https://www.continente.pt/produto/tablete-de-chocolate-de-leite-e-avela-cadbury-7573119.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.continente.pt/produto/tablete-de-chocolate-de-leite-e-avela-cadbury-7573119.html",
     "collectedAt": "2026-12-21",
     "priceCents": 599,
     "priceNote": null,
-    "imageUrl": "https://www.continente.pt/on/demandware.static/-/Sites-col-master-catalog/default/dwaec554e7/images/col/757/7573119-frente.jpg"
+    "imageUrl": "img/eur-eur-cadbury-tablete-de-chocolate-de-leite-e.webp"
   },
   {
     "slug": "eur-cafe-em-grao-pellini-top-1-kg",
@@ -845,7 +845,7 @@
     "category": "Mercado",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/cafe-em-grao-pellini-top-1-kg?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/cafe-em-grao-pellini-top-1-kg",
     "collectedAt": "2026-12-21",
     "priceCents": 6517,
     "priceNote": null,
@@ -857,11 +857,11 @@
     "category": "Mercado",
     "currency": "EUR",
     "store": "Continente",
-    "sourceUrl": "https://www.continente.pt/produto/tablete-de-chocolate-negro-continente-7367947.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.continente.pt/produto/tablete-de-chocolate-negro-continente-7367947.html",
     "collectedAt": "2026-12-21",
     "priceCents": 109,
     "priceNote": null,
-    "imageUrl": "https://www.continente.pt/on/demandware.static/-/Sites-col-master-catalog/default/dwc9a5db08/images/col/736/7367947-frente.jpg"
+    "imageUrl": "img/eur-eur-continente-tablete-de-chocolate-negro-continente.webp"
   },
   {
     "slug": "eur-b-h-photo-video-bicicleta-de-cidade",
@@ -869,11 +869,11 @@
     "category": "Mobilidade",
     "currency": "EUR",
     "store": "Decathlon Portugal",
-    "sourceUrl": "https://www.decathlon.pt/p/mp/bicicleta-de-cidade-bh-atom-cross-pro-bh1e-preto/bb9eb72f-5b31-4eb3-8e23-b14d7540cf26/novar?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.decathlon.pt/p/mp/bicicleta-de-cidade-bh-atom-cross-pro-bh1e-preto/bb9eb72f-5b31-4eb3-8e23-b14d7540cf26/novar",
     "collectedAt": "2026-12-21",
     "priceCents": 261495,
     "priceNote": null,
-    "imageUrl": "https://contents.mediadecathlon.com/m39537470/k$1c350601f14c89360a9dbd9ded91c8fe/picture.jpg"
+    "imageUrl": "img/eur-eur-b-h-photo-video-bicicleta-de-cidade.webp"
   },
   {
     "slug": "eur-trotinete-navee-xt5-pro",
@@ -881,11 +881,11 @@
     "category": "Mobilidade",
     "currency": "EUR",
     "store": "Auchan",
-    "sourceUrl": "https://www.auchan.pt/pt/tecnologia/mobilidade-urbana/trotinetes/trotinete-navee-xt5-pro/4002319.html?channable=06eed169640034303032333139d9&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.auchan.pt/pt/tecnologia/mobilidade-urbana/trotinetes/trotinete-navee-xt5-pro/4002319.html",
     "collectedAt": "2026-12-21",
     "priceCents": 81999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "https://www.auchan.pt/on/demandware.static/-/Sites-auchan-pt-master-catalog/default/dwc3907d96/images/hi-res/004002319.jpg"
+    "imageUrl": "img/eur-eur-trotinete-navee-xt5-pro.webp"
   },
   {
     "slug": "eur-trotinete-eletrico-freeboy-g2-800w-autonomia-50km",
@@ -893,7 +893,7 @@
     "category": "Mobilidade",
     "currency": "EUR",
     "store": "PcComponentes",
-    "sourceUrl": "https://www.pccomponentes.pt/trotinete-eletrico-freeboy-g2-800w-autonomia-50km-pneus-10-suspensao-freios-disco?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.pccomponentes.pt/trotinete-eletrico-freeboy-g2-800w-autonomia-50km-pneus-10-suspensao-freios-disco",
     "collectedAt": "2026-12-21",
     "priceCents": 46900,
     "priceNote": "preço promocional na loja",
@@ -905,11 +905,11 @@
     "category": "Moda",
     "currency": "EUR",
     "store": "Egitana",
-    "sourceUrl": "https://www.egitana.pt/roland-cb-ru10-bplatinum-b-bolsa-de-transporte/p/28029?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.egitana.pt/roland-cb-ru10-bplatinum-b-bolsa-de-transporte/p/28029",
     "collectedAt": "2026-12-21",
     "priceCents": 10000,
     "priceNote": null,
-    "imageUrl": "https://detalhes.egitana.pt/roland-cb-ru10-vista-frontal_62bc44b513802.jpg"
+    "imageUrl": "img/eur-eur-roland-cb-ru10-pro-mochila-bolsa-almofadada.webp"
   },
   {
     "slug": "eur-sapatilhas-adidas-grand-court-3-0-preto",
@@ -917,7 +917,7 @@
     "category": "Moda",
     "currency": "EUR",
     "store": "Deporvillage",
-    "sourceUrl": "https://www.deporvillage.pt/sapatilhas-adidas-grand-court-30-preto-branco?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.deporvillage.pt/sapatilhas-adidas-grand-court-30-preto-branco",
     "collectedAt": "2026-12-21",
     "priceCents": 5595,
     "priceNote": "preço promocional na loja",
@@ -929,11 +929,11 @@
     "category": "Moda",
     "currency": "EUR",
     "store": "Decathlon Portugal",
-    "sourceUrl": "https://www.decathlon.pt/p/mp/sapatilhas-adidas-daily-4-0/431446e3-8cf2-4e57-8c12-6b6f1ef091ef/c251?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.decathlon.pt/p/mp/sapatilhas-adidas-daily-4-0/431446e3-8cf2-4e57-8c12-6b6f1ef091ef/c251",
     "collectedAt": "2026-12-21",
     "priceCents": 5480,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "https://contents.mediadecathlon.com/m36606534/k$46023260f745dfaa93e47743ae9d09df/picture.jpg"
+    "imageUrl": "img/eur-eur-sapatilhas-adidas-daily-4-0.webp"
   },
   {
     "slug": "eur-adidas-originals-adistar-control-5-sapatilhas-maroon",
@@ -941,7 +941,7 @@
     "category": "Moda",
     "currency": "EUR",
     "store": "Zalando",
-    "sourceUrl": "https://www.zalando.pt/adidas-originals-adistar-control-5-sapatilhas-maroonwarm-vanillawarm-clay-ad111a3d4-g11.html?otid=default&utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.zalando.pt/adidas-originals-adistar-control-5-sapatilhas-maroonwarm-vanillawarm-clay-ad111a3d4-g11.html?otid=default",
     "collectedAt": "2026-12-21",
     "priceCents": 8295,
     "priceNote": null,
@@ -953,11 +953,11 @@
     "category": "Moda",
     "currency": "EUR",
     "store": "Sportino",
-    "sourceUrl": "https://www.sportino.pt/pt/feminino/calcado-mulher/sapatilhas/adidas-originals-samba-og-w-cloud-white-core-black_p113335.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.sportino.pt/pt/feminino/calcado-mulher/sapatilhas/adidas-originals-samba-og-w-cloud-white-core-black_p113335.html",
     "collectedAt": "2026-12-21",
     "priceCents": 12990,
     "priceNote": null,
-    "imageUrl": "https://www.sportino.pt/temp/JPG_1bdf22aa38c1b6af1e72cac5890c7ecb.png"
+    "imageUrl": "img/eur-eur-adidas-originals-samba-og-w-cloud-white.webp"
   },
   {
     "slug": "eur-adidas-sapatilhas-barreda-lo",
@@ -965,11 +965,11 @@
     "category": "Moda",
     "currency": "EUR",
     "store": "Decathlon Portugal",
-    "sourceUrl": "https://www.decathlon.pt/p/mp/sapatilhas-barreda-lo/37cb8528-8f86-4461-8b48-d9abfbf4db10/c4c306c61?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.decathlon.pt/p/mp/sapatilhas-barreda-lo/37cb8528-8f86-4461-8b48-d9abfbf4db10/c4c306c61",
     "collectedAt": "2026-12-21",
     "priceCents": 6240,
     "priceNote": null,
-    "imageUrl": "https://contents.mediadecathlon.com/m25098613/k$46a222405830e8a068a1268425e478e0/picture.jpg"
+    "imageUrl": "img/eur-eur-adidas-sapatilhas-barreda-lo.webp"
   },
   {
     "slug": "eur-caneta-de-tinta-permanente-santos-de-cartier",
@@ -977,11 +977,11 @@
     "category": "Papelaria",
     "currency": "EUR",
     "store": "Cartier",
-    "sourceUrl": "https://www.cartier.com/pt-pt/home-and-stationery/pens-and-stationery/pens/caneta-de-tinta-permanente-santos-de-cartier-CROP000265?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.cartier.com/pt-pt/home-and-stationery/pens-and-stationery/pens/caneta-de-tinta-permanente-santos-de-cartier-CROP000265",
     "collectedAt": "2026-12-21",
     "priceCents": 132000,
     "priceNote": null,
-    "imageUrl": "https://www.cartier.com/dam/rcq/car/Mf/Hv/TD/T7/SQ/yl/HZ/P3/wE/MJ/TQ/MfHvTDT7SQylHZP3wEMJTQ.jpeg.transform.carprodcard.png"
+    "imageUrl": "img/eur-eur-caneta-de-tinta-permanente-santos-de-cartier.webp"
   },
   {
     "slug": "eur-continente-conjunto-12-lapis-cor-aguarela-note",
@@ -989,11 +989,11 @@
     "category": "Papelaria",
     "currency": "EUR",
     "store": "Continente",
-    "sourceUrl": "https://www.continente.pt/produto/conjunto-12-lapis-cor-aguarela-note-8700746.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.continente.pt/produto/conjunto-12-lapis-cor-aguarela-note-8700746.html",
     "collectedAt": "2026-12-21",
     "priceCents": 399,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "https://www.continente.pt/on/demandware.static/-/Sites-col-master-catalog/default/dw4cfe0398/images/col/870/8700746-frente.jpg"
+    "imageUrl": "img/eur-eur-continente-conjunto-12-lapis-cor-aguarela-note.webp"
   },
   {
     "slug": "eur-note-conjunto-12-lapis-de-cor-note",
@@ -1001,11 +1001,11 @@
     "category": "Papelaria",
     "currency": "EUR",
     "store": "Continente",
-    "sourceUrl": "https://www.continente.pt/produto/conjunto-12-lapis-de-cor-note-8700242.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.continente.pt/produto/conjunto-12-lapis-de-cor-note-8700242.html",
     "collectedAt": "2026-12-21",
     "priceCents": 189,
     "priceNote": null,
-    "imageUrl": "https://www.continente.pt/on/demandware.static/-/Sites-col-master-catalog/default/dw5f270242/images/col/870/8700242-frente.jpg"
+    "imageUrl": "img/eur-eur-note-conjunto-12-lapis-de-cor-note.webp"
   },
   {
     "slug": "eur-aucune-arranhador-de-gato-de-3-niveis",
@@ -1013,7 +1013,7 @@
     "category": "Pet",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/arranhador-de-gato-de-3-niveis-com-almofadas-trancado-em-jacinto-d-agua-estrutura-de-aco-40-x-73-cm-marrom-claro-77586077.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/arranhador-de-gato-de-3-niveis-com-almofadas-trancado-em-jacinto-d-agua-estrutura-de-aco-40-x-73-cm-marrom-claro-77586077.html",
     "collectedAt": "2026-12-21",
     "priceCents": 11251,
     "priceNote": "preço promocional na loja",
@@ -1025,11 +1025,11 @@
     "category": "Pet",
     "currency": "EUR",
     "store": "Continente",
-    "sourceUrl": "https://www.continente.pt/produto/arnes-para-cao-verde-neon-l-dashi-8025963.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.continente.pt/produto/arnes-para-cao-verde-neon-l-dashi-8025963.html",
     "collectedAt": "2026-12-21",
     "priceCents": 1999,
     "priceNote": null,
-    "imageUrl": "https://www.continente.pt/on/demandware.static/-/Sites-col-master-catalog/default/dw56286698/images/col/802/8025963-frente.png"
+    "imageUrl": "img/eur-eur-dashi-arnes-para-cao-verde-neon-l.webp"
   },
   {
     "slug": "eur-essenza-arranhador-para-gatos-de-chao-a",
@@ -1037,7 +1037,7 @@
     "category": "Pet",
     "currency": "EUR",
     "store": "Leroy Merlin Portugal",
-    "sourceUrl": "https://www.leroymerlin.pt/produtos/arranhador-para-gatos-de-chao-a-teto-altura-ajustavel-de-220-240-cm-torre-para-gatos-com-rede-aglomerado-de-madeira-30x25x240-cm-cinzento-71348818.html?utm_source=meta&utm_medium=social",
+    "sourceUrl": "https://www.leroymerlin.pt/produtos/arranhador-para-gatos-de-chao-a-teto-altura-ajustavel-de-220-240-cm-torre-para-gatos-com-rede-aglomerado-de-madeira-30x25x240-cm-cinzento-71348818.html",
     "collectedAt": "2026-12-21",
     "priceCents": 5099,
     "priceNote": "preço promocional na loja",
