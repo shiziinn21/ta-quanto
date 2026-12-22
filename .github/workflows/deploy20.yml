@@ -1,0 +1,25 @@
+name: deploy20
+on:
+  push:
+    paths: ['ta-quanto-deploy20.zip']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar preservando config e ads
+        run: |
+          cp js/config.js /tmp/config.js
+          cp ads.txt /tmp/ads.txt
+          unzip -o ta-quanto-deploy20.zip -d .
+          mkdir -p js
+          cp /tmp/config.js js/config.js
+          cp /tmp/ads.txt ads.txt
+          rm -f ta-quanto-deploy20.zip .github/workflows/deploy20.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy Ta Quanto deploy20 sem capivara axolote morcego raposa sombria" || echo "sem mudancas"
+          git push
