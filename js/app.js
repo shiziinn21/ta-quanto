@@ -1597,7 +1597,7 @@ async function setMode(m, opts={}){
   if(typeof stopDuelPoll==="function") stopDuelPoll();
   if(window.TQ_stopFlash) TQ_stopFlash();
   if(m!=="duel" && m!=="flash") setCurrencyLocked(false);
-  mode = m; syncTabs();
+  mode = m; syncTabs(); document.body.classList.remove("ads-ready");
   if(opts.push){
     const url = location.pathname + (m==="daily" ? "" : "?modo="+m);
     history.pushState({modo:m}, "", url);
