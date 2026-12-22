@@ -1,0 +1,382 @@
+"use strict";
+/* Tá Quanto? — foguinho clicável + ícones de perfil (bichinhos).
+   Lógica pura (grade de ícones, calendário/sequência) em js/modos-core.js.
+   Reusa globais do app.js: player, savePlayer, store, esc, todayStr,
+   setMode; e window.TQ_AUTH (conta) quando logado.
+   Escolha do ícone: profiles.avatar_icon na conta (id do bichinho ou
+   'google' = prefere a foto do Google) e player.avatarIcon no aparelho
+   para visitante. Sem escolha: foto do Google, senão inicial do nome. */
+(function(){
+  const M = window.TQ_MODOS;
+  if(!M || !M.PROFILE_ICONS) return;
+  const $ = s => document.querySelector(s);
+
+  function localIcon(){
+    try{ return M.normalizeAvatarIcon(player().avatarIcon); }catch(e){ return null; }
+  }
+  function accountIcon(){
+    const p = window.TQ_AUTH && TQ_AUTH.profile;
+    return p ? M.normalizeAvatarIcon(p.avatar_icon) : null;
+  }
+  /* Escolha vigente: conta manda quando logado; visitante usa o aparelho. */
+  function currentIcon(){
+    if(window.TQ_AUTH && TQ_AUTH.loggedIn){
+      const a = accountIcon();
+      if(a) return a;
+    }
+    return localIcon();
+  }
+  window.TQ_currentAvatarIcon = currentIcon;
+  function isOwner(){
+    return !!(window.TQ_AUTH && TQ_AUTH.profile && TQ_AUTH.profile.is_owner);
+  }
+  window.TQ_isOwner = isOwner;
+
+  /* Avatar em qualquer lugar (perfil, ranking, duelo, relâmpago):
+     bichinho escolhido > foto do Google > inicial do nome.
+     icon 'google' = foto do Google de propósito. */
+  function avatarHtml(opts){
+    opts = opts || {};
+    const name = String(opts.name || "Jogador");
+    const icon = M.normalizeAvatarIcon(opts.icon);
+    const size = opts.size || 24;
+    const cls = "tq-avatar" + (opts.className ? " " + opts.className : "");
+    const style = `width:${size}px;height:${size}px;font-size:${Math.round(size*0.62)}px`;
+    const pic = icon === "google" || !icon ? opts.avatarUrl : "";
+    if(icon && icon !== "google"){
+      const def = M.profileIconById(icon);
+      const tier = def.tier ? ` tq-avatar-tier-${def.tier}` : "";
+      // Arte das folhas do Shi por cima do emoji (fallback se falhar).
+      return `<span class="${cls} tq-avatar-icon${tier}" style="${style};background:${def.color}" role="img" aria-label="Ícone de perfil: ${esc(def.label)}"><span aria-hidden="true">${def.emoji}</span><img class="tq-avatar-img" src="${esc(def.img)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
+    }
+    if(pic) return `<img class="${cls} tq-avatar-photo" src="${esc(pic)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'${cls} tq-avatar-initial\\' style=\\'${style}\\'>${esc(name.slice(0,1).toUpperCase())}</span>'">`;
+    return `<span class="${cls} tq-avatar-initial" style="${style}" aria-hidden="true">${esc(name.slice(0,1).toUpperCase())}</span>`;
+  }
+  window.TQ_avatarHtml = avatarHtml;
+  window.TQ_myAvatarHtml = function(size){
+    const logged = window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.profile;
+    return avatarHtml({
+      name: logged ? TQ_AUTH.profile.display_name : (player().name || "Você"),
+      avatarUrl: logged ? TQ_AUTH.profile.avatar_url : "",
+      icon: currentIcon(), size: size || 24
+    });
+  };
+
+  /* ---------- Escolher ícone (grade estilo gamerpic) ----------
+     Prévia grande do escolhido no topo, grade generosa de círculos
+     coloridos e Salvar/Cancelar: tocar só pré-visualiza, salvar grava. */
+  let pendingIcon = undefined; // undefined = sem edição em andamento
+  let previewLockedId = null;  // especial bloqueado sendo espiado
+  let lastStats = {};          // stats do último render do perfil
+
+  function specialButtonHtml(icon, state, sel){
+    const locked = !state.unlocked;
+    const mystery = icon.ownerOnly && locked;
+    return `<button type="button"
+        class="icon-pick icon-pick-special ${sel===icon.id?"on":""} ${locked?"locked":""} ${previewLockedId===icon.id?"peeking":""}"
+        data-avatar-icon="${icon.id}" data-icon-locked="${locked?"1":""}"
+        aria-pressed="${sel===icon.id}"
+        aria-label="Ícone especial ${mystery?"misterioso":esc(icon.label)}${locked?" — bloqueado. "+esc(state.requirement):" — desbloqueado"}"
+        title="${mystery?"???":esc(icon.label)}${locked?" 🔒 "+esc(state.requirement):""}">
+        ${mystery
+          ? `<span class="tq-avatar tq-avatar-icon tq-avatar-tier-criador tq-avatar-mystery" style="width:52px;height:52px;font-size:32px;background:#111" aria-hidden="true">❔</span>`
+          : avatarHtml({icon:icon.id, size:52})}
+        ${icon.fav?`<span class="icon-fav" aria-hidden="true" title="Favorito">⭐</span>`:""}
+        ${locked?`<span class="icon-lock" aria-hidden="true">${state.comingSoon?"⏳":"🔒"}</span>`:""}
+        <span>${mystery?"???":esc(icon.label)}</span>
+        <span class="icon-req">${state.comingSoon?"em breve":mystery?"exclusivo do criador":locked?esc(state.missingText):"desbloqueado ✅"}</span>
+      </button>`;
+  }
+
+  function pickerHtml(stats){
+    if(stats) lastStats = stats;
+    const cur = currentIcon();
+    const sel = pendingIcon === undefined ? cur : pendingIcon;
+    const logged = window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.profile;
+    const name = logged ? TQ_AUTH.profile.display_name : (player().name || "Você");
+    const peek = previewLockedId ? M.profileIconById(previewLockedId) : null;
+    const peekState = peek ? M.iconUnlockState(peek, lastStats, {isOwner:isOwner()}) : null;
+    const previewIcon = peek ? peek.id : sel;
+    const preview = peek && peek.ownerOnly
+      ? `<span class="tq-avatar tq-avatar-icon tq-avatar-tier-criador tq-avatar-mystery" style="width:92px;height:92px;font-size:57px;background:#111" role="img" aria-label="Ícone misterioso exclusivo do criador">❔</span>`
+      : avatarHtml({name,
+          avatarUrl: logged ? TQ_AUTH.profile.avatar_url : "",
+          icon: previewIcon, size: 92});
+    const selLabel = peek
+      ? `${peek.ownerOnly?"???":peek.label} 🔒 — ${peekState.requirement}. ${peekState.missingText}`
+      : sel === "google" ? "Foto do Google"
+      : sel ? M.profileIconById(sel).label : "Inicial do nome";
+    const dirty = pendingIcon !== undefined && pendingIcon !== cur;
+    const googleBtn = logged
+      ? `<button type="button" class="icon-pick icon-pick-google ${sel==="google"?"on":""}"
+           data-avatar-icon="google" aria-pressed="${sel==="google"}"
+           aria-label="Usar foto do Google" title="Usar foto do Google">
+           ${avatarHtml({name, avatarUrl:TQ_AUTH.profile.avatar_url, icon:"google", size:52})}
+           <span>Foto do Google</span></button>`
+      : "";
+    const specials = M.specialIconStates(lastStats, {isOwner:isOwner()});
+    const unlockedCount = specials.filter(s=>s.state.unlocked).length;
+    return `<div class="icon-picker">
+      <h3 style="margin:18px 0 4px">Seu ícone de perfil</h3>
+      <p class="muted small">Escolhe um ícone — ele aparece no perfil, no ranking e nos duelos.${logged?" Fica salvo na sua conta.":" Fica salvo neste aparelho; entrando com o Google, salva na conta."}</p>
+      <div class="icon-preview" aria-live="polite">
+        ${preview}
+        <div><strong>${esc(name)}</strong><br>
+        <span class="muted small">${esc(selLabel)}${dirty && !peek?" · toque em Salvar pra confirmar":""}</span></div>
+      </div>
+      <div class="icon-grid" role="group" aria-label="Ícones de perfil">
+        ${googleBtn}
+        ${M.PROFILE_ICONS.map(i=>`
+          <button type="button" class="icon-pick ${sel===i.id?"on":""}"
+            data-avatar-icon="${i.id}" aria-pressed="${sel===i.id}"
+            aria-label="Ícone ${esc(i.label)}" title="${esc(i.label)}">
+            ${i.fav?`<span class="icon-fav" aria-hidden="true" title="Favorito">⭐</span>`:""}
+            ${avatarHtml({icon:i.id, size:52})}
+            <span>${esc(i.label)}</span></button>`).join("")}
+      </div>
+      <h3 style="margin:20px 0 4px">Ícones especiais 🔒</h3>
+      <p class="muted small">Desbloqueia jogando: título, conquista e marco liberam ícone exclusivo. Você já tem ${unlockedCount} de ${specials.length}. Toca num bloqueado pra ver o que falta.</p>
+      <div class="icon-grid" role="group" aria-label="Ícones especiais desbloqueáveis">
+        ${specials.map(s=>specialButtonHtml(s.icon, s.state, sel)).join("")}
+      </div>
+      <div class="icon-actions">
+        <button type="button" class="btn" id="icon-save" ${dirty?"":"disabled"}>Salvar ícone</button>
+        <button type="button" class="btn secondary" id="icon-cancel" ${dirty||peek?"":"disabled"}>Cancelar</button>
+      </div>
+      <p class="muted small" id="icon-pick-status" role="status" aria-live="polite"></p>
+    </div>`;
+  }
+  window.TQ_profilePickerHtml = pickerHtml;
+
+  let choosing = false;
+  async function chooseIcon(icon){
+    icon = M.normalizeAvatarIcon(icon);
+    if(!icon || choosing) return;
+    // Bloqueado não seleciona (nem por chamada direta): especial só
+    // com o requisito cumprido; criador só com is_owner na conta.
+    const def = M.profileIconById(icon);
+    if(def && (def.unlock || def.ownerOnly) &&
+       !M.iconUnlockState(def, lastStats, {isOwner:isOwner()}).unlocked){
+      previewLockedId = icon;
+      if(window.TQ_renderProfile) TQ_renderProfile();
+      return;
+    }
+    choosing = true;
+    // Aparelho primeiro (visitante e reserva), conta em seguida.
+    try{ const p = player(); p.avatarIcon = icon; savePlayer(p); }catch(e){}
+    let accountSaved = null;
+    if(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.setAvatarIcon){
+      try{ accountSaved = await TQ_AUTH.setAvatarIcon(icon); }
+      catch(e){ accountSaved = false; }
+    }
+    choosing = false;
+    pendingIcon = undefined;
+    previewLockedId = null;
+    if(window.TQ_renderProfile) await TQ_renderProfile();
+    if(window.TQ_refreshRanking) TQ_refreshRanking();
+    const st = $("#icon-pick-status");
+    if(st) st.textContent = accountSaved === false
+      ? "Ícone salvo neste aparelho. Na conta ele entra assim que o servidor atualizar — tenta salvar de novo depois."
+      : (icon === "google" ? "Pronto: usando sua foto do Google. ✅"
+         : `Pronto: seu ícone agora é o ${M.profileIconById(icon).label}. ✅`);
+  }
+  window.TQ_chooseAvatarIcon = chooseIcon;
+  window.TQ_bindProfilePicker = function(root, stats){
+    if(stats) lastStats = stats;
+    const scope = root || document;
+    scope.querySelectorAll("[data-avatar-icon]").forEach(btn=>{
+      btn.onclick = ()=>{
+        const id = M.normalizeAvatarIcon(btn.dataset.avatarIcon);
+        if(btn.dataset.iconLocked === "1"){
+          // Bloqueado: só espia o requisito, não seleciona.
+          previewLockedId = id;
+        }else{
+          previewLockedId = null;
+          pendingIcon = id;
+        }
+        if(window.TQ_renderProfile) TQ_renderProfile();
+      };
+    });
+    const save = scope.querySelector("#icon-save");
+    if(save) save.onclick = ()=>{ if(pendingIcon !== undefined) chooseIcon(pendingIcon); };
+    const cancel = scope.querySelector("#icon-cancel");
+    if(cancel) cancel.onclick = ()=>{
+      pendingIcon = undefined;
+      previewLockedId = null;
+      if(window.TQ_renderProfile) TQ_renderProfile();
+    };
+  };
+
+  /* Logou com ícone já escolhido no aparelho e conta sem escolha:
+     sobe a escolha pra conta (uma vez, sem sobrescrever a da conta). */
+  let syncedFor = null;
+  function syncLocalIconToAccount(){
+    if(!(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.user)) return;
+    if(syncedFor === TQ_AUTH.user.id) return;
+    syncedFor = TQ_AUTH.user.id;
+    const local = localIcon();
+    if(local && !accountIcon() && TQ_AUTH.setAvatarIcon)
+      TQ_AUTH.setAvatarIcon(local).catch(()=>{});
+    else if(accountIcon()){
+      try{ const p = player();
+        if(p.avatarIcon !== accountIcon()){ p.avatarIcon = accountIcon(); savePlayer(p); }
+      }catch(e){}
+    }
+  }
+
+
+  /* ---------- Comemoração de desbloqueio ---------- */
+  const SEEN_KEY = "tq_seen_unlocked_icons";
+  function seenUnlocked(){
+    try{ const v = JSON.parse(localStorage.getItem(SEEN_KEY) || "[]");
+      return Array.isArray(v) ? v : []; }catch(e){ return []; }
+  }
+  let celebrating = false;
+  function checkIconUnlocks(stats){
+    if(stats) lastStats = stats;
+    if(celebrating) return;
+    const fresh = M.newlyUnlockedIcons(lastStats, seenUnlocked(), {isOwner:isOwner()});
+    if(!fresh.length) return;
+    celebrating = true;
+    try{
+      localStorage.setItem(SEEN_KEY,
+        JSON.stringify([...new Set([...seenUnlocked(), ...fresh.map(i=>i.id)])]));
+    }catch(e){}
+    const reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const toast = document.createElement("div");
+    toast.className = "icon-unlock-toast";
+    toast.setAttribute("role", "status");
+    toast.innerHTML = `${avatarHtml({icon:fresh[0].id, size:52})}
+      <div><strong>🎉 Ícone desbloqueado!</strong><br>
+      <span>${fresh.map(i=>esc(i.label)).join(" · ")} — já dá pra escolher no perfil.</span></div>
+      <button type="button" class="icon-unlock-close" aria-label="Fechar aviso">✕</button>`;
+    document.body.appendChild(toast);
+    if(!reduced){
+      const box = document.createElement("div");
+      box.className = "tq-confetti icon-confetti";
+      box.setAttribute("aria-hidden", "true");
+      const colors = ["#b4ff39","#ffd23f","#c084fc","#fff"];
+      for(let i=0;i<36;i++){
+        const s = document.createElement("i");
+        s.style.left = (Math.random()*100) + "%";
+        s.style.background = colors[i % colors.length];
+        s.style.animationDelay = (Math.random()*0.35) + "s";
+        box.appendChild(s);
+      }
+      document.body.appendChild(box);
+      setTimeout(()=>box.remove(), 2400);
+    }
+    const dismiss = ()=>{ toast.remove(); celebrating = false; };
+    toast.querySelector(".icon-unlock-close").onclick = dismiss;
+    setTimeout(dismiss, 7000);
+  }
+  window.TQ_checkIconUnlocks = checkIconUnlocks;
+
+  /* ---------- Foguinho clicável ---------- */
+  function playedDays(){
+    const days = new Set();
+    try{
+      (player().playedDays || []).forEach(k=>days.add(k));
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        const m = k && k.match(/^tq_daily_[A-Z]{3}_(\d{4}-\d{2}-\d{2})$/);
+        if(m){
+          const v = JSON.parse(localStorage.getItem(k) || "null");
+          if(v && v.done) days.add(m[1]);
+        }
+      }
+    }catch(e){}
+    return [...days];
+  }
+  function streakData(){
+    const p = player();
+    return M.streakPanelData({
+      todayKey: todayStr(), lastDaily: p.lastDaily,
+      streak: p.streak, bestStreak: p.bestStreak,
+      playedDays: playedDays(), days: 28
+    });
+  }
+  window.TQ_streakData = streakData;
+
+  let lastFocus = null;
+  function closeStreak(){
+    const ov = $("#streak-overlay");
+    if(ov) ov.remove();
+    document.removeEventListener("keydown", streakKeys, true);
+    if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  function streakKeys(e){
+    if(e.key === "Escape"){ e.preventDefault(); closeStreak(); }
+  }
+  function openStreak(){
+    closeStreak();
+    const d = streakData();
+    lastFocus = document.activeElement;
+    const weekday = ["D","S","T","Q","Q","S","S"];
+    const blanks = d.calendar.length ? d.calendar[0].weekday : 0;
+    const month = k => { const [,m,dd] = k.split("-"); return `${dd}/${m}`; };
+    const headline = d.current > 0
+      ? `${d.current} ${d.current===1?"dia":"dias"} seguidos`
+      : "Nenhuma sequência agora";
+    const status = d.playedToday
+      ? "Rodada de hoje feita — foguinho garantido. Volta amanhã pra manter aceso! ✅"
+      : d.current > 0
+        ? "Você ainda não jogou hoje. Joga a rodada do dia pra não apagar o foguinho! ⏰"
+        : d.broken
+          ? "A sequência anterior apagou porque um dia ficou sem jogar. Bora acender de novo hoje?"
+          : "Joga a rodada do dia hoje e acende seu foguinho. 🔥";
+    const goal = d.nextGoal
+      ? `<p class="streak-goal">Próxima conquista: <strong style="color:#fff">${esc(d.nextGoalTitle)}</strong>
+           (${d.nextGoal} dias seguidos) — faltam <strong style="color:var(--lime)">${d.daysToGoal} ${d.daysToGoal===1?"dia":"dias"}</strong> de sequência.</p>`
+      : `<p class="streak-goal">Você já tem as conquistas de sequência de 7 e 30 dias. Lenda do foguinho! 🏆</p>`;
+    const ov = document.createElement("div");
+    ov.id = "streak-overlay";
+    ov.className = "streak-overlay";
+    ov.innerHTML = `<div class="streak-panel" role="dialog" aria-modal="true" aria-labelledby="streak-title">
+      <button type="button" class="streak-close" id="streak-close" aria-label="Fechar painel do foguinho">✕</button>
+      <div class="streak-fire" aria-hidden="true">🔥</div>
+      <h2 id="streak-title">${esc(headline)}</h2>
+      <p class="muted">${esc(status)}</p>
+      <div class="streak-stats">
+        <div><strong>${d.current}</strong><span>sequência atual</span></div>
+        <div><strong>${d.best}</strong><span>recorde</span></div>
+        <div><strong>${d.playedToday?"✅":"⏳"}</strong><span>hoje</span></div>
+      </div>
+      <div class="streak-cal" role="img" aria-label="Calendário dos últimos 28 dias: ${d.calendar.filter(c=>c.played).length} dias jogados">
+        ${weekday.map(w=>`<span class="streak-wd" aria-hidden="true">${w}</span>`).join("")}
+        ${"<span></span>".repeat(blanks)}
+        ${d.calendar.map(c=>`<span class="streak-day ${c.played?"played":""} ${c.today?"today":""}"
+            title="${month(c.key)}${c.played?" — jogou ✅":c.today?" — hoje":" — não jogou"}">${c.played?"🔥":c.day}</span>`).join("")}
+      </div>
+      <p class="muted small">Últimos 28 dias · 🔥 = jogou a rodada do dia. A rodada nova entra à meia-noite de São Paulo.</p>
+      ${goal}
+      <p class="muted small">Se faltar um dia inteiro sem jogar, a sequência zera e começa de novo no dia seguinte. O recorde fica guardado.</p>
+      ${d.playedToday
+        ? `<button type="button" class="btn secondary" id="streak-ok">Fechar</button>`
+        : `<button type="button" class="btn" id="streak-play">Jogar a rodada de hoje 🔥</button>`}
+    </div>`;
+    document.body.appendChild(ov);
+    document.addEventListener("keydown", streakKeys, true);
+    ov.addEventListener("click", e=>{ if(e.target === ov) closeStreak(); });
+    $("#streak-close").onclick = closeStreak;
+    const ok = $("#streak-ok"); if(ok) ok.onclick = closeStreak;
+    const play = $("#streak-play");
+    if(play) play.onclick = ()=>{
+      closeStreak();
+      if(typeof setMode === "function") setMode("daily", {push:true});
+      const screen = $("#screen");
+      if(screen) screen.scrollIntoView({behavior:"smooth", block:"start"});
+    };
+    $("#streak-close").focus();
+  }
+  window.TQ_openStreak = openStreak;
+  window.TQ_closeStreak = closeStreak;
+
+  document.addEventListener("DOMContentLoaded", ()=>{
+    const pill = $("#pill-streak");
+    if(pill) pill.addEventListener("click", openStreak);
+    syncLocalIconToAccount();
+    if(window.TQ_AUTH && TQ_AUTH.onChange) TQ_AUTH.onChange(syncLocalIconToAccount);
+  });
+})();

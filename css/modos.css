@@ -1,4 +1,15 @@
 /* Tá Quanto? — novos modos: abas, semana, relâmpago, história, perfil */
+/* Selinho de dificuldade no card do produto: discreto, ao lado da
+   categoria, sem revelar preço. Difícil/Absurdo ganha o verde-lima. */
+.cat-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.diff-badge{border:1px solid var(--line);border-radius:999px;padding:2px 8px;
+  font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--muted);line-height:1.5;white-space:nowrap}
+.diff-badge.diff-facil{color:#cfcfcf}
+.diff-badge.diff-dificil{border-color:var(--lime);color:var(--lime)}
+.diff-badge.diff-absurdo{background:var(--lime);color:var(--lime-dark);border-color:var(--lime)}
+/* Aviso de combinação vazia no modo livre (categoria + dificuldade) */
+.setup-warn{color:#ff9a9a;font-size:14px;line-height:1.5;margin:12px 0 4px}
 nav.modes{grid-template-columns:repeat(3,1fr)}
 nav.modes button{min-height:58px;line-height:1.15;padding:10px 6px}
 nav.modes button .mode-ico{display:block;font-size:20px;margin-bottom:3px}

@@ -1,0 +1,134 @@
+/* Tá Quanto? — rodada mobile que cabe na tela (Lima 4)
+   Problema (print do Shi): no celular, com o teclado numérico aberto,
+   o produto sumia pra cima e ele tinha que rolar pra ver o que era.
+   Solução em duas camadas, só até 699px (desktop intacto):
+   1) Card de rodada compacto: foto ao lado de nome/spec/fonte,
+      "R$?" menor, espaçamentos enxutos.
+   2) Modo digitando (body.tq-typing, ligado no foco do campo de
+      chute pelo bindGuess): some o que não é do chute (hero, moeda,
+      abas, cabeçalho), foto vira miniatura, "R$?" some e o card
+      inteiro — produto + infos + campo + botão — cabe na área útil
+      acima do teclado (~360px de altura), sem rolar. */
+
+@media(max-width:699px){
+  .wrap{padding:14px 14px 40px}
+  header.top{padding:2px 0 10px}
+  .hero{gap:10px;margin:4px 0 14px}
+  .hero .q{font-size:76px}
+  .hero h1{font-size:26px}
+  .hero p{font-size:14px;margin-top:5px}
+  nav.modes{gap:8px;margin-bottom:12px}
+  nav.modes button{min-height:54px;padding:8px 4px;font-size:14px}
+  .card{padding:16px;border-radius:20px}
+
+  /* Card do produto: foto compacta ao lado das informações */
+  .p-head{display:flex;gap:12px;align-items:flex-start}
+  .p-head .pimg{width:118px;height:118px;flex:0 0 118px;aspect-ratio:1/1;
+    margin:0;padding:6px;border-radius:14px}
+  .p-info{min-width:0;flex:1}
+  .cat-row{gap:6px}
+  .diff-badge{font-size:10px;padding:1px 7px}
+  .p-info .pname{font-size:20px;margin:4px 0 6px}
+  .p-info .source{font-size:13px;line-height:1.45}
+  .bigq{font-size:44px;margin:8px 0 2px}
+  .dots{margin:8px 0}
+  label.f{margin:10px 0 4px}
+  .guess-box input[type=text]{font-size:30px;padding:8px 2px;min-height:52px}
+  .guess-box .btn{margin-top:12px;padding:15px;min-height:54px}
+  #guess-hint:empty{display:none}
+  #guess-hint{margin-top:6px}
+
+  /* História do preço: caixa do preço de origem mais enxuta */
+  .history-then{padding:12px;margin:10px 0}
+  .history-then .then-price{font-size:34px;line-height:1.1}
+  .history-q{font-size:20px;text-align:center;margin:8px 0 0}
+
+  /* ---------- Modo digitando (teclado aberto) ---------- */
+  body.tq-typing .wrap{padding-top:8px}
+  body.tq-typing header.top,
+  body.tq-typing .hero,
+  body.tq-typing .currency-box,
+  body.tq-typing nav.modes,
+  body.tq-typing #auth-bar{display:none}
+  body.tq-typing #screen .card{padding:12px 14px;margin-bottom:8px}
+  body.tq-typing .dots{display:none}
+  body.tq-typing .flash-vs{display:none}
+  body.tq-typing .p-head{gap:10px}
+  body.tq-typing .p-head .pimg{width:64px;height:64px;flex-basis:64px;padding:4px;border-radius:10px}
+  body.tq-typing .p-info .cat{font-size:11px}
+  body.tq-typing .diff-badge{font-size:9.5px;padding:0 6px}
+  body.tq-typing .p-info .pname{font-size:17px;margin:2px 0 4px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body.tq-typing .p-info .source{font-size:12.5px;line-height:1.4}
+  body.tq-typing .bigq{display:none}
+  body.tq-typing label.f{margin:8px 0 2px}
+  body.tq-typing .guess-box input[type=text]{font-size:28px;min-height:48px;padding:6px 2px}
+  body.tq-typing .guess-box .btn{margin-top:10px;padding:13px;min-height:50px}
+  /* História digitando: origem numa linha só, pergunta curta */
+  body.tq-typing .history-then{padding:6px 12px;margin:6px 0}
+  body.tq-typing .history-then .then-price{font-size:24px}
+  body.tq-typing .history-then .source{font-size:12px}
+  body.tq-typing .history-q{font-size:17px;margin-top:4px}
+  /* Transição suave ao compactar (respeita reduced-motion abaixo) */
+  .p-head .pimg,.p-info .pname,.bigq{transition:width .18s ease,height .18s ease,font-size .18s ease}
+}
+
+@media(max-width:380px){
+  .p-head .pimg{width:100px;height:100px;flex-basis:100px}
+  .hero .q{font-size:64px}
+  .hero h1{font-size:24px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .p-head .pimg,.p-info .pname,.bigq{transition:none}
+}
+
+/* ---------- Enquadramento da rodada (print do Shi, 22/12) ----------
+   Foto gigante com bloco branco e produto cortado: durante o chute
+   (card com .guess-box) o topo compacta e o card inteiro — foto
+   contida + nome + detalhe + fonte + R$? + campo + Chutar — cabe
+   numa tela de celular sem puxar a tela. */
+@media(max-width:699px){
+  body:has(#screen .guess-box) .hero,
+  body:has(#screen .guess-box) .currency-box,
+  body:has(#screen .guess-box) #auth-bar{display:none}
+  body:has(#screen .guess-box) .wrap{padding-top:10px}
+  body:has(#screen .guess-box) header.top{padding:0 0 8px}
+  body:has(#screen .guess-box) nav.modes{display:flex;overflow-x:auto;
+    gap:6px;margin-bottom:10px;padding-bottom:2px;scrollbar-width:none}
+  body:has(#screen .guess-box) nav.modes::-webkit-scrollbar{display:none}
+  body:has(#screen .guess-box) nav.modes button{flex:0 0 auto;min-height:44px;
+    padding:8px 14px;font-size:13.5px;white-space:nowrap}
+  #screen .card:has(.guess-box){padding:14px 16px;margin-bottom:10px}
+  #screen .card:has(.guess-box) .dots{margin:4px 0 8px}
+  /* Foto contida: altura em dvh, largura acompanha a foto (sem bloco
+     branco gigante), produto inteiro, sem corte */
+  #screen .card:has(.guess-box) .p-head{display:block}
+  #screen .card:has(.guess-box) .p-head .pimg{display:block;width:auto;
+    max-width:100%;height:min(30dvh,230px);min-height:140px;aspect-ratio:auto;
+    object-fit:contain;margin:0 auto 10px;padding:6px;border-radius:14px}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:19px;line-height:1.2;
+    margin:3px 0 5px;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  #screen .card:has(.guess-box) .p-info .source{font-size:13px;line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #screen .card:has(.guess-box) .bigq{font-size:36px;line-height:1;margin:8px 0 0}
+  #screen .card:has(.guess-box) label.f{margin:8px 0 2px}
+  #screen .card:has(.guess-box) .guess-box input[type=text]{font-size:29px;
+    min-height:50px;padding:6px 2px}
+  #screen .card:has(.guess-box) .guess-box .btn{margin-top:10px;padding:14px;min-height:52px}
+  /* História: origem e pergunta enxutas pra caber junto */
+  #screen .card:has(.guess-box) .history-then{padding:8px 12px;margin:8px 0 4px}
+  #screen .card:has(.guess-box) .history-then .then-price{font-size:28px;line-height:1.1}
+  #screen .card:has(.guess-box) .history-q{font-size:18px;margin:4px 0 0}
+  /* Digitando: volta a foto miniatura ao lado (teclado aberto) */
+  body.tq-typing #screen .card:has(.guess-box) .p-head{display:flex}
+  body.tq-typing #screen .card:has(.guess-box) .p-head .pimg{width:64px;height:64px;
+    min-height:0;flex:0 0 64px;margin:0;padding:4px}
+}
+/* Telas baixas (≤700px de altura, ex. 360×640): foto menor ainda */
+@media(max-width:699px) and (max-height:700px){
+  #screen .card:has(.guess-box) .p-head .pimg{height:min(24dvh,180px);min-height:120px}
+  #screen .card:has(.guess-box) .bigq{font-size:30px}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:18px}
+}

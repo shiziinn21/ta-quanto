@@ -70,7 +70,7 @@
   };
 
   /* ---------- Compartilhar resultado com imagem ---------- */
-  function resultCanvas(opts){
+  function resultCanvas(opts, iconImg){
     const W=1080, H=1350;
     const c = document.createElement("canvas"); c.width=W; c.height=H;
     const x = c.getContext("2d");
@@ -96,15 +96,43 @@
       x.fillText(sub, W/2, 1020);
     }
     else if(p.streak) x.fillText("🔥 " + p.streak + (p.streak===1?" dia":" dias") + " seguidos", W/2, 1020);
+    const myIcon = window.TQ_currentAvatarIcon && TQ_currentAvatarIcon();
+    const iconDef = myIcon && myIcon!=="google" && M.profileIconById(myIcon);
+    if(iconDef){
+      x.beginPath(); x.arc(W/2, 1092, 34, 0, Math.PI*2);
+      x.fillStyle = iconDef.color; x.fill();
+      x.lineWidth = iconDef.tier === "lendario" ? 7 : 4;
+      x.strokeStyle = iconDef.tier === "lendario" ? "#ffd23f"
+        : iconDef.tier === "raro" ? "#c084fc" : "#b4ff39";
+      x.stroke();
+      if(iconImg){
+        x.save(); x.beginPath(); x.arc(W/2, 1092, 32, 0, Math.PI*2); x.clip();
+        x.drawImage(iconImg, W/2-32, 1092-32, 64, 64); x.restore();
+      }else{
+        x.font = "40px system-ui, Arial, sans-serif"; x.fillStyle = "#fff";
+        x.fillText(iconDef.emoji, W/2, 1107);
+      }
+    }
     x.fillStyle = "#9a9a9a"; x.font = "600 42px system-ui, Arial, sans-serif";
-    x.fillText("Quanto custa de verdade? Vem chutar também!", W/2, 1160);
+    x.fillText("Quanto custa de verdade? Vem chutar também!", W/2, iconDef ? 1186 : 1160);
     x.fillStyle = "#b4ff39"; x.font = "800 44px system-ui, Arial, sans-serif";
     x.fillText(siteUrl().replace(/^https?:\/\//,""), W/2, 1240);
     return c;
   }
-  window.TQ_shareResult = function(opts){
+  window.TQ_shareResult = async function(opts){
     opts = opts || {};
-    const canvas = resultCanvas(opts);
+    let iconImg = null;
+    try{
+      const myIcon = window.TQ_currentAvatarIcon && TQ_currentAvatarIcon();
+      const def = myIcon && myIcon!=="google" && M.profileIconById(myIcon);
+      if(def && def.img){
+        iconImg = await Promise.race([
+          new Promise(res=>{ const im=new Image();
+            im.onload=()=>res(im); im.onerror=()=>res(null); im.src=def.img; }),
+          new Promise(res=>setTimeout(()=>res(null), 1500))]);
+      }
+    }catch(e){ iconImg = null; }
+    const canvas = resultCanvas(opts, iconImg);
     const text = (opts.text || `Fiz ${(opts.score||0).toLocaleString("pt-BR")} pontos no Tá Quanto?`) +
       "\n" + siteUrl();
     canvas.toBlob(async blob=>{
@@ -167,8 +195,13 @@
       closeGuesses: Math.max(s.closeGuesses||0, remote?remote.close_guesses||0:0),
       totalGuesses: Math.max(s.totalGuesses||0, remote?remote.total_guesses||0:0),
       duelWins: Math.max(s.duelWins||0, remote?remote.duel_wins||0:0),
+      duelPlayed: Math.max(s.duelPlayed||0, remote?remote.duel_played||0:0),
       flashWins: Math.max(s.flashWins||0, remote?remote.flash_wins||0:0),
+      flashPlayed: Math.max(s.flashPlayed||0, remote?remote.flash_played||0:0),
       weeklyWins: Math.max(s.weeklyWins||0, remote?remote.weekly_wins||0:0),
+      // Anúncio premiado ainda não existe; a stat fica pronta pro
+      // ícone "Estrela Premiada" quando o formato oficial aprovar.
+      rewardedAds: Math.max(s.rewardedAds||0, remote?remote.rewarded_ads||0:0),
       totalPoints
     };
     return { totalPoints, stats, level: M.levelFor(totalPoints),
@@ -180,10 +213,12 @@
     const data = await profileData();
     const lv = data.level;
     const head = logged && TQ_AUTH.profile
-      ? `<div class="profile-head">${safeUrl(TQ_AUTH.profile.avatar_url)?`<img src="${esc(safeUrl(TQ_AUTH.profile.avatar_url))}" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}
+      ? `<div class="profile-head">${window.TQ_myAvatarHtml?TQ_myAvatarHtml(56):""}
          <div><strong>${esc(TQ_AUTH.profile.display_name)}</strong><br>
          <span class="muted small">${data.totalPoints.toLocaleString("pt-BR")} pts acumulados na conta</span></div></div>`
-      : `<p class="muted small">Entre com o Google para seu nível, título e medalhas ficarem salvos na sua conta. Jogando sem entrar, vale neste aparelho.</p>`;
+      : `<div class="profile-head">${window.TQ_myAvatarHtml?TQ_myAvatarHtml(56):""}
+         <div><strong>${esc(player().name || "Visitante")}</strong><br>
+         <span class="muted small">Entre com o Google para nível, título e medalhas ficarem salvos na conta. Sem entrar, vale neste aparelho.</span></div></div>`;
     const progress = lv.nextTitle
       ? `<div class="progress"><i style="width:${Math.round((lv.progress0a1||0)*100)}%"></i></div>
          <div class="level-next">Faltam ${(lv.pointsToNext||0).toLocaleString("pt-BR")} pts para <strong style="color:#fff">${esc(lv.nextTitle)}</strong></div>`
@@ -200,7 +235,10 @@
           <div class="ach-title">${esc(a.title)}</div>
           <div class="ach-desc">${esc(a.description)}</div>
           <div class="ach-prog">${a.unlocked?"Desbloqueada ✅":`${Math.min(a.current,a.goal).toLocaleString("pt-BR")} / ${a.goal.toLocaleString("pt-BR")}`}</div>
-        </div>`).join("")}</div>`;
+        </div>`).join("")}</div>
+      ${window.TQ_profilePickerHtml ? TQ_profilePickerHtml(data.stats) : ""}`;
+    if(window.TQ_bindProfilePicker) TQ_bindProfilePicker(el, data.stats);
+    if(window.TQ_checkIconUnlocks) TQ_checkIconUnlocks(data.stats);
   }
   window.TQ_renderProfile = renderProfile;
 
@@ -240,18 +278,19 @@
     ranking = (Array.isArray(ranking)?ranking:[])
       .filter(r=>r && isFinite(Number(r.score)))
       .map(r=>({name:cleanName(r.name)||"Jogador", score:Math.floor(Number(r.score)),
-                avatar:safeUrl(r.avatar), me:!!r.me}));
+                avatar:safeUrl(r.avatar), icon:r.icon, me:!!r.me}));
     const rankHtml = ranking && ranking.length
       ? `<div class="week-rank"><h3>Ranking da semana</h3><table class="rank">
          <tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Pontos</th></tr>
          ${ranking.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${["🥇","🥈","🥉"][i]||i+1}</td>
-           <td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}${esc(r.name)}${r.me?' <span class="you">você</span>':""}</td>
+           <td>${window.TQ_avatarHtml?TQ_avatarHtml({name:r.name,avatarUrl:r.avatar,icon:r.me&&window.TQ_currentAvatarIcon?TQ_currentAvatarIcon():r.icon,size:26}):""}${esc(r.name)}${r.me?' <span class="you">você</span>':""}</td>
            <td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("")}</table></div>`
       : `<p class="muted small" style="margin-top:12px">Ranking da semana: entre com o Google e seja o primeiro desta semana.</p>`;
     $("#screen").innerHTML = `<div class="card"><div class="mode-hero">
       <div class="mode-big">🏆</div><h2>Desafio da semana</h2>
       <p class="muted">Tema fechado da semana ${esc(wk.weekKey)} · ${products.length} produtos · uma tentativa valendo${window.TQ_AUTH&&TQ_AUTH.loggedIn?" na sua conta":""}. Depois dá pra treinar sem valer.</p>
       <div class="theme-badge">${esc(wk.theme)}</div>
+      <p class="muted small">O desafio puxa mais que a rodada do dia: até metade pode ser difícil/absurdo, o resto é fácil/médio${wk.composition?` — nesta semana são ${wk.composition.dificil} ${wk.composition.dificil===1?"difícil":"difíceis"} e ${wk.composition.facil+wk.composition.medio} fáceis/médios`:""}.</p>
       ${wk.completedWithOthers?'<p class="muted small">Tema com poucos produtos nesta moeda — completamos com outros para fechar a rodada.</p>':""}
       ${done?`<p>Você já fez <strong style="color:var(--lime)">${done.score.toLocaleString("pt-BR")} pts</strong> valendo nesta semana.</p>
         ${shareButtonsHtml("weekly")}
@@ -392,14 +431,13 @@
     const {item, origin, target} = picks[i];
     $("#screen").innerHTML = `<div class="card"><div class="muted small">🕰️ História do preço · produto ${i+1} de ${picks.length}</div>
       ${dotsHtml(picks.length,i)}
-      <div class="cat">${esc(item.category||"História")}</div>
-      ${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
+      <div class="p-head">${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<div class="p-info"><div class="cat">${esc(item.category||"História")}</div>
       <div class="pname">${esc(item.name)}</div>
-      ${item.note?`<p class="source">${esc(item.note)}</p>`:""}
+      ${item.note?`<p class="source">${esc(item.note)}</p>`:""}</div></div>
       <div class="history-then"><div class="muted small">Em ${origin.year} custava</div>
         <div class="then-price">${fmt(origin.priceCents,"BRL")}</div>
         <div class="source">Fonte: ${esc(origin.source||"")}${safeUrl(origin.sourceUrl)?` · <a href="${esc(safeUrl(origin.sourceUrl))}" target="_blank" rel="noopener noreferrer nofollow">Ver fonte</a>`:""}</div></div>
-      <div class="pname" style="text-align:center">Quanto custava em ${target.year}?</div>
+      <div class="pname history-q">Quanto custava em ${target.year}?</div>
       <div class="bigq" style="text-align:center">R$ ?</div>
       ${guessFormHtml("Chutar","BRL")}</div>`;
     bindGuess(g=>{
@@ -471,7 +509,7 @@
     if(window.TQ_setCurrencyLocked) TQ_setCurrencyLocked(false);
     $("#screen").innerHTML = `<div class="card"><div class="mode-hero"><div class="mode-big">⚡</div>
       <h2>Duelo relâmpago</h2>
-      <p class="muted">Um produto só, contra uma <strong style="color:#fff">pessoa aleatória de verdade</strong> (sem robô). Você entra na fila e, quando outra pessoa clicar também, vocês jogam em tempo real. Quem chegar mais perto ganha.</p></div>
+      <p class="muted">Um produto só, contra uma <strong style="color:#fff">pessoa aleatória de verdade</strong> (sem robô). Você entra na fila e, quando outra pessoa clicar também, vocês jogam em tempo real. Quem chegar mais perto ganha. Produto fácil ou médio — sem absurdo no relâmpago.</p></div>
       <label class="f" for="flash-name">Seu nome no relâmpago</label>
       <input type="text" id="flash-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(myName())}">
       <button class="btn" id="flash-go">⚡ Procurar adversário</button>
@@ -482,6 +520,7 @@
   }
   async function flashInsertQueue(name){
     const row = { player_key:flashKey(), player_name:name, currency, status:"waiting",
+      player_icon: window.TQ_currentAvatarIcon ? TQ_currentAvatarIcon() : null,
       user_id: (window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.user) ? TQ_AUTH.user.id : null,
       expires_at: new Date(Date.now()+90000).toISOString() };
     // upsert pela chave do aparelho: voltar pra fila reaproveita a linha
@@ -493,7 +532,19 @@
         Prefer:"resolution=merge-duplicates,return=representation" },
       body: JSON.stringify(row)
     });
-    if(!r.ok) throw new Error("fila "+r.status);
+    if(!r.ok){
+      // Banco ainda sem player_icon (schema-perfil.sql): entra sem ícone.
+      const slim = {...row}; delete slim.player_icon;
+      const r2 = await fetchTimeout(CFG.SUPABASE_URL + "/rest/v1/flash_queue?on_conflict=player_key", {
+        method:"POST",
+        headers:{ apikey:CFG.SUPABASE_ANON_KEY,
+          Authorization:"Bearer "+(await authToken() || CFG.SUPABASE_ANON_KEY),
+          "Content-Type":"application/json",
+          Prefer:"resolution=merge-duplicates,return=representation" },
+        body: JSON.stringify(slim)
+      });
+      if(!r2.ok) throw new Error("fila "+r2.status);
+    }
     return row;
   }
   async function authToken(){
@@ -524,10 +575,18 @@
     const t = await r.text(); return t ? JSON.parse(t) : [];
   }
   async function flashCreateMatch(partner){
-    const product = catalog[Math.floor(Math.random()*catalog.length)];
+    // Relâmpago só facil+medio (sem absurdo). Se a moeda não tiver
+    // nenhum facil/medio (catálogo todo dificil), cai no catálogo
+    // inteiro em vez de travar a partida já pareada — último caso.
+    const pool = M.commonPool ? M.commonPool(catalog) : catalog;
+    const product = (M.pickRandomProducts
+      ? M.pickRandomProducts(pool.length ? pool : catalog, 1)[0]
+      : catalog[Math.floor(Math.random()*catalog.length)]);
     const match = { currency, product_slug:product.slug, price_cents:product.priceCents,
       player_a_key:flashKey(), player_b_key:partner.player_key,
       player_a_name:flashState.name, player_b_name:partner.player_name,
+      player_a_icon: window.TQ_currentAvatarIcon ? TQ_currentAvatarIcon() : null,
+      player_b_icon: partner.player_icon || null,
       player_a_user:(window.TQ_AUTH&&TQ_AUTH.loggedIn&&TQ_AUTH.user)?TQ_AUTH.user.id:null,
       player_b_user:partner.user_id||null, status:"playing" };
     const r = await fetchTimeout(CFG.SUPABASE_URL + "/rest/v1/flash_matches", {
@@ -537,7 +596,19 @@
         "Content-Type":"application/json", Prefer:"return=representation" },
       body: JSON.stringify(match)
     });
-    if(!r.ok) throw new Error("match "+r.status);
+    if(!r.ok){
+      const slim = {...match}; delete slim.player_a_icon; delete slim.player_b_icon;
+      const r2 = await fetchTimeout(CFG.SUPABASE_URL + "/rest/v1/flash_matches", {
+        method:"POST",
+        headers:{ apikey:CFG.SUPABASE_ANON_KEY,
+          Authorization:"Bearer "+(await authToken() || CFG.SUPABASE_ANON_KEY),
+          "Content-Type":"application/json", Prefer:"return=representation" },
+        body: JSON.stringify(slim)
+      });
+      if(!r2.ok) throw new Error("match "+r2.status);
+      const rows2 = await r2.json();
+      return rows2[0];
+    }
     const rows = await r.json();
     return rows[0];
   }
@@ -690,8 +761,8 @@
     const rivalName = cleanName(role==="a" ? match.player_b_name : match.player_a_name) || "Adversário";
     const myNameNow = cleanName(role==="a" ? match.player_a_name : match.player_b_name) || "Você";
     $("#screen").innerHTML = `<div class="card"><div class="muted small">⚡ Duelo relâmpago · 1 produto · quem chegar mais perto ganha</div>
-      <div class="flash-vs"><div class="who">${esc(myNameNow)}<br><span class="muted small">você</span></div>
-      <div class="vs">×</div><div class="who">${esc(rivalName)}</div></div>
+      <div class="flash-vs"><div class="who">${window.TQ_avatarHtml?TQ_avatarHtml({name:myNameNow,icon:role==="a"?match.player_a_icon:match.player_b_icon,size:40}):""}<br>${esc(myNameNow)}<br><span class="muted small">você</span></div>
+      <div class="vs">×</div><div class="who">${window.TQ_avatarHtml?TQ_avatarHtml({name:rivalName,icon:role==="a"?match.player_b_icon:match.player_a_icon,size:40}):""}<br>${esc(rivalName)}</div></div>
       ${productCard(product, match.currency)}${guessFormHtml("Chutar e torcer", match.currency)}</div>`;
     bindGuess(async g=>{
       const col = role==="a" ? "guess_a_cents" : "guess_b_cents";
@@ -774,8 +845,8 @@
       <div class="reveal" role="status" aria-live="polite"><div class="price">${fmt(match.price_cents, match.currency)}</div>
       <p class="source">Preço real · ${esc(product.store||"")}${product.collectedAt?` · conferido em ${fmtDate(product.collectedAt)}`:""}</p></div>
       <table class="rank"><tr><th scope="col">Jogador</th><th scope="col">Chute</th><th scope="col">Pontos</th></tr>
-      <tr class="me"><td>${esc(myNameNow)} <span class="you">você</span></td><td>${fmt(myGuess,match.currency)}</td><td>${scoreFor(myGuess,match.price_cents)}</td></tr>
-      <tr><td>${esc(rivalName)}</td><td>${rivalWo?"não chutou (W.O.)":fmt(rivalGuess,match.currency)}</td><td>${scoreFor(rivalGuess,match.price_cents)}</td></tr></table>
+      <tr class="me"><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:myNameNow,icon:role==="a"?match.player_a_icon:match.player_b_icon,size:26}):""}${esc(myNameNow)} <span class="you">você</span></td><td>${fmt(myGuess,match.currency)}</td><td>${scoreFor(myGuess,match.price_cents)}</td></tr>
+      <tr><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:rivalName,icon:role==="a"?match.player_b_icon:match.player_a_icon,size:26}):""}${esc(rivalName)}</td><td>${rivalWo?"não chutou (W.O.)":fmt(rivalGuess,match.currency)}</td><td>${scoreFor(rivalGuess,match.price_cents)}</td></tr></table>
       ${shareButtonsHtml("flash")}
       <button class="btn" id="flash-again">⚡ Buscar outro adversário</button>
       <button class="btn secondary" id="flash-back">Voltar</button></div>

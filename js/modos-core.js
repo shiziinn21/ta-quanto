@@ -5,6 +5,12 @@
  * No navegador expõe window.TQ_MODOS; em Node, module.exports.
  *
  * Quem usa (front, fora deste arquivo):
+ * - Dificuldade: difficultyOf() / dailyProducts() / freePool() /
+ *   commonPool() / pickRandomProducts() — item nichado/absurdo
+ *   ("dificil" no catálogo) só aparece onde o jogador pediu desafio:
+ *   rodada do dia 3 facil + 2 medio misturando áreas com produto
+ *   famoso de cada uma, livre pelo seletor, duelo e
+ *   relâmpago só facil+medio, semana com até metade dificil.
  * - Desafio da semana: weekTheme() / weeklyProducts() escolhem tema e os
  *   produtos da semana (mesmos em qualquer aparelho, sem servidor).
  * - Níveis e conquistas: LEVELS / levelFor() / ACHIEVEMENTS /
@@ -189,9 +195,390 @@
     return arr;
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Dificuldade dos produtos                                            */
+  /* ------------------------------------------------------------------ */
+
+  /*
+   * Campo do catálogo: "difficulty": "facil" | "medio" | "dificil".
+   * - facil   = produto comum, preço que todo mundo tem noção.
+   * - medio   = conhecido, mas o preço varia / exige pensar.
+   * - dificil = nichado/absurdo (luxo, colecionável, item de nicho):
+   *             só entra onde o jogador pediu desafio — modo livre
+   *             Difícil/Absurdos e, até metade, o Desafio da semana.
+   * Produto sem difficulty (catálogo legado, ainda não classificado)
+   * ou com valor desconhecido conta como "medio": nunca some dos modos
+   * comuns nem vaza como absurdo.
+   */
+  var DIFFICULTIES = ['facil', 'medio', 'dificil'];
+  var DIFFICULTY_LABELS = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' };
+  // Modos comuns (duelo, relâmpago, Normal do livre): sem absurdo.
+  var COMMON_LEVELS = ['facil', 'medio'];
+  // Seletor do modo livre -> níveis que entram no sorteio.
+  var FREE_DIFFICULTY_LEVELS = {
+    facil: ['facil'],
+    normal: ['facil', 'medio'],
+    dificil: ['medio', 'dificil'],
+    absurdos: ['dificil']
+  };
+
+  function normalizeDifficulty(value) {
+    var v = String(value == null ? '' : value).trim().toLowerCase();
+    // Aceita com acento ("fácil"/"médio"/"difícil") sem depender de
+    // String.normalize existir no navegador.
+    v = v.replace(/[áàâã]/g, 'a').replace(/[éèê]/g, 'e')
+         .replace(/[íìî]/g, 'i').replace(/[óòôõ]/g, 'o')
+         .replace(/[úùû]/g, 'u').replace(/ç/g, 'c');
+    return DIFFICULTIES.indexOf(v) >= 0 ? v : 'medio';
+  }
+
+  function difficultyOf(product) {
+    return normalizeDifficulty(product && product.difficulty);
+  }
+
+  // Rótulo do selinho. "Absurdo" só quando o jogador escolheu Absurdos
+  // no modo livre (opts.absurdo); nos outros modos dificil é "Difícil".
+  function difficultyLabel(product, opts) {
+    var level = difficultyOf(product);
+    if (level === 'dificil' && opts && opts.absurdo) return 'Absurdo';
+    return DIFFICULTY_LABELS[level];
+  }
+
+  function normalizeFreeDifficulty(key) {
+    var k = String(key == null ? '' : key).trim().toLowerCase();
+    if (k === 'absurdo') k = 'absurdos';
+    return Object.prototype.hasOwnProperty.call(FREE_DIFFICULTY_LEVELS, k)
+      ? k : 'normal';
+  }
+
+  function freeDifficultyLevels(key) {
+    return FREE_DIFFICULTY_LEVELS[normalizeFreeDifficulty(key)].slice();
+  }
+
+  function compositionOf(products) {
+    var comp = { facil: 0, medio: 0, dificil: 0 };
+    (Array.isArray(products) ? products : []).forEach(function (p) {
+      comp[difficultyOf(p)]++;
+    });
+    return comp;
+  }
+
+  // Catálogo limpo para sorteio: sem repetição de slug e só da moeda
+  // pedida (produto sem currency entra em qualquer moeda — catálogo de
+  // teste; com currency diferente, fica fora).
+  function dedupePool(catalog, currency) {
+    var seenSlug = {}, pool = [];
+    (Array.isArray(catalog) ? catalog : []).forEach(function (p) {
+      if (!p || typeof p !== 'object') return;
+      if (currency && p.currency && p.currency !== currency) return;
+      var key = String(p.slug || p.name || '');
+      if (key && seenSlug[key]) return;
+      if (key) seenSlug[key] = true;
+      pool.push(p);
+    });
+    return pool;
+  }
+
+  // categories: array, Set ou vazio/null (= todas).
+  function categoryFilter(categories) {
+    if (!categories) return null;
+    var list = null;
+    if (Array.isArray(categories)) list = categories;
+    else if (typeof categories.forEach === 'function') {
+      list = [];
+      categories.forEach(function (c) { list.push(c); });
+    }
+    if (!list || !list.length) return null;
+    var set = {};
+    list.forEach(function (c) { set[c] = true; });
+    return set;
+  }
+
+  /*
+   * poolByDifficulty(catalog, levels, categories?) -> produtos cuja
+   * dificuldade está em levels (e, se categories vier, só dessas
+   * categorias). Ordem do catálogo preservada; quem sorteia embaralha.
+   */
+  function poolByDifficulty(catalog, levels, categories) {
+    var wanted = {};
+    (Array.isArray(levels) && levels.length ? levels : COMMON_LEVELS)
+      .forEach(function (lv) { wanted[normalizeDifficulty(lv)] = true; });
+    var cats = categoryFilter(categories);
+    return dedupePool(catalog, null).filter(function (p) {
+      if (!wanted[difficultyOf(p)]) return false;
+      if (cats && !cats[p.category]) return false;
+      return true;
+    });
+  }
+
+  // Pool do modo livre para o seletor (facil/normal/dificil/absurdos).
+  // Vazio é vazio: quem chama mostra a mensagem e oferece o fallback —
+  // aqui nada é trocado em silêncio.
+  function freePool(catalog, difficultyKey, categories) {
+    return poolByDifficulty(catalog, freeDifficultyLevels(difficultyKey), categories);
+  }
+
+  // Pool dos modos comuns (duelo por código e relâmpago): facil+medio,
+  // respeitando as categorias escolhidas quando houver.
+  function commonPool(catalog, categories) {
+    return poolByDifficulty(catalog, COMMON_LEVELS, categories);
+  }
+
+  // pickRandomProducts(pool, count, random?) -> até count produtos sem
+  // repetir. random injetável (testes); padrão Math.random.
+  function pickRandomProducts(pool, count, random) {
+    var rnd = typeof random === 'function' ? random : Math.random;
+    var arr = (Array.isArray(pool) ? pool : []).slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      if (j < 0) j = 0; else if (j > i) j = i;
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    count = Math.max(0, Math.floor(Number(count) || 0));
+    return arr.slice(0, Math.min(count, arr.length));
+  }
+
+
+  /* ------------------------------------------------------------------ */
+  /* Áreas amplas e produtos icônicos (mix da rodada do dia)             */
+  /* ------------------------------------------------------------------ */
+
+  // Categoria do catálogo -> área ampla da rodada. Bebida e Mercado são
+  // áreas separadas de propósito (guaraná não é "mais um item de
+  // mercado"); Celular/Eletrônico/Games viram Tecnologia; Casa,
+  // Eletrodoméstico e Ferramenta viram Casa. Categoria desconhecida é a
+  // própria área (catálogo de teste/futuro continua misturando).
+  var AREA_BY_CATEGORY = {
+    'Mercado': 'Mercado',
+    'Bebida': 'Bebida',
+    'Celular': 'Tecnologia',
+    'Eletrônico': 'Tecnologia',
+    'Games': 'Tecnologia',
+    'Casa': 'Casa',
+    'Eletrodoméstico': 'Casa',
+    'Ferramenta': 'Casa',
+    'Beleza': 'Beleza',
+    'Moda': 'Moda',
+    'Esporte': 'Esporte',
+    'Brinquedo': 'Brinquedo e bebê',
+    'Bebê': 'Brinquedo e bebê',
+    'Pet': 'Pet',
+    'Papelaria': 'Papelaria',
+    'Carros e motos': 'Veículos',
+    'Mobilidade': 'Veículos',
+    'Instrumento': 'Música',
+    'Luxo': 'Luxo'
+  };
+
+  function areaOf(product) {
+    var cat = product && product.category ? String(product.category) : '';
+    return AREA_BY_CATEGORY[cat] || cat || 'Outros';
+  }
+
+  // Marcas/produtos que todo mundo reconhece pelo nome, nos 5 países.
+  // Não é lista de "melhores": é o empurrão para a rodada do dia cair
+  // em iPhone, Trakinas, guaraná, LEGO, Havaianas... em vez de item
+  // genérico que ninguém conhece. Comparação sem acento/caixa.
+  var ICONIC_TERMS = [
+    // Tecnologia / games
+    'iphone', 'galaxy', 'xiaomi', 'redmi', 'playstation', 'ps5',
+    'nintendo switch', 'xbox', 'airpods', 'apple watch', 'kindle',
+    'jbl', 'samsung', 'sony', 'bose', 'dualsense', 'pokemon',
+    'god of war', 'horizon forbidden',
+    // Mercado / bebida
+    'coca-cola', 'coca cola', 'trakinas', 'nutella', 'oreo', 'doritos',
+    'guarana', 'monster', 'red bull', 'brahma', 'skol', 'heinz',
+    'barilla', 'danone', 'mimosa', 'gallo', 'sumol', 'pg tips',
+    'weetabix', 'marmite', 'walkers', 'lucozade', 'innocent',
+    'lacta', 'ninho', 'pilao', 'nescafe', 'nespresso', 'bis ',
+    'nescau', 'sadia', 'pullman', 'cup noodle', 'pocky', 'jagarico',
+    'kirin', 'suntory', 'kitkat', 'kit kat', 'lindt', 'cadbury',
+    'folgers', 'jif ', 'tony', 'jack daniel', 'bombay sapphire',
+    'tanqueray', 'almaden', 'dom bosco', 'campo largo',
+    'カップヌードル', 'ポッキー', 'じゃがりこ', 'キリン', 'サントリー',
+    'レッドブル', '午後の紅茶', '特茶', 'キットカット', 'ヌテラ',
+    // Casa / beleza / bebê / pet
+    'tramontina', 'mondial', 'electrolux', 'philips', 'bosch',
+    'dewalt', 'omo', 'downy', 'ype', 'qboa', 'neve', 'andrex',
+    'persil', 'fairy', 'tide', 'charmin', 'bounty', 'dawn', 'skip',
+    'renova', 'duracell', 'dove', 'colgate', 'nivea', 'palmolive',
+    'clear', 'eudora', 'natura kaiak', 'vichy', 'eucerin', 'gama italy',
+    'head & shoulders', 'old spice', 'neutrogena', 'oral-b',
+    'pampers', 'huggies', 'babysec', 'pedigree', 'whiskas',
+    'royal canin', 'premier', 'granplus', 'muji', 'tsubaki', 'biore',
+    '無印良品', 'ツバキ', 'ビオレ', 'アタック', 'クリニカ',
+    // Moda / esporte / brinquedo / papelaria / veículos / música
+    'havaianas', 'nike', 'adidas', 'mizuno', 'olympikus', 'topper',
+    'asics', 'casio', 'g-shock', 'lego', 'hot wheels', 'grow',
+    'monopoly', 'crayola', 'bic ', 'faber-castell', 'tilibra',
+    'honda', 'yamaha', 'toyota corolla', 'fiat mobi', 'giannini',
+    'fender', 'squier', 'casio cts', 'casiotone', 'ibanez', 'yamaha jr',
+    'アディダス', 'ナイキ', 'レゴ', '三菱鉛筆'
+  ];
+
+  function plainText(value) {
+    return String(value == null ? '' : value).toLowerCase()
+      .replace(/[áàâã]/g, 'a').replace(/[éèê]/g, 'e')
+      .replace(/[íìî]/g, 'i').replace(/[óòôõ]/g, 'o')
+      .replace(/[úùû]/g, 'u').replace(/ç/g, 'c');
+  }
+
+  function isIconic(product) {
+    if (!product) return false;
+    if (product.iconic === true) return true;
+    var name = plainText(product.name) + ' ' + plainText(product.slug)
+      .replace(/-/g, ' ');
+    for (var i = 0; i < ICONIC_TERMS.length; i++) {
+      if (name.indexOf(ICONIC_TERMS[i]) >= 0) return true;
+    }
+    return false;
+  }
+
+  // Ordem determinística de candidatos de um nível: sorteio do dia com
+  // empurrão para icônico (soma no escore, não fila fixa — o famoso
+  // aparece mais, mas a rodada continua variando dia a dia).
+  function dailyCandidates(products, rng) {
+    var arr = products.slice().sort(function (a, b) {
+      var sa = String(a.slug || ''), sb = String(b.slug || '');
+      return sa < sb ? -1 : sa > sb ? 1 : 0;
+    });
+    return arr.map(function (p) {
+      return { product: p, score: rng() + (isIconic(p) ? 0.15 : 0) };
+    }).sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      var sa = String(a.product.slug || ''), sb = String(b.product.slug || '');
+      return sa < sb ? -1 : sa > sb ? 1 : 0;
+    }).map(function (x) { return x.product; });
+  }
+
+  /*
+   * dailyProducts(catalog, date, currency, count=5)
+   *   -> { products, dateKey, composition, quota, fallback, areas }
+   *
+   * Rodada do dia: determinística (mesma para todo mundo, dia de
+   * America/Sao_Paulo via spDateKey) e com composição 3 facil + 2 medio
+   * nos 5 produtos — sem dificil/absurdo no dia a dia.
+   *
+   * Mix de áreas (pedido do Shi): um produto famoso de cada área —
+   * tecnologia (celular/iPhone), mercado (Trakinas), bebida (guaraná),
+   * beleza, casa, games... — em vez de 5 itens de mercado. Regras:
+   * no máximo 2 da mesma área ampla (areaOf) e pelo menos 4 áreas
+   * distintas nos 5, quando o catálogo da moeda permitir; dentro disso,
+   * produto icônico (isIconic) tem preferência no sorteio do dia.
+   *
+   * Se faltar facil ou medio na moeda, completa com o nível mais
+   * próximo (medio primeiro, depois facil); dificil só entra em último
+   * caso, quando facil+medio juntos não fecham a rodada (moeda ainda
+   * sem classificação suficiente) — aí fallback = true e a composição
+   * real vem em composition, sem fingir que foi 3+2.
+   * Sorteio por nível com seed própria (dia+moeda+nível): classificar
+   * um produto medio novo não muda quais facil caíram no dia.
+   * Ordem de apresentação: facil primeiro, medio depois (rampa).
+   */
+  function dailyProducts(catalog, date, currency, count) {
+    if (count == null) count = 5;
+    count = Math.max(0, Math.floor(Number(count) || 0));
+    var dateKey = spDateKey(date == null ? new Date() : date);
+    var pool = dedupePool(catalog, currency);
+    var quotaFacil = count === 5 ? 3 : Math.ceil(count * 3 / 5);
+    var quota = { facil: quotaFacil, medio: count - quotaFacil };
+
+    var candidates = {};
+    DIFFICULTIES.forEach(function (level) {
+      var doNivel = pool.filter(function (p) { return difficultyOf(p) === level; });
+      var rng = mulberry32(hashSeed(
+        dateKey + '|' + (currency || '') + '|dia|' + level));
+      candidates[level] = dailyCandidates(doNivel, rng);
+    });
+
+    var products = [], used = {}, areaCount = {};
+    function keyOf(p) { return String(p.slug || p.name || ''); }
+    function add(p) {
+      products.push(p);
+      used[keyOf(p)] = true;
+      var a = areaOf(p);
+      areaCount[a] = (areaCount[a] || 0) + 1;
+    }
+    // Escolhe até `want` do nível: posição na fila do dia + penalidade
+    // por área repetida (área nova ganha de item um pouco mais bem
+    // sorteado de área já presente; teto de 2 por área enquanto houver
+    // alternativa no nível).
+    function pick(level, want) {
+      var list = candidates[level];
+      while (want > 0 && products.length < count) {
+        var best = null, bestScore = Infinity, bestAny = null, bestAnyScore = Infinity;
+        for (var i = 0; i < list.length; i++) {
+          var p = list[i];
+          if (used[keyOf(p)]) continue;
+          var score = i + (areaCount[areaOf(p)] || 0) * Math.max(4, list.length / 10);
+          if (score < bestAnyScore) { bestAnyScore = score; bestAny = p; }
+          if ((areaCount[areaOf(p)] || 0) >= 2) continue;
+          if (score < bestScore) { bestScore = score; best = p; }
+        }
+        var chosen = best || bestAny;
+        if (!chosen) break;
+        add(chosen);
+        want--;
+      }
+    }
+
+    pick('facil', quota.facil);
+    pick('medio', quota.medio);
+    // Completar com o mais próximo: medio -> facil -> dificil (último caso).
+    ['medio', 'facil', 'dificil'].forEach(function (level) {
+      if (products.length < count) pick(level, count - products.length);
+    });
+
+    // Garante 4+ áreas distintas trocando duplicada por área nova do
+    // mesmo nível, quando existir troca possível sem quebrar a cota.
+    function distinctAreas(list) {
+      var seen = {};
+      list.forEach(function (p) { seen[areaOf(p)] = true; });
+      return Object.keys(seen).length;
+    }
+    var targetAreas = Math.min(4, count);
+    var guard = 0;
+    while (distinctAreas(products) < targetAreas && guard++ < 10) {
+      var swapped = false;
+      for (var i = products.length - 1; i >= 0 && !swapped; i--) {
+        if ((areaCount[areaOf(products[i])] || 0) < 2) continue;
+        var level = difficultyOf(products[i]);
+        var list = candidates[level];
+        for (var j = 0; j < list.length; j++) {
+          var cand = list[j];
+          if (used[keyOf(cand)] || areaCount[areaOf(cand)]) continue;
+          areaCount[areaOf(products[i])]--;
+          delete used[keyOf(products[i])];
+          products[i] = cand;
+          used[keyOf(cand)] = true;
+          areaCount[areaOf(cand)] = 1;
+          swapped = true;
+          break;
+        }
+      }
+      if (!swapped) break;
+    }
+
+    var composition = compositionOf(products);
+    var areas = [];
+    products.forEach(function (p) {
+      if (areas.indexOf(areaOf(p)) < 0) areas.push(areaOf(p));
+    });
+    return {
+      products: products,
+      dateKey: dateKey,
+      composition: composition,
+      quota: quota,
+      areas: areas,
+      fallback: composition.facil !== quota.facil ||
+        composition.medio !== quota.medio || composition.dificil > 0
+    };
+  }
+
   /*
    * weeklyProducts(catalog, date, currency, count=10)
-   *   -> { products, theme, weekKey, completedWithOthers }
+   *   -> { products, theme, weekKey, completedWithOthers,
+   *        composition, dificilCap }
    *
    * - catalog: array de produtos { slug, category, currency, ... } (o mesmo
    *   formato dos data/catalog-*.json; pode vir só da moeda ou misturado).
@@ -205,23 +592,22 @@
    *   de 4 categorias elegíveis, o mínimo cai até haver 4 (ou todas, em
    *   catálogo pequeno) — moeda com catálogo menor continua tendo tema.
    * - Sorteio determinístico com seed semana+moeda+tema, sem repetir slug.
-   * - Se o tema tiver menos que count produtos, completa com outros da
-   *   mesma moeda (também determinístico) e completedWithOthers = true.
+   * - Dificuldade: o Desafio puxa mais que o dia — até metade da rodada
+   *   (floor(count/2); 5 de 10) pode ser dificil/absurdo, o resto é
+   *   facil+medio. O tema vem primeiro: os dificil saem do tema até o
+   *   teto e o restante fecha com facil+medio do tema; só se o tema não
+   *   fechar a rodada é que entram outras categorias (dificil até o
+   *   teto, depois facil+medio). Dificil acima do teto só em último
+   *   caso, quando a moeda não tem facil+medio para metade da rodada.
+   * - Se o tema tiver menos que count produtos aproveitáveis, completa
+   *   com outros da mesma moeda e completedWithOthers = true.
    * - Se a moeda inteira tiver menos que count, devolve o que houver.
    */
   function weeklyProducts(catalog, date, currency, count) {
     if (count == null) count = 10;
     count = Math.max(0, Math.floor(Number(count) || 0));
 
-    var seenSlug = {}, pool = [];
-    (Array.isArray(catalog) ? catalog : []).forEach(function (p) {
-      if (!p || typeof p !== 'object') return;
-      if (currency && p.currency && p.currency !== currency) return;
-      var key = String(p.slug || p.name || '');
-      if (key && seenSlug[key]) return;
-      if (key) seenSlug[key] = true;
-      pool.push(p);
-    });
+    var pool = dedupePool(catalog, currency);
 
     // Categorias elegíveis para tema (ver comentário acima): pelo menos
     // metade de count produtos, relaxando até haver 4 elegíveis.
@@ -238,23 +624,62 @@
     }
 
     var info = weekTheme(date, elegiveis);
-    var rng = mulberry32(hashSeed(info.weekKey + '|' + (currency || '') + '|' + (info.theme || '')));
+    var seedBase = info.weekKey + '|' + (currency || '') + '|' + (info.theme || '');
 
     var doTema = pool.filter(function (p) { return info.theme && p.category === info.theme; });
     var outros = pool.filter(function (p) { return !(info.theme && p.category === info.theme); });
 
-    var products = shuffledBySlug(doTema, rng).slice(0, count);
-    var completedWithOthers = false;
-    if (products.length < count) {
-      var extra = shuffledBySlug(outros, rng).slice(0, count - products.length);
-      if (extra.length) completedWithOthers = true;
-      products = products.concat(extra);
+    // Baldes por dificuldade, cada um embaralhado com seed própria:
+    // tema-dificil, tema-comum (facil+medio), outros-dificil, outros-comum.
+    function bucket(list, dificil, name) {
+      var part = list.filter(function (p) {
+        return (difficultyOf(p) === 'dificil') === dificil;
+      });
+      return shuffledBySlug(part, mulberry32(hashSeed(seedBase + '|' + name)));
     }
+    var temaDificil = bucket(doTema, true, 'tema-dificil');
+    var temaComum = bucket(doTema, false, 'tema-comum');
+    var outrosDificil = bucket(outros, true, 'outros-dificil');
+    var outrosComum = bucket(outros, false, 'outros-comum');
+
+    var dificilCap = Math.floor(count / 2);
+    var picks = [], used = {};
+    function take(list, limit) {
+      for (var i = 0; i < list.length && picks.length < count && limit > 0; i++) {
+        var key = String(list[i].slug || list[i].name || '');
+        if (key && used[key]) continue;
+        if (key) used[key] = true;
+        picks.push(list[i]);
+        limit--;
+      }
+    }
+    // 1) Tema primeiro: dificil do tema até metade da rodada...
+    take(temaDificil, dificilCap);
+    // 2) ...e o resto com facil+medio do tema.
+    take(temaComum, count - picks.length);
+    // 3) Tema não fechou: outras categorias, dificil ainda até o teto...
+    take(outrosDificil, dificilCap - compositionOf(picks).dificil);
+    // 4) ...depois facil+medio de outras categorias...
+    take(outrosComum, count - picks.length);
+    // 5) Último caso (moeda sem facil+medio para metade): dificil além
+    //    do teto, para a rodada não vir curta.
+    take(outrosDificil, count - picks.length);
+    take(temaDificil, count - picks.length);
+
+    var completedWithOthers = picks.some(function (p) {
+      return !(info.theme && p.category === info.theme);
+    });
+    // Ordem de apresentação embaralhada (determinística): o dificil não
+    // fica todo no começo nem todo no fim.
+    var products = shuffledBySlug(picks,
+      mulberry32(hashSeed(seedBase + '|ordem')));
     return {
       products: products,
       theme: info.theme,
       weekKey: info.weekKey,
-      completedWithOthers: completedWithOthers
+      completedWithOthers: completedWithOthers,
+      composition: compositionOf(products),
+      dificilCap: dificilCap
     };
   }
 
@@ -265,16 +690,19 @@
   // Escada oficial de 8 níveis (estilo 8 Ball Pool, aprovada pelo Shi).
   // A rodada diária rende até 5.000/dia, então Lenda (120 mil) é conquista
   // de meses de jogo, não de uma semana.
+  // Ícones dos títulos aprovados pelo Shi (21/12/2026) — constante única,
+  // fácil de trocar a leva inteira sem mexer nos níveis.
+  var TITLE_ICONS = ['🪙', '💸', '🔥', '🧮', '💰', '🤑', '🥇', '🐐'];
   var LEVELS = [
-    { level: 1, title: 'Novato', minPoints: 0, icon: '🎱' },
-    { level: 2, title: 'Amador', minPoints: 2500, icon: '🎲' },
-    { level: 3, title: 'Promessa', minPoints: 7500, icon: '⭐' },
-    { level: 4, title: 'Profissional', minPoints: 15000, icon: '🔥' },
-    { level: 5, title: 'Mestre do Preço', minPoints: 30000, icon: '🎯' },
-    { level: 6, title: 'Grão-Mestre', minPoints: 50000, icon: '♟️' },
-    { level: 7, title: 'Campeão do Chute', minPoints: 80000, icon: '🏆' },
-    { level: 8, title: 'Lenda do Chute', minPoints: 120000, icon: '👑' }
-  ];
+    { level: 1, title: 'Novato', minPoints: 0 },
+    { level: 2, title: 'Amador', minPoints: 2500 },
+    { level: 3, title: 'Promessa', minPoints: 7500 },
+    { level: 4, title: 'Profissional', minPoints: 15000 },
+    { level: 5, title: 'Mestre do Preço', minPoints: 30000 },
+    { level: 6, title: 'Grão-Mestre', minPoints: 50000 },
+    { level: 7, title: 'Campeão do Chute', minPoints: 80000 },
+    { level: 8, title: 'Lenda do Chute', minPoints: 120000 }
+  ].map(function (lv, i) { lv.icon = TITLE_ICONS[i]; return lv; });
 
   function nonNegative(value) {
     var n = Number(value);
@@ -355,6 +783,300 @@
         progress0a1: Math.min(1, current / a.goal)
       };
     });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Ícones de perfil (estilo Netflix: bichinhos pré-definidos)          */
+  /* ------------------------------------------------------------------ */
+
+  // Coleção Dark Cute (25): folha do Shi + complemento no mesmo estilo.
+  var PROFILE_ICONS = [
+    { id: 'dc-pinguim-moeda', emoji: '🐧', label: 'Pinguim da Moeda', color: '#23405c', fav: true },
+    { id: 'dc-raposa-confiante', emoji: '🦊', label: 'Raposa Confiante', color: '#5c1220', fav: true },
+    { id: 'dc-coelho-curioso', emoji: '🐰', label: 'Coelho Curioso', color: '#8f2f5c', fav: true },
+    { id: 'dc-raposa-dormindo', emoji: '🦊', label: 'Raposinha Dormindo', color: '#6b3410', fav: true },
+    { id: 'dc-panda-dinheiro', emoji: '🐼', label: 'Panda do Dinheiro', color: '#1d4e2a', fav: true },
+    { id: 'dc-dino-moeda', emoji: '🦕', label: 'Dino da Moeda', color: '#33511f', fav: true },
+    { id: 'dc-fantasma-curioso', emoji: '👻', label: 'Fantasminha Curioso', color: '#3b2f63', fav: true },
+    { id: 'dc-capivara-coroa', emoji: '👑', label: 'Capivara de Coroa', color: '#3b2f63', fav: true },
+    { id: 'dc-guaxinim-moedas', emoji: '🦝', label: 'Guaxinim das Moedas', color: '#1d4e2a', fav: true },
+    { id: 'dc-sapo-desconfiado', emoji: '🐸', label: 'Sapo Desconfiado', color: '#1d4e2a', fav: true },
+    { id: 'dc-hamster-moeda', emoji: '🐹', label: 'Hamster da Moeda', color: '#6b3410', fav: true },
+    { id: 'dc-axolote', emoji: '🫧', label: 'Axolote Tranquilo', color: '#23405c', fav: true },
+    { id: 'dc-coruja-misteriosa', emoji: '🦉', label: 'Coruja Misteriosa', color: '#1d2440', fav: true },
+    { id: 'dc-gato-preto', emoji: '🐈‍⬛', label: 'Gato Preto', color: '#3b2f63', fav: true },
+    { id: 'dc-polvo-moedas', emoji: '🐙', label: 'Polvo das Moedas', color: '#23405c', fav: true },
+    { id: 'dc-porquinho-cofrinho', emoji: '🐷', label: 'Porquinho Cofrinho', color: '#1d4e2a', fav: true },
+    { id: 'dc-dragao-tesouro', emoji: '🐉', label: 'Dragãozinho do Tesouro', color: '#5c1220', fav: true },
+    { id: 'dc-tubarao-travesso', emoji: '🦈', label: 'Tubarão Travesso', color: '#23405c', fav: true },
+    { id: 'dc-ursinho-sonolento', emoji: '🐻', label: 'Ursinho Sonolento', color: '#6b4e10', fav: true },
+    { id: 'dc-preguica-moedas', emoji: '🦥', label: 'Preguiça das Moedas', color: '#6b3410', fav: true },
+    { id: 'dc-morcego', emoji: '🦇', label: 'Morceguinho', color: '#3b2f63', fav: true },
+    { id: 'dc-corvo-moeda', emoji: '🐦‍⬛', label: 'Corvo da Coroa', color: '#23405c', fav: true },
+    { id: 'dc-coelho-orelha-caida', emoji: '🐰', label: 'Coelho Orelha Caída', color: '#8f2f5c', fav: true },
+    { id: 'dc-monstrinho', emoji: '👾', label: 'Monstrinho', color: '#1d4e4a', fav: true },
+    { id: 'dc-raposa-sombria', emoji: '🦊', label: 'Raposa Sombria', color: '#2a1a4a', fav: true }
+  ];
+  /*
+   * Ícones especiais desbloqueáveis (ideia do Shi: brincar com
+   * desbloqueio pra incentivar). Borda simples pra todos: só o ícone
+   * redondo com o personagem e fundo simples, sem anel/moldura/disco.
+   *
+   * O desbloqueio é DERIVADO das estatísticas que o jogador já tem
+   * (conta ou aparelho) — nenhuma tabela nova: quem já atingiu o
+   * requisito já tem o ícone; quem regredir nas stats locais perde o
+   * acesso até atingir de novo (a escolha salva continua no banco e
+   * volta a valer). unlock: { metric, goal, title? } — metric é o
+   * campo de stats (mesmos nomes de ACHIEVEMENTS + duelPlayed,
+   * flashPlayed e rewardedAds); title, quando presente, é o título
+   * da escada que aquele total de pontos representa.
+   *
+   * rewardedAds ainda não existe no jogo (anúncio premiado só com
+   * formato oficial aprovado; nunca clique incentivado): o ícone
+   * fica "em breve" (comingSoon) e a estrutura já aceita o futuro
+   * "assistiu 3 anúncios premiados = desbloqueia" — basta a stat
+   * rewardedAds passar a ser alimentada e tirar o comingSoon.
+   */
+  var SPECIAL_PROFILE_ICONS = [
+    // Títulos da escada
+    { id: 'cerebro-ouro', emoji: '🧠', label: 'Cérebro de Ouro',
+      color: '#3a2a5c', tier: 'raro', img: 'img/icons/coruja-lupa.webp',
+      unlock: { metric: 'totalPoints', goal: 50000, title: 'Grão-Mestre' } },
+    // Conquistas
+    { id: 'vulcao', emoji: '🌋', label: 'Vulcão',
+      color: '#5c1f08', tier: 'especial', fav: true,
+      unlock: { metric: 'bestStreak', goal: 7 } },
+    { id: 'sol-30-dias', emoji: '🌞', label: 'Sol de 30 Dias',
+      color: '#6b4e08', tier: 'raro', fav: true,
+      unlock: { metric: 'bestStreak', goal: 30 } },
+    { id: 'medalha-semana', emoji: '🏅', label: 'Medalha da Semana',
+      color: '#4a3a08', tier: 'especial', fav: true,
+      unlock: { metric: 'weeklyWins', goal: 1 } },
+    // Marcos
+    { id: 'tempestade', emoji: '🌩️', label: 'Tempestade',
+      color: '#2a2a5c', tier: 'especial', fav: true,
+      unlock: { metric: 'flashPlayed', goal: 1 } },
+    // Folha temática do jogo: especiais de preço/duelo/foguinho
+    { id: 'termometro', emoji: '🌡️', label: 'Termômetro',
+      color: '#5c2a2a', tier: 'especial',
+      unlock: { metric: 'closeGuesses', goal: 10 } },
+    { id: 'trofeu-preco', emoji: '🏆', label: 'Troféu do Preço',
+      color: '#5c4208', tier: 'especial',
+      unlock: { metric: 'duelWins', goal: 5 } },
+    { id: 'alvo-cifrao', emoji: '🎯', label: 'Alvo do Cifrão',
+      color: '#5c0830', tier: 'raro',
+      unlock: { metric: 'closeGuesses', goal: 50 } },
+    // Em breve: anúncio premiado (formato oficial, quando aprovado)
+    { id: 'estrela-premiada', emoji: '🌟', label: 'Estrela Premiada',
+      color: '#4a3a08', tier: 'raro', comingSoon: true, img: 'img/icons/fantasma-pergunta.webp',
+      unlock: { metric: 'rewardedAds', goal: 3 } },
+    // Exclusivo do criador/desenvolvedor do site (o Shi): o mais raro
+    // do jogo. Ninguém desbloqueia por título, conquista ou anúncio —
+    // só a conta marcada profiles.is_owner no banco pode usar
+    // (trigger no schema-perfil.sql barra gravar sem ser dono).
+    { id: 'criador', emoji: '👑', label: 'Founder',
+      color: '#16210a', tier: 'criador', ownerOnly: true }
+  ];
+  var ALL_PROFILE_ICONS = PROFILE_ICONS.concat(SPECIAL_PROFILE_ICONS);
+  // Arte de cada ícone (folhas do Shi, recortadas em img/icons/);
+  // emoji continua como fallback se a imagem falhar.
+  ALL_PROFILE_ICONS.forEach(function (i) { if (!i.img) i.img = 'img/icons/' + i.id + '.webp'; });
+  // Ids da grade antiga de emoji -> arte mais próxima (escolha salva
+  // antiga continua valendo, sem cair pra inicial).
+  var LEGACY_ICON_ALIASES = {
+    coruja: 'cerebro-ouro', robo: 'dc-coruja-misteriosa', alien: 'dc-raposa-sombria',
+    polvo: 'dc-pinguim-moeda', leao: 'dc-hamster-moeda', tigre: 'dc-raposa-confiante',
+    urso: 'dc-pinguim-moeda', koala: 'dc-pinguim-moeda', macaco: 'dc-pinguim-moeda',
+    porco: 'dc-coelho-orelha-caida', unicornio: 'gato', dragao: 'dc-dino-moeda',
+    tartaruga: 'medalha-semana', abelha: 'dc-hamster-moeda', cavalo: 'dc-hamster-moeda',
+    peixe: 'dc-pinguim-moeda', borboleta: 'dc-coelho-curioso', flamingo: 'dc-pinguim-moeda',
+    estrela: 'gato', raio: 'tempestade', foguete: 'dc-coruja-misteriosa',
+    controle: 'dc-raposa-sombria', coroa: 'gato', diamante: 'dc-pinguim-moeda',
+    fogo: 'vulcao', fantasma: 'estrela-premiada', pirata: 'dc-pinguim-moeda',
+    'etiqueta-pergunta': 'dc-gato-preto', cofrinho: 'dc-pinguim-moeda',
+    'carrinho-mercado': 'dc-pinguim-moeda', 'codigo-barras': 'dc-gato-preto',
+    'lupa-preco': 'cerebro-ouro', 'nota-asas': 'dc-pinguim-moeda',
+    cofre: 'dc-pinguim-moeda', 'balanca-preco': 'dc-coruja-misteriosa',
+    cartao: 'dc-coelho-orelha-caida', 'diamante-pix': 'dc-pinguim-moeda',
+    'cerebro-moeda': 'cerebro-ouro', 'olho-preco': 'cerebro-ouro',
+    'bau-tesouro': 'dc-pinguim-moeda', 'caixa-registradora': 'dc-coruja-misteriosa',
+    'chave-preco': 'dc-gato-preto', carteira: 'dc-pinguim-moeda',
+    'foguete-preco': 'dc-coruja-misteriosa', 'astronauta-etiqueta': 'dc-hamster-moeda', 'capivara-coroa': 'dc-hamster-moeda',
+    // Removidos na curadoria final do Shi -> selecionado mais próximo
+    pinguim: 'dc-pinguim-moeda', sapo: 'medalha-semana', raposa: 'dc-coruja-misteriosa',
+    panda: 'dc-pinguim-moeda', demonio: 'dc-raposa-sombria', tubarao: 'dc-pinguim-moeda',
+    dinossauro: 'dc-dino-moeda', 'pinguim-bravo': 'dc-pinguim-moeda',
+    cogumelo: 'medalha-semana', 'lobo-lua': 'dc-raposa-sombria', caveira: 'dc-raposa-sombria',
+    'raposa-fofa': 'dc-coruja-misteriosa', vaca: 'dc-coelho-orelha-caida',
+    guaxinim: 'dc-pinguim-moeda', 'foca-laranja': 'dc-pinguim-moeda',
+    'pinguim-bone': 'dc-pinguim-moeda', 'gato-chamas': 'vulcao',
+    'panda-dormindo': 'dc-pinguim-moeda', 'panda-moeda': 'dc-pinguim-moeda',
+    'sapo-coroa-moeda': 'medalha-semana', 'fantasma-pergunta': 'estrela-premiada',
+    'coruja-lupa': 'cerebro-ouro', 'lobo-dark': 'dc-raposa-sombria',
+    'ourico-carteira': 'dc-pinguim-moeda', 'dino-termometro': 'termometro',
+    'luva-ouro': 'trofeu-preco', 'disco-mil': 'alvo-cifrao',
+    'alvo-perfeito': 'alvo-cifrao', 'primeiro-duelo': 'tempestade',
+    'pato-oculos': 'dc-pinguim-moeda', 'coelho-fofo': 'dc-coelho-curioso', 'coelho-sacola': 'dc-coelho-orelha-caida', 'raposa-calculadora': 'dc-coruja-misteriosa', 'pinguim-carrinho': 'dc-pinguim-moeda', 'urso-cofrinho': 'dc-pinguim-moeda', 'demonio-moeda': 'dc-raposa-sombria', 'caveira-laco': 'dc-raposa-sombria', 'guaxinim-nota': 'dc-pinguim-moeda', 'pato-sacola': 'dc-coelho-orelha-caida', 'etiqueta-ouro': 'dc-pinguim-moeda', 'trofeu-campeao': 'trofeu-preco', 'cabra-lendaria': 'dc-raposa-sombria', 'centenario': 'alvo-cifrao', 'diamante-50k': 'dc-pinguim-moeda', 'raio-duelo': 'tempestade', 'foguinho-coroa': 'vulcao',
+    'gato-preto': 'dc-gato-preto', gato: 'dc-gato-preto', ninja: 'dc-raposa-sombria', astronauta: 'dc-coruja-misteriosa', garoto: 'dc-raposa-sombria', coelho: 'dc-coelho-curioso', 'pinguim-moeda': 'dc-pinguim-moeda', 'dino-moeda': 'dc-dino-moeda', corgi: 'dc-hamster-moeda', cachorro: 'dc-raposa-dormindo', 'gato-laranja': 'dc-raposa-confiante', 'gato-interrogacao': 'dc-gato-preto', 'gato-etiqueta': 'dc-gato-preto', 'shiba-feliz': 'dc-hamster-moeda', 'sacola-compras': 'dc-coelho-orelha-caida', calculadora: 'dc-coruja-misteriosa', 'moeda-pergunta': 'dc-pinguim-moeda'
+  };
+  var PROFILE_ICON_IDS = ALL_PROFILE_ICONS.map(function (i) { return i.id; });
+
+  function profileIconById(id) {
+    for (var i = 0; i < ALL_PROFILE_ICONS.length; i++) {
+      if (ALL_PROFILE_ICONS[i].id === id) return ALL_PROFILE_ICONS[i];
+    }
+    return null;
+  }
+
+  // Como falar de cada métrica na tela ("faltam X ...").
+  var UNLOCK_METRIC_TEXT = {
+    totalPoints: { unit: 'pontos', verb: 'acumular' },
+    bestStreak: { unit: 'dias seguidos de foguinho', verb: 'jogar' },
+    duelWins: { unit: 'vitórias em duelo', verb: 'vencer' },
+    flashWins: { unit: 'vitórias em duelo relâmpago', verb: 'vencer' },
+    weeklyWins: { unit: 'semana em 1º no Desafio da Semana', verb: 'terminar' },
+    totalGuesses: { unit: 'chutes', verb: 'chutar' },
+    closeGuesses: { unit: 'chutes quentíssimos ou cravados', verb: 'acertar' },
+    duelPlayed: { unit: 'duelo jogado', verb: 'jogar' },
+    flashPlayed: { unit: 'duelo relâmpago jogado', verb: 'jogar' },
+    rewardedAds: { unit: 'anúncios premiados assistidos', verb: 'assistir' }
+  };
+
+  function fmtNum(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  /*
+   * iconUnlockState(icon, stats) -> estado de desbloqueio de um ícone.
+   * Ícone comum (sem unlock): sempre desbloqueado. Especial: compara a
+   * stat com a meta. comingSoon nunca desbloqueia (mesmo se a stat um
+   * dia existir, só sai do "em breve" tirando a flag no código).
+   * -> { unlocked, comingSoon, current, goal, missing,
+   *      requirement, missingText, progress0a1 }
+   */
+  function iconUnlockState(icon, stats, opts) {
+    stats = stats || {};
+    if (icon && icon.ownerOnly) {
+      var isOwner = !!(opts && opts.isOwner);
+      return {
+        unlocked: isOwner, comingSoon: false, ownerOnly: true,
+        current: isOwner ? 1 : 0, goal: 1, missing: isOwner ? 0 : 1,
+        requirement: 'Founder — exclusivo do criador/desenvolvedor do Tá Quanto?',
+        missingText: isOwner ? 'Desbloqueado! ✅'
+          : 'Ícone exclusivo do criador do jogo — ninguém desbloqueia jogando.',
+        progress0a1: isOwner ? 1 : 0
+      };
+    }
+    if (!icon || !icon.unlock) {
+      return { unlocked: true, comingSoon: false, current: 0, goal: 0,
+               missing: 0, requirement: '', missingText: '', progress0a1: 1 };
+    }
+    var u = icon.unlock;
+    var text = UNLOCK_METRIC_TEXT[u.metric] || { unit: '', verb: '' };
+    var current = nonNegative(stats[u.metric]);
+    var goal = u.goal;
+    var missing = Math.max(0, goal - current);
+    var requirement = u.title
+      ? 'Virar ' + u.title + ' (' + fmtNum(goal) + ' pontos acumulados)'
+      : (u.metric === 'bestStreak'
+          ? 'Jogar ' + fmtNum(goal) + ' dias seguidos (foguinho)'
+          : text.verb.charAt(0).toUpperCase() + text.verb.slice(1) + ' ' +
+            fmtNum(goal) + ' ' + text.unit);
+    var missingText;
+    if (icon.comingSoon) {
+      missingText = 'Em breve — desbloqueia assistindo anúncios premiados.';
+    } else if (missing <= 0) {
+      missingText = 'Desbloqueado! ✅';
+    } else if (u.title) {
+      missingText = 'Faltam ' + fmtNum(missing) + ' pontos pra ' + u.title +
+        ' (' + fmtNum(current) + ' / ' + fmtNum(goal) + ')';
+    } else {
+      missingText = 'Faltam ' + fmtNum(missing) + ' ' + text.unit +
+        ' (' + fmtNum(current) + ' / ' + fmtNum(goal) + ')';
+    }
+    return {
+      unlocked: !icon.comingSoon && missing <= 0,
+      comingSoon: !!icon.comingSoon,
+      current: current, goal: goal, missing: missing,
+      requirement: requirement, missingText: missingText,
+      progress0a1: Math.min(1, goal > 0 ? current / goal : 1)
+    };
+  }
+
+  // Todos os especiais com o estado para estas stats.
+  function specialIconStates(stats, opts) {
+    return SPECIAL_PROFILE_ICONS.map(function (icon) {
+      return { icon: icon, state: iconUnlockState(icon, stats, opts) };
+    });
+  }
+
+  // Ícones especiais desbloqueados que ainda não estavam em seenIds —
+  // é o que dispara a comemoração (toast) uma vez por ícone.
+  function newlyUnlockedIcons(stats, seenIds, opts) {
+    var seen = {};
+    (Array.isArray(seenIds) ? seenIds : []).forEach(function (id) { seen[id] = true; });
+    return SPECIAL_PROFILE_ICONS.filter(function (icon) {
+      return !seen[icon.id] && iconUnlockState(icon, stats, opts).unlocked;
+    });
+  }
+  // normalizeAvatarIcon(v) -> id válido | 'google' | null.
+  // Qualquer lixo vindo do banco/aparelho vira null (cai pra foto/inicial).
+  function normalizeAvatarIcon(v) {
+    if (v === 'google') return 'google';
+    if (profileIconById(v)) return v;
+    return LEGACY_ICON_ALIASES[v] || null;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Foguinho (sequência de dias)                                        */
+  /* ------------------------------------------------------------------ */
+
+  // streakPanelData({todayKey, lastDaily, streak, bestStreak,
+  //   playedDays, days}) -> dados puros do painel do foguinho.
+  // Sequência "viva": só vale se a última rodada foi hoje ou ontem
+  // (fuso de São Paulo, via chaves). Faltou um dia inteiro, zerou —
+  // o painel mostra isso em vez do número velho guardado.
+  function streakPanelData(input) {
+    input = input || {};
+    var todayKey = typeof input.todayKey === 'string' ? input.todayKey : spDateKey();
+    var lastDaily = typeof input.lastDaily === 'string' ? input.lastDaily : '';
+    var stored = Math.floor(nonNegative(input.streak));
+    var best = Math.max(Math.floor(nonNegative(input.bestStreak)), stored);
+    var playedToday = lastDaily === todayKey;
+    var alive = playedToday || lastDaily === addDaysKey(todayKey, -1);
+    var current = alive ? Math.max(stored, playedToday ? 1 : 0) : 0;
+    best = Math.max(best, current);
+    var played = {};
+    (Array.isArray(input.playedDays) ? input.playedDays : []).forEach(function (k) {
+      if (typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k)) played[k] = true;
+    });
+    if (lastDaily) played[lastDaily] = true;
+    var totalDays = Math.min(42, Math.max(7, Math.floor(Number(input.days)) || 28));
+    var calendar = [];
+    for (var i = totalDays - 1; i >= 0; i--) {
+      var key = addDaysKey(todayKey, -i);
+      var p = toYmd(key);
+      calendar.push({
+        key: key,
+        day: p.d,
+        weekday: new Date(Date.UTC(p.y, p.mo, p.d)).getUTCDay(),
+        played: !!played[key],
+        today: key === todayKey
+      });
+    }
+    var goal = best >= 30 ? null : (best >= 7 ? 30 : 7);
+    return {
+      todayKey: todayKey,
+      playedToday: playedToday,
+      alive: alive,
+      broken: !alive && stored > 0,
+      current: current,
+      best: best,
+      calendar: calendar,
+      nextGoal: goal,
+      nextGoalTitle: goal === 7 ? 'Semana perfeita' : goal === 30 ? 'Mês sem faltar' : null,
+      daysToGoal: goal ? Math.max(0, goal - current) : 0
+    };
   }
 
   /* ------------------------------------------------------------------ */
@@ -493,11 +1215,39 @@
     addDaysKey: addDaysKey,
     isoWeekKey: isoWeekKey,
     weekTheme: weekTheme,
+    DIFFICULTIES: DIFFICULTIES,
+    DIFFICULTY_LABELS: DIFFICULTY_LABELS,
+    COMMON_LEVELS: COMMON_LEVELS,
+    FREE_DIFFICULTY_LEVELS: FREE_DIFFICULTY_LEVELS,
+    normalizeDifficulty: normalizeDifficulty,
+    difficultyOf: difficultyOf,
+    difficultyLabel: difficultyLabel,
+    normalizeFreeDifficulty: normalizeFreeDifficulty,
+    freeDifficultyLevels: freeDifficultyLevels,
+    compositionOf: compositionOf,
+    poolByDifficulty: poolByDifficulty,
+    freePool: freePool,
+    commonPool: commonPool,
+    pickRandomProducts: pickRandomProducts,
+    areaOf: areaOf,
+    isIconic: isIconic,
+    dailyProducts: dailyProducts,
     weeklyProducts: weeklyProducts,
     LEVELS: LEVELS,
     levelFor: levelFor,
     ACHIEVEMENTS: ACHIEVEMENTS,
     achievementsFor: achievementsFor,
+    PROFILE_ICONS: PROFILE_ICONS,
+    LEGACY_ICON_ALIASES: LEGACY_ICON_ALIASES,
+    SPECIAL_PROFILE_ICONS: SPECIAL_PROFILE_ICONS,
+    ALL_PROFILE_ICONS: ALL_PROFILE_ICONS,
+    PROFILE_ICON_IDS: PROFILE_ICON_IDS,
+    profileIconById: profileIconById,
+    normalizeAvatarIcon: normalizeAvatarIcon,
+    iconUnlockState: iconUnlockState,
+    specialIconStates: specialIconStates,
+    newlyUnlockedIcons: newlyUnlockedIcons,
+    streakPanelData: streakPanelData,
     nextMatchAction: nextMatchAction,
     flashWinner: flashWinner,
     flashExpired: flashExpired,

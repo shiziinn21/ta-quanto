@@ -9,7 +9,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 15500,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-nikka-nikka-whisky-the-grain.webp"
+    "imageUrl": "img/eur-eur-nikka-nikka-whisky-the-grain.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-refrigerantes-com-gas-sumol-laranja-1l-sdr",
@@ -21,7 +22,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 129,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-refrigerantes-com-gas-sumol-laranja-1l-sdr.webp"
+    "imageUrl": "img/eur-eur-refrigerantes-com-gas-sumol-laranja-1l-sdr.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-ballantine-s-finest",
@@ -33,7 +35,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1969,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-ballantine-s-finest.webp"
+    "imageUrl": "img/eur-eur-ballantine-s-finest.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-mam-conjunto-2-biberoes-easy-active-anticolicos",
@@ -45,7 +48,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1499,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-mam-conjunto-2-biberoes-easy-active-anticolicos.webp"
+    "imageUrl": "img/eur-eur-mam-conjunto-2-biberoes-easy-active-anticolicos.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-philips-avent-conjunto-natural-response-biberoes-airfree",
@@ -57,7 +61,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 5679,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-philips-avent-conjunto-natural-response-biberoes-airfree.webp"
+    "imageUrl": "img/eur-eur-philips-avent-conjunto-natural-response-biberoes-airfree.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-beurer-pack-escova-de-dentes-eletrica-tb50",
@@ -69,7 +74,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4799,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-beurer-pack-escova-de-dentes-eletrica-tb50.webp"
+    "imageUrl": "img/eur-eur-beurer-pack-escova-de-dentes-eletrica-tb50.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-dam-escova-de-dentes-eletrica-sonica-38",
@@ -81,7 +87,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-dam-escova-de-dentes-eletrica-sonica-38.webp"
+    "imageUrl": "img/eur-eur-dam-escova-de-dentes-eletrica-sonica-38.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-escova-de-dentes-eletrica-zmdecqna-sonica-recarregavel",
@@ -93,7 +100,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1226,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-escova-de-dentes-eletrica-zmdecqna-sonica-recarregavel.webp"
+    "imageUrl": "img/eur-eur-escova-de-dentes-eletrica-zmdecqna-sonica-recarregavel.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-s-marca-escova-de-dentes-eletrica-sonica",
@@ -105,7 +113,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 8533,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-s-marca-escova-de-dentes-eletrica-sonica.webp"
+    "imageUrl": "img/eur-eur-s-marca-escova-de-dentes-eletrica-sonica.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-dam-electronics-escova-de-dentes-eletrica-dam",
@@ -117,7 +126,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 2999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-dam-electronics-escova-de-dentes-eletrica-dam.webp"
+    "imageUrl": "img/eur-eur-dam-electronics-escova-de-dentes-eletrica-dam.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-clementoni-puzzle-1000-pecas-panorama-caezinhos-beagle",
@@ -129,7 +139,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1299,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-clementoni-puzzle-1000-pecas-panorama-caezinhos-beagle.webp"
+    "imageUrl": "img/eur-eur-clementoni-puzzle-1000-pecas-panorama-caezinhos-beagle.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-educa-puzzle-1000-pecas-despertar-ana-jaren",
@@ -141,7 +152,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1499,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-educa-puzzle-1000-pecas-despertar-ana-jaren.webp"
+    "imageUrl": "img/eur-eur-educa-puzzle-1000-pecas-despertar-ana-jaren.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-jogo-de-tabuleiro-jurassic-world-t-rex",
@@ -153,7 +165,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3599,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-jogo-de-tabuleiro-jurassic-world-t-rex.webp"
+    "imageUrl": "img/eur-eur-jogo-de-tabuleiro-jurassic-world-t-rex.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-olivo-puzzle-1000-pecas-palacio-da-pena",
@@ -165,7 +178,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 999,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-olivo-puzzle-1000-pecas-palacio-da-pena.webp"
+    "imageUrl": "img/eur-eur-olivo-puzzle-1000-pecas-palacio-da-pena.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-puzzle-livraria-de-1000-pecas",
@@ -177,7 +191,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1499,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-puzzle-livraria-de-1000-pecas.webp"
+    "imageUrl": "img/eur-eur-puzzle-livraria-de-1000-pecas.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-candeeiro-de-secretaria-led-cristal-cinzento-900lm",
@@ -189,7 +204,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 19176,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-candeeiro-de-secretaria-led-cristal-cinzento-900lm.webp"
+    "imageUrl": "img/eur-eur-candeeiro-de-secretaria-led-cristal-cinzento-900lm.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-forlight-candeeiro-de-secretaria-flexo-led-41cm",
@@ -201,7 +217,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1599,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-forlight-candeeiro-de-secretaria-flexo-led-41cm.webp"
+    "imageUrl": "img/eur-eur-forlight-candeeiro-de-secretaria-flexo-led-41cm.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-hawue-jandei-candeeiro-de-mesa-secretaria-flexivel",
@@ -213,7 +230,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3326,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-hawue-jandei-candeeiro-de-mesa-secretaria-flexivel.webp"
+    "imageUrl": "img/eur-eur-hawue-jandei-candeeiro-de-mesa-secretaria-flexivel.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-orientdanube-mesa-de-jantar-70-x-70",
@@ -225,7 +243,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 12650,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-orientdanube-mesa-de-jantar-70-x-70.webp"
+    "imageUrl": "img/eur-eur-orientdanube-mesa-de-jantar-70-x-70.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-rabalux-candeeiro-de-secretaria-led-7-5",
@@ -237,7 +256,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 8838,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-rabalux-candeeiro-de-secretaria-led-7-5.webp"
+    "imageUrl": "img/eur-eur-rabalux-candeeiro-de-secretaria-led-7-5.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-s-marca-candeeiro-de-secretaria-led-articulado",
@@ -249,7 +269,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 5711,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-s-marca-candeeiro-de-secretaria-led-articulado.webp"
+    "imageUrl": "img/eur-eur-s-marca-candeeiro-de-secretaria-led-articulado.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-smartphone-samsung-galaxy-s25-6-2-12",
@@ -261,7 +282,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 69900,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-smartphone-samsung-galaxy-s25-6-2-12.webp"
+    "imageUrl": "img/eur-eur-smartphone-samsung-galaxy-s25-6-2-12.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-smartphone-xiaomi-redmi-note-14-5g-8gb",
@@ -273,7 +295,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 30999,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-smartphone-xiaomi-redmi-note-14-5g-8gb.webp"
+    "imageUrl": "img/eur-eur-smartphone-xiaomi-redmi-note-14-5g-8gb.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-air-fryer-mpm-fitfryer-mfr-06-4",
@@ -285,7 +308,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4990,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-air-fryer-mpm-fitfryer-mfr-06-4.webp"
+    "imageUrl": "img/eur-eur-air-fryer-mpm-fitfryer-mfr-06-4.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-fritadeira-sem-oleo-air-fryer-beltax-bhf",
@@ -297,7 +321,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 13999,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-fritadeira-sem-oleo-air-fryer-beltax-bhf.webp"
+    "imageUrl": "img/eur-eur-fritadeira-sem-oleo-air-fryer-beltax-bhf.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-fritadeira-air-fryer-philips-dual-basket-na352",
@@ -309,7 +334,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 21999,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-fritadeira-air-fryer-philips-dual-basket-na352.webp"
+    "imageUrl": "img/eur-eur-fritadeira-air-fryer-philips-dual-basket-na352.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-fritadeira-air-fryer-qilive-q-5131-1",
@@ -321,7 +347,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4499,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-fritadeira-air-fryer-qilive-q-5131-1.webp"
+    "imageUrl": "img/eur-eur-fritadeira-air-fryer-qilive-q-5131-1.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-fritadeira-air-fryer-saivod-kb6017e-sem-oleo",
@@ -333,7 +360,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 6900,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-fritadeira-air-fryer-saivod-kb6017e-sem-oleo.webp"
+    "imageUrl": "img/eur-eur-fritadeira-air-fryer-saivod-kb6017e-sem-oleo.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-fritadeira-de-air-fryer-ninja-as101eugy-sem",
@@ -345,7 +373,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 24900,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-fritadeira-de-air-fryer-ninja-as101eugy-sem.webp"
+    "imageUrl": "img/eur-eur-fritadeira-de-air-fryer-ninja-as101eugy-sem.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-grunkel-fritadeira-de-ar-blackeasyfryer-4l-1200w",
@@ -357,7 +386,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4530,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-grunkel-fritadeira-de-ar-blackeasyfryer-4l-1200w.webp"
+    "imageUrl": "img/eur-eur-grunkel-fritadeira-de-ar-blackeasyfryer-4l-1200w.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-maquina-de-lavar-roupa-evvo-nova-q12",
@@ -369,7 +399,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 40990,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-maquina-de-lavar-roupa-evvo-nova-q12.webp"
+    "imageUrl": "img/eur-eur-maquina-de-lavar-roupa-evvo-nova-q12.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-auscultadores-bluetooth-bowers-wilkins-px8-s2-sem",
@@ -381,7 +412,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 72900,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-auscultadores-bluetooth-bowers-wilkins-px8-s2-sem.webp"
+    "imageUrl": "img/eur-eur-auscultadores-bluetooth-bowers-wilkins-px8-s2-sem.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-auscultadores-bose-quietcomfort-ultra-2a-geracao-com",
@@ -393,7 +425,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 39900,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-auscultadores-bose-quietcomfort-ultra-2a-geracao-com.webp"
+    "imageUrl": "img/eur-eur-auscultadores-bose-quietcomfort-ultra-2a-geracao-com.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-auscultadores-qcy-h3-com-cancelamento-ativo-de",
@@ -405,7 +438,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 5283,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-auscultadores-qcy-h3-com-cancelamento-ativo-de.webp"
+    "imageUrl": "img/eur-eur-auscultadores-qcy-h3-com-cancelamento-ativo-de.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-jvc-auscultadores-sem-fios-bluetooth-27-horas",
@@ -417,7 +451,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 7222,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-jvc-auscultadores-sem-fios-bluetooth-27-horas.webp"
+    "imageUrl": "img/eur-eur-jvc-auscultadores-sem-fios-bluetooth-27-horas.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-jiapei-auscultadores-circumauriculares-sem-fios-em-caqui",
@@ -429,7 +464,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3325,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-jiapei-auscultadores-circumauriculares-sem-fios-em-caqui.webp"
+    "imageUrl": "img/eur-eur-jiapei-auscultadores-circumauriculares-sem-fios-em-caqui.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-sony-wh1000xm5b-ce7-auscultadores-sem-fios-com",
@@ -441,7 +477,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 29455,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-sony-wh1000xm5b-ce7-auscultadores-sem-fios-com.webp"
+    "imageUrl": "img/eur-eur-sony-wh1000xm5b-ce7-auscultadores-sem-fios-com.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-soundcore-space-one-auscultadores-sem-fios-com",
@@ -453,7 +490,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 8899,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-soundcore-space-one-auscultadores-sem-fios-com.webp"
+    "imageUrl": "img/eur-eur-soundcore-space-one-auscultadores-sem-fios-com.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-generique-tenda-de-campismo-familiar-para-4",
@@ -465,7 +503,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 16099,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-generique-tenda-de-campismo-familiar-para-4.webp"
+    "imageUrl": "img/eur-eur-generique-tenda-de-campismo-familiar-para-4.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-no-name-tenda-de-campismo-para-4",
@@ -477,7 +516,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 19047,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-no-name-tenda-de-campismo-para-4.webp"
+    "imageUrl": "img/eur-eur-no-name-tenda-de-campismo-para-4.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-sunjet-tenda-de-campismo-familiar-tipo-tunel",
@@ -489,7 +529,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 90113,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-sunjet-tenda-de-campismo-familiar-tipo-tunel.webp"
+    "imageUrl": "img/eur-eur-sunjet-tenda-de-campismo-familiar-tipo-tunel.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-tente-de-camping-bestway-active-ridge-4",
@@ -501,7 +542,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 7749,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-tente-de-camping-bestway-active-ridge-4.webp"
+    "imageUrl": "img/eur-eur-tente-de-camping-bestway-active-ridge-4.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-vidaxl-tenda-de-campismo-4-pessoas-cinzenta",
@@ -513,7 +555,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 12251,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-vidaxl-tenda-de-campismo-4-pessoas-cinzenta.webp"
+    "imageUrl": "img/eur-eur-vidaxl-tenda-de-campismo-4-pessoas-cinzenta.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-berbequim-aparafusador-bosch-gsr-12v-32-professional",
@@ -525,7 +568,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 26904,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-berbequim-aparafusador-bosch-gsr-12v-32-professional.webp"
+    "imageUrl": "img/eur-eur-berbequim-aparafusador-bosch-gsr-12v-32-professional.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-berbequim-aparafusador-dewalt-dcd778d2t-qw-18-v",
@@ -537,7 +581,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 24375,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-berbequim-aparafusador-dewalt-dcd778d2t-qw-18-v.webp"
+    "imageUrl": "img/eur-eur-berbequim-aparafusador-dewalt-dcd778d2t-qw-18-v.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-conjunto-de-100-pecas-com-brocas-e",
@@ -549,7 +594,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 2898,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-conjunto-de-100-pecas-com-brocas-e.webp"
+    "imageUrl": "img/eur-eur-conjunto-de-100-pecas-com-brocas-e.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-ferramentas-pt-berbequim-aparafusador-sem-fio-7",
@@ -561,7 +607,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4752,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-ferramentas-pt-berbequim-aparafusador-sem-fio-7.webp"
+    "imageUrl": "img/eur-eur-ferramentas-pt-berbequim-aparafusador-sem-fio-7.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-ferramentas-pt-berbequim-aparafusadora-gsb-12v31-bosch",
@@ -573,7 +620,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 11700,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-ferramentas-pt-berbequim-aparafusadora-gsb-12v31-bosch.webp"
+    "imageUrl": "img/eur-eur-ferramentas-pt-berbequim-aparafusadora-gsb-12v31-bosch.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-auscultadores-gx20-multiplatform-branco",
@@ -585,7 +633,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1499,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-auscultadores-gx20-multiplatform-branco.webp"
+    "imageUrl": "img/eur-eur-auscultadores-gx20-multiplatform-branco.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-auscultadores-gaming-hyperx-727a9aa-cloud-iii-preto",
@@ -597,7 +646,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 6999,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-auscultadores-gaming-hyperx-727a9aa-cloud-iii-preto.webp"
+    "imageUrl": "img/eur-eur-auscultadores-gaming-hyperx-727a9aa-cloud-iii-preto.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-auscultadores-gaming-razer-kraken-kitty-v3-x",
@@ -609,7 +659,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 6999,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-auscultadores-gaming-razer-kraken-kitty-v3-x.webp"
+    "imageUrl": "img/eur-eur-auscultadores-gaming-razer-kraken-kitty-v3-x.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-auscultadores-gaming-steelseries-arctis-nova-1-preto",
@@ -621,7 +672,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-auscultadores-gaming-steelseries-arctis-nova-1-preto.webp"
+    "imageUrl": "img/eur-eur-auscultadores-gaming-steelseries-arctis-nova-1-preto.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-auscultadores-gaming-com-fio-estereo-microfone-cancelame",
@@ -633,7 +685,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1800,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-auscultadores-gaming-com-fio-estereo-microfone-cancelame.webp"
+    "imageUrl": "img/eur-eur-auscultadores-gaming-com-fio-estereo-microfone-cancelame.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-auscultadores-gioteck-xh50-com-fio-3-5",
@@ -645,7 +698,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1648,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-auscultadores-gioteck-xh50-com-fio-3-5.webp"
+    "imageUrl": "img/eur-eur-auscultadores-gioteck-xh50-com-fio-3-5.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-auscultadores-subsonic-spectra-com-fio-jack-3",
@@ -657,7 +711,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4708,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-auscultadores-subsonic-spectra-com-fio-jack-3.webp"
+    "imageUrl": "img/eur-eur-auscultadores-subsonic-spectra-com-fio-jack-3.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-consola-nintendo-switch-2-256gb",
@@ -669,7 +724,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 49999,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-consola-nintendo-switch-2-256gb.webp"
+    "imageUrl": "img/eur-eur-consola-nintendo-switch-2-256gb.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-rare-comando-sem-fios-3-modos-para",
@@ -681,7 +737,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 11636,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-rare-comando-sem-fios-3-modos-para.webp"
+    "imageUrl": "img/eur-eur-rare-comando-sem-fios-3-modos-para.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-s-marca-comando-sem-fios-para-consola",
@@ -693,7 +750,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 8328,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-s-marca-comando-sem-fios-para-consola.webp"
+    "imageUrl": "img/eur-eur-s-marca-comando-sem-fios-para-consola.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-fender-squier-sonic-stratocaster-pack-guitarra-eletrica",
@@ -705,7 +763,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 24600,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-fender-squier-sonic-stratocaster-pack-guitarra-eletrica.webp"
+    "imageUrl": "img/eur-eur-fender-squier-sonic-stratocaster-pack-guitarra-eletrica.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-oqan-guitarra-acustica-oqan-qga-16-gb",
@@ -717,7 +776,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 11674,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-oqan-guitarra-acustica-oqan-qga-16-gb.webp"
+    "imageUrl": "img/eur-eur-oqan-guitarra-acustica-oqan-qga-16-gb.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-s-marca-piano-digital-de-61-teclas",
@@ -729,7 +789,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 9290,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-s-marca-piano-digital-de-61-teclas.webp"
+    "imageUrl": "img/eur-eur-s-marca-piano-digital-de-61-teclas.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-sfushos-piano-digital-dobravel-61-teclas-teclado",
@@ -741,7 +802,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 12141,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-sfushos-piano-digital-dobravel-61-teclas-teclado.webp"
+    "imageUrl": "img/eur-eur-sfushos-piano-digital-dobravel-61-teclas-teclado.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-cartier-anel-love-unlimited-6-diamantes-ouro",
@@ -753,7 +815,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 835000,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-cartier-anel-love-unlimited-6-diamantes-ouro.webp"
+    "imageUrl": "img/eur-eur-cartier-anel-love-unlimited-6-diamantes-ouro.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-cartier-anel-love-modelo-pequeno-1-diamante",
@@ -765,7 +828,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 268000,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-cartier-anel-love-modelo-pequeno-1-diamante.webp"
+    "imageUrl": "img/eur-eur-cartier-anel-love-modelo-pequeno-1-diamante.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-montblanc-caneta-meisterstuck-platinum-coated",
@@ -777,7 +841,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 76000,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-montblanc-caneta-meisterstuck-platinum-coated.webp"
+    "imageUrl": "img/eur-eur-montblanc-caneta-meisterstuck-platinum-coated.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-montblanc-caneta-rollerball-meisterstuck-platinum-coated",
@@ -789,7 +854,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 57000,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-montblanc-caneta-rollerball-meisterstuck-platinum-coated.webp"
+    "imageUrl": "img/eur-eur-montblanc-caneta-rollerball-meisterstuck-platinum-coated.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-montblanc-caneta-de-tinta-permanente-meisterstuck-classi",
@@ -801,7 +867,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 65000,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-montblanc-caneta-de-tinta-permanente-meisterstuck-classi.webp"
+    "imageUrl": "img/eur-eur-montblanc-caneta-de-tinta-permanente-meisterstuck-classi.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-wolf-earth-coffee-apple-leather-triple-watch",
@@ -813,7 +880,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 269900,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-wolf-earth-coffee-apple-leather-triple-watch.webp"
+    "imageUrl": "img/eur-eur-wolf-earth-coffee-apple-leather-triple-watch.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-azeite-adega-mayor-virgem-extra-500ml",
@@ -825,7 +893,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1199,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-azeite-adega-mayor-virgem-extra-500ml.webp"
+    "imageUrl": "img/eur-eur-azeite-adega-mayor-virgem-extra-500ml.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-cadbury-tablete-de-chocolate-de-leite-e",
@@ -837,7 +906,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 599,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-cadbury-tablete-de-chocolate-de-leite-e.webp"
+    "imageUrl": "img/eur-eur-cadbury-tablete-de-chocolate-de-leite-e.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-cafe-em-grao-pellini-top-1-kg",
@@ -849,7 +919,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 6517,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-cafe-em-grao-pellini-top-1-kg.webp"
+    "imageUrl": "img/eur-eur-cafe-em-grao-pellini-top-1-kg.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-continente-tablete-de-chocolate-negro-continente",
@@ -861,7 +932,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 109,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-continente-tablete-de-chocolate-negro-continente.webp"
+    "imageUrl": "img/eur-eur-continente-tablete-de-chocolate-negro-continente.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-b-h-photo-video-bicicleta-de-cidade",
@@ -873,7 +945,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 261495,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-b-h-photo-video-bicicleta-de-cidade.webp"
+    "imageUrl": "img/eur-eur-b-h-photo-video-bicicleta-de-cidade.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-trotinete-navee-xt5-pro",
@@ -885,7 +958,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 81999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-trotinete-navee-xt5-pro.webp"
+    "imageUrl": "img/eur-eur-trotinete-navee-xt5-pro.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-trotinete-eletrico-freeboy-g2-800w-autonomia-50km",
@@ -897,7 +971,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 46900,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-trotinete-eletrico-freeboy-g2-800w-autonomia-50km.webp"
+    "imageUrl": "img/eur-eur-trotinete-eletrico-freeboy-g2-800w-autonomia-50km.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-roland-cb-ru10-pro-mochila-bolsa-almofadada",
@@ -909,7 +984,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 10000,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-roland-cb-ru10-pro-mochila-bolsa-almofadada.webp"
+    "imageUrl": "img/eur-eur-roland-cb-ru10-pro-mochila-bolsa-almofadada.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-sapatilhas-adidas-grand-court-3-0-preto",
@@ -921,7 +997,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 5595,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-sapatilhas-adidas-grand-court-3-0-preto.webp"
+    "imageUrl": "img/eur-eur-sapatilhas-adidas-grand-court-3-0-preto.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-sapatilhas-adidas-daily-4-0",
@@ -933,7 +1010,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 5480,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-sapatilhas-adidas-daily-4-0.webp"
+    "imageUrl": "img/eur-eur-sapatilhas-adidas-daily-4-0.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-adidas-originals-adistar-control-5-sapatilhas-maroon",
@@ -945,7 +1023,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 8295,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-adidas-originals-adistar-control-5-sapatilhas-maroon.webp"
+    "imageUrl": "img/eur-eur-adidas-originals-adistar-control-5-sapatilhas-maroon.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-adidas-originals-samba-og-w-cloud-white",
@@ -957,7 +1036,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 12990,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-adidas-originals-samba-og-w-cloud-white.webp"
+    "imageUrl": "img/eur-eur-adidas-originals-samba-og-w-cloud-white.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-adidas-sapatilhas-barreda-lo",
@@ -969,7 +1049,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 6240,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-adidas-sapatilhas-barreda-lo.webp"
+    "imageUrl": "img/eur-eur-adidas-sapatilhas-barreda-lo.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-caneta-de-tinta-permanente-santos-de-cartier",
@@ -981,7 +1062,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 132000,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-caneta-de-tinta-permanente-santos-de-cartier.webp"
+    "imageUrl": "img/eur-eur-caneta-de-tinta-permanente-santos-de-cartier.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-continente-conjunto-12-lapis-cor-aguarela-note",
@@ -993,7 +1075,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 399,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-continente-conjunto-12-lapis-cor-aguarela-note.webp"
+    "imageUrl": "img/eur-eur-continente-conjunto-12-lapis-cor-aguarela-note.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-note-conjunto-12-lapis-de-cor-note",
@@ -1005,7 +1088,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 189,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-note-conjunto-12-lapis-de-cor-note.webp"
+    "imageUrl": "img/eur-eur-note-conjunto-12-lapis-de-cor-note.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "eur-aucune-arranhador-de-gato-de-3-niveis",
@@ -1017,7 +1101,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 11251,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-aucune-arranhador-de-gato-de-3-niveis.webp"
+    "imageUrl": "img/eur-eur-aucune-arranhador-de-gato-de-3-niveis.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "eur-dashi-arnes-para-cao-verde-neon-l",
@@ -1029,7 +1114,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1999,
     "priceNote": null,
-    "imageUrl": "img/eur-eur-dashi-arnes-para-cao-verde-neon-l.webp"
+    "imageUrl": "img/eur-eur-dashi-arnes-para-cao-verde-neon-l.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "eur-essenza-arranhador-para-gatos-de-chao-a",
@@ -1041,6 +1127,202 @@
     "collectedAt": "2026-12-21",
     "priceCents": 5099,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/eur-eur-essenza-arranhador-para-gatos-de-chao-a.webp"
+    "imageUrl": "img/eur-eur-essenza-arranhador-para-gatos-de-chao-a.webp",
+    "difficulty": "medio"
+  },
+  {
+    "slug": "cur-eur-leite-uht-meio-gordo-bem-especial-calcio",
+    "name": "Leite UHT Meio Gordo Bem Especial Cálcio Mimosa",
+    "category": "Mercado",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/leite-uht-meio-gordo-bem-especial-calcio-mimosa-2211037.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 114,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-leite-uht-meio-gordo-bem-especial-calcio.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-massa-esparguete-no5-barilla",
+    "name": "Massa Esparguete Nº5 Barilla",
+    "category": "Mercado",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/massa-esparguete-n5-barilla-2062765.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 108,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-massa-esparguete-no5-barilla.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-leite-achocolatado-mimosa",
+    "name": "Leite Achocolatado Mimosa",
+    "category": "Bebida",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/leite-achocolatado-mimosa-4749262.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 200,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-leite-achocolatado-mimosa.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-gel-de-banho-deep-nivea-men",
+    "name": "Gel de Banho Deep Nivea Men",
+    "category": "Beleza",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/gel-de-banho-deep-nivea-men-6553260.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 467,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-gel-de-banho-deep-nivea-men.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-papel-higienico-3-folhas-skin-plus-crema",
+    "name": "Papel Higiénico 3 Folhas Skin Plus Crema Renova",
+    "category": "Casa",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/papel-higienico-3-folhas-skin-plus-crema-renova-9026850.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 289,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-papel-higienico-3-folhas-skin-plus-crema.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-detergente-maquina-roupa-liquido-sabao",
+    "name": "Detergente Máquina Roupa Líquido Sabão Natural Skip",
+    "category": "Casa",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/detergente-maquina-roupa-liquido-sabao-natural-skip-7791679.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 899,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-detergente-maquina-roupa-liquido-sabao.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-frigideira-antiaderente-20cm-primary-tefal",
+    "name": "Frigideira Antiaderente 20cm Primary Tefal",
+    "category": "Casa",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/frigideira-antiaderente-20cm-primary-tefal-7973826.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 2400,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-frigideira-antiaderente-20cm-primary-tefal.webp",
+    "difficulty": "medio"
+  },
+  {
+    "slug": "cur-eur-pilhas-aa-plus-duracell",
+    "name": "Pilhas AA Plus Duracell",
+    "category": "Casa",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/pilhas-aa-plus-duracell-7390674.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 649,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-pilhas-aa-plus-duracell.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-azeite-subtil-gallo",
+    "name": "Azeite Subtil Gallo",
+    "category": "Mercado",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/azeite-subtil-gallo-2893574.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 379,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-azeite-subtil-gallo.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-manteiga-com-sal-mimosa",
+    "name": "Manteiga com Sal Mimosa",
+    "category": "Mercado",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/manteiga-com-sal-mimosa-2211084.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 244,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-manteiga-com-sal-mimosa.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-pasta-de-dentes-original-colgate-total",
+    "name": "Pasta de Dentes Original Colgate Total",
+    "category": "Beleza",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/pasta-de-dentes-original-colgate-total-6818252.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 290,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-pasta-de-dentes-original-colgate-total.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-comida-humida-para-cao-saquetas-pedigree",
+    "name": "Comida Húmida para Cão Saquetas Pedigree",
+    "category": "Pet",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/comida-humida-para-cao-saquetas-pedigree-6420787.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 254,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-comida-humida-para-cao-saquetas-pedigree.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-iogurte-natural-danone",
+    "name": "Iogurte Natural Danone",
+    "category": "Mercado",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/iogurte-natural-danone-4201992.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 129,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-iogurte-natural-danone.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-queijo-flamengo-fatiado-continente",
+    "name": "Queijo Flamengo Fatiado Continente",
+    "category": "Mercado",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/queijo-flamengo-fatiado-continente-2888438.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 399,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-queijo-flamengo-fatiado-continente.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-eur-iogurte-skyr-natural-sem-lactose",
+    "name": "Iogurte Skyr Natural Sem Lactose Continente Equilíbrio",
+    "category": "Mercado",
+    "currency": "EUR",
+    "store": "Continente",
+    "sourceUrl": "https://www.continente.pt/produto/iogurte-skyr-natural-continente-equilibrio-6275776.html",
+    "collectedAt": "2026-12-21",
+    "priceCents": 89,
+    "priceNote": null,
+    "imageUrl": "img/cur-eur-iogurte-skyr-natural-sem-lactose.webp",
+    "difficulty": "facil"
   }
 ]

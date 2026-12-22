@@ -91,6 +91,7 @@ supabase/
   schema-duelo-fix.sql      sala de espera do duelo (coluna status)
   schema-duelo-espera.sql   cópia idêntica do schema-duelo-fix.sql
   schema-modos.sql          semana, estatísticas/conquistas, relâmpago
+  schema-perfil.sql         ícones de perfil (bichinhos) + views
   seed.mjs                  popula a tabela products a partir de data/
   AUTH-GOOGLE.md            passo a passo do login com Google
 ```
@@ -136,7 +137,9 @@ Para recriar do zero:
    3. `supabase/schema-duelo-fix.sql` — sala de espera do duelo
       (`schema-duelo-espera.sql` é uma cópia idêntica; rodar só um);
    4. `supabase/schema-modos.sql` — desafio da semana,
-      estatísticas/conquistas e duelo relâmpago.
+      estatísticas/conquistas e duelo relâmpago;
+   5. `supabase/schema-perfil.sql` — ícones de perfil (bichinhos)
+      na conta, no duelo/relâmpago e nas views de ranking.
 4. **Configurar o site** — em Settings → API do Supabase, copiar a
    *Project URL* e a chave *anon public* para `js/config.js`
    (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) e commitar. A anon key é

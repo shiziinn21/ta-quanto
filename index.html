@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Tá Quanto? — jogo de adivinhar o preço de produtos reais</title>
 <meta name="description" content="Jogue o Tá Quanto?: adivinhe o preço real de produtos de verdade, com loja e fonte. Rodada diária, modo livre, duelo com amigos e ranking. Sem cadastro.">
 <meta name="robots" content="index,follow">
@@ -33,6 +33,8 @@
 <link rel="stylesheet" href="css/polish.css">
 <link rel="stylesheet" href="css/termometro.css">
 <link rel="stylesheet" href="css/modos.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/perfil.css">
 </head>
 <body>
 <a class="skip-link" href="#screen">Pular para o jogo</a>
@@ -41,7 +43,7 @@
   <header class="top">
     <a class="logo" href="./">tá quanto<b>?</b></a>
     <div class="pills">
-      <span class="pill" id="pill-streak">🔥 <strong>0</strong> dias</span>
+      <button type="button" class="pill" id="pill-streak" aria-haspopup="dialog" aria-label="Foguinho: 0 dias seguidos. Abrir painel da sequência">🔥 <strong>0</strong> dias</button>
       <span class="pill" id="pill-points"><strong>0</strong> pts</span>
     </div>
   </header>
@@ -107,8 +109,8 @@
 
   <section class="prose">
     <h2>Como jogar</h2>
-    <p>Todo dia entram 5 produtos reais — de um café de mercado a um carro. Você vê o produto, a loja de onde o valor foi tirado e a data da conferência, mas não o preço. Chute quanto custa: quanto mais perto do preço real, mais pontos (até 1.000 por produto).</p>
-    <p>No modo livre você escolhe as categorias. No desafio da semana, o tema é fechado e vale ranking próprio. No duelo, você manda o código para um amigo; no relâmpago, enfrenta uma pessoa aleatória em um produto só. Na História do preço, você chuta quanto um produto custava em outro ano — ou quanto custa hoje. Troque a moeda para jogar com produtos e preços dos Estados Unidos, do Japão, de Portugal e do Reino Unido.</p>
+    <p>Todo dia entram 5 produtos reais e famosos, um de cada área — tecnologia, mercado, bebida, beleza, casa e mais — 3 fáceis e 2 médios, sem item absurdo. Você vê o produto, a loja de onde o valor foi tirado e a data da conferência, mas não o preço. Chute quanto custa: quanto mais perto do preço real, mais pontos (até 1.000 por produto).</p>
+    <p>No modo livre você escolhe as categorias e a dificuldade — Fácil, Normal, Difícil ou Absurdos, para quem quer os itens nichados. No desafio da semana, o tema é fechado, vale ranking próprio e até metade pode ser difícil. No duelo, você manda o código para um amigo; no relâmpago, enfrenta uma pessoa aleatória em um produto só — nos dois, só produtos fáceis e médios. Na História do preço, você chuta quanto um produto custava em outro ano — ou quanto custa hoje. Troque a moeda para jogar com produtos e preços dos Estados Unidos, do Japão, de Portugal e do Reino Unido.</p>
   </section>
 
   <div class="ad-slot" data-ad-slot="footer">Publicidade</div>
@@ -123,6 +125,7 @@
         <h3>O jogo</h3>
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
+        <a href="mailto:taquanto.jogo@gmail.com">taquanto.jogo@gmail.com</a>
         <a href="privacidade.html">Privacidade</a>
         <a href="termos.html">Termos</a>
       </nav>
@@ -130,7 +133,7 @@
         <h3>Moedas / países</h3>
         <p class="footer-countries">🇧🇷 Brasil · R$<br>🇺🇸 Estados Unidos · US$<br>🇯🇵 Japão · ¥<br>🇵🇹 Portugal · €<br>🇬🇧 Reino Unido · £</p>
       </div>
-      <div class="footer-seal"><b>tá quanto?</b>um jogo diário de chutar preços</div>
+      <div class="footer-seal"><b>tá quanto<i>?</i></b>um jogo diário de chutar preços</div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Tá Quanto? · feito no Brasil 🇧🇷</span>
@@ -144,6 +147,7 @@
 <script defer src="js/modos-core.js"></script>
 <script defer src="js/app.js"></script>
 <script defer src="js/modos.js"></script>
+<script defer src="js/perfil.js"></script>
 <script defer src="js/polish.js"></script>
 <script defer src="js/termometro.js"></script>
 </body>

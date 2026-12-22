@@ -35,8 +35,13 @@
     if(user && profile){
       const avatar = safeAvatar(profile.avatar_url);
       const displayName = cleanName(profile.display_name) || "Jogador";
+      const avatarHtml = window.TQ_avatarHtml
+        ? TQ_avatarHtml({name:displayName, avatarUrl:avatar,
+            icon:window.TQ_currentAvatarIcon ? TQ_currentAvatarIcon() : profile.avatar_icon,
+            size:40, className:"auth-avatar"})
+        : (avatar?`<img class="auth-avatar" src="${esc(avatar)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="auth-avatar auth-avatar-fallback">${esc(displayName.slice(0,1).toUpperCase())}</span>`);
       bar.innerHTML = `<div class="auth-user">
-        ${avatar?`<img class="auth-avatar" src="${esc(avatar)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="auth-avatar auth-avatar-fallback">${esc(displayName.slice(0,1).toUpperCase())}</span>`}
+        ${avatarHtml}
         <span class="auth-hello">Olá, <strong>${esc(displayName)}</strong><br><span class="muted small">pontuação salva na sua conta</span></span>
         <button class="auth-btn secondary" id="auth-signout">Sair</button></div>`;
       $("#auth-signout").onclick = signOut;
@@ -61,7 +66,18 @@
         { id:user.id, display_name:fallbackName,
           avatar_url:safeAvatar(meta.avatar_url || meta.picture) || null },
         { onConflict:"id", ignoreDuplicates:true });
-      const { data } = await client.from("profiles").select("id,display_name,avatar_url").eq("id", user.id).maybeSingle();
+      // avatar_icon pode não existir ainda (schema-perfil.sql não rodado):
+      // tenta com a coluna e cai pra leitura sem ela, sem quebrar o login.
+      let { data, error } = await client.from("profiles")
+        .select("id,display_name,avatar_url,avatar_icon,is_owner").eq("id", user.id).maybeSingle();
+      if(error){
+        ({ data, error } = await client.from("profiles")
+          .select("id,display_name,avatar_url,avatar_icon").eq("id", user.id).maybeSingle());
+      }
+      if(error){
+        ({ data } = await client.from("profiles")
+          .select("id,display_name,avatar_url").eq("id", user.id).maybeSingle());
+      }
       profile = data || { id:user.id, display_name:fallbackName, avatar_url:null };
     }catch(e){
       profile = { id:user.id, display_name:fallbackName, avatar_url:null };
@@ -102,13 +118,38 @@
     name = cleanName(name);
     if(!name) throw new Error("Nome vazio");
     if(!client || !user) return null;
-    const { data, error } = await client.from("profiles")
+    let { data, error } = await client.from("profiles")
       .update({ display_name:name, updated_at:new Date().toISOString() })
-      .eq("id", user.id).select("id,display_name,avatar_url").single();
+      .eq("id", user.id).select("id,display_name,avatar_url,avatar_icon").single();
+    if(error){
+      ({ data, error } = await client.from("profiles")
+        .update({ display_name:name, updated_at:new Date().toISOString() })
+        .eq("id", user.id).select("id,display_name,avatar_url").single());
+    }
     if(error) throw error;
-    profile = data; emit();
+    profile = { ...(profile||{}), ...data }; emit();
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
     return profile;
+  }
+
+  /* Ícone de perfil (bichinho) na conta: id da grade ou 'google'.
+     Se a coluna avatar_icon ainda não existe (schema-perfil.sql não
+     rodado), guarda só localmente e devolve false — jogo não quebra. */
+  async function setAvatarIcon(icon){
+    const valid = window.TQ_MODOS && TQ_MODOS.normalizeAvatarIcon
+      ? TQ_MODOS.normalizeAvatarIcon(icon) : null;
+    if(!valid) return false;
+    // Founder: só a conta marcada is_owner no banco usa.
+    // (O trigger no schema-perfil.sql barra gravar sem ser dono.)
+    if(valid === "criador" && !(profile && profile.is_owner)) return false;
+    if(profile) profile = { ...profile, avatar_icon:valid };
+    emit();
+    if(!client || !user) return false;
+    const { error } = await client.from("profiles")
+      .update({ avatar_icon:valid, updated_at:new Date().toISOString() })
+      .eq("id", user.id);
+    if(window.TQ_refreshRanking) TQ_refreshRanking();
+    return !error;
   }
 
   /* Salva a rodada diária na conta (uma linha por conta/moeda/dia;
@@ -126,14 +167,19 @@
   /* Ranking lendo o nome do profiles (view), nunca de cópia antiga. */
   async function fetchRanking(currency, playDate, geral){
     if(!client) return null;
-    let q = client.from(geral ? "ranking_geral" : "ranking_daily")
-      .select("user_id,display_name,avatar_url,score")
-      .eq("currency", currency).order("score",{ascending:false}).limit(20);
-    if(!geral) q = q.eq("play_date", playDate);
-    const { data, error } = await q;
+    const run = cols => {
+      let q = client.from(geral ? "ranking_geral" : "ranking_daily")
+        .select(cols)
+        .eq("currency", currency).order("score",{ascending:false}).limit(20);
+      if(!geral) q = q.eq("play_date", playDate);
+      return q;
+    };
+    let { data, error } = await run("user_id,display_name,avatar_url,avatar_icon,score");
+    if(error) ({ data, error } = await run("user_id,display_name,avatar_url,score"));
     if(error) return null;
     return (data||[]).map(r=>({ name:r.display_name, score:r.score,
-      avatar:r.avatar_url, me: !!(user && r.user_id === user.id) }));
+      avatar:r.avatar_url, icon:r.avatar_icon,
+      me: !!(user && r.user_id === user.id) }));
   }
 
   const ready = (async ()=>{
@@ -180,13 +226,15 @@
   }
   async function fetchWeekly(currency, weekKey){
     if(!client) return null;
-    const { data, error } = await client.from("ranking_weekly")
-      .select("user_id,display_name,avatar_url,score,theme")
+    const run = cols => client.from("ranking_weekly")
+      .select(cols)
       .eq("currency", currency).eq("week_key", weekKey)
       .order("score",{ascending:false}).limit(20);
+    let { data, error } = await run("user_id,display_name,avatar_url,avatar_icon,score,theme");
+    if(error) ({ data, error } = await run("user_id,display_name,avatar_url,score,theme"));
     if(error) return null;
     return (data||[]).map(r=>({ name:r.display_name, score:r.score, avatar:r.avatar_url,
-      theme:r.theme, me: !!(user && r.user_id === user.id) }));
+      icon:r.avatar_icon, theme:r.theme, me: !!(user && r.user_id === user.id) }));
   }
   async function myWeekly(currency, weekKey){
     if(!client || !user) return null;
@@ -213,7 +261,7 @@
     displayName(){ return profile ? profile.display_name : ""; },
     accessToken(){ return null; }, // supabase-js cuida do token nas chamadas dele
     onChange(fn){ listeners.push(fn); },
-    signIn, signOut, rename, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
+    signIn, signOut, rename, setAvatarIcon, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
   };
   document.addEventListener("DOMContentLoaded", renderBar);
 })();

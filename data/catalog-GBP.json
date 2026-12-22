@@ -9,7 +9,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 175,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-innocent-pure-orange-juice-smooth-900ml.webp"
+    "imageUrl": "img/gbp-gbp-innocent-pure-orange-juice-smooth-900ml.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-lucozade-energy-drink-original-cans-12x330ml",
@@ -21,7 +22,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 570,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-lucozade-energy-drink-original-cans-12x330ml.webp"
+    "imageUrl": "img/gbp-gbp-lucozade-energy-drink-original-cans-12x330ml.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-sainsbury-s-little-ones-dry-fit-size",
@@ -33,7 +35,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 275,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-sainsbury-s-little-ones-dry-fit-size.webp"
+    "imageUrl": "img/gbp-gbp-sainsbury-s-little-ones-dry-fit-size.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-tommee-tippee-advanced-anti-colic-bottle-starter",
@@ -45,7 +48,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3249,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-tommee-tippee-advanced-anti-colic-bottle-starter.webp"
+    "imageUrl": "img/gbp-gbp-tommee-tippee-advanced-anti-colic-bottle-starter.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-dyson-camerajettm-electric-toothbrush-with-flosser-ceram",
@@ -57,7 +61,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 41999,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-dyson-camerajettm-electric-toothbrush-with-flosser-ceram.webp"
+    "imageUrl": "img/gbp-gbp-dyson-camerajettm-electric-toothbrush-with-flosser-ceram.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-philips-sonicare-3000-series-electric-toothbrush-white",
@@ -69,7 +74,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-philips-sonicare-3000-series-electric-toothbrush-white.webp"
+    "imageUrl": "img/gbp-gbp-philips-sonicare-3000-series-electric-toothbrush-white.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-philips-sonicare-hx9213-diamondclean-9000-electric-tooth",
@@ -81,7 +87,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 19999,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-philips-sonicare-hx9213-diamondclean-9000-electric-tooth.webp"
+    "imageUrl": "img/gbp-gbp-philips-sonicare-hx9213-diamondclean-9000-electric-tooth.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-e-l-f-skin-suntouchable-invisi-stick",
@@ -93,7 +100,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1500,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-e-l-f-skin-suntouchable-invisi-stick.webp"
+    "imageUrl": "img/gbp-gbp-e-l-f-skin-suntouchable-invisi-stick.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-capstone-games-meltwater",
@@ -105,7 +113,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 2165,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-capstone-games-meltwater.webp"
+    "imageUrl": "img/gbp-gbp-capstone-games-meltwater.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-clementoni-marvel-impossible-puzzle-jigsaw-puzzle-1000",
@@ -117,7 +126,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 999,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-clementoni-marvel-impossible-puzzle-jigsaw-puzzle-1000.webp"
+    "imageUrl": "img/gbp-gbp-clementoni-marvel-impossible-puzzle-jigsaw-puzzle-1000.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-hot-wheels-car-culture-diecast-assortment",
@@ -129,7 +139,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-hot-wheels-car-culture-diecast-assortment.webp"
+    "imageUrl": "img/gbp-gbp-hot-wheels-car-culture-diecast-assortment.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-mega-empires-the-west",
@@ -141,7 +152,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 12783,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-mega-empires-the-west.webp"
+    "imageUrl": "img/gbp-gbp-mega-empires-the-west.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-dyson-solarcycle-morphtm-desk-white-silver",
@@ -153,7 +165,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 34999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-dyson-solarcycle-morphtm-desk-white-silver.webp"
+    "imageUrl": "img/gbp-gbp-dyson-solarcycle-morphtm-desk-white-silver.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-kartell-viscount-of-wood-rectangular-walnut",
@@ -165,7 +178,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 205500,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-kartell-viscount-of-wood-rectangular-walnut.webp"
+    "imageUrl": "img/gbp-gbp-kartell-viscount-of-wood-rectangular-walnut.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-mathy-by-bols-treehouse-bed-with-platform",
@@ -177,7 +191,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 284900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-mathy-by-bols-treehouse-bed-with-platform.webp"
+    "imageUrl": "img/gbp-gbp-mathy-by-bols-treehouse-bed-with-platform.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-williston-forge-araiza-rectangular-wood-top-dining",
@@ -189,7 +204,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 17799,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-williston-forge-araiza-rectangular-wood-top-dining.webp"
+    "imageUrl": "img/gbp-gbp-williston-forge-araiza-rectangular-wood-top-dining.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-zipcode-design-azalea-desk-table-lamp",
@@ -201,7 +217,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4999,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-zipcode-design-azalea-desk-table-lamp.webp"
+    "imageUrl": "img/gbp-gbp-zipcode-design-azalea-desk-table-lamp.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-apple-iphone-16-128gb",
@@ -213,7 +230,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 79900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-apple-iphone-16-128gb.webp"
+    "imageUrl": "img/gbp-gbp-apple-iphone-16-128gb.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-otterbox-iphone-se-3rd-2nd-gen-iphone",
@@ -225,7 +243,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3499,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-otterbox-iphone-se-3rd-2nd-gen-iphone.webp"
+    "imageUrl": "img/gbp-gbp-otterbox-iphone-se-3rd-2nd-gen-iphone.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-samsung-galaxy-s23-256gb-in-green-sm",
@@ -237,7 +256,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 74900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-samsung-galaxy-s23-256gb-in-green-sm.webp"
+    "imageUrl": "img/gbp-gbp-samsung-galaxy-s23-256gb-in-green-sm.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-samsung-galaxy-s26-ultra-mobile-phone",
@@ -249,7 +269,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 99900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-samsung-galaxy-s26-ultra-mobile-phone.webp"
+    "imageUrl": "img/gbp-gbp-samsung-galaxy-s26-ultra-mobile-phone.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-divine-coffee-roasters-rancilio-silvia-black-white",
@@ -261,7 +282,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 93500,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-divine-coffee-roasters-rancilio-silvia-black-white.webp"
+    "imageUrl": "img/gbp-gbp-divine-coffee-roasters-rancilio-silvia-black-white.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-narwal-freo-z10-ultra-robotic-vacuum-cleaner",
@@ -273,7 +295,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 129900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-narwal-freo-z10-ultra-robotic-vacuum-cleaner.webp"
+    "imageUrl": "img/gbp-gbp-narwal-freo-z10-ultra-robotic-vacuum-cleaner.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-samsung-black-mwf300g-solo-microwave-oven-with",
@@ -285,7 +308,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 12900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-samsung-black-mwf300g-solo-microwave-oven-with.webp"
+    "imageUrl": "img/gbp-gbp-samsung-black-mwf300g-solo-microwave-oven-with.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-samsung-glass-front-23-litre-solo-microwave",
@@ -297,7 +321,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 14900,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-samsung-glass-front-23-litre-solo-microwave.webp"
+    "imageUrl": "img/gbp-gbp-samsung-glass-front-23-litre-solo-microwave.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-apple-airpods-pro-3",
@@ -309,7 +334,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 18900,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-apple-airpods-pro-3.webp"
+    "imageUrl": "img/gbp-gbp-apple-airpods-pro-3.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-bang-olufsen-beoplay-h95-wireless-bluetooth-active",
@@ -321,7 +347,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 87900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-bang-olufsen-beoplay-h95-wireless-bluetooth-active.webp"
+    "imageUrl": "img/gbp-gbp-bang-olufsen-beoplay-h95-wireless-bluetooth-active.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-jbl-live-680nc-wireless-bluetooth-noise-cancelling",
@@ -333,7 +360,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 7999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-jbl-live-680nc-wireless-bluetooth-noise-cancelling.webp"
+    "imageUrl": "img/gbp-gbp-jbl-live-680nc-wireless-bluetooth-noise-cancelling.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-sony-wh-ch735n-wireless-bluetooth-noise-cancelling",
@@ -345,7 +373,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 8499,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-sony-wh-ch735n-wireless-bluetooth-noise-cancelling.webp"
+    "imageUrl": "img/gbp-gbp-sony-wh-ch735n-wireless-bluetooth-noise-cancelling.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-samsung-55-the-frame-ls03ha-qled-4k",
@@ -357,7 +386,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 89900,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-samsung-55-the-frame-ls03ha-qled-4k.webp"
+    "imageUrl": "img/gbp-gbp-samsung-55-the-frame-ls03ha-qled-4k.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-outwell-earth-4-plus-4-person-camping",
@@ -369,7 +399,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 18999,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-outwell-earth-4-plus-4-person-camping.webp"
+    "imageUrl": "img/gbp-gbp-outwell-earth-4-plus-4-person-camping.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-pro-tour-2-0-x3-babolat",
@@ -381,7 +412,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 800,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-pro-tour-2-0-x3-babolat.webp"
+    "imageUrl": "img/gbp-gbp-pro-tour-2-0-x3-babolat.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-technogym-bench-personal-dumbbells-complete-set",
@@ -393,7 +425,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 515000,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-technogym-bench-personal-dumbbells-complete-set.webp"
+    "imageUrl": "img/gbp-gbp-technogym-bench-personal-dumbbells-complete-set.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-lululemon-the-travel-mat-1-5mm-made",
@@ -405,7 +438,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 6800,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-lululemon-the-travel-mat-1-5mm-made.webp"
+    "imageUrl": "img/gbp-gbp-lululemon-the-travel-mat-1-5mm-made.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-bosch-cordless-drill-driver-advanceddrill-18-06039b50099",
@@ -417,7 +451,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 7034,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-bosch-cordless-drill-driver-advanceddrill-18-06039b50099.webp"
+    "imageUrl": "img/gbp-gbp-bosch-cordless-drill-driver-advanceddrill-18-06039b50099.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-draper-tools-sf-650w-115mm-angle-grinder",
@@ -429,7 +464,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 2699,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-draper-tools-sf-650w-115mm-angle-grinder.webp"
+    "imageUrl": "img/gbp-gbp-draper-tools-sf-650w-115mm-angle-grinder.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-kartell-upper-krystal",
@@ -441,7 +477,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 35200,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-kartell-upper-krystal.webp"
+    "imageUrl": "img/gbp-gbp-kartell-upper-krystal.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-nintendo-switch-2-game-console",
@@ -453,7 +490,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 51500,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-nintendo-switch-2-game-console.webp"
+    "imageUrl": "img/gbp-gbp-nintendo-switch-2-game-console.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-scuf-gaming-valor-pro-wireless-toronto-koi",
@@ -465,7 +503,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 15999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-scuf-gaming-valor-pro-wireless-toronto-koi.webp"
+    "imageUrl": "img/gbp-gbp-scuf-gaming-valor-pro-wireless-toronto-koi.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-xbox-nano-wireless-controller-white",
@@ -477,7 +516,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4499,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-xbox-nano-wireless-controller-white.webp"
+    "imageUrl": "img/gbp-gbp-xbox-nano-wireless-controller-white.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-xbox-wireless-controller-usb-c-cable",
@@ -489,7 +529,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 5499,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-xbox-wireless-controller-usb-c-cable.webp"
+    "imageUrl": "img/gbp-gbp-xbox-wireless-controller-usb-c-cable.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-casio-cts100ad-dtc-bundle1",
@@ -501,7 +542,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 9999,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-casio-cts100ad-dtc-bundle1.webp"
+    "imageUrl": "img/gbp-gbp-casio-cts100ad-dtc-bundle1.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-fender-american-ultra-ii-stratocaster-hss-ebony",
@@ -513,7 +555,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 219900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-fender-american-ultra-ii-stratocaster-hss-ebony.webp"
+    "imageUrl": "img/gbp-gbp-fender-american-ultra-ii-stratocaster-hss-ebony.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-kala-gloss-mahogany-electro-acoustic-8-string",
@@ -525,7 +568,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 32900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-kala-gloss-mahogany-electro-acoustic-8-string.webp"
+    "imageUrl": "img/gbp-gbp-kala-gloss-mahogany-electro-acoustic-8-string.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-guerlain-l-art-la-matiere-peche-mirage",
@@ -537,7 +581,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 30000,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-guerlain-l-art-la-matiere-peche-mirage.webp"
+    "imageUrl": "img/gbp-gbp-guerlain-l-art-la-matiere-peche-mirage.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-montblanc-pix-black-ballpoint-black-precious-resin",
@@ -549,7 +594,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 28500,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-montblanc-pix-black-ballpoint-black-precious-resin.webp"
+    "imageUrl": "img/gbp-gbp-montblanc-pix-black-ballpoint-black-precious-resin.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-montblanc-pix-black-rollerball-black-precious-resin",
@@ -561,7 +607,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 33000,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-montblanc-pix-black-rollerball-black-precious-resin.webp"
+    "imageUrl": "img/gbp-gbp-montblanc-pix-black-rollerball-black-precious-resin.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-montblanc-starwalker-metal-ballpoint-platinum-metal-mb13",
@@ -573,7 +620,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 64000,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-montblanc-starwalker-metal-ballpoint-platinum-metal-mb13.webp"
+    "imageUrl": "img/gbp-gbp-montblanc-starwalker-metal-ballpoint-platinum-metal-mb13.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-montblanc-meisterstuck-legrand-around-the-world-in",
@@ -585,7 +633,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 117000,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-montblanc-meisterstuck-legrand-around-the-world-in.webp"
+    "imageUrl": "img/gbp-gbp-montblanc-meisterstuck-legrand-around-the-world-in.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-australian-warfighter-beans-1kg",
@@ -597,7 +646,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 2400,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-australian-warfighter-beans-1kg.webp"
+    "imageUrl": "img/gbp-gbp-australian-warfighter-beans-1kg.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-sainsbury-s-olive-oil-extra-virgin-so",
@@ -609,7 +659,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 675,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-sainsbury-s-olive-oil-extra-virgin-so.webp"
+    "imageUrl": "img/gbp-gbp-sainsbury-s-olive-oil-extra-virgin-so.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-sainsbury-s-peanut-butter-crunchy-700g",
@@ -621,7 +672,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 230,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-sainsbury-s-peanut-butter-crunchy-700g.webp"
+    "imageUrl": "img/gbp-gbp-sainsbury-s-peanut-butter-crunchy-700g.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-decathlon-kids-adult-roller-skates-100-series",
@@ -633,7 +685,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4499,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-decathlon-kids-adult-roller-skates-100-series.webp"
+    "imageUrl": "img/gbp-gbp-decathlon-kids-adult-roller-skates-100-series.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-orbea-wild-st-h30",
@@ -645,7 +698,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 469900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-orbea-wild-st-h30.webp"
+    "imageUrl": "img/gbp-gbp-orbea-wild-st-h30.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-roces-pro-80-nucleus-black-roller-skates",
@@ -657,7 +711,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 20640,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-roces-pro-80-nucleus-black-roller-skates.webp"
+    "imageUrl": "img/gbp-gbp-roces-pro-80-nucleus-black-roller-skates.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-tony-hawk-ss-180-complete-street-skateboard",
@@ -669,7 +724,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 4499,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-tony-hawk-ss-180-complete-street-skateboard.webp"
+    "imageUrl": "img/gbp-gbp-tony-hawk-ss-180-complete-street-skateboard.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-barbour-lonnen-tartan-puffer-jacket-mens",
@@ -681,7 +737,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 26900,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-barbour-lonnen-tartan-puffer-jacket-mens.webp"
+    "imageUrl": "img/gbp-gbp-barbour-lonnen-tartan-puffer-jacket-mens.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-kelme-mochila-rojo-unisex",
@@ -693,7 +750,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3000,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-kelme-mochila-rojo-unisex.webp"
+    "imageUrl": "img/gbp-gbp-kelme-mochila-rojo-unisex.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-nike-men-s-pegasus-plus-2-running",
@@ -705,7 +763,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 8400,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-nike-men-s-pegasus-plus-2-running.webp"
+    "imageUrl": "img/gbp-gbp-nike-men-s-pegasus-plus-2-running.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-nike-vomero-18",
@@ -717,7 +776,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 14499,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-nike-vomero-18.webp"
+    "imageUrl": "img/gbp-gbp-nike-vomero-18.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-ikea-kuggis-desk-organiser-set-2-pieces",
@@ -729,7 +789,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 1200,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-ikea-kuggis-desk-organiser-set-2-pieces.webp"
+    "imageUrl": "img/gbp-gbp-ikea-kuggis-desk-organiser-set-2-pieces.webp",
+    "difficulty": "facil"
   },
   {
     "slug": "gbp-santos-de-cartier-fountain-pen-large-model",
@@ -741,7 +802,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 114000,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-santos-de-cartier-fountain-pen-large-model.webp"
+    "imageUrl": "img/gbp-gbp-santos-de-cartier-fountain-pen-large-model.webp",
+    "difficulty": "dificil"
   },
   {
     "slug": "gbp-happy-larry-105cm-h-cat-tree-tower",
@@ -753,7 +815,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 13999,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-happy-larry-105cm-h-cat-tree-tower.webp"
+    "imageUrl": "img/gbp-gbp-happy-larry-105cm-h-cat-tree-tower.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-pawhut-81cm-cat-tree-with-sisal-scratching",
@@ -765,7 +828,8 @@
     "collectedAt": "2026-12-21",
     "priceCents": 3499,
     "priceNote": "preço promocional na loja",
-    "imageUrl": "img/gbp-gbp-pawhut-81cm-cat-tree-with-sisal-scratching.webp"
+    "imageUrl": "img/gbp-gbp-pawhut-81cm-cat-tree-with-sisal-scratching.webp",
+    "difficulty": "medio"
   },
   {
     "slug": "gbp-sainsbury-s-adult-complete-nutrition-with-chicken",
@@ -777,6 +841,202 @@
     "collectedAt": "2026-12-21",
     "priceCents": 269,
     "priceNote": null,
-    "imageUrl": "img/gbp-gbp-sainsbury-s-adult-complete-nutrition-with-chicken.webp"
+    "imageUrl": "img/gbp-gbp-sainsbury-s-adult-complete-nutrition-with-chicken.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-heinz-beans-in-tomato-sauce-415g",
+    "name": "Heinz Beans in Tomato Sauce 415g",
+    "category": "Mercado",
+    "currency": "GBP",
+    "store": "Tesco",
+    "sourceUrl": "https://www.tesco.com/shop/en-gb/products/252261477",
+    "collectedAt": "2026-12-21",
+    "priceCents": 140,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-heinz-beans-in-tomato-sauce-415g.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-weetabix-24-x-original-breakfast-cereal",
+    "name": "Weetabix 24 x Original Breakfast Cereal",
+    "category": "Mercado",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/weetabix-24-x-original-breakfast-cereal",
+    "collectedAt": "2026-12-21",
+    "priceCents": 350,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-weetabix-24-x-original-breakfast-cereal.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-pg-tips-80-x-original-black-tea-bags-250g",
+    "name": "PG Tips 80 x Original Black Tea Bags 250g",
+    "category": "Bebida",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/pg-tips-80-x-original-black-tea-bags-250g",
+    "collectedAt": "2026-12-21",
+    "priceCents": 250,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-pg-tips-80-x-original-black-tea-bags-250g.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-walkers-less-salt-lightly-salted-multipack",
+    "name": "Walkers Less Salt Lightly Salted Multipack Crisps 6x25g",
+    "category": "Mercado",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/walkers-less-salt-lightly-salted-multipack-crisps-6x25g",
+    "collectedAt": "2026-12-21",
+    "priceCents": 235,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-walkers-less-salt-lightly-salted-multipack.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-marmite-classic-yeast-extract-spread-125g",
+    "name": "Marmite Classic Yeast Extract Spread 125g",
+    "category": "Mercado",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/marmite-classic-yeast-extract-spread-125g",
+    "collectedAt": "2026-12-21",
+    "priceCents": 260,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-marmite-classic-yeast-extract-spread-125g.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-cadbury-dairy-milk-oreo-chocolate-bar-120g",
+    "name": "Cadbury Dairy Milk OREO Chocolate Bar 120g",
+    "category": "Mercado",
+    "currency": "GBP",
+    "store": "Tesco",
+    "sourceUrl": "https://www.tesco.com/shop/en-GB/products/275248124",
+    "collectedAt": "2026-12-21",
+    "priceCents": 185,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-cadbury-dairy-milk-oreo-chocolate-bar-120g.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-pampers-baby-dry-size-6-31-nappies-13-18kg",
+    "name": "Pampers Baby-Dry Size 6, 31 Nappies, 13-18kg, Essential Pack",
+    "category": "Bebê",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/pampers-baby-dry-size-6-31-nappies-13-18kg-essential-pack",
+    "collectedAt": "2026-12-21",
+    "priceCents": 575,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-pampers-baby-dry-size-6-31-nappies-13-18kg.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-head-shoulders-anti-dandruff-supreme",
+    "name": "Head & Shoulders Anti-Dandruff Supreme Moisture Shampoo For Dry Hair 400ml",
+    "category": "Beleza",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/head-shoulders-anti-dandruff-supreme-moisture-shampoo-for-dry-hair-400ml",
+    "collectedAt": "2026-12-21",
+    "priceCents": 350,
+    "priceNote": "preço promocional na loja",
+    "imageUrl": "img/cur-gbp-head-shoulders-anti-dandruff-supreme.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-andrex-ultimate-quilts-toilet-rolls-x4",
+    "name": "Andrex Ultimate Quilts Toilet Rolls x4",
+    "category": "Casa",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/andrex-ultimate-quilts-toilet-rolls-x4",
+    "collectedAt": "2026-12-21",
+    "priceCents": 325,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-andrex-ultimate-quilts-toilet-rolls-x4.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-whiskas-1-chicken-complete-adult-dry-cat",
+    "name": "Whiskas 1+ Chicken Complete Adult Dry Cat Food 800g",
+    "category": "Pet",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/whiskas-1-chicken-complete-adult-dry-cat-food-800g",
+    "collectedAt": "2026-12-21",
+    "priceCents": 350,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-whiskas-1-chicken-complete-adult-dry-cat.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-dove-2-x-90g-pure-sensitive-skin",
+    "name": "Dove 2 x 90g Pure & Sensitive Skin Hypoallergenic Beauty Bar Cream Soap",
+    "category": "Beleza",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/dove-2-x-90g-pure-sensitive-skin-hypoallergenic-beauty-bar-cream-soap",
+    "collectedAt": "2026-12-21",
+    "priceCents": 250,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-dove-2-x-90g-pure-sensitive-skin.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-persil-non-bio-53-washes-laundry-washing",
+    "name": "Persil Non Bio 53 Washes Laundry Washing Liquid Detergent 1.43L",
+    "category": "Casa",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/persil-non-bio-53-washes-laundry-washing-liquid-detergent-1-43l",
+    "collectedAt": "2026-12-21",
+    "priceCents": 1000,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-persil-non-bio-53-washes-laundry-washing.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-fairy-max-power-washing-up-liquid-original",
+    "name": "Fairy Max Power Washing Up Liquid Original 660ml",
+    "category": "Casa",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/fairy-max-power-washing-up-liquid-original-660ml",
+    "collectedAt": "2026-12-21",
+    "priceCents": 325,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-fairy-max-power-washing-up-liquid-original.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-nutella-hazelnut-chocolate-spread-200g",
+    "name": "Nutella Hazelnut & Chocolate Spread 200g",
+    "category": "Mercado",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/nutella-hazelnut-chocolate-spread-200g",
+    "collectedAt": "2026-12-21",
+    "priceCents": 235,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-nutella-hazelnut-chocolate-spread-200g.webp",
+    "difficulty": "facil"
+  },
+  {
+    "slug": "cur-gbp-heinz-top-down-ketchup-460g",
+    "name": "Heinz Top Down Ketchup 460g",
+    "category": "Mercado",
+    "currency": "GBP",
+    "store": "Sainsbury's",
+    "sourceUrl": "https://www.sainsburys.co.uk/gol-ui/product/heinz-top-down-ketchup-460g",
+    "collectedAt": "2026-12-21",
+    "priceCents": 250,
+    "priceNote": null,
+    "imageUrl": "img/cur-gbp-heinz-top-down-ketchup-460g.webp",
+    "difficulty": "facil"
   }
 ]

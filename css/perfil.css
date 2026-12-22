@@ -1,0 +1,96 @@
+/* Tá Quanto? — foguinho clicável + ícones de perfil (bichinhos) */
+/* Avatar em qualquer lugar: bichinho em círculo colorido, foto ou inicial */
+.tq-avatar{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  vertical-align:middle;flex:none;line-height:1;object-fit:cover}
+.tq-avatar-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.icon-fav{position:absolute;top:6px;left:8px;font-size:13px;line-height:1;z-index:1}
+.tq-avatar-icon{border:none}
+.tq-avatar-initial{background:var(--panel2);border:2px solid var(--lime);color:var(--lime);font-weight:900}
+.rank .tq-avatar,.week-rank .tq-avatar{margin-right:6px}
+.duel-player .tq-avatar,.flash-vs .tq-avatar{margin-right:6px}
+.profile-head .tq-avatar{border:none}
+.auth-avatar.tq-avatar{width:40px;height:40px}
+
+/* Grade de escolha estilo Netflix: alvos ≥48px, sem rolagem horizontal */
+.icon-preview{display:flex;align-items:center;gap:16px;margin:14px 0 4px;padding:16px;
+  border:1px solid var(--line);background:var(--panel2);border-radius:20px}
+.icon-preview .tq-avatar{border:none}
+.icon-preview strong{font-size:20px}
+.icon-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.icon-actions .btn{margin-top:0}
+.icon-actions .btn:disabled{opacity:.45;cursor:default}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:10px}
+.icon-pick{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:88px;
+  padding:8px 2px;background:var(--panel2);border:2px solid var(--line);border-radius:16px;
+  color:var(--muted);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.icon-pick:hover{border-color:#555;color:#fff}
+.icon-pick:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.icon-pick.on{border-color:var(--lime);color:#fff;background:#16210a}
+.icon-pick.on .tq-avatar{border:none}
+.icon-pick-google .tq-avatar-photo{border:none;border-radius:50%}
+
+/* Foguinho: pill vira botão de verdade */
+button.pill{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+button.pill:hover{border-color:var(--lime)}
+button.pill:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* Painel do foguinho */
+.streak-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:60;
+  display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.streak-panel{position:relative;background:var(--panel);border:2px solid var(--lime);
+  border-radius:24px;padding:26px 22px 22px;max-width:440px;width:100%;text-align:center;
+  animation:tq-streak-in .28s ease}
+@keyframes tq-streak-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.streak-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--line);color:#fff;font-size:17px;cursor:pointer}
+.streak-close:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.streak-fire{font-size:76px;line-height:1;animation:tq-fire-pop .6s ease}
+@keyframes tq-fire-pop{0%{transform:scale(.4) rotate(-8deg)}55%{transform:scale(1.25) rotate(4deg)}100%{transform:scale(1)}}
+.streak-panel h2{margin:8px 0 6px;font-size:30px}
+.streak-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.streak-stats>div{border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:12px 4px}
+.streak-stats strong{display:block;font-size:26px;color:var(--lime)}
+.streak-stats span{color:var(--muted);font-size:12px;font-weight:700}
+.streak-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 8px}
+.streak-wd{color:var(--muted);font-size:11px;font-weight:900}
+.streak-day{display:flex;align-items:center;justify-content:center;min-height:40px;
+  border:1px solid var(--line);border-radius:12px;background:var(--panel2);
+  color:var(--muted);font-size:13px;font-weight:800}
+.streak-day.played{border-color:var(--lime);background:#16210a;font-size:17px}
+.streak-day.today{outline:2px solid #fff;outline-offset:-2px;color:#fff}
+.streak-goal{line-height:1.5}
+@media(max-width:420px){
+  .streak-panel{padding:22px 14px 18px}
+  .streak-fire{font-size:62px}
+  .streak-day{min-height:36px;border-radius:10px}
+  .icon-grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  .streak-panel,.streak-fire{animation:none}
+}
+
+/* Ícones especiais desbloqueáveis: raridade na borda do círculo */
+.tq-criador-face{position:relative;display:inline-flex;line-height:1}
+.tq-criador-face b{position:absolute;right:-.32em;bottom:-.28em;color:var(--lime);
+  font-size:.62em;font-weight:900;text-shadow:0 1px 2px #000,0 0 6px rgba(180,255,57,.8)}
+.tq-avatar-mystery{color:var(--muted);filter:grayscale(1)}
+.icon-pick{position:relative}
+.icon-pick.locked .tq-avatar{filter:grayscale(.85);opacity:.55}
+.icon-pick.locked{color:#777}
+.icon-pick.peeking{border-color:#ffd23f;color:#fff}
+.icon-lock{position:absolute;top:6px;right:8px;font-size:14px;line-height:1}
+.icon-req{font-size:10px;font-weight:700;color:#8a8a8a;line-height:1.25}
+.icon-pick:not(.locked) .icon-req{color:var(--lime)}
+/* Toast de desbloqueio */
+.icon-unlock-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  z-index:70;display:flex;align-items:center;gap:14px;max-width:min(92vw,460px);
+  background:var(--panel);border:2px solid var(--lime);border-radius:20px;
+  padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.65);
+  animation:tq-streak-in .3s ease;color:#fff;font-size:14px;line-height:1.4}
+.icon-unlock-toast strong{color:var(--lime);font-size:16px}
+.icon-unlock-close{flex:none;width:44px;height:44px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--line);color:#fff;cursor:pointer}
+.icon-unlock-close:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  .icon-unlock-toast{animation:none}
+}

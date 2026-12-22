@@ -9,7 +9,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1149,
   "priceNote": null,
-  "imageUrl": "img/brl-coca-2l.webp"
+  "imageUrl": "img/brl-coca-2l.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "bombom-lacta",
@@ -21,7 +22,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1199,
   "priceNote": null,
-  "imageUrl": "img/brl-bombom-lacta.webp"
+  "imageUrl": "img/brl-bombom-lacta.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "leite-ninho",
@@ -33,7 +35,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1874,
   "priceNote": null,
-  "imageUrl": "img/brl-leite-ninho.webp"
+  "imageUrl": "img/brl-leite-ninho.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "hot-wheels",
@@ -45,7 +48,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1899,
   "priceNote": null,
-  "imageUrl": "img/hot-wheels.webp"
+  "imageUrl": "img/hot-wheels.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "cafe-pilao",
@@ -57,7 +61,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2799,
   "priceNote": null,
-  "imageUrl": "img/brl-cafe-pilao.webp"
+  "imageUrl": "img/brl-cafe-pilao.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "nutella",
@@ -69,7 +74,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 3000,
   "priceNote": null,
-  "imageUrl": "img/brl-nutella.webp"
+  "imageUrl": "img/brl-nutella.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "azeite-gallo",
@@ -81,7 +87,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 4290,
   "priceNote": null,
-  "imageUrl": "img/azeite-gallo.webp"
+  "imageUrl": "img/azeite-gallo.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "havaianas",
@@ -93,7 +100,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6999,
   "priceNote": "preço na loja oficial em 21/12/2026",
-  "imageUrl": "img/havaianas.webp"
+  "imageUrl": "img/havaianas.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "picanha",
@@ -105,7 +113,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 8990,
   "priceNote": "oferta do folheto até 24/12",
-  "imageUrl": "img/picanha.webp"
+  "imageUrl": "img/picanha.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "jack-daniels",
@@ -117,7 +126,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 12998,
   "priceNote": null,
-  "imageUrl": "img/brl-jack-daniels.webp"
+  "imageUrl": "img/brl-jack-daniels.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "funko-pop",
@@ -129,7 +139,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 14990,
   "priceNote": null,
-  "imageUrl": "img/brl-funko-pop.webp"
+  "imageUrl": "img/brl-funko-pop.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "kaiak",
@@ -141,7 +152,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 18990,
   "priceNote": null,
-  "imageUrl": "img/kaiak.webp"
+  "imageUrl": "img/kaiak.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "nespresso",
@@ -153,7 +165,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 33003,
   "priceNote": null,
-  "imageUrl": "img/brl-nespresso.webp"
+  "imageUrl": "img/brl-nespresso.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "dualsense",
@@ -165,7 +178,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 37289,
   "priceNote": null,
-  "imageUrl": "img/brl-dualsense.webp"
+  "imageUrl": "img/brl-dualsense.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "lego-falcon",
@@ -177,7 +191,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 42864,
   "priceNote": null,
-  "imageUrl": "img/brl-lego-falcon.webp"
+  "imageUrl": "img/brl-lego-falcon.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "g-shock",
@@ -189,7 +204,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 47900,
   "priceNote": null,
-  "imageUrl": "img/g-shock.webp"
+  "imageUrl": "img/g-shock.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "adidas-samba",
@@ -201,7 +217,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 54999,
   "priceNote": "com desconto, de R$ 799,99",
-  "imageUrl": "img/brl-tenis-adidas-x-jeremy-scott-samba-og.webp"
+  "imageUrl": "img/brl-tenis-adidas-x-jeremy-scott-samba-og.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "air-fryer",
@@ -213,7 +230,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 57591,
   "priceNote": null,
-  "imageUrl": "img/brl-air-fryer.webp"
+  "imageUrl": "img/brl-air-fryer.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "jbl-flip",
@@ -225,7 +243,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 72999,
   "priceNote": null,
-  "imageUrl": "img/brl-jbl-flip.webp"
+  "imageUrl": "img/brl-jbl-flip.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "good-girl",
@@ -237,7 +256,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 104700,
   "priceNote": null,
-  "imageUrl": "img/brl-good-girl.webp"
+  "imageUrl": "img/brl-good-girl.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "kindle",
@@ -249,7 +269,8 @@
   "collectedAt": "2026-12-02",
   "priceCents": 114900,
   "priceNote": null,
-  "imageUrl": "img/brl-kindle.webp"
+  "imageUrl": "img/brl-kindle.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "chanel-n5",
@@ -261,7 +282,8 @@
   "collectedAt": "2026-11-21",
   "priceCents": 141500,
   "priceNote": "consultado em 21/11/2026",
-  "imageUrl": "img/brl-chanel-n5.webp"
+  "imageUrl": "img/brl-chanel-n5.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "le-creuset",
@@ -273,7 +295,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 145958,
   "priceNote": null,
-  "imageUrl": "img/brl-le-creuset.webp"
+  "imageUrl": "img/brl-le-creuset.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "patinete",
@@ -285,7 +308,8 @@
   "collectedAt": "2026-11-21",
   "priceCents": 147348,
   "priceNote": "preço lido em 21/11/2026",
-  "imageUrl": "img/brl-patinete-eletrico-honeywhale-s2.webp"
+  "imageUrl": "img/brl-patinete-eletrico-honeywhale-s2.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "airpods",
@@ -297,7 +321,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 197990,
   "priceNote": null,
-  "imageUrl": "img/airpods.webp"
+  "imageUrl": "img/airpods.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tv-samsung",
@@ -309,7 +334,8 @@
   "collectedAt": "2026-12-18",
   "priceCents": 303905,
   "priceNote": "preço visto em 18/12",
-  "imageUrl": "img/brl-tv-samsung.webp"
+  "imageUrl": "img/brl-tv-samsung.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "apple-watch",
@@ -321,7 +347,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 348200,
   "priceNote": null,
-  "imageUrl": "img/brl-apple-watch.webp"
+  "imageUrl": "img/brl-apple-watch.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "switch-2",
@@ -333,7 +360,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 408490,
   "priceNote": null,
-  "imageUrl": "img/brl-switch-2.webp"
+  "imageUrl": "img/brl-switch-2.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "ps5-slim",
@@ -345,7 +373,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 459900,
   "priceNote": "preço conferido em 21/12",
-  "imageUrl": "img/ps5-slim.webp"
+  "imageUrl": "img/ps5-slim.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "iphone-16",
@@ -357,7 +386,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 469900,
   "priceNote": "preço conferido em 21/12",
-  "imageUrl": "img/brl-iphone-16.webp"
+  "imageUrl": "img/brl-iphone-16.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "drone-dji",
@@ -369,7 +399,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 824203,
   "priceNote": null,
-  "imageUrl": "img/brl-drone-dji.webp"
+  "imageUrl": "img/brl-drone-dji.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "cg-160",
@@ -381,7 +412,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1735000,
   "priceNote": null,
-  "imageUrl": "img/brl-cg-160.webp"
+  "imageUrl": "img/brl-cg-160.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "fiat-mobi",
@@ -393,7 +425,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6999000,
   "priceNote": null,
-  "imageUrl": "img/brl-fiat-mobi.webp"
+  "imageUrl": "img/brl-fiat-mobi.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "rolex",
@@ -405,7 +438,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 9600000,
   "priceNote": null,
-  "imageUrl": "img/brl-relogio-rolex-submariner-date.webp"
+  "imageUrl": "img/brl-relogio-rolex-submariner-date.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "corolla",
@@ -417,7 +451,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 16999000,
   "priceNote": null,
-  "imageUrl": "img/brl-corolla.webp"
+  "imageUrl": "img/brl-corolla.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "porsche-911",
@@ -429,7 +464,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 98000000,
   "priceNote": null,
-  "imageUrl": "img/brl-porsche-911-carrera-coupe.webp"
+  "imageUrl": "img/brl-porsche-911-carrera-coupe.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "protetor-solar-vichy-fps-60-capital",
@@ -441,7 +477,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 13699,
   "priceNote": null,
-  "imageUrl": "img/brl-protetor-solar-vichy-fps-60-capital.webp"
+  "imageUrl": "img/brl-protetor-solar-vichy-fps-60-capital.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "panela-de-pressao-eletrica-digital-5",
@@ -453,7 +490,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 43990,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-panela-de-pressao-eletrica-digital-5.webp"
+  "imageUrl": "img/brl-panela-de-pressao-eletrica-digital-5.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "caixa-de-som-bluetooth-20w-led",
@@ -465,7 +503,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 4290,
   "priceNote": null,
-  "imageUrl": "img/brl-caixa-de-som-bluetooth-20w-led.webp"
+  "imageUrl": "img/brl-caixa-de-som-bluetooth-20w-led.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "cafe-torrado-e-moido-a-vacuo",
@@ -477,7 +516,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2349,
   "priceNote": null,
-  "imageUrl": "img/brl-cafe-torrado-e-moido-a-vacuo.webp"
+  "imageUrl": "img/brl-cafe-torrado-e-moido-a-vacuo.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "maquina-de-lavar-12kg-branca-wave",
@@ -489,7 +529,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 174900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-maquina-de-lavar-12kg-branca-wave.webp"
+  "imageUrl": "img/brl-maquina-de-lavar-12kg-branca-wave.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "cadeira-gamer-profissional-tgc12-preta-azul",
@@ -501,7 +542,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 168876,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-cadeira-gamer-profissional-tgc12-preta-azul.webp"
+  "imageUrl": "img/brl-cadeira-gamer-profissional-tgc12-preta-azul.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "smartphone-samsung-galaxy-s26-5g-256gb",
@@ -513,7 +555,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 419900,
   "priceNote": null,
-  "imageUrl": "img/brl-smartphone-samsung-galaxy-s26-5g-256gb.webp"
+  "imageUrl": "img/brl-smartphone-samsung-galaxy-s26-5g-256gb.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "racao-royal-canin-sterilised-para-gatos",
@@ -525,7 +568,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 39916,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-racao-royal-canin-sterilised-para-gatos.webp"
+  "imageUrl": "img/brl-racao-royal-canin-sterilised-para-gatos.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "barraca-camping-iglu-300mm-com-mosquiteiro",
@@ -537,7 +581,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 12117,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-barraca-camping-iglu-300mm-com-mosquiteiro.webp"
+  "imageUrl": "img/brl-barraca-camping-iglu-300mm-com-mosquiteiro.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "teclado-color-flexivel-37-teclas-dm",
@@ -549,7 +594,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 15489,
   "priceNote": null,
-  "imageUrl": "img/brl-teclado-color-flexivel-37-teclas-dm.webp"
+  "imageUrl": "img/brl-teclado-color-flexivel-37-teclas-dm.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "quebra-cabeca-cartonado-filhotes-brincando-1000",
@@ -561,7 +607,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5260,
   "priceNote": null,
-  "imageUrl": "img/brl-quebra-cabeca-cartonado-filhotes-brincando-1000.webp"
+  "imageUrl": "img/brl-quebra-cabeca-cartonado-filhotes-brincando-1000.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "energetico-absolutely-zero-monster-lata-473ml",
@@ -573,7 +620,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1090,
   "priceNote": null,
-  "imageUrl": "img/brl-energetico-absolutely-zero-monster-lata-473ml.webp"
+  "imageUrl": "img/brl-energetico-absolutely-zero-monster-lata-473ml.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "parafusadeira-furadeira-tramontina-7-2v-a",
@@ -585,7 +633,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 25185,
   "priceNote": null,
-  "imageUrl": "img/brl-parafusadeira-furadeira-tramontina-7-2v-a.webp"
+  "imageUrl": "img/brl-parafusadeira-furadeira-tramontina-7-2v-a.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "banheira-de-bebe-22-l-in",
@@ -597,7 +646,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2881,
   "priceNote": null,
-  "imageUrl": "img/brl-banheira-de-bebe-22-l-in.webp"
+  "imageUrl": "img/brl-banheira-de-bebe-22-l-in.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "caderno-10x1-capa-dura-free-fire",
@@ -609,7 +659,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 14400,
   "priceNote": null,
-  "imageUrl": "img/brl-caderno-10x1-capa-dura-free-fire.webp"
+  "imageUrl": "img/brl-caderno-10x1-capa-dura-free-fire.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "cadeirinha-infantil-mib-galzerano-grafite-9",
@@ -621,7 +672,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 59999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-cadeirinha-infantil-mib-galzerano-grafite-9.webp"
+  "imageUrl": "img/brl-cadeirinha-infantil-mib-galzerano-grafite-9.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "mantecorp-epidrat-corpo-intensivo-hidratante-cor",
@@ -633,7 +685,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 9990,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-mantecorp-epidrat-corpo-intensivo-hidratante-cor.webp"
+  "imageUrl": "img/brl-mantecorp-epidrat-corpo-intensivo-hidratante-cor.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "ventilador-de-mesa-turbo-com-6",
@@ -645,7 +698,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 15990,
   "priceNote": null,
-  "imageUrl": "img/brl-ventilador-de-mesa-turbo-com-6.webp"
+  "imageUrl": "img/brl-ventilador-de-mesa-turbo-com-6.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "smart-tv-65t6c-65-polegadas-4k",
@@ -657,7 +711,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 468697,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-smart-tv-65t6c-65-polegadas-4k.webp"
+  "imageUrl": "img/brl-smart-tv-65t6c-65-polegadas-4k.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "cafe-especial-170g-graos-moka-100",
@@ -669,7 +724,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 3420,
   "priceNote": null,
-  "imageUrl": "img/brl-cafe-especial-170g-graos-moka-100.webp"
+  "imageUrl": "img/brl-cafe-especial-170g-graos-moka-100.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "ar-condicionado-piso-teto-inverter-36",
@@ -681,7 +737,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1504790,
   "priceNote": null,
-  "imageUrl": "img/brl-ar-condicionado-piso-teto-inverter-36.webp"
+  "imageUrl": "img/brl-ar-condicionado-piso-teto-inverter-36.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "controle-dual-sense-sem-fio-ps5",
@@ -693,7 +750,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 41152,
   "priceNote": null,
-  "imageUrl": "img/brl-controle-dual-sense-sem-fio-ps5.webp"
+  "imageUrl": "img/brl-controle-dual-sense-sem-fio-ps5.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "smart-tv-samsung-55-polegadas-mini",
@@ -705,7 +763,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 315684,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-smart-tv-samsung-55-polegadas-mini.webp"
+  "imageUrl": "img/brl-smart-tv-samsung-55-polegadas-mini.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "racao-seca-royal-canin-premium-cat",
@@ -717,7 +776,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 32964,
   "priceNote": null,
-  "imageUrl": "img/brl-racao-seca-royal-canin-premium-cat.webp"
+  "imageUrl": "img/brl-racao-seca-royal-canin-premium-cat.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "caiaque-inflavel-intex-challenger-k1-274",
@@ -729,7 +789,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 98799,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-caiaque-inflavel-intex-challenger-k1-274.webp"
+  "imageUrl": "img/brl-caiaque-inflavel-intex-challenger-k1-274.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "tenis-mizuno-wave-vitality-5-masculino",
@@ -741,7 +802,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 52499,
   "priceNote": null,
-  "imageUrl": "img/brl-tenis-mizuno-wave-vitality-5-masculino.webp"
+  "imageUrl": "img/brl-tenis-mizuno-wave-vitality-5-masculino.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "violao-giannini-trovador-ntr1-acustico-nylon",
@@ -753,7 +815,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 118106,
   "priceNote": null,
-  "imageUrl": "img/brl-violao-giannini-trovador-ntr1-acustico-nylon.webp"
+  "imageUrl": "img/brl-violao-giannini-trovador-ntr1-acustico-nylon.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "quebra-cabeca-leonardo-da-vinci-monalisa",
@@ -765,7 +828,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5899,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-quebra-cabeca-leonardo-da-vinci-monalisa.webp"
+  "imageUrl": "img/brl-quebra-cabeca-leonardo-da-vinci-monalisa.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "energetico-baly-tropical-lata-473ml",
@@ -777,7 +841,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 668,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-energetico-baly-tropical-lata-473ml.webp"
+  "imageUrl": "img/brl-energetico-baly-tropical-lata-473ml.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "furadeira-e-parafusadeira-3-8-com",
@@ -789,7 +854,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 18148,
   "priceNote": null,
-  "imageUrl": "img/brl-furadeira-e-parafusadeira-3-8-com.webp"
+  "imageUrl": "img/brl-furadeira-e-parafusadeira-3-8-com.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "berco-portatil-origin-azul-0-a",
@@ -801,7 +867,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 27999,
   "priceNote": null,
-  "imageUrl": "img/brl-berco-portatil-origin-azul-0-a.webp"
+  "imageUrl": "img/brl-berco-portatil-origin-azul-0-a.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "bicicleta-caloi-mtb-eletrica-e-vibe",
@@ -813,7 +880,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 809910,
   "priceNote": null,
-  "imageUrl": "img/brl-bicicleta-caloi-mtb-eletrica-e-vibe.webp"
+  "imageUrl": "img/brl-bicicleta-caloi-mtb-eletrica-e-vibe.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "shampoo-anticaspa-pharma-vitacomplex-for-woman",
@@ -825,7 +893,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1993,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-shampoo-anticaspa-pharma-vitacomplex-for-woman.webp"
+  "imageUrl": "img/brl-shampoo-anticaspa-pharma-vitacomplex-for-woman.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "cadeira-de-madeira-lola-linho-gelo",
@@ -837,7 +906,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 139900,
   "priceNote": null,
-  "imageUrl": "img/brl-cadeira-de-madeira-lola-linho-gelo.webp"
+  "imageUrl": "img/brl-cadeira-de-madeira-lola-linho-gelo.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "smart-tv-55u7066-78g-dled-55",
@@ -849,7 +919,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 298400,
   "priceNote": null,
-  "imageUrl": "img/brl-smart-tv-55u7066-78g-dled-55.webp"
+  "imageUrl": "img/brl-smart-tv-55u7066-78g-dled-55.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "spress-cafe-torrado-e-moido-500g",
@@ -861,7 +932,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2590,
   "priceNote": null,
-  "imageUrl": "img/brl-spress-cafe-torrado-e-moido-500g.webp"
+  "imageUrl": "img/brl-spress-cafe-torrado-e-moido-500g.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "saladeira-de-vidro-duralex-390ml",
@@ -873,7 +945,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1690,
   "priceNote": null,
-  "imageUrl": "img/brl-saladeira-de-vidro-duralex-390ml.webp"
+  "imageUrl": "img/brl-saladeira-de-vidro-duralex-390ml.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "jogo-pokemon-legends-z-a-nintendo",
@@ -885,7 +958,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 34165,
   "priceNote": null,
-  "imageUrl": "img/brl-jogo-pokemon-legends-z-a-nintendo.webp"
+  "imageUrl": "img/brl-jogo-pokemon-legends-z-a-nintendo.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "apple-iphone-air-de-512-gb",
@@ -897,7 +971,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1249900,
   "priceNote": null,
-  "imageUrl": "img/brl-apple-iphone-air-de-512-gb.webp"
+  "imageUrl": "img/brl-apple-iphone-air-de-512-gb.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "10-1-kg-racao-origens-para",
@@ -909,7 +984,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 19990,
   "priceNote": null,
-  "imageUrl": "img/brl-10-1-kg-racao-origens-para.webp"
+  "imageUrl": "img/brl-10-1-kg-racao-origens-para.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "stand-up-paddle-inflavel-flyroc-11",
@@ -921,7 +997,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 205205,
   "priceNote": null,
-  "imageUrl": "img/brl-stand-up-paddle-inflavel-flyroc-11.webp"
+  "imageUrl": "img/brl-stand-up-paddle-inflavel-flyroc-11.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "vestido-amsterda-azul-garoa-vt105-v26",
@@ -933,7 +1010,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 19495,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-vestido-amsterda-azul-garoa-vt105-v26.webp"
+  "imageUrl": "img/brl-vestido-amsterda-azul-garoa-vt105-v26.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "teclado-eletronico-semi-profissional-61-teclas",
@@ -945,7 +1023,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 52490,
   "priceNote": null,
-  "imageUrl": "img/brl-teclado-eletronico-semi-profissional-61-teclas.webp"
+  "imageUrl": "img/brl-teclado-eletronico-semi-profissional-61-teclas.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "conjunto-de-construcao-lego-edicao-especial",
@@ -957,7 +1036,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 29000,
   "priceNote": null,
-  "imageUrl": "img/brl-conjunto-de-construcao-lego-edicao-especial.webp"
+  "imageUrl": "img/brl-conjunto-de-construcao-lego-edicao-especial.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "gin-london-dry-bombay-sapphire-garrafa",
@@ -969,7 +1049,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 13139,
   "priceNote": null,
-  "imageUrl": "img/brl-gin-london-dry-bombay-sapphire-garrafa.webp"
+  "imageUrl": "img/brl-gin-london-dry-bombay-sapphire-garrafa.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "parafusadeira-furadeira-38-pol-a-bateria",
@@ -981,7 +1062,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6990,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-parafusadeira-furadeira-38-pol-a-bateria.webp"
+  "imageUrl": "img/brl-parafusadeira-furadeira-38-pol-a-bateria.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "fralda-evolution-tamanho-g-pacote-jumbo",
@@ -993,7 +1075,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5999,
   "priceNote": null,
-  "imageUrl": "img/brl-fralda-evolution-tamanho-g-pacote-jumbo.webp"
+  "imageUrl": "img/brl-fralda-evolution-tamanho-g-pacote-jumbo.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "mochila-escolar-luxcel-lol-colorida-is37151lo",
@@ -1005,7 +1088,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 22990,
   "priceNote": null,
-  "imageUrl": "img/brl-mochila-escolar-luxcel-lol-colorida-is37151lo.webp"
+  "imageUrl": "img/brl-mochila-escolar-luxcel-lol-colorida-is37151lo.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "patinete-eletrico-dobravel-motor-500w-freio",
@@ -1017,7 +1101,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 490000,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-patinete-eletrico-dobravel-motor-500w-freio.webp"
+  "imageUrl": "img/brl-patinete-eletrico-dobravel-motor-500w-freio.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "givenchy-prisme-libre-4-5n-base",
@@ -1029,7 +1114,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 35690,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-givenchy-prisme-libre-4-5n-base.webp"
+  "imageUrl": "img/brl-givenchy-prisme-libre-4-5n-base.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "bialetti-cafeteira-moka-espresso-6-xicaras",
@@ -1041,7 +1127,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 44910,
   "priceNote": null,
-  "imageUrl": "img/brl-bialetti-cafeteira-moka-espresso-6-xicaras.webp"
+  "imageUrl": "img/brl-bialetti-cafeteira-moka-espresso-6-xicaras.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "caixa-de-som-bluetooth-portatil-sony",
@@ -1053,7 +1140,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 99900,
   "priceNote": null,
-  "imageUrl": "img/brl-caixa-de-som-bluetooth-portatil-sony.webp"
+  "imageUrl": "img/brl-caixa-de-som-bluetooth-portatil-sony.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "sorvete-bacio-di-latte-di-latte",
@@ -1065,7 +1153,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6090,
   "priceNote": null,
-  "imageUrl": "img/brl-sorvete-bacio-di-latte-di-latte.webp"
+  "imageUrl": "img/brl-sorvete-bacio-di-latte-di-latte.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "lavadora-de-roupas-semiautomatica-britania-blrs1",
@@ -1077,7 +1166,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 61990,
   "priceNote": null,
-  "imageUrl": "img/brl-lavadora-de-roupas-semiautomatica-britania-blrs1.webp"
+  "imageUrl": "img/brl-lavadora-de-roupas-semiautomatica-britania-blrs1.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "cadeira-gamer-thunderx3-ec3-ciano",
@@ -1089,7 +1179,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 209419,
   "priceNote": null,
-  "imageUrl": "img/brl-cadeira-gamer-thunderx3-ec3-ciano.webp"
+  "imageUrl": "img/brl-cadeira-gamer-thunderx3-ec3-ciano.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "smartphone-iphone-15-128gb-5g-tela",
@@ -1101,7 +1192,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 599900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-smartphone-iphone-15-128gb-5g-tela.webp"
+  "imageUrl": "img/brl-smartphone-iphone-15-128gb-5g-tela.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "brinquedo-para-gatos-ratinho-roxo-savana",
@@ -1113,7 +1205,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1160,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-brinquedo-para-gatos-ratinho-roxo-savana.webp"
+  "imageUrl": "img/brl-brinquedo-para-gatos-ratinho-roxo-savana.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "camiseta-ogochi-juvenil-basica-azul-turquesa",
@@ -1125,7 +1218,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6990,
   "priceNote": null,
-  "imageUrl": "img/brl-camiseta-ogochi-juvenil-basica-azul-turquesa.webp"
+  "imageUrl": "img/brl-camiseta-ogochi-juvenil-basica-azul-turquesa.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "violao-acustico-aco-estudo-s-14",
@@ -1137,7 +1231,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5523900,
   "priceNote": null,
-  "imageUrl": "img/brl-violao-acustico-aco-estudo-s-14.webp"
+  "imageUrl": "img/brl-violao-acustico-aco-estudo-s-14.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "vinho-brasileiro-tinto-almaden-merlot-campanha",
@@ -1149,7 +1244,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2879,
   "priceNote": null,
-  "imageUrl": "img/brl-vinho-brasileiro-tinto-almaden-merlot-campanha.webp"
+  "imageUrl": "img/brl-vinho-brasileiro-tinto-almaden-merlot-campanha.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "jogo-de-chave-de-fenda-corneta",
@@ -1161,7 +1257,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 7990,
   "priceNote": null,
-  "imageUrl": "img/brl-jogo-de-chave-de-fenda-corneta.webp"
+  "imageUrl": "img/brl-jogo-de-chave-de-fenda-corneta.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "carrinho-de-bebe-galzerano-ivy-g22",
@@ -1173,7 +1270,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 159600,
   "priceNote": null,
-  "imageUrl": "img/brl-carrinho-de-bebe-galzerano-ivy-g22.webp"
+  "imageUrl": "img/brl-carrinho-de-bebe-galzerano-ivy-g22.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "caderno-tilibra-universitario-capa-dura-zip",
@@ -1185,7 +1283,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2890,
   "priceNote": null,
-  "imageUrl": "img/brl-caderno-tilibra-universitario-capa-dura-zip.webp"
+  "imageUrl": "img/brl-caderno-tilibra-universitario-capa-dura-zip.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "tenis-de-futsal-topper-dominator-club",
@@ -1197,7 +1296,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 37999,
   "priceNote": null,
-  "imageUrl": "img/brl-tenis-de-futsal-topper-dominator-club.webp"
+  "imageUrl": "img/brl-tenis-de-futsal-topper-dominator-club.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "oleo-corporal-farmax-girassol-em-almotolia",
@@ -1209,7 +1309,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 849,
   "priceNote": null,
-  "imageUrl": "img/brl-oleo-corporal-farmax-girassol-em-almotolia.webp"
+  "imageUrl": "img/brl-oleo-corporal-farmax-girassol-em-almotolia.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "ventilador-2-em-1-42cm-super",
@@ -1221,7 +1322,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 19900,
   "priceNote": null,
-  "imageUrl": "img/brl-ventilador-2-em-1-42cm-super.webp"
+  "imageUrl": "img/brl-ventilador-2-em-1-42cm-super.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "cafe-torrado-e-moido-vacuo-gourmet",
@@ -1233,7 +1335,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 10760,
   "priceNote": null,
-  "imageUrl": "img/brl-cafe-torrado-e-moido-vacuo-gourmet.webp"
+  "imageUrl": "img/brl-cafe-torrado-e-moido-vacuo-gourmet.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "aspirador-de-po-robo-wap-robot",
@@ -1245,7 +1348,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 355802,
   "priceNote": null,
-  "imageUrl": "img/brl-aspirador-de-po-robo-wap-robot.webp"
+  "imageUrl": "img/brl-aspirador-de-po-robo-wap-robot.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "horizon-forbidden-west-para-ps5-guerrilla",
@@ -1257,7 +1361,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 33300,
   "priceNote": null,
-  "imageUrl": "img/brl-horizon-forbidden-west-para-ps5-guerrilla.webp"
+  "imageUrl": "img/brl-horizon-forbidden-west-para-ps5-guerrilla.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "smartphone-galaxy-a37-128gb-5g-preto",
@@ -1269,7 +1374,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 229900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-smartphone-galaxy-a37-128gb-5g-preto.webp"
+  "imageUrl": "img/brl-smartphone-galaxy-a37-128gb-5g-preto.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "3-kg-racao-granplus-para-gatos",
@@ -1281,7 +1387,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6599,
   "priceNote": null,
-  "imageUrl": "img/brl-3-kg-racao-granplus-para-gatos.webp"
+  "imageUrl": "img/brl-3-kg-racao-granplus-para-gatos.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "prancha-de-surf-soft-top-7",
@@ -1293,7 +1400,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 299999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-prancha-de-surf-soft-top-7.webp"
+  "imageUrl": "img/brl-prancha-de-surf-soft-top-7.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "tenis-de-corrida-mizuno-goya-3",
@@ -1305,7 +1413,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 37999,
   "priceNote": null,
-  "imageUrl": "img/brl-tenis-de-corrida-mizuno-goya-3.webp"
+  "imageUrl": "img/brl-tenis-de-corrida-mizuno-goya-3.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "conjunto-de-construcao-lego-classic-11032",
@@ -1317,7 +1426,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 66895,
   "priceNote": null,
-  "imageUrl": "img/brl-conjunto-de-construcao-lego-classic-11032.webp"
+  "imageUrl": "img/brl-conjunto-de-construcao-lego-classic-11032.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "energetico-original-elev-lata-473ml",
@@ -1329,7 +1439,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 699,
   "priceNote": null,
-  "imageUrl": "img/brl-energetico-original-elev-lata-473ml.webp"
+  "imageUrl": "img/brl-energetico-original-elev-lata-473ml.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "furadeiraparafusadeira-38-pol-a-bateria-18v",
@@ -1341,7 +1452,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 12490,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-furadeiraparafusadeira-38-pol-a-bateria-18v.webp"
+  "imageUrl": "img/brl-furadeiraparafusadeira-38-pol-a-bateria-18v.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "fralda-pampers-premium-care-tamanho-xxg",
@@ -1353,7 +1465,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 7699,
   "priceNote": null,
-  "imageUrl": "img/brl-fralda-pampers-premium-care-tamanho-xxg.webp"
+  "imageUrl": "img/brl-fralda-pampers-premium-care-tamanho-xxg.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "caderno-universitario-1-materia-80-folhas",
@@ -1365,7 +1478,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 988,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-caderno-universitario-1-materia-80-folhas.webp"
+  "imageUrl": "img/brl-caderno-universitario-1-materia-80-folhas.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "shampoo-palmolive-naturals-anticaspa-classsico-3",
@@ -1377,7 +1491,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2790,
   "priceNote": null,
-  "imageUrl": "img/brl-shampoo-palmolive-naturals-anticaspa-classsico-3.webp"
+  "imageUrl": "img/brl-shampoo-palmolive-naturals-anticaspa-classsico-3.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "cafeteira-moka-espresso-6-xicaras-270ml",
@@ -1389,7 +1504,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 49900,
   "priceNote": null,
-  "imageUrl": "img/brl-cafeteira-moka-espresso-6-xicaras-270ml.webp"
+  "imageUrl": "img/brl-cafeteira-moka-espresso-6-xicaras-270ml.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "barra-de-som-de-tv-mzeibo",
@@ -1401,7 +1517,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 38796,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-barra-de-som-de-tv-mzeibo.webp"
+  "imageUrl": "img/brl-barra-de-som-de-tv-mzeibo.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "cafe-a-vacuo-torrado-e-moido",
@@ -1413,7 +1530,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 4799,
   "priceNote": null,
-  "imageUrl": "img/brl-cafe-a-vacuo-torrado-e-moido.webp"
+  "imageUrl": "img/brl-cafe-a-vacuo-torrado-e-moido.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "robo-aspirador-roborock-q10-vf-branco",
@@ -1425,7 +1543,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 313642,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-robo-aspirador-roborock-q10-vf-branco.webp"
+  "imageUrl": "img/brl-robo-aspirador-roborock-q10-vf-branco.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "jogo-god-of-war-ragnarok-edicao",
@@ -1437,7 +1556,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 19700,
   "priceNote": null,
-  "imageUrl": "img/brl-jogo-god-of-war-ragnarok-edicao.webp"
+  "imageUrl": "img/brl-jogo-god-of-war-ragnarok-edicao.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "apple-iphone-air-de-256-gb",
@@ -1449,7 +1569,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1099900,
   "priceNote": null,
-  "imageUrl": "img/brl-apple-iphone-air-de-256-gb.webp"
+  "imageUrl": "img/brl-apple-iphone-air-de-256-gb.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "petisco-bilisko-palito-fino-de-carne",
@@ -1461,7 +1582,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 629,
   "priceNote": null,
-  "imageUrl": "img/brl-petisco-bilisko-palito-fino-de-carne.webp"
+  "imageUrl": "img/brl-petisco-bilisko-palito-fino-de-carne.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "tenis-olympikus-corre-4-s-masculino",
@@ -1473,7 +1595,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 39999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-olympikus-corre-4-s-masculino.webp"
+  "imageUrl": "img/brl-tenis-olympikus-corre-4-s-masculino.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "camiseta-masculina-ogochi-mc-basica-idem",
@@ -1485,7 +1608,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5990,
   "priceNote": null,
-  "imageUrl": "img/brl-camiseta-masculina-ogochi-mc-basica-idem.webp"
+  "imageUrl": "img/brl-camiseta-masculina-ogochi-mc-basica-idem.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "teclado-arranjador-pegasus-p-222-61",
@@ -1497,7 +1621,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 199800,
   "priceNote": null,
-  "imageUrl": "img/brl-teclado-arranjador-pegasus-p-222-61.webp"
+  "imageUrl": "img/brl-teclado-arranjador-pegasus-p-222-61.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "patinete-infantil-azul-com-3-rodinhas",
@@ -1509,7 +1634,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 14999,
   "priceNote": null,
-  "imageUrl": "img/brl-patinete-infantil-azul-com-3-rodinhas.webp"
+  "imageUrl": "img/brl-patinete-infantil-azul-com-3-rodinhas.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "energetico-monster-absolutely-zero-lata-473ml",
@@ -1521,7 +1647,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1029,
   "priceNote": null,
-  "imageUrl": "img/brl-energetico-monster-absolutely-zero-lata-473ml.webp"
+  "imageUrl": "img/brl-energetico-monster-absolutely-zero-lata-473ml.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "parafusadeirafuradeira-a-bateria-108v-li-ion",
@@ -1533,7 +1660,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 29313,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-parafusadeirafuradeira-a-bateria-108v-li-ion.webp"
+  "imageUrl": "img/brl-parafusadeirafuradeira-a-bateria-108v-li-ion.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "cadeirinha-de-alimentacao-para-bebe-galzerano",
@@ -1545,7 +1673,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 31000,
   "priceNote": null,
-  "imageUrl": "img/brl-cadeirinha-de-alimentacao-para-bebe-galzerano.webp"
+  "imageUrl": "img/brl-cadeirinha-de-alimentacao-para-bebe-galzerano.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "perfume-linn-young-rosiale-eau-de",
@@ -1557,7 +1686,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 9800,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-perfume-linn-young-rosiale-eau-de.webp"
+  "imageUrl": "img/brl-perfume-linn-young-rosiale-eau-de.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "jogo-de-facas-tramontina-inox-plenus",
@@ -1569,7 +1699,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5879,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-jogo-de-facas-tramontina-inox-plenus.webp"
+  "imageUrl": "img/brl-jogo-de-facas-tramontina-inox-plenus.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "drone-dji-mini-5-pro-fly",
@@ -1581,7 +1712,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1139000,
   "priceNote": null,
-  "imageUrl": "img/brl-drone-dji-mini-5-pro-fly.webp"
+  "imageUrl": "img/brl-drone-dji-mini-5-pro-fly.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "pao-de-queijo-congelado-harus-protein",
@@ -1593,7 +1725,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1319,
   "priceNote": null,
-  "imageUrl": "img/brl-pao-de-queijo-congelado-harus-protein.webp"
+  "imageUrl": "img/brl-pao-de-queijo-congelado-harus-protein.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "lavadora-colormaq-automatica-12-kg",
@@ -1605,7 +1738,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 149900,
   "priceNote": null,
-  "imageUrl": "img/brl-lavadora-colormaq-automatica-12-kg.webp"
+  "imageUrl": "img/brl-lavadora-colormaq-automatica-12-kg.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "smart-tv-55qned73asa-55-polegadas-4k",
@@ -1617,7 +1751,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 373889,
   "priceNote": null,
-  "imageUrl": "img/brl-smart-tv-55qned73asa-55-polegadas-4k.webp"
+  "imageUrl": "img/brl-smart-tv-55qned73asa-55-polegadas-4k.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "brinquedo-para-gato-bola-de-linha",
@@ -1629,7 +1764,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 3490,
   "priceNote": null,
-  "imageUrl": "img/brl-brinquedo-para-gato-bola-de-linha.webp"
+  "imageUrl": "img/brl-brinquedo-para-gato-bola-de-linha.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "tenis-asics-gel-pulse-14-masculino",
@@ -1641,7 +1777,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 23749,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-asics-gel-pulse-14-masculino.webp"
+  "imageUrl": "img/brl-tenis-asics-gel-pulse-14-masculino.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "conjunto-top-e-shorts-dandara-azul",
@@ -1653,7 +1790,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 16490,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-conjunto-top-e-shorts-dandara-azul.webp"
+  "imageUrl": "img/brl-conjunto-top-e-shorts-dandara-azul.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "teclado-musical-roland-revas-61-teclas",
@@ -1665,7 +1803,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 151934,
   "priceNote": null,
-  "imageUrl": "img/brl-teclado-musical-roland-revas-61-teclas.webp"
+  "imageUrl": "img/brl-teclado-musical-roland-revas-61-teclas.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "patinete-infantil-musical-led-3-rodas",
@@ -1677,7 +1816,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 21361,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-patinete-infantil-musical-led-3-rodas.webp"
+  "imageUrl": "img/brl-patinete-infantil-musical-led-3-rodas.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "cerveja-duplo-malte-brahma-gelada-lata",
@@ -1689,7 +1829,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 649,
   "priceNote": null,
-  "imageUrl": "img/brl-cerveja-duplo-malte-brahma-gelada-lata.webp"
+  "imageUrl": "img/brl-cerveja-duplo-malte-brahma-gelada-lata.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "jogo-de-chaves-de-fenda-10",
@@ -1701,7 +1842,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 13994,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-jogo-de-chaves-de-fenda-10.webp"
+  "imageUrl": "img/brl-jogo-de-chaves-de-fenda-10.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "fralda-babysec-ultrasec-tamanho-xxg-pacote",
@@ -1713,7 +1855,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2499,
   "priceNote": null,
-  "imageUrl": "img/brl-fralda-babysec-ultrasec-tamanho-xxg-pacote.webp"
+  "imageUrl": "img/brl-fralda-babysec-ultrasec-tamanho-xxg-pacote.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "caderno-16x1-capa-dura-pepper-masculino",
@@ -1725,7 +1868,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 8934,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-caderno-16x1-capa-dura-pepper-masculino.webp"
+  "imageUrl": "img/brl-caderno-16x1-capa-dura-pepper-masculino.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "intimate-women-secret-eau-de-parfum",
@@ -1737,7 +1881,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 24399,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-intimate-women-secret-eau-de-parfum.webp"
+  "imageUrl": "img/brl-intimate-women-secret-eau-de-parfum.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "fritadeira-air-fryer-itatiaia-forno-12l",
@@ -1749,7 +1894,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 48210,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-fritadeira-air-fryer-itatiaia-forno-12l.webp"
+  "imageUrl": "img/brl-fritadeira-air-fryer-itatiaia-forno-12l.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tv-tcl-65-65t6c-qled-smart",
@@ -1761,7 +1907,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 351405,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tv-tcl-65-65t6c-qled-smart.webp"
+  "imageUrl": "img/brl-tv-tcl-65-65t6c-qled-smart.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "sorvete-jundia-1-5l-flocolitano",
@@ -1773,7 +1920,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2199,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-sorvete-jundia-1-5l-flocolitano.webp"
+  "imageUrl": "img/brl-sorvete-jundia-1-5l-flocolitano.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "ar-condicionado-split-inverter-18-000",
@@ -1785,7 +1933,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 477290,
   "priceNote": null,
-  "imageUrl": "img/brl-ar-condicionado-split-inverter-18-000.webp"
+  "imageUrl": "img/brl-ar-condicionado-split-inverter-18-000.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "controle-sony-dualsense-ps5-sem-fio",
@@ -1797,7 +1946,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 47270,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-controle-sony-dualsense-ps5-sem-fio.webp"
+  "imageUrl": "img/brl-controle-sony-dualsense-ps5-sem-fio.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "realme-c33-dual-sim-128-gb",
@@ -1809,7 +1959,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 89900,
   "priceNote": null,
-  "imageUrl": "img/brl-realme-c33-dual-sim-128-gb.webp"
+  "imageUrl": "img/brl-realme-c33-dual-sim-128-gb.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "brinquedo-akio-blocky-meow-furrry-mouse",
@@ -1821,7 +1972,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1999,
   "priceNote": null,
-  "imageUrl": "img/brl-brinquedo-akio-blocky-meow-furrry-mouse.webp"
+  "imageUrl": "img/brl-brinquedo-akio-blocky-meow-furrry-mouse.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "stand-up-paddle-inflavel-niphean-10",
@@ -1833,7 +1985,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 190676,
   "priceNote": null,
-  "imageUrl": "img/brl-stand-up-paddle-inflavel-niphean-10.webp"
+  "imageUrl": "img/brl-stand-up-paddle-inflavel-niphean-10.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "tenis-olympikus-corre-vento-3-unissex",
@@ -1845,7 +1998,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 28490,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-olympikus-corre-vento-3-unissex.webp"
+  "imageUrl": "img/brl-tenis-olympikus-corre-vento-3-unissex.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "ukulele-akahai-soprano-laminado-acustico-akp",
@@ -1857,7 +2011,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 74800,
   "priceNote": null,
-  "imageUrl": "img/brl-ukulele-akahai-soprano-laminado-acustico-akp.webp"
+  "imageUrl": "img/brl-ukulele-akahai-soprano-laminado-acustico-akp.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "vinho-tinto-brasileiro-dom-bosco-de",
@@ -1869,7 +2024,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2199,
   "priceNote": null,
-  "imageUrl": "img/brl-vinho-tinto-brasileiro-dom-bosco-de.webp"
+  "imageUrl": "img/brl-vinho-tinto-brasileiro-dom-bosco-de.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "parafusadeirafuradeira-12-pol-a-bateria-20v",
@@ -1881,7 +2037,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 26990,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-parafusadeirafuradeira-12-pol-a-bateria-20v.webp"
+  "imageUrl": "img/brl-parafusadeirafuradeira-12-pol-a-bateria-20v.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "cadeira-alta-de-bebe-para-alimentacao",
@@ -1893,7 +2050,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 25926,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-cadeira-alta-de-bebe-para-alimentacao.webp"
+  "imageUrl": "img/brl-cadeira-alta-de-bebe-para-alimentacao.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "caderno-universitario-1x1-80-folhas-capa",
@@ -1905,7 +2063,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1416,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-caderno-universitario-1x1-80-folhas-capa.webp"
+  "imageUrl": "img/brl-caderno-universitario-1x1-80-folhas-capa.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "perfume-feminino-parfum-boucheron-100-ml",
@@ -1917,7 +2076,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 61932,
   "priceNote": null,
-  "imageUrl": "img/brl-perfume-feminino-parfum-boucheron-100-ml.webp"
+  "imageUrl": "img/brl-perfume-feminino-parfum-boucheron-100-ml.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "jogo-de-facas-de-chef-aco",
@@ -1929,7 +2089,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 12990,
   "priceNote": null,
-  "imageUrl": "img/brl-jogo-de-facas-de-chef-aco.webp"
+  "imageUrl": "img/brl-jogo-de-facas-de-chef-aco.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "mini-projetor-portatil-4k-hy320-resolucao",
@@ -1941,7 +2102,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 121999,
   "priceNote": null,
-  "imageUrl": "img/brl-mini-projetor-portatil-4k-hy320-resolucao.webp"
+  "imageUrl": "img/brl-mini-projetor-portatil-4k-hy320-resolucao.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "sorvete-chocolate-tradicional-nestle-pote-1",
@@ -1953,7 +2115,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2199,
   "priceNote": null,
-  "imageUrl": "img/brl-sorvete-chocolate-tradicional-nestle-pote-1.webp"
+  "imageUrl": "img/brl-sorvete-chocolate-tradicional-nestle-pote-1.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "geladeira-electrolux-260l-cycle-defrost-duplex",
@@ -1965,7 +2128,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 255806,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-geladeira-electrolux-260l-cycle-defrost-duplex.webp"
+  "imageUrl": "img/brl-geladeira-electrolux-260l-cycle-defrost-duplex.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "ea-sports-fc26-para-ps5-eletronic",
@@ -1977,7 +2141,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 20691,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-ea-sports-fc26-para-ps5-eletronic.webp"
+  "imageUrl": "img/brl-ea-sports-fc26-para-ps5-eletronic.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "petisco-filezinho-chips-para-caes-mastig",
@@ -1989,7 +2154,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2999,
   "priceNote": null,
-  "imageUrl": "img/brl-petisco-filezinho-chips-para-caes-mastig.webp"
+  "imageUrl": "img/brl-petisco-filezinho-chips-para-caes-mastig.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "barraca-camping-nautika-panda-4-pessoas",
@@ -2001,7 +2167,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 21090,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-barraca-camping-nautika-panda-4-pessoas.webp"
+  "imageUrl": "img/brl-barraca-camping-nautika-panda-4-pessoas.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "top-park-azul-garoa-top678-ess",
@@ -2013,7 +2180,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 7495,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-top-park-azul-garoa-top678-ess.webp"
+  "imageUrl": "img/brl-top-park-azul-garoa-top678-ess.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "teclado-com-microfone-37-teclas-dm",
@@ -2025,7 +2193,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 23999,
   "priceNote": null,
-  "imageUrl": "img/brl-teclado-com-microfone-37-teclas-dm.webp"
+  "imageUrl": "img/brl-teclado-com-microfone-37-teclas-dm.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "gin-london-dry-tanqueray-garrafa-750ml",
@@ -2037,7 +2206,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 13990,
   "priceNote": null,
-  "imageUrl": "img/brl-gin-london-dry-tanqueray-garrafa-750ml.webp"
+  "imageUrl": "img/brl-gin-london-dry-tanqueray-garrafa-750ml.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "jogo-de-chaves-fenda-e-phillips",
@@ -2049,7 +2219,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5800,
   "priceNote": null,
-  "imageUrl": "img/brl-jogo-de-chaves-fenda-e-phillips.webp"
+  "imageUrl": "img/brl-jogo-de-chaves-fenda-e-phillips.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "cadeira-de-alimentacao-alta-joie-mimzy",
@@ -2061,7 +2232,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 56999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-cadeira-de-alimentacao-alta-joie-mimzy.webp"
+  "imageUrl": "img/brl-cadeira-de-alimentacao-alta-joie-mimzy.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "mochila-escolar-justicie-league-com-rodas",
@@ -2073,7 +2245,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 28400,
   "priceNote": null,
-  "imageUrl": "img/brl-mochila-escolar-justicie-league-com-rodas.webp"
+  "imageUrl": "img/brl-mochila-escolar-justicie-league-com-rodas.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "hidratante-corporal-flor-de-ype-ameixa",
@@ -2085,7 +2258,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1799,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-hidratante-corporal-flor-de-ype-ameixa.webp"
+  "imageUrl": "img/brl-hidratante-corporal-flor-de-ype-ameixa.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "panela-de-pressao-eletrica-6-l",
@@ -2097,7 +2271,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 42000,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-panela-de-pressao-eletrica-6-l.webp"
+  "imageUrl": "img/brl-panela-de-pressao-eletrica-6-l.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "fone-de-ouvido-jbl-tune-135bt",
@@ -2109,7 +2284,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 18269,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-fone-de-ouvido-jbl-tune-135bt.webp"
+  "imageUrl": "img/brl-fone-de-ouvido-jbl-tune-135bt.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "cafe-especial-moca-grao-unique-100",
@@ -2121,7 +2297,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5691,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-cafe-especial-moca-grao-unique-100.webp"
+  "imageUrl": "img/brl-cafe-especial-moca-grao-unique-100.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "lavadora-de-roupa-12kg-semiautomatica-comfort",
@@ -2133,7 +2310,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 73900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-lavadora-de-roupa-12kg-semiautomatica-comfort.webp"
+  "imageUrl": "img/brl-lavadora-de-roupa-12kg-semiautomatica-comfort.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "maquina-de-cortar-cabelo-black-titanium",
@@ -2145,7 +2323,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 8990,
   "priceNote": null,
-  "imageUrl": "img/brl-maquina-de-cortar-cabelo-black-titanium.webp"
+  "imageUrl": "img/brl-maquina-de-cortar-cabelo-black-titanium.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "racao-seca-cat-excellence-salmao-para",
@@ -2157,7 +2336,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 17999,
   "priceNote": null,
-  "imageUrl": "img/brl-racao-seca-cat-excellence-salmao-para.webp"
+  "imageUrl": "img/brl-racao-seca-cat-excellence-salmao-para.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "caiaque-inflavel-de-esportes-aquaticos-100",
@@ -2169,7 +2349,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 299999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-caiaque-inflavel-de-esportes-aquaticos-100.webp"
+  "imageUrl": "img/brl-caiaque-inflavel-de-esportes-aquaticos-100.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "carteira-masculina-fasolo-k907143751-couro-preta",
@@ -2181,7 +2362,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 7489,
   "priceNote": null,
-  "imageUrl": "img/brl-carteira-masculina-fasolo-k907143751-couro-preta.webp"
+  "imageUrl": "img/brl-carteira-masculina-fasolo-k907143751-couro-preta.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "teclado-musical-casio-ctx800c2-br-intermed",
@@ -2193,7 +2375,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 147824,
   "priceNote": null,
-  "imageUrl": "img/brl-teclado-musical-casio-ctx800c2-br-intermed.webp"
+  "imageUrl": "img/brl-teclado-musical-casio-ctx800c2-br-intermed.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "vinho-brasileiro-tinto-seco-campo-largo",
@@ -2205,7 +2388,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1540,
   "priceNote": null,
-  "imageUrl": "img/brl-vinho-brasileiro-tinto-seco-campo-largo.webp"
+  "imageUrl": "img/brl-vinho-brasileiro-tinto-seco-campo-largo.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "jogo-de-ferramentas-100-pecas-com",
@@ -2217,7 +2401,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 15836,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-jogo-de-ferramentas-100-pecas-com.webp"
+  "imageUrl": "img/brl-jogo-de-ferramentas-100-pecas-com.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "carrinho-de-bebe-conversivel-2-em",
@@ -2229,7 +2414,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 591722,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/carrinho-de-bebe-conversivel-2-em.webp"
+  "imageUrl": "img/carrinho-de-bebe-conversivel-2-em.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "caderno-tilibra-universitario-capa-dura-capyclub",
@@ -2241,7 +2427,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5190,
   "priceNote": null,
-  "imageUrl": "img/brl-caderno-tilibra-universitario-capa-dura-capyclub.webp"
+  "imageUrl": "img/brl-caderno-tilibra-universitario-capa-dura-capyclub.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "darrow-doctar-sensi-shampoo-anticaspa-120ml",
@@ -2253,7 +2440,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 9199,
   "priceNote": null,
-  "imageUrl": "img/brl-darrow-doctar-sensi-shampoo-anticaspa-120ml.webp"
+  "imageUrl": "img/brl-darrow-doctar-sensi-shampoo-anticaspa-120ml.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "lampada-tubular-de-led-20-5w",
@@ -2265,7 +2453,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1610,
   "priceNote": null,
-  "imageUrl": "img/brl-lampada-tubular-de-led-20-5w.webp"
+  "imageUrl": "img/brl-lampada-tubular-de-led-20-5w.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "soundbar-2-1-com-bluetooth-sb180",
@@ -2277,7 +2466,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 109900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-soundbar-2-1-com-bluetooth-sb180.webp"
+  "imageUrl": "img/brl-soundbar-2-1-com-bluetooth-sb180.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "pao-de-queijo-forno-de-minas",
@@ -2289,7 +2479,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5039,
   "priceNote": null,
-  "imageUrl": "img/brl-pao-de-queijo-forno-de-minas.webp"
+  "imageUrl": "img/brl-pao-de-queijo-forno-de-minas.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "robo-aspirador-de-po-wap-robot",
@@ -2301,7 +2492,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 296911,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-robo-aspirador-de-po-wap-robot.webp"
+  "imageUrl": "img/brl-robo-aspirador-de-po-wap-robot.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "marvel-spider-man-2-standard-edition",
@@ -2313,7 +2505,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 25900,
   "priceNote": null,
-  "imageUrl": "img/brl-marvel-spider-man-2-standard-edition.webp"
+  "imageUrl": "img/brl-marvel-spider-man-2-standard-edition.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tv-semp-smart-55-4k-hva",
@@ -2325,7 +2518,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 249900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tv-semp-smart-55-4k-hva.webp"
+  "imageUrl": "img/brl-tv-semp-smart-55-4k-hva.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "petisco-wow-pet-food-gourmet-frango",
@@ -2337,7 +2531,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2499,
   "priceNote": null,
-  "imageUrl": "img/brl-petisco-wow-pet-food-gourmet-frango.webp"
+  "imageUrl": "img/brl-petisco-wow-pet-food-gourmet-frango.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "barraca-para-4-pessoas-san-valentin",
@@ -2349,7 +2544,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 29190,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-barraca-para-4-pessoas-san-valentin.webp"
+  "imageUrl": "img/brl-barraca-para-4-pessoas-san-valentin.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tenis-de-corrida-mizuno-wave-legend",
@@ -2361,7 +2557,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 47999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-de-corrida-mizuno-wave-legend.webp"
+  "imageUrl": "img/brl-tenis-de-corrida-mizuno-wave-legend.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "vinho-tinto-campo-largo-seco-garrafa",
@@ -2373,7 +2570,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2399,
   "priceNote": null,
-  "imageUrl": "img/brl-vinho-tinto-campo-largo-seco-garrafa.webp"
+  "imageUrl": "img/brl-vinho-tinto-campo-largo-seco-garrafa.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "berco-portatil-desmontavel-burigotto-aconchego-i",
@@ -2385,7 +2583,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 66900,
   "priceNote": null,
-  "imageUrl": "img/brl-berco-portatil-desmontavel-burigotto-aconchego-i.webp"
+  "imageUrl": "img/brl-berco-portatil-desmontavel-burigotto-aconchego-i.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "gel-creme-hidratante-corporal-eucerin-ph5",
@@ -2397,7 +2596,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 12990,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-gel-creme-hidratante-corporal-eucerin-ph5.webp"
+  "imageUrl": "img/brl-gel-creme-hidratante-corporal-eucerin-ph5.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "luminaria-pendente-madeira-circus-15cm-soquete",
@@ -2409,7 +2609,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 4490,
   "priceNote": null,
-  "imageUrl": "img/brl-luminaria-pendente-madeira-circus-15cm-soquete.webp"
+  "imageUrl": "img/brl-luminaria-pendente-madeira-circus-15cm-soquete.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "mini-caixa-de-som-bluetooth-portatil",
@@ -2421,7 +2622,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 3990,
   "priceNote": null,
-  "imageUrl": "img/brl-mini-caixa-de-som-bluetooth-portatil.webp"
+  "imageUrl": "img/brl-mini-caixa-de-som-bluetooth-portatil.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "chocolate-barra-lacta-ao-leite-90g",
@@ -2433,7 +2635,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 999,
   "priceNote": null,
-  "imageUrl": "img/brl-chocolate-barra-lacta-ao-leite-90g.webp"
+  "imageUrl": "img/brl-chocolate-barra-lacta-ao-leite-90g.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "lava-e-seca-samsung-ecobubble-11kg",
@@ -2445,7 +2648,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 439677,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-lava-e-seca-samsung-ecobubble-11kg.webp"
+  "imageUrl": "img/brl-lava-e-seca-samsung-ecobubble-11kg.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "hogwarts-legacy-jogo-ps5",
@@ -2457,7 +2661,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 29002,
   "priceNote": null,
-  "imageUrl": "img/brl-hogwarts-legacy-jogo-ps5.webp"
+  "imageUrl": "img/brl-hogwarts-legacy-jogo-ps5.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "smartphone-galaxy-a26-5g-256gb-branco",
@@ -2469,7 +2674,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 89900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-smartphone-galaxy-a26-5g-256gb-branco.webp"
+  "imageUrl": "img/brl-smartphone-galaxy-a26-5g-256gb-branco.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "racao-royal-canin-premium-cat-para",
@@ -2481,7 +2687,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 29743,
   "priceNote": null,
-  "imageUrl": "img/brl-racao-royal-canin-premium-cat-para.webp"
+  "imageUrl": "img/brl-racao-royal-canin-premium-cat-para.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "barraca-de-acampamento-iglu-4-pessoas",
@@ -2493,7 +2700,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 20899,
   "priceNote": null,
-  "imageUrl": "img/brl-barraca-de-acampamento-iglu-4-pessoas.webp"
+  "imageUrl": "img/brl-barraca-de-acampamento-iglu-4-pessoas.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "camiseta-ogochi-basica-100-algodao-masculina",
@@ -2505,7 +2713,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5990,
   "priceNote": null,
-  "imageUrl": "img/brl-camiseta-ogochi-basica-100-algodao-masculina.webp"
+  "imageUrl": "img/brl-camiseta-ogochi-basica-100-algodao-masculina.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "contrabaixo-eletrico-4-cordas-preto-tagima",
@@ -2517,7 +2726,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 190109,
   "priceNote": null,
-  "imageUrl": "img/brl-contrabaixo-eletrico-4-cordas-preto-tagima.webp"
+  "imageUrl": "img/brl-contrabaixo-eletrico-4-cordas-preto-tagima.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "energetico-monster-lata-473ml",
@@ -2529,7 +2739,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1099,
   "priceNote": null,
-  "imageUrl": "img/brl-energetico-monster-lata-473ml.webp"
+  "imageUrl": "img/brl-energetico-monster-lata-473ml.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "fralda-pampers-confort-sec-tamanho-xxg",
@@ -2541,7 +2752,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6149,
   "priceNote": null,
-  "imageUrl": "img/brl-fralda-pampers-confort-sec-tamanho-xxg.webp"
+  "imageUrl": "img/brl-fralda-pampers-confort-sec-tamanho-xxg.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "off-now-lancome-eau-de-toilette",
@@ -2553,7 +2765,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 56801,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-off-now-lancome-eau-de-toilette.webp"
+  "imageUrl": "img/brl-off-now-lancome-eau-de-toilette.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "estofado-premier-3-lugares-com-porta",
@@ -2565,7 +2778,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 399900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-estofado-premier-3-lugares-com-porta.webp"
+  "imageUrl": "img/brl-estofado-premier-3-lugares-com-porta.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "video-gamer-console-portatil-r36s-64gb",
@@ -2577,7 +2791,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 39273,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-video-gamer-console-portatil-r36s-64gb.webp"
+  "imageUrl": "img/brl-video-gamer-console-portatil-r36s-64gb.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "spress-cafe-torrado-e-moido-500g-2",
@@ -2589,7 +2804,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2590,
   "priceNote": null,
-  "imageUrl": "img/brl-spress-cafe-torrado-e-moido-500g-2.webp"
+  "imageUrl": "img/brl-spress-cafe-torrado-e-moido-500g-2.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "split-hi-wall-vix-12000-btu",
@@ -2601,7 +2817,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 325099,
   "priceNote": null,
-  "imageUrl": "img/brl-split-hi-wall-vix-12000-btu.webp"
+  "imageUrl": "img/brl-split-hi-wall-vix-12000-btu.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "tv-haier-smart-55-4k-h55k85hux",
@@ -2613,7 +2830,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 279900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tv-haier-smart-55-4k-h55k85hux.webp"
+  "imageUrl": "img/brl-tv-haier-smart-55-4k-h55k85hux.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "petisco-natural-caes-barkkies-soft-bites",
@@ -2625,7 +2843,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2999,
   "priceNote": null,
-  "imageUrl": "img/brl-petisco-natural-caes-barkkies-soft-bites.webp"
+  "imageUrl": "img/brl-petisco-natural-caes-barkkies-soft-bites.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "mountain-bike-aro-29-athor-premium",
@@ -2637,7 +2856,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 148490,
   "priceNote": null,
-  "imageUrl": "img/mountain-bike-aro-29-athor-premium.webp"
+  "imageUrl": "img/mountain-bike-aro-29-athor-premium.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "baixo-eletrico-de-4-cordas-cort",
@@ -2649,7 +2869,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 193903,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-baixo-eletrico-de-4-cordas-cort.webp"
+  "imageUrl": "img/brl-baixo-eletrico-de-4-cordas-cort.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "cerveja-stone-bodebrown-cacau-ipa-lata",
@@ -2661,7 +2882,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 4780,
   "priceNote": null,
-  "imageUrl": "img/brl-cerveja-stone-bodebrown-cacau-ipa-lata.webp"
+  "imageUrl": "img/brl-cerveja-stone-bodebrown-cacau-ipa-lata.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "cadeira-de-alimentacao-bebe-3-em",
@@ -2673,7 +2895,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 22252,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-cadeira-de-alimentacao-bebe-3-em.webp"
+  "imageUrl": "img/brl-cadeira-de-alimentacao-bebe-3-em.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "sh-clear-anticaspa-maximum-fresh-mento",
@@ -2685,7 +2908,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2311,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-sh-clear-anticaspa-maximum-fresh-mento.webp"
+  "imageUrl": "img/brl-sh-clear-anticaspa-maximum-fresh-mento.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "conjunto-2-cadeiras-em-madeira-macica",
@@ -2697,7 +2921,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 106248,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-conjunto-2-cadeiras-em-madeira-macica.webp"
+  "imageUrl": "img/brl-conjunto-2-cadeiras-em-madeira-macica.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "soundbar-samsung-b-series-hw-b650f",
@@ -2709,7 +2934,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 153888,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-soundbar-samsung-b-series-hw-b650f.webp"
+  "imageUrl": "img/brl-soundbar-samsung-b-series-hw-b650f.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "sorvete-bacio-di-latte-morango-pote",
@@ -2721,7 +2947,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6090,
   "priceNote": null,
-  "imageUrl": "img/brl-sorvete-bacio-di-latte-morango-pote.webp"
+  "imageUrl": "img/brl-sorvete-bacio-di-latte-morango-pote.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "maquina-de-lavar-lava-e-seca",
@@ -2733,7 +2960,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 349900,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-maquina-de-lavar-lava-e-seca.webp"
+  "imageUrl": "img/brl-maquina-de-lavar-lava-e-seca.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "adaptador-p2-controlador-de-audio-para",
@@ -2745,7 +2973,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 14071,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-adaptador-p2-controlador-de-audio-para.webp"
+  "imageUrl": "img/brl-adaptador-p2-controlador-de-audio-para.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "10-1-kg-racao-granplus-gourmet",
@@ -2757,7 +2986,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 19399,
   "priceNote": null,
-  "imageUrl": "img/brl-10-1-kg-racao-granplus-gourmet.webp"
+  "imageUrl": "img/brl-10-1-kg-racao-granplus-gourmet.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tenis-adidas-pureboost-23-masculino-preto",
@@ -2769,7 +2999,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 85499,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-adidas-pureboost-23-masculino-preto.webp"
+  "imageUrl": "img/brl-tenis-adidas-pureboost-23-masculino-preto.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "carteira-masculina-fasolo-em-couro-k740076",
@@ -2781,7 +3012,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 7989,
   "priceNote": null,
-  "imageUrl": "img/brl-carteira-masculina-fasolo-em-couro-k740076.webp"
+  "imageUrl": "img/brl-carteira-masculina-fasolo-em-couro-k740076.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "violao-acustico-aco-giannini-s-14",
@@ -2793,7 +3025,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 41195,
   "priceNote": null,
-  "imageUrl": "img/brl-violao-acustico-aco-giannini-s-14.webp"
+  "imageUrl": "img/brl-violao-acustico-aco-giannini-s-14.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "energetico-tropical-baly-lata-473ml",
@@ -2805,7 +3038,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 649,
   "priceNote": null,
-  "imageUrl": "img/brl-energetico-tropical-baly-lata-473ml.webp"
+  "imageUrl": "img/brl-energetico-tropical-baly-lata-473ml.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "mascara-capilar-eudora-siage-reconstroi-os",
@@ -2817,7 +3051,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 4599,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-mascara-capilar-eudora-siage-reconstroi-os.webp"
+  "imageUrl": "img/brl-mascara-capilar-eudora-siage-reconstroi-os.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "pendente-luminaria-tubo-fendi-50-cm",
@@ -2829,7 +3064,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6990,
   "priceNote": null,
-  "imageUrl": "img/brl-pendente-luminaria-tubo-fendi-50-cm.webp"
+  "imageUrl": "img/brl-pendente-luminaria-tubo-fendi-50-cm.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "fone-de-ouvido-jbl-t530bt-28914075",
@@ -2841,7 +3077,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 27808,
   "priceNote": null,
-  "imageUrl": "img/brl-fone-de-ouvido-jbl-t530bt-28914075.webp"
+  "imageUrl": "img/brl-fone-de-ouvido-jbl-t530bt-28914075.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "lavadora-de-roupas-philco-plr12a-12kg",
@@ -2853,7 +3090,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 259183,
   "priceNote": null,
-  "imageUrl": "img/brl-lavadora-de-roupas-philco-plr12a-12kg.webp"
+  "imageUrl": "img/brl-lavadora-de-roupas-philco-plr12a-12kg.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "smartphone-lenovo-legion-phone-duel-256gb",
@@ -2865,7 +3103,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 539910,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-smartphone-lenovo-legion-phone-duel-256gb.webp"
+  "imageUrl": "img/brl-smartphone-lenovo-legion-phone-duel-256gb.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "petisco-longcare-mobility-para-caes-curcuma",
@@ -2877,7 +3116,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1399,
   "priceNote": null,
-  "imageUrl": "img/brl-petisco-longcare-mobility-para-caes-curcuma.webp"
+  "imageUrl": "img/brl-petisco-longcare-mobility-para-caes-curcuma.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "tenis-de-corrida-masculino-adidas-runfalcon",
@@ -2889,7 +3129,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 40499,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-de-corrida-masculino-adidas-runfalcon.webp"
+  "imageUrl": "img/brl-tenis-de-corrida-masculino-adidas-runfalcon.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tenis-drop-step-low-2-0",
@@ -2901,7 +3142,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 69999,
   "priceNote": null,
-  "imageUrl": "img/brl-tenis-drop-step-low-2-0.webp"
+  "imageUrl": "img/brl-tenis-drop-step-low-2-0.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "violao-giannini-gnf1d-mini-jumbo-nylon",
@@ -2913,7 +3155,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 92528,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-violao-giannini-gnf1d-mini-jumbo-nylon.webp"
+  "imageUrl": "img/brl-violao-giannini-gnf1d-mini-jumbo-nylon.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "animale-love-eau-de-parfum-perfume",
@@ -2925,7 +3168,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 23000,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-animale-love-eau-de-parfum-perfume.webp"
+  "imageUrl": "img/brl-animale-love-eau-de-parfum-perfume.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "ventilador-de-teto-lumi-1-lampada",
@@ -2937,7 +3181,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 19990,
   "priceNote": null,
-  "imageUrl": "img/brl-ventilador-de-teto-lumi-1-lampada.webp"
+  "imageUrl": "img/brl-ventilador-de-teto-lumi-1-lampada.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "console-de-jogos-portatil-aivuidbs-rg",
@@ -2949,7 +3194,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 117183,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-console-de-jogos-portatil-aivuidbs-rg.webp"
+  "imageUrl": "img/brl-console-de-jogos-portatil-aivuidbs-rg.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "zaro-cafe-especial-suave-em-graos",
@@ -2961,7 +3207,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 18366,
   "priceNote": null,
-  "imageUrl": "img/brl-zaro-cafe-especial-suave-em-graos.webp"
+  "imageUrl": "img/brl-zaro-cafe-especial-suave-em-graos.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "geladeira-electrolux-frost-free-inverter-590l",
@@ -2973,7 +3220,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 709570,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-geladeira-electrolux-frost-free-inverter-590l.webp"
+  "imageUrl": "img/brl-geladeira-electrolux-frost-free-inverter-590l.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "xiaomi-redmi-note-15-256gb-8gb",
@@ -2985,7 +3233,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 215000,
   "priceNote": null,
-  "imageUrl": "img/brl-xiaomi-redmi-note-15-256gb-8gb.webp"
+  "imageUrl": "img/brl-xiaomi-redmi-note-15-256gb-8gb.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "petisco-para-caes-origem-natural-cuidados",
@@ -2997,7 +3246,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2399,
   "priceNote": null,
-  "imageUrl": "img/brl-petisco-para-caes-origem-natural-cuidados.webp"
+  "imageUrl": "img/brl-petisco-para-caes-origem-natural-cuidados.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "barraca-iglu-mor-4-pessoas-009035",
@@ -3009,7 +3259,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 16690,
   "priceNote": null,
-  "imageUrl": "img/brl-barraca-iglu-mor-4-pessoas-009035.webp"
+  "imageUrl": "img/brl-barraca-iglu-mor-4-pessoas-009035.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tenis-de-treino-dropset-4-homem",
@@ -3021,7 +3272,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 99999,
   "priceNote": null,
-  "imageUrl": "img/brl-tenis-de-treino-dropset-4-homem.webp"
+  "imageUrl": "img/brl-tenis-de-treino-dropset-4-homem.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "violao-mini-jumbo-cutaway-nylon-gnf",
@@ -3033,7 +3285,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 102809,
   "priceNote": null,
-  "imageUrl": "img/brl-violao-mini-jumbo-cutaway-nylon-gnf.webp"
+  "imageUrl": "img/brl-violao-mini-jumbo-cutaway-nylon-gnf.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "cerveja-artesanal-hey-ho-the-end",
@@ -3045,7 +3298,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2700,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-cerveja-artesanal-hey-ho-the-end.webp"
+  "imageUrl": "img/brl-cerveja-artesanal-hey-ho-the-end.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "knut-men-anticaspa-shampoo-250ml",
@@ -3057,7 +3311,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 5999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-knut-men-anticaspa-shampoo-250ml.webp"
+  "imageUrl": "img/brl-knut-men-anticaspa-shampoo-250ml.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "pendente-lustre-luminaria-mini-pequim-24cm",
@@ -3069,7 +3324,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 13990,
   "priceNote": null,
-  "imageUrl": "img/brl-pendente-lustre-luminaria-mini-pequim-24cm.webp"
+  "imageUrl": "img/brl-pendente-lustre-luminaria-mini-pequim-24cm.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "camera-mirrorless-vlog-sony-zve-10",
@@ -3081,7 +3337,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 606665,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-camera-mirrorless-vlog-sony-zve-10.webp"
+  "imageUrl": "img/brl-camera-mirrorless-vlog-sony-zve-10.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "xiaomi-redmi-note-15-pro-5g",
@@ -3093,7 +3350,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 253700,
   "priceNote": null,
-  "imageUrl": "img/brl-xiaomi-redmi-note-15-pro-5g.webp"
+  "imageUrl": "img/brl-xiaomi-redmi-note-15-pro-5g.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "petisco-wow-pet-food-gourmet-lombinho",
@@ -3105,7 +3363,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2999,
   "priceNote": null,
-  "imageUrl": "img/brl-petisco-wow-pet-food-gourmet-lombinho.webp"
+  "imageUrl": "img/brl-petisco-wow-pet-food-gourmet-lombinho.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "tenis-masculino-running-fila-racer-carbon",
@@ -3117,7 +3376,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 146351,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-masculino-running-fila-racer-carbon.webp"
+  "imageUrl": "img/brl-tenis-masculino-running-fila-racer-carbon.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "calcado-para-tenis-courtjam-control-3",
@@ -3129,7 +3389,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 59999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-calcado-para-tenis-courtjam-control-3.webp"
+  "imageUrl": "img/brl-calcado-para-tenis-courtjam-control-3.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "violao-classico-giannini-start-n-14",
@@ -3141,7 +3402,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 51850,
   "priceNote": null,
-  "imageUrl": "img/brl-violao-classico-giannini-start-n-14.webp"
+  "imageUrl": "img/brl-violao-classico-giannini-start-n-14.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "nina-makeup-basic-13-base-liquida",
@@ -3153,7 +3415,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2961,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-nina-makeup-basic-13-base-liquida.webp"
+  "imageUrl": "img/brl-nina-makeup-basic-13-base-liquida.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "cadeira-de-madeira-lola-linho-fendi",
@@ -3165,7 +3428,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 104850,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-cadeira-de-madeira-lola-linho-fendi.webp"
+  "imageUrl": "img/brl-cadeira-de-madeira-lola-linho-fendi.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "console-portatil-my-arcade-gamer-go",
@@ -3177,7 +3441,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 29700,
   "priceNote": null,
-  "imageUrl": "img/brl-console-portatil-my-arcade-gamer-go.webp"
+  "imageUrl": "img/brl-console-portatil-my-arcade-gamer-go.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "petisco-caes-osso-original-mini-kadi",
@@ -3189,7 +3454,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 590,
   "priceNote": null,
-  "imageUrl": "img/brl-petisco-caes-osso-original-mini-kadi.webp"
+  "imageUrl": "img/brl-petisco-caes-osso-original-mini-kadi.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "tenis-corrida-adistar-4-adidas-masculino",
@@ -3201,7 +3467,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 80999,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-corrida-adistar-4-adidas-masculino.webp"
+  "imageUrl": "img/brl-tenis-corrida-adistar-4-adidas-masculino.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "chapeu-bucket-hat-bone-chapeu-brasil",
@@ -3213,7 +3480,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 3899,
   "priceNote": null,
-  "imageUrl": "img/brl-chapeu-bucket-hat-bone-chapeu-brasil.webp"
+  "imageUrl": "img/brl-chapeu-bucket-hat-bone-chapeu-brasil.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "al-absar-freya-eau-de-parfum",
@@ -3225,7 +3493,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 29000,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-al-absar-freya-eau-de-parfum.webp"
+  "imageUrl": "img/brl-al-absar-freya-eau-de-parfum.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "pendente-retangular-65cm-branco-e-2",
@@ -3237,7 +3506,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 42516,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-pendente-retangular-65cm-branco-e-2.webp"
+  "imageUrl": "img/brl-pendente-retangular-65cm-branco-e-2.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "projetor-portatil-1080p-branco-wifi-bivolt",
@@ -3249,7 +3519,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 81510,
   "priceNote": null,
-  "imageUrl": "img/brl-projetor-portatil-1080p-branco-wifi-bivolt.webp"
+  "imageUrl": "img/brl-projetor-portatil-1080p-branco-wifi-bivolt.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "fones-de-ouvido-sony-linkbuds-open",
@@ -3261,7 +3532,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 269900,
   "priceNote": null,
-  "imageUrl": "img/brl-fones-de-ouvido-sony-linkbuds-open.webp"
+  "imageUrl": "img/brl-fones-de-ouvido-sony-linkbuds-open.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "racao-premiatta-feline-para-gatos-castrados",
@@ -3273,7 +3545,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 23390,
   "priceNote": null,
-  "imageUrl": "img/brl-racao-premiatta-feline-para-gatos-castrados.webp"
+  "imageUrl": "img/brl-racao-premiatta-feline-para-gatos-castrados.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tenis-cezr-201010-esportivo-para-corrida",
@@ -3285,7 +3558,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6640,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-cezr-201010-esportivo-para-corrida.webp"
+  "imageUrl": "img/brl-tenis-cezr-201010-esportivo-para-corrida.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "tenis-olympikus-corre-5-chumbo-amarelo",
@@ -3297,7 +3571,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 83325,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-tenis-olympikus-corre-5-chumbo-amarelo.webp"
+  "imageUrl": "img/brl-tenis-olympikus-corre-5-chumbo-amarelo.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "locao-hidratante-corporal-fisiogel-stiefel-com",
@@ -3309,7 +3584,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 3919,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-locao-hidratante-corporal-fisiogel-stiefel-com.webp"
+  "imageUrl": "img/brl-locao-hidratante-corporal-fisiogel-stiefel-com.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "aspirador-de-po-electrolux-1000w-1",
@@ -3321,7 +3597,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 22570,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-aspirador-de-po-electrolux-1000w-1.webp"
+  "imageUrl": "img/brl-aspirador-de-po-electrolux-1000w-1.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "projetor-mdm-alternativa-sustentavel-compacto-po",
@@ -3333,7 +3610,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 32690,
   "priceNote": null,
-  "imageUrl": "img/brl-projetor-mdm-alternativa-sustentavel-compacto-po.webp"
+  "imageUrl": "img/brl-projetor-mdm-alternativa-sustentavel-compacto-po.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "15-kg-racao-nero-premium-refeicao",
@@ -3345,7 +3623,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 10999,
   "priceNote": null,
-  "imageUrl": "img/brl-15-kg-racao-nero-premium-refeicao.webp"
+  "imageUrl": "img/brl-15-kg-racao-nero-premium-refeicao.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "barraca-iglu-4-pessoas-mor-luna",
@@ -3357,7 +3636,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 26774,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-barraca-iglu-4-pessoas-mor-luna.webp"
+  "imageUrl": "img/brl-barraca-iglu-4-pessoas-mor-luna.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "shampoo-feminino-head-shoulders-anticaspa-antico",
@@ -3369,7 +3649,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1859,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-shampoo-feminino-head-shoulders-anticaspa-antico.webp"
+  "imageUrl": "img/brl-shampoo-feminino-head-shoulders-anticaspa-antico.webp",
+  "difficulty": "facil"
  },
  {
   "slug": "jogo-com-02-cadeiras-clarice-wood",
@@ -3381,7 +3662,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 52380,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-jogo-com-02-cadeiras-clarice-wood.webp"
+  "imageUrl": "img/brl-jogo-com-02-cadeiras-clarice-wood.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "projetor-4k-1080p-portatil-wifi-bluetooth",
@@ -3393,7 +3675,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 78999,
   "priceNote": null,
-  "imageUrl": "img/brl-projetor-4k-1080p-portatil-wifi-bluetooth.webp"
+  "imageUrl": "img/brl-projetor-4k-1080p-portatil-wifi-bluetooth.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "15-kg-racao-premier-formula-para",
@@ -3405,7 +3688,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 25490,
   "priceNote": null,
-  "imageUrl": "img/brl-15-kg-racao-premier-formula-para.webp"
+  "imageUrl": "img/brl-15-kg-racao-premier-formula-para.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "teriaq-lattafa-perfumes-eau-de-parfum",
@@ -3417,7 +3701,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 29990,
   "priceNote": null,
-  "imageUrl": "img/brl-teriaq-lattafa-perfumes-eau-de-parfum.webp"
+  "imageUrl": "img/brl-teriaq-lattafa-perfumes-eau-de-parfum.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "pendente-lustre-luminaria-berlin-15cm-fendi",
@@ -3429,7 +3714,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 13990,
   "priceNote": null,
-  "imageUrl": "img/brl-pendente-lustre-luminaria-berlin-15cm-fendi.webp"
+  "imageUrl": "img/brl-pendente-lustre-luminaria-berlin-15cm-fendi.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "perfume-feminino-riiffs-prive-oros-eau",
@@ -3441,7 +3727,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 78441,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-perfume-feminino-riiffs-prive-oros-eau.webp"
+  "imageUrl": "img/brl-perfume-feminino-riiffs-prive-oros-eau.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "cafeteira-italiana-bialetti-nuova-moka-express",
@@ -3453,7 +3740,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 28990,
   "priceNote": null,
-  "imageUrl": "img/brl-cafeteira-italiana-bialetti-nuova-moka-express.webp"
+  "imageUrl": "img/brl-cafeteira-italiana-bialetti-nuova-moka-express.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "mascara-de-tratamento-capilar-eudora-siage",
@@ -3465,7 +3753,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 8099,
   "priceNote": "preço promocional na loja",
-  "imageUrl": "img/brl-mascara-de-tratamento-capilar-eudora-siage.webp"
+  "imageUrl": "img/brl-mascara-de-tratamento-capilar-eudora-siage.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "churrasqueira-a-carvao-tramontina-tcp-400",
@@ -3477,7 +3766,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 87480,
   "priceNote": null,
-  "imageUrl": "img/brl-churrasqueira-a-carvao-tramontina-tcp-400.webp"
+  "imageUrl": "img/brl-churrasqueira-a-carvao-tramontina-tcp-400.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "honda-pop-110i",
@@ -3489,7 +3779,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1058800,
   "priceNote": "preço público sugerido, sem frete",
-  "imageUrl": "img/honda-pop-110i.webp"
+  "imageUrl": "img/honda-pop-110i.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "honda-biz-125-es",
@@ -3501,7 +3792,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1350500,
   "priceNote": "preço público sugerido, sem frete",
-  "imageUrl": "img/honda-biz-125-es.webp"
+  "imageUrl": "img/honda-biz-125-es.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "yamaha-factor-150",
@@ -3513,7 +3805,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 1869000,
   "priceNote": "preço público sugerido, sem frete",
-  "imageUrl": "img/brl-yamaha-factor-150.webp"
+  "imageUrl": "img/brl-yamaha-factor-150.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "honda-pcx-160-cbs",
@@ -3525,7 +3818,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2199000,
   "priceNote": null,
-  "imageUrl": "img/brl-honda-pcx-160-cbs.webp"
+  "imageUrl": "img/brl-honda-pcx-160-cbs.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "yamaha-fazer-fz25",
@@ -3537,7 +3831,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 2529000,
   "priceNote": "preço consultado no site oficial em ago/2026, sem frete",
-  "imageUrl": "img/brl-yamaha-fazer-fz25.webp"
+  "imageUrl": "img/brl-yamaha-fazer-fz25.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "renault-kwid-zen",
@@ -3549,7 +3844,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 6301200,
   "priceNote": "preço FIPE de nov/2026",
-  "imageUrl": "img/renault-kwid-zen.webp"
+  "imageUrl": "img/renault-kwid-zen.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "hyundai-hb20-comfort",
@@ -3561,7 +3857,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 9614000,
   "priceNote": "preço de tabela 2026",
-  "imageUrl": "img/brl-hyundai-hb20-comfort.webp"
+  "imageUrl": "img/brl-hyundai-hb20-comfort.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "chevrolet-onix-turbo",
@@ -3573,7 +3870,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 9999000,
   "priceNote": "preço de tabela 2026",
-  "imageUrl": "img/brl-chevrolet-onix-turbo.webp"
+  "imageUrl": "img/brl-chevrolet-onix-turbo.webp",
+  "difficulty": "medio"
  },
  {
   "slug": "renault-kwid-etech",
@@ -3585,7 +3883,8 @@
   "collectedAt": "2026-12-21",
   "priceCents": 9999000,
   "priceNote": "preço zero km de tabela",
-  "imageUrl": "img/brl-renault-kwid-e-tech.webp"
+  "imageUrl": "img/brl-renault-kwid-e-tech.webp",
+  "difficulty": "dificil"
  },
  {
   "slug": "byd-dolphin-mini-gs",
@@ -3597,6 +3896,982 @@
   "collectedAt": "2026-12-21",
   "priceCents": 11999000,
   "priceNote": "preço zero km, versão GS 5 lugares",
-  "imageUrl": "img/brl-byd-dolphin-mini-gs.webp"
+  "imageUrl": "img/brl-byd-dolphin-mini-gs.webp",
+  "difficulty": "dificil"
+ },
+ {
+  "slug": "arroz-camil-5kg",
+  "name": "Arroz Branco Camil Tipo 1 pacote 5kg",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Shibata",
+  "sourceUrl": "https://www.loja.shibata.com.br/produto/12542/arroz-branco-camil-tipo-1-pacote-5kg",
+  "collectedAt": "2026-12-21",
+  "priceCents": 2390,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-arroz-camil-5kg.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "feijao-carioca-camil-1kg",
+  "name": "Feijão Carioca Camil Tipo 1 pacote 1kg",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Mambo",
+  "sourceUrl": "https://www.mambo.com.br/feijao-carioca-tipo-1-camil-1kg/p?idsku=6089",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1049,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-feijao-carioca-camil-1kg.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "oleo-soja-soya-900ml",
+  "name": "Óleo de Soja Soya garrafa 900ml",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Marche",
+  "sourceUrl": "https://checkout.marche.com.br/products/oleo-de-soja-soya-900ml?variant=46360903778383",
+  "collectedAt": "2026-12-21",
+  "priceCents": 879,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-oleo-soja-soya-900ml.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "acucar-uniao-1kg",
+  "name": "Açúcar Refinado União pacote 1kg",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Hortifruti",
+  "sourceUrl": "https://www.hortifruti.com.br/acucar-refinado-uniao-1kg/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 499,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-acucar-uniao-1kg.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "leite-italac-1l",
+  "name": "Leite Integral Italac caixa 1 litro",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Atacadão",
+  "sourceUrl": "https://www.atacadao.com.br/leite-longa-vida-italac-com-tampa-integral-tp-com-1l-34808-32346/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 569,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-leite-italac-1l.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "ovos-30-unidades",
+  "name": "Ovos Brancos cartela com 30 unidades",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Zona Sul",
+  "sourceUrl": "https://www.zonasul.com.br/ovos-brancos-cartela-com-30-unidades-196673/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1485,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-ovos-30-unidades.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "pao-de-forma-pullman",
+  "name": "Pão de Forma Pullman Tradicional pacote 480g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Atacadão",
+  "sourceUrl": "https://www.atacadao.com.br/pao-de-forma-pullman-tradicional-71620-22295/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 799,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-pao-de-forma-pullman.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "queijo-mussarela-sadia",
+  "name": "Queijo Muçarela Fatiado Sadia Soltíssimo 150g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Princesa Supermercados",
+  "sourceUrl": "https://www.princesasupermercados.com.br/rio-das-ostras/produto/m/queijo-mucarela-fatiado-soltissimo-sadia-150g-28243",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1190,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-queijo-mussarela-sadia.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "presunto-sadia-200g",
+  "name": "Presunto Cozido Fatiado Sadia Soltíssimo 200g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Bistek",
+  "sourceUrl": "https://www.bistek.com.br/presunto-cozido-sadia-soltissimo-fatiado-200g-1713477/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1130,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-presunto-sadia-200g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "peito-frango-sadia-1kg",
+  "name": "Filé de Peito de Frango Sadia congelado pacote 1kg",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Atacadão",
+  "sourceUrl": "http://www.atacadao.com.br/file-de-peito-de-frango-sadia-congelado-44343/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 2349,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-peito-frango-sadia-1kg.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "macarrao-espaguete-dona-benta",
+  "name": "Macarrão Espaguete Dona Benta com ovos pacote 500g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/macarrao-espaguete-com-ovos-no-8-500g-1-pacote-dona-benta/p/fdk1d50760/me/mcra/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 499,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-macarrao-espaguete-dona-benta.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "molho-tomate-pomarola",
+  "name": "Molho de Tomate Pomarola Tradicional sachê 300g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Marche",
+  "sourceUrl": "https://checkout.marche.com.br/products/molho-de-tomate-pomarola-tradicional-sache-300g?variant=42337437155407",
+  "collectedAt": "2026-12-21",
+  "priceCents": 429,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-molho-tomate-pomarola.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "biscoito-trakinas",
+  "name": "Biscoito Recheado Trakinas Meio a Meio pacote 126g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Bistek",
+  "sourceUrl": "https://www.bistek.com.br/biscoito-rectrakinas-126g-chocchocbco-1915487/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 306,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-biscoito-trakinas.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "biscoito-oreo",
+  "name": "Biscoito Recheado Oreo Original pacote 90g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/biscoito-recheado-oreo-original-sabor-baunilha-90g/p/dge0986ead/me/bisb/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 549,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-biscoito-oreo.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "chocolate-bis-lacta",
+  "name": "Chocolate Bis Lacta ao Leite caixa 100,8g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Panvel",
+  "sourceUrl": "https://www.panvel.com/panvel/chocolate-lacta-bis-original-1008g/p-97826",
+  "collectedAt": "2026-12-21",
+  "priceCents": 999,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-chocolate-bis-lacta.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "coca-cola-lata-350ml",
+  "name": "Refrigerante Coca-Cola Original lata 350ml",
+  "category": "Bebida",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/refrigerante-lata-coca-cola-original-350ml/p/bakaf69174/me/refg/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 450,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-coca-cola-lata-350ml.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "guarana-antarctica-2l",
+  "name": "Refrigerante Guaraná Antarctica garrafa 2 litros",
+  "category": "Bebida",
+  "currency": "BRL",
+  "store": "Hortifruti",
+  "sourceUrl": "https://www.hortifruti.com.br/refrigerante-guarana-antarctica-2l/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 829,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-guarana-antarctica-2l.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "cerveja-skol-lata",
+  "name": "Cerveja Skol Pilsen lata 350ml",
+  "category": "Bebida",
+  "currency": "BRL",
+  "store": "Ara Super",
+  "sourceUrl": "https://www.arasuper.com.br/p/cerveja-skol-pilsen-lata-350ml/8156/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 419,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-cerveja-skol-lata.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "leite-condensado-moca",
+  "name": "Leite Condensado Moça lata 395g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Carrefour Mercado",
+  "sourceUrl": "https://mercado.carrefour.com.br/leite-condensado-moca-tradicional-lata-abre-facil-395g-15-gratis-5395658/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 759,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-leite-condensado-moca.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "creme-de-leite-nestle",
+  "name": "Creme de Leite Nestlé caixa 200g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Angeloni",
+  "sourceUrl": "https://super.angeloni.com.br/creme-de-leite-nestle-tradicional-200g-56430/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 391,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-creme-de-leite-nestle.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "farinha-trigo-dona-benta",
+  "name": "Farinha de Trigo Dona Benta Tipo 1 pacote 1kg",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Atacadão",
+  "sourceUrl": "https://www.atacadao.com.br/farinha-de-trigo-dona-benta-tipo-1-23162-8563/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 569,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-farinha-trigo-dona-benta.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "margarina-qualy-500g",
+  "name": "Margarina Qualy com sal pote 500g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Hortifruti",
+  "sourceUrl": "https://www.hortifruti.com.br/margarina-com-sal-qualy---500g/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1099,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-margarina-qualy-500g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "requeijao-vigor-200g",
+  "name": "Requeijão Cremoso Vigor Tradicional copo 200g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Marche",
+  "sourceUrl": "https://checkout.marche.com.br/products/requeijao-cremoso-vigor-tradicional-200g?variant=42337480310863",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1129,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-requeijao-vigor-200g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "nescau-370g",
+  "name": "Achocolatado em Pó Nescau lata 370g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/achocolatado-em-po-nescau-fator-crescer-lata-370g/p/cje40da61d/me/achl/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1989,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-nescau-370g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "nescafe-100g",
+  "name": "Café Solúvel Nescafé Tradição Forte pote 100g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Marche",
+  "sourceUrl": "https://checkout.marche.com.br/products/cafe-soluvel-nescafe-tradicao-forte-100g?variant=42337624784975",
+  "collectedAt": "2026-12-21",
+  "priceCents": 2699,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-nescafe-100g.webp",
+  "difficulty": "medio"
+ },
+ {
+  "slug": "miojo-nissin",
+  "name": "Macarrão Instantâneo Nissin Lámen Galinha Caipira 85g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/macarrao-instantaneo-nissin-lamen-sabor-galinha-caipira-85g/p/hd6188a7he/me/mioj/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 367,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-miojo-nissin.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "agua-mineral-crystal-500ml",
+  "name": "Água Mineral Crystal sem gás garrafa 500ml",
+  "category": "Bebida",
+  "currency": "BRL",
+  "store": "Marche",
+  "sourceUrl": "https://checkout.marche.com.br/products/agua-mineral-sem-gas-crystal-pet-500ml?variant=42337402585167",
+  "collectedAt": "2026-12-21",
+  "priceCents": 269,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-agua-mineral-crystal-500ml.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "red-bull-250ml",
+  "name": "Energético Red Bull lata 250ml",
+  "category": "Bebida",
+  "currency": "BRL",
+  "store": "Hortifruti",
+  "sourceUrl": "https://www.hortifruti.com.br/energetico-red-bull-energy-drink-250ml-120363/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1099,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-red-bull-250ml.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "sabonete-dove-90g",
+  "name": "Sabonete em Barra Dove Original 90g",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/sabonete-em-barra-dove-original-90g/p/cgbe88811d/me/saeb/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 389,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-sabonete-dove-90g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "shampoo-seda-325ml",
+  "name": "Shampoo Seda Ceramidas frasco 325ml",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Casas Bahia",
+  "sourceUrl": "https://www.casasbahia.com.br/shampoo-seda-ceramidas-325ml/p/1576513367",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1248,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-shampoo-seda-325ml.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "pasta-dente-colgate-90g",
+  "name": "Creme Dental Colgate Total 90g",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Atacadão",
+  "sourceUrl": "http://www.atacadao.com.br/creme-dental-colgate-total-original-mint-8887/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1090,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-pasta-dente-colgate-90g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "desodorante-rexona-aerosol",
+  "name": "Desodorante Aerosol Rexona Men 150ml",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Drogaria São Paulo",
+  "sourceUrl": "https://www.drogariasaopaulo.com.br/desodorante-aerosol-rexona-antibacterial-invisible-masculino-150ml/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1790,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-desodorante-rexona-aerosol.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "papel-higienico-neve-12",
+  "name": "Papel Higiênico Neve Folha Dupla pacote 12 rolos",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Zona Sul",
+  "sourceUrl": "https://www.zonasul.com.br/papel-higienico-neve-folha-dupla-toque-de-seda-com-12-unidades-1153285/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1989,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-papel-higienico-neve-12.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "absorvente-always-8",
+  "name": "Absorvente Always Noturno com abas pacote 8 unidades",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Atacadão",
+  "sourceUrl": "https://www.atacadao.com.br/absorvente-noturno-always-seca-com-abas-51122-342/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 924,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-absorvente-always-8.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "protetor-solar-sundown",
+  "name": "Protetor Solar Sundown FPS 30 frasco 200ml",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Droga Raia",
+  "sourceUrl": "https://www.drogaraia.com.br/sundown-protetor-solar-fps-30-200-ml.html",
+  "collectedAt": "2026-12-21",
+  "priceCents": 3599,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-protetor-solar-sundown.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "creme-nivea-lata",
+  "name": "Creme Hidratante Nivea lata 56g",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Drogaria São Paulo",
+  "sourceUrl": "https://www.drogariasaopaulo.com.br/nivea-creme-tratamento-lata-56g/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 2199,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-creme-nivea-lata.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "prestobarba-gillette",
+  "name": "Aparelho de Barbear Gillette Prestobarba 3 pacote 2 unidades",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Angeloni",
+  "sourceUrl": "https://super.angeloni.com.br/aparelho-de-barbear-gillette-prestobarba-3-carbono-com-2-unidades-5279686/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1490,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-prestobarba-gillette.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "detergente-ype-500ml",
+  "name": "Detergente Líquido Ypê Neutro frasco 500ml",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Hortifruti",
+  "sourceUrl": "https://www.hortifruti.com.br/detergente-liquido-ype-neutro-500ml-120976/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 329,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-detergente-ype-500ml.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "sabao-em-po-omo",
+  "name": "Sabão em Pó Omo Lavagem Perfeita pacote 800g",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Savegnago",
+  "sourceUrl": "https://www.savegnago.com.br/lava-roupa-po-omo-lavagem-perfeita-800g/p?idsku=14096",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1680,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-sabao-em-po-omo.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "amaciante-downy-500ml",
+  "name": "Amaciante Downy Concentrado frasco 500ml",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Shibata",
+  "sourceUrl": "https://www.loja.shibata.com.br/produto/88873/amaciante-de-roupa-concentrado-verao-tropical-downy-frasco-500ml",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1399,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-amaciante-downy-500ml.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "agua-sanitaria-qboa",
+  "name": "Água Sanitária Qboa garrafa 1 litro",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Asun",
+  "sourceUrl": "https://asunonline.com.br/produtos/7716458/agua-sanitaria-qboa-1l",
+  "collectedAt": "2026-12-21",
+  "priceCents": 569,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-agua-sanitaria-qboa.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "desinfetante-pinho-sol",
+  "name": "Desinfetante Pinho Sol Original frasco 500ml",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Atacadão",
+  "sourceUrl": "https://www.atacadao.com.br/desinfetante-pinho-sol-original-17760-45124/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 809,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-desinfetante-pinho-sol.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "multiuso-veja-500ml",
+  "name": "Limpador Multiuso Veja Gold Original frasco 500ml",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Shibata",
+  "sourceUrl": "https://www.loja.shibata.com.br/produto/3228/limpador-multiuso-veja-gold-original-500ml-10-de-desconto",
+  "collectedAt": "2026-12-21",
+  "priceCents": 639,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-multiuso-veja-500ml.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "saco-lixo-30l",
+  "name": "Saco para Lixo 30 litros rolo com 30 unidades",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Angeloni",
+  "sourceUrl": "https://super.angeloni.com.br/saco-para-lixo-dover-roll-economia-com-30-unidades-30l-4205098/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1699,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-saco-lixo-30l.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "caneta-bic-4un",
+  "name": "Caneta Esferográfica BIC Cristal Azul pacote 4 unidades",
+  "category": "Papelaria",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/caneta-bic-cristal-azul-dura-com-4-unidades/p/ehc4hb86cd/pa/cesf/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 949,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-caneta-bic-4un.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "lapis-faber-castell",
+  "name": "Lápis Faber-Castell Metallic pacote 4 unidades",
+  "category": "Papelaria",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/kit-lapis-preto-metallic-com-4-unidades-faber-castell/p/dkkg64491j/pa/lpes/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 885,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-lapis-faber-castell.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "borracha-faber-castell",
+  "name": "Borracha Branca Faber-Castell escolar",
+  "category": "Papelaria",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/borracha-retangular-branca-dust-free-faber-castell-faber-castell/p/eb397jhfc3/pa/bort/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 463,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-borracha-faber-castell.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "caderno-brochura-96fl",
+  "name": "Caderno Brochura Tilibra capa dura 96 folhas",
+  "category": "Papelaria",
+  "currency": "BRL",
+  "store": "Havan",
+  "sourceUrl": "https://www.havan.com.br/caderno-brochura-capa-dura-d-roxo-96-folhas-tilibra-317373/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1499,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-caderno-brochura-96fl.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "cola-bastao-pritt",
+  "name": "Cola Bastão Pritt 20g",
+  "category": "Papelaria",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/cola-bastao-20gr-pritt-2743397-henkel/p/ahhc468856/pa/copp/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 994,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-cola-bastao-pritt.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "tesoura-escolar-tramontina",
+  "name": "Tesoura Escolar Tramontina sem ponta 13cm",
+  "category": "Papelaria",
+  "currency": "BRL",
+  "store": "Kalunga",
+  "sourceUrl": "https://www.kalunga.com.br/prod/tesoura-escolar-sem-ponta-13cm-em-aco-25901-105-tramontina-bt-1-un/674735",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1390,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-tesoura-escolar-tramontina.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "racao-pedigree-1kg",
+  "name": "Ração Pedigree Cães Adultos Carne e Vegetais pacote 1kg",
+  "category": "Pet",
+  "currency": "BRL",
+  "store": "Carrefour",
+  "sourceUrl": "https://www.carrefour.com.br/racao-pedigree-caes-adultos-sabor-carne-e-vegetais-1kg-mp19400084/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1999,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-racao-pedigree-1kg.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "sache-whiskas",
+  "name": "Ração Úmida Whiskas Gatos Adultos Carne sachê 85g",
+  "category": "Pet",
+  "currency": "BRL",
+  "store": "Carrefour",
+  "sourceUrl": "https://www.carrefour.com.br/racao-umida-para-gatos-whiskas-adulto-1-anos-sabor-carne-ao-molho-em-sache-85g-mp933563472/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 390,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-sache-whiskas.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "areia-gato-pipicat",
+  "name": "Areia Higiênica Pipicat para Gatos pacote 4kg",
+  "category": "Pet",
+  "currency": "BRL",
+  "store": "Angeloni",
+  "sourceUrl": "https://angeloni.com.br/eletro/102660%7Careia-higienica-pipicat-para-gatos-pacote-4kg/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 2190,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-areia-gato-pipicat.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "racao-golden-gatos-1kg",
+  "name": "Ração Golden Gatos Castrados Frango pacote 1kg",
+  "category": "Pet",
+  "currency": "BRL",
+  "store": "Carrefour",
+  "sourceUrl": "https://www.carrefour.com.br/racao-pra-gatos-adultos-castrados-frango-1kg-golden-mp955692322/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 3967,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-racao-golden-gatos-1kg.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "lampada-led-philips-9w",
+  "name": "Lâmpada LED Philips 9W base E27",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Casas Bahia",
+  "sourceUrl": "https://www.casasbahia.com.br/lampada-led-bulbo-9-watts-base-e27-branca-fria-929002038012-philips/p/1576644594",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1089,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-lampada-led-philips-9w.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "pilha-aa-duracell-4",
+  "name": "Pilha Alcalina AA Duracell cartela 4 unidades",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/pilha-alcalina-aa-duracell-com-cartela-4-unidades/p/khfjde411j/cj/ilha/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 2499,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-pilha-aa-duracell-4.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "garrafa-termica-termolar",
+  "name": "Garrafa Térmica Termolar 1 litro",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/garrafa-termica-cor-azul-1-litro-cafe-quente-frio-termolar/p/fg693j44g0/ud/gate/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 9291,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-garrafa-termica-termolar.webp",
+  "difficulty": "medio"
+ },
+ {
+  "slug": "toalha-de-banho",
+  "name": "Toalha de Banho Grande 100% Algodão",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/toalha-de-banho-grande-grossa-100-algodao-500g-m-tereza-fabi-enxovais/p/eg0e6h5ge5/cm/ctab/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 4674,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-toalha-de-banho.webp",
+  "difficulty": "medio"
+ },
+ {
+  "slug": "travesseiro-50x70",
+  "name": "Travesseiro Altenburg 50x70cm",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Casas Bahia",
+  "sourceUrl": "https://www.casasbahia.com.br/travesseiro-sono-e-saude-acao-atimicrobiana-50x70-cm-altenburg/p/1579399100",
+  "collectedAt": "2026-12-21",
+  "priceCents": 5790,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-travesseiro-50x70.webp",
+  "difficulty": "medio"
+ },
+ {
+  "slug": "mochila-escolar-basica",
+  "name": "Mochila Escolar Preta para Notebook",
+  "category": "Papelaria",
+  "currency": "BRL",
+  "store": "Casas Bahia",
+  "sourceUrl": "https://www.casasbahia.com.br/mochila-escolar-notebook-v-1071-preta-vighs/p/1582232413",
+  "collectedAt": "2026-12-21",
+  "priceCents": 11012,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-mochila-escolar-basica.webp",
+  "difficulty": "medio"
+ },
+ {
+  "slug": "fralda-huggies",
+  "name": "Fralda Huggies Máxima Proteção tamanho G pacote 32 unidades",
+  "category": "Bebê",
+  "currency": "BRL",
+  "store": "Drogaria São Paulo",
+  "sourceUrl": "https://www.drogariasaopaulo.com.br/fralda-huggies-maxima-protecao-g-32-unidades-17nb918017b84940/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 7366,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-fralda-huggies.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "lenco-umedecido-bebe",
+  "name": "Lenço Umedecido Pampers Cuidado de Bebê pacote 48 unidades",
+  "category": "Bebê",
+  "currency": "BRL",
+  "store": "Marche",
+  "sourceUrl": "https://checkout.marche.com.br/products/lencos-umedecidos-pampers-fresh-clean-48-unidades?variant=42337311522895",
+  "collectedAt": "2026-12-21",
+  "priceCents": 2599,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-lenco-umedecido-bebe.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "maionese-hellmanns-500g",
+  "name": "Maionese Hellmann's Tradicional pote 500g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/maionese-hellmann-s-500g-hellmanns/p/decjd51d4c/me/mnes/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1444,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-maionese-hellmanns-500g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "ketchup-heinz-397g",
+  "name": "Ketchup Heinz Tradicional frasco 397g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Carrefour Mercado",
+  "sourceUrl": "https://mercado.carrefour.com.br/ketchup-heinz-tradicional-397g-8883300/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1299,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-ketchup-heinz-397g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "aveia-quaker-450g",
+  "name": "Aveia em Flocos Quaker caixa 450g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Atacadão",
+  "sourceUrl": "http://www.atacadao.com.br/aveia-quaker-flocos-67860/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1350,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-aveia-quaker-450g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "tempero-sazon",
+  "name": "Tempero Sazón para Carnes pacote 60g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Savegnago",
+  "sourceUrl": "https://www.savegnago.com.br/tempero-pronto-sazon-60g-vermelho-carne/p?idsku=4391",
+  "collectedAt": "2026-12-21",
+  "priceCents": 735,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-tempero-sazon.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "milho-pipoca-yoki-400g",
+  "name": "Milho para Pipoca Yoki Premium pacote 400g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Hortifruti",
+  "sourceUrl": "https://www.hortifruti.com.br/milho-para-pipoca-premium-tipo-1-yoki-400g/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 699,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-milho-pipoca-yoki-400g.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "feijao-preto-combrasil-1kg",
+  "name": "Feijão Preto Combrasil Tipo 1 pacote 1kg",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Hortifruti",
+  "sourceUrl": "https://www.hortifruti.com.br/feijao-preto-combrasil-tipo-1-1kg-137603/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 949,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-feijao-preto-combrasil-1kg.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "yakult-6un",
+  "name": "Leite Fermentado Yakult pacote 6 unidades",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Angeloni",
+  "sourceUrl": "https://super.angeloni.com.br/leite-fermentado-yakult-40-conjunto-com-6-unidades-480g-2458932/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1619,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-yakult-6un.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "escova-dente-oral-b",
+  "name": "Escova de Dentes Oral-B Indicator pacote 2 unidades",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Savegnago",
+  "sourceUrl": "https://www.savegnago.com.br/escova-dental-oral-b-indicat-puls-leve-2pague1-30/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1795,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-escova-dente-oral-b.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "cotonete-johnsons",
+  "name": "Hastes Flexíveis Cotonetes Johnson's caixa 75 unidades",
+  "category": "Beleza",
+  "currency": "BRL",
+  "store": "Droga Raia",
+  "sourceUrl": "https://www.drogaraia.com.br/hastes-flexiveis-cotonetes-johnson-amp-johnson-75-unidades-896261.html",
+  "collectedAt": "2026-12-21",
+  "priceCents": 862,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-cotonete-johnsons.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "papel-toalha-snob",
+  "name": "Papel Toalha Snob pacote 2 rolos",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/papel-toalha-snob-pacote-com-2-rolos/p/cjbe08be9g/me/ptlh/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1085,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-papel-toalha-snob.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "fosforo-fiat-lux",
+  "name": "Fósforos Fiat Lux caixa com 10 caixinhas",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Super Nosso",
+  "sourceUrl": "https://www.supernosso.com/7417-fosforo-de-seguranca-fiat-lux-pinheiro-caixa-madeira-10-unidades-de-40-fosforos-cada/p?idsku=17685",
+  "collectedAt": "2026-12-21",
+  "priceCents": 699,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-fosforo-fiat-lux.webp",
+  "difficulty": "facil"
+ },
+ {
+  "slug": "guarda-chuva",
+  "name": "Guarda-Chuva Dobrável Automático",
+  "category": "Casa",
+  "currency": "BRL",
+  "store": "Magazine Luiza",
+  "sourceUrl": "https://www.magazineluiza.com.br/guarda-chuva-preto-automatico-triplo-resistente-a-raios-uv-dobravel-grosso-e-duravel-com-others/p/ha92e44300/md/guso/",
+  "collectedAt": "2026-12-21",
+  "priceCents": 6451,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-guarda-chuva.webp",
+  "difficulty": "medio"
+ },
+ {
+  "slug": "manteiga-aviacao-200g",
+  "name": "Manteiga Aviação com Sal tablete 200g",
+  "category": "Mercado",
+  "currency": "BRL",
+  "store": "Angeloni",
+  "sourceUrl": "https://super.angeloni.com.br/manteiga-aviacao-extra-com-sal-tablete-200g-1035790/p",
+  "collectedAt": "2026-12-21",
+  "priceCents": 1690,
+  "priceNote": null,
+  "imageUrl": "img/brl-cur-manteiga-aviacao-200g.webp",
+  "difficulty": "facil"
  }
 ]

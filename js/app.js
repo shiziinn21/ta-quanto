@@ -153,31 +153,81 @@ async function loadCatalog(cur){
   catalogCache[cur] = data;
   return data;
 }
+/* Dificuldade (js/modos-core.js é a fonte da regra; aqui só o uso).
+   facil/medio/dificil no catálogo, legado sem campo = medio.
+   Dia 3 facil + 2 medio, duelo/relâmpago facil+medio, livre pelo
+   seletor — absurdo (dificil) só onde o jogador pediu desafio. */
+const tqCore = () => window.TQ_MODOS || null;
+function difficultyOf(p){
+  const core = tqCore();
+  if(core && core.difficultyOf) return core.difficultyOf(p);
+  const v = String((p && p.difficulty) || "").toLowerCase()
+    .replace(/[áàâã]/g,"a").replace(/[éèê]/g,"e").replace(/[íìî]/g,"i");
+  return ["facil","medio","dificil"].includes(v) ? v : "medio";
+}
+const DIFF_LABEL = {facil:"Fácil", medio:"Médio", dificil:"Difícil"};
+/* Selinho discreto no card: Fácil/Médio/Difícil — "Absurdo" só no modo
+   livre Absurdos (labelOverride). Não revela preço, só o nível. */
+function difficultyBadgeHtml(p, labelOverride){
+  const level = difficultyOf(p);
+  const label = labelOverride || DIFF_LABEL[level];
+  return `<span class="diff-badge diff-${level}${label==="Absurdo"?" diff-absurdo":""}" title="Dificuldade do produto">${esc(label)}</span>`;
+}
+function difficultyCountsLabel(products){
+  const core = tqCore();
+  const comp = core && core.compositionOf ? core.compositionOf(products)
+    : products.reduce((c,p)=>{ c[difficultyOf(p)]++; return c; },
+        {facil:0,medio:0,dificil:0});
+  const parts = [];
+  if(comp.facil) parts.push(`${comp.facil} ${comp.facil===1?"fácil":"fáceis"}`);
+  if(comp.medio) parts.push(`${comp.medio} ${comp.medio===1?"médio":"médios"}`);
+  if(comp.dificil) parts.push(`${comp.dificil} ${comp.dificil===1?"difícil":"difíceis"}`);
+  return parts.join(" · ");
+}
+/* Rodada do dia: determinística no fuso de São Paulo, 3 facil + 2 medio
+   (fallback mais próximo se faltar nível na moeda; ver modos-core). */
 function dailyProducts(){
-  const r = rng(hashSeed(todayStr()+"|"+currency));
-  const sorted = [...catalog].sort((a,b)=>a.priceCents-b.priceCents);
-  const picks = [], used = new Set();
-  for(let tier=0; tier<5; tier++){
-    const lo = Math.floor(sorted.length*tier/5), hi = Math.max(lo+1, Math.floor(sorted.length*(tier+1)/5));
-    let idx = lo + Math.floor(r()*(hi-lo)), guard=0;
-    while(used.has(sorted[idx].slug) && guard++<50) idx = lo + Math.floor(r()*(hi-lo));
-    used.add(sorted[idx].slug); picks.push(sorted[idx]);
-  }
-  return picks;
+  const core = tqCore();
+  if(core && core.dailyProducts)
+    return core.dailyProducts(catalog, todayStr(), currency, 5).products;
+  // Sem o core (não deveria acontecer): mesma composição, sorteio local.
+  const r = rng(hashSeed(todayStr()+"|"+currency+"|dia"));
+  const byLevel = lv => catalog.filter(p=>difficultyOf(p)===lv)
+    .sort((a,b)=>a.slug<b.slug?-1:1);
+  const shuffled = lv => { const a = byLevel(lv);
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const facil = shuffled("facil"), medio = shuffled("medio"),
+        dificil = shuffled("dificil");
+  const picks = [...facil.slice(0,3), ...medio.slice(0,2)];
+  for(const rest of [medio.slice(2), facil.slice(3), dificil])
+    for(const p of rest){ if(picks.length>=5) break; picks.push(p); }
+  return picks.slice(0,5);
 }
 function player(){
   const p = store.get("player",null);
-  const base = {name:"",streak:0,bestStreak:0,lastDaily:"",totalPoints:0,freePoints:0};
+  const base = {name:"",streak:0,bestStreak:0,lastDaily:"",totalPoints:0,freePoints:0,avatarIcon:null,playedDays:[]};
   if(!p || typeof p!=="object") return base;
   const num = v => isFinite(Number(v)) && Number(v)>0 ? Math.floor(Number(v)) : 0;
   return { name:cleanName(p.name), streak:num(p.streak), bestStreak:num(p.bestStreak),
     lastDaily:/^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily||"") ? p.lastDaily : "",
-    totalPoints:num(p.totalPoints), freePoints:num(p.freePoints) };
+    totalPoints:num(p.totalPoints), freePoints:num(p.freePoints),
+    avatarIcon:(window.TQ_MODOS && TQ_MODOS.normalizeAvatarIcon)
+      ? TQ_MODOS.normalizeAvatarIcon(p.avatarIcon) : null,
+    playedDays:Array.isArray(p.playedDays)
+      ? p.playedDays.filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).slice(-400) : [] };
 }
 function savePlayer(p){ store.set("player",p); renderPills(); }
 function renderPills(){
   const p = player();
-  $("#pill-streak").innerHTML = `🔥 <strong>${p.streak||0}</strong> dias`;
+  const d = (window.TQ_MODOS && TQ_MODOS.streakPanelData)
+    ? TQ_MODOS.streakPanelData({todayKey:todayStr(), lastDaily:p.lastDaily,
+        streak:p.streak, bestStreak:p.bestStreak, playedDays:p.playedDays})
+    : {current:p.streak||0};
+  const pill = $("#pill-streak");
+  pill.innerHTML = `🔥 <strong>${d.current}</strong> ${d.current===1?"dia":"dias"}`;
+  pill.setAttribute("aria-label",
+    `Foguinho: ${d.current} ${d.current===1?"dia seguido":"dias seguidos"}. Abrir painel da sequência`);
   $("#pill-points").innerHTML = `<strong>${(p.totalPoints||0).toLocaleString("pt-BR")}</strong> pts`;
 }
 function dotsHtml(total, done){
@@ -185,12 +235,13 @@ function dotsHtml(total, done){
   for(let i=0;i<total;i++) h+=`<span class="${i<done?"done":i===done?"now":""}"></span>`;
   return h+"</div>";
 }
-function productCard(p, cur=currency){
+function productCard(p, cur=currency, opts={}){
   const imgUrl = safeUrl(p.imageUrl);
   const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-  return `<div class="cat">${esc(p.category)}</div>${img}<div class="pname">${esc(p.name)}</div>
+  const badgeLabel = typeof opts==="string" ? opts : opts.difficultyLabel;
+  return `<div class="p-head">${img}<div class="p-info"><div class="cat-row"><span class="cat">${esc(p.category)}</span>${difficultyBadgeHtml(p, badgeLabel)}</div><div class="pname">${esc(p.name)}</div>
     ${p.priceNote?`<p class="source">Detalhe que muda o preço: <strong style="color:#fff">${esc(p.priceNote)}</strong></p>`:""}
-    <div class="source">Valor tirado de: <strong style="color:#fff">${esc(p.store)}</strong> · conferido em ${fmtDate(p.collectedAt)}</div>
+    <div class="source">Valor tirado de: <strong style="color:#fff">${esc(p.store)}</strong> · conferido em ${fmtDate(p.collectedAt)}</div></div></div>
     <div class="bigq">${(CUR[cur]||CUR.BRL).symbol} ?</div>`;
 }
 function revealHtml(p, guessCents, cur=currency){
@@ -203,10 +254,10 @@ function revealHtml(p, guessCents, cur=currency){
 }
 function guessFormHtml(btnLabel, cur=currency){
   const ph = CUR[cur].decimals===0 ? "0" : "0" + MASK_SEP[cur].dec + "00";
-  return `<label class="f" for="guess">Seu chute em ${CUR[cur].symbol}</label>
+  return `<div class="guess-box"><label class="f" for="guess">Seu chute em ${CUR[cur].symbol}</label>
     <input type="text" inputmode="numeric" id="guess" placeholder="${ph}" autocomplete="off" enterkeyhint="go" aria-describedby="guess-hint">
     <p class="muted small" id="guess-hint" role="status" aria-live="polite"></p>
-    <button class="btn" id="guess-btn">${btnLabel}</button>`;
+    <button class="btn" id="guess-btn">${btnLabel}</button></div>`;
 }
 function bindGuess(onGuess, opts={}){
   const cur = typeof opts==="string" ? opts : (opts.cur || currency);
@@ -223,6 +274,7 @@ function bindGuess(onGuess, opts={}){
       input.setAttribute("aria-invalid","true"); input.focus(); return;
     }
     sent = true;
+    document.body.classList.remove("tq-typing");
     const btn = $("#guess-btn"); if(btn) btn.disabled = true;
     input.disabled = true;
     if(opts && opts.priceCents && window.TQ_recordGuess)
@@ -230,6 +282,48 @@ function bindGuess(onGuess, opts={}){
     onGuess(g);
   };
   $("#guess-btn").onclick = go;
+  /* Modo digitando no mobile: ao focar o chute (teclado abre), o CSS
+     compacta a rodada (body.tq-typing) pra produto+infos+campo+botão
+     caberem acima do teclado, sem rolar. Sai no blur com atraso (pra
+     o toque no Chutar não perder o alvo) e ao enviar. */
+  let typingTimer = null;
+  const setTyping = on=>{
+    clearTimeout(typingTimer);
+    if(on){ document.body.classList.add("tq-typing"); alignGuessCard(); }
+    else typingTimer = setTimeout(()=>document.body.classList.remove("tq-typing"), 350);
+  };
+  const alignGuessCard = ()=>{
+    if(!window.matchMedia("(max-width:699px)").matches) return;
+    const card = input.closest(".card"); if(!card) return;
+    requestAnimationFrame(()=>{
+      const vv = window.visualViewport;
+      const top = card.getBoundingClientRect().top + window.scrollY - 8;
+      window.scrollTo({top: Math.max(0, top), behavior:"auto"});
+      void vv;
+    });
+  };
+  /* Só compacta quando o toque é do usuário: o focus() automático ao
+     abrir a rodada não esconde hero/abas antes de ele decidir jogar. */
+  let userTouchedGuess = false;
+  input.addEventListener("pointerdown", ()=>{ userTouchedGuess = true; setTyping(true); });
+  input.addEventListener("focus", ()=>{ if(userTouchedGuess) setTyping(true); });
+  input.addEventListener("blur", ()=>setTyping(false));
+  if(window.visualViewport && !window.__tqVvBound){
+    window.__tqVvBound = true;
+    let vvTimer = null;
+    window.visualViewport.addEventListener("resize", ()=>{
+      if(!document.body.classList.contains("tq-typing")) return;
+      clearTimeout(vvTimer);
+      vvTimer = setTimeout(()=>{
+        const el = document.getElementById("guess");
+        const card = el && el.closest(".card");
+        if(card && document.activeElement===el)
+          window.scrollTo({top: Math.max(0, card.getBoundingClientRect().top + window.scrollY - 8), behavior:"auto"});
+      }, 60);
+    });
+  }
+  const guessBtn = $("#guess-btn");
+  if(guessBtn) guessBtn.addEventListener("pointerdown", e=>e.preventDefault());
   input.addEventListener("input", ()=>{
     input.removeAttribute("aria-invalid");
     const hint = $("#guess-hint"); if(hint) hint.textContent = "";
@@ -315,7 +409,7 @@ async function renderRanking(){
   rows = (Array.isArray(rows)?rows:[])
     .filter(r=>r && isFinite(Number(r.score)))
     .map(r=>({name:cleanName(r.name)||"Jogador", score:Math.max(0,Math.floor(Number(r.score))),
-              avatar:safeUrl(r.avatar), me:!!r.me}));
+              avatar:safeUrl(r.avatar), icon:r.icon, me:!!r.me}));
   if(!rows.length){
     if(geral){
       el.innerHTML = '<p class="muted small">' + (rankingError
@@ -347,7 +441,7 @@ async function renderRanking(){
   }
   if(seq!==rankingSeq) return;
   el.innerHTML = `<table class="rank"><tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Pontos</th></tr>` +
-    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}${esc(r.name)}${r.title?` <span class="rank-title">${esc(r.title)}</span>`:""}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
+    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:r.name,avatarUrl:r.avatar,icon:r.me&&window.TQ_currentAvatarIcon?TQ_currentAvatarIcon():r.icon,size:26}):""}${esc(r.name)}${r.title?` <span class="rank-title">${esc(r.title)}</span>`:""}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
     (window.TQ_AUTH && TQ_AUTH.loggedIn ? "" : '<p class="muted small" style="margin-top:8px">Entre com o Google para sua pontuação ficar salva na sua conta.</p>');
 }
 
@@ -394,13 +488,14 @@ function renderDaily(){
         : (p.lastDaily===yStr ? (p.streak||0)+1 : 1);
       p.bestStreak = Math.max(p.bestStreak||0,p.streak);
       p.lastDaily = dayKey;
+      p.playedDays = [...new Set([...(p.playedDays||[]), dayKey])].slice(-400);
       p.totalPoints = (p.totalPoints||0)+score;
       savePlayer(p);
       submitDailyToRanking(score, dayKey).then(renderRanking);
       renderDaily(); return;
     }
     const p = products[i];
-    $("#screen").innerHTML = `<div class="card"><div class="muted small">Produto ${i+1} de 5 · rodada de hoje</div>
+    $("#screen").innerHTML = `<div class="card"><div class="muted small">Produto ${i+1} de 5 · rodada de hoje · ${difficultyCountsLabel(products)}</div>
       ${dotsHtml(5,i)}${productCard(p)}${guessFormHtml("Chutar")}</div>`;
     bindGuess(g=>{
       guesses.push(g); i++;
@@ -415,43 +510,109 @@ function renderDaily(){
   step();
 }
 
-/* ---------- Modo livre + categorias ---------- */
+/* ---------- Modo livre + categorias + dificuldade ----------
+   Seletor de dificuldade (persistido): Fácil = só facil,
+   Normal = facil+medio (padrão, sem absurdo), Difícil = medio+dificil,
+   Absurdos = só dificil. Categoria+dificuldade sem itens NÃO troca em
+   silêncio: avisa na tela e oferece o fallback pra pessoa clicar. */
+const FREE_DIFF_OPTIONS = [
+  {key:"facil",    label:"Fácil",    desc:"só produtos fáceis"},
+  {key:"normal",   label:"Normal",   desc:"fáceis e médios, sem absurdo"},
+  {key:"dificil",  label:"Difícil",  desc:"médios e difíceis"},
+  {key:"absurdos", label:"Absurdos", desc:"só os difíceis/absurdos"}
+];
 let freeCats = new Set(), freeSeen = [], freeScore = 0, freeCount = 0;
-function renderFreeSetup(){
+let freeDifficulty = (()=>{ const core = tqCore();
+  const saved = store.get("free_difficulty","normal");
+  return core && core.normalizeFreeDifficulty
+    ? core.normalizeFreeDifficulty(saved)
+    : (FREE_DIFF_OPTIONS.some(o=>o.key===saved) ? saved : "normal"); })();
+function freeDiffOption(){
+  return FREE_DIFF_OPTIONS.find(o=>o.key===freeDifficulty) || FREE_DIFF_OPTIONS[1];
+}
+function freePoolNow(cats=freeCats, diff=freeDifficulty){
+  const core = tqCore();
+  if(core && core.freePool) return core.freePool(catalog, diff, [...cats]);
+  const levels = {facil:["facil"],normal:["facil","medio"],
+    dificil:["medio","dificil"],absurdos:["dificil"]}[diff] || ["facil","medio"];
+  return catalog.filter(p=>levels.includes(difficultyOf(p)) &&
+    (cats.size===0 || cats.has(p.category)));
+}
+function renderFreeSetup(message){
+  const opt = freeDiffOption();
+  // Contagens já dentro da dificuldade escolhida: o número no chip é o
+  // que realmente pode cair, então categoria vazia aparece como (0).
+  const inDiff = freePoolNow(new Set());
   const counts = {};
-  catalog.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
+  catalog.forEach(p=>{ if(!(p.category in counts)) counts[p.category]=0; });
+  inDiff.forEach(p=>counts[p.category]++);
   categories = Object.keys(counts).sort();
+  const pool = freePoolNow();
+  const empty = !pool.length;
+  // Fallbacks honestos (só com clique): Normal nas mesmas categorias
+  // e/ou essa dificuldade em todas as categorias.
+  const canNormal = empty && freeDifficulty!=="normal" &&
+    freePoolNow(freeCats,"normal").length>0;
+  const canAllCats = empty && freeCats.size>0 && inDiff.length>0;
+  const notice = typeof message==="string" && message
+    ? `<p class="setup-warn" role="alert">${esc(message)}</p>` : "";
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Modo livre</h2>
-    <p class="muted">Escolhe as variedades que você quer jogar — pode marcar várias.</p>
-    <div class="chips"><button class="chip ${freeCats.size===0?"on":""}" data-cat="__all" aria-pressed="${freeCats.size===0}">Todas (${catalog.length})</button>
+    <p class="muted">Escolhe a dificuldade e as variedades que você quer jogar — pode marcar várias categorias.</p>
+    ${notice}
+    <label class="f">Dificuldade</label>
+    <div class="chips">${FREE_DIFF_OPTIONS.map(o=>
+      `<button class="chip ${o.key===freeDifficulty?"on":""}" data-diff="${o.key}" aria-pressed="${o.key===freeDifficulty}">${o.label}</button>`).join("")}</div>
+    <p class="muted small">${opt.label}: ${opt.desc}.</p>
+    <label class="f">Categorias</label>
+    <div class="chips"><button class="chip ${freeCats.size===0?"on":""}" data-cat="__all" aria-pressed="${freeCats.size===0}">Todas (${inDiff.length})</button>
     ${categories.map(c=>`<button class="chip ${freeCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${freeCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
-    <button class="btn" id="free-start">Começar</button></div>`;
-  document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
+    ${empty
+      ? `<p class="setup-warn" role="alert">Nenhum produto ${esc(opt.desc)} ${freeCats.size?"nas categorias marcadas":"nesta moeda"} — nessa combinação não tem o que sortear. Troca a dificuldade ou as categorias, ou usa um atalho:</p>
+         ${canNormal?`<button class="btn secondary" id="free-fallback-normal">Jogar no Normal${freeCats.size?" nessas categorias":""}</button>`:""}
+         ${canAllCats?`<button class="btn secondary" id="free-fallback-all">Ver todas as categorias em ${opt.label}</button>`:""}`
+      : `<p class="muted small">${pool.length} ${pool.length===1?"produto":"produtos"} nessa combinação.</p>`}
+    <button class="btn" id="free-start" ${empty?"disabled":""}>Começar</button></div>`;
+  document.querySelectorAll("[data-diff]").forEach(ch=>ch.onclick=()=>{
+    freeDifficulty = ch.dataset.diff;
+    store.set("free_difficulty", freeDifficulty);
+    renderFreeSetup();
+  });
+  document.querySelectorAll("[data-cat]").forEach(ch=>ch.onclick=()=>{
     const c = ch.dataset.cat;
     if(c==="__all") freeCats.clear();
     else freeCats.has(c) ? freeCats.delete(c) : freeCats.add(c);
     renderFreeSetup();
   });
+  const fbNormal = $("#free-fallback-normal");
+  if(fbNormal) fbNormal.onclick = ()=>{
+    freeDifficulty = "normal"; store.set("free_difficulty", freeDifficulty);
+    renderFreeSetup();
+  };
+  const fbAll = $("#free-fallback-all");
+  if(fbAll) fbAll.onclick = ()=>{ freeCats.clear(); renderFreeSetup(); };
   $("#free-start").onclick = ()=>{ freeSeen=[]; freeScore=0; freeCount=0; renderFreeNext(); };
 }
 function renderFreeNext(){
-  let pool = catalog.filter(p=>freeCats.size===0 || freeCats.has(p.category));
-  if(!pool.length){ freeCats.clear(); pool = catalog; }
+  const pool = freePoolNow();
+  if(!pool.length){
+    renderFreeSetup("Essa combinação de categoria + dificuldade ficou sem produtos. Escolhe outra pra continuar — nada foi trocado por você.");
+    return;
+  }
   let fresh = pool.filter(p=>!freeSeen.includes(p.slug));
   if(!fresh.length){ freeSeen=[]; fresh=pool; }
   const p = fresh[Math.floor(Math.random()*fresh.length)];
   freeSeen.push(p.slug);
-  $("#screen").innerHTML = `<div class="card"><div class="muted small">Modo livre · ${freeCount} produtos · ${freeScore.toLocaleString("pt-BR")} pts</div>
-    ${productCard(p)}${guessFormHtml("Chutar")}</div>`;
+  $("#screen").innerHTML = `<div class="card"><div class="muted small">Modo livre · ${freeDiffOption().label} · ${freeCount} produtos · ${freeScore.toLocaleString("pt-BR")} pts</div>
+    ${productCard(p, currency, {difficultyLabel: freeDifficulty==="absurdos" ? "Absurdo" : undefined})}${guessFormHtml("Chutar")}</div>`;
   bindGuess(g=>{
     const pts = scoreFor(g,p.priceCents); freeScore+=pts; freeCount++;
     const pl = player(); pl.freePoints=(pl.freePoints||0)+pts; pl.totalPoints=(pl.totalPoints||0)+pts; savePlayer(pl);
     $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(p.name)}</div>
       ${revealHtml(p,g)}<button class="btn" id="next">Próximo produto</button>
-      <button class="btn secondary" id="change-cats">Trocar categorias</button></div>
+      <button class="btn secondary" id="change-cats">Trocar categorias/dificuldade</button></div>
       <div class="ad-slot" data-ad-slot="free-reveal">Publicidade</div>`;
     $("#next").onclick = renderFreeNext;
-    $("#change-cats").onclick = renderFreeSetup;
+    $("#change-cats").onclick = ()=>renderFreeSetup();
     initAds();
   }, {priceCents:p.priceCents, context:"free"});
 }
@@ -501,6 +662,7 @@ async function fetchDuelRow(code){
 }
 function rowToDuel(r){
   const clean = sanitizeDuel({ currency:r.currency, creator:r.creator_name,
+    creatorIcon:r.creator_icon, guestIcon:r.guest_icon,
     slugs:r.product_slugs, creatorGuesses:r.creator_guesses,
     guest:r.guest_name, guestGuesses:r.guest_guesses, status:r.status }, r.code);
   if(clean) delete clean._fromLink;
@@ -514,6 +676,7 @@ async function duelWrite(path, method, body){
   try{ return await sb(path, {method, body:JSON.stringify(body)}); }
   catch(e){
     const slim = {...body}; delete slim.status; delete slim.started_at; delete slim.guest_joined_at;
+    delete slim.creator_icon; delete slim.guest_icon;
     if(Object.keys(slim).length === Object.keys(body).length) throw e;
     return sb(path, {method, body:JSON.stringify(slim)});
   }
@@ -522,16 +685,19 @@ async function duelWrite(path, method, body){
 function renderDuelSetup(){
   creatingDuel = false;
   stopDuelPoll(); setCurrencyLocked(false);
+  // Contagens só de facil+medio: é o que pode cair no duelo (sem absurdo).
   const counts = {};
-  catalog.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
+  catalog.forEach(p=>{ if(!(p.category in counts)) counts[p.category]=0;
+    if(difficultyOf(p)!=="dificil") counts[p.category]++; });
   categories = Object.keys(counts).sort();
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Duelo com amigo ⚔️</h2>
     <p class="muted">Você cria o duelo e recebe um <strong style="color:#fff">código</strong>. Manda o código (ou o link) pro seu amigo: <strong style="color:#fff">o jogo só começa quando ele entrar</strong>. Vocês jogam os mesmos produtos — quem chegar mais perto ganha a rodada e no final sai o campeão.</p>
     <label class="f" for="duel-my-name">Seu nome no duelo</label>
     <input type="text" id="duel-my-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(player().name||"")}">
     <label class="f">Categorias do duelo</label>
+    <p class="muted small">Só produtos fáceis e médios no duelo — absurdo fica pro modo livre. O número é quantos podem cair.</p>
     <div class="chips"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all" aria-pressed="${duelCats.size===0}">Todas</button>
-    ${categories.map(c=>`<button class="chip ${duelCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${duelCats.has(c)}">${esc(c)}</button>`).join("")}</div>
+    ${categories.map(c=>`<button class="chip ${duelCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${duelCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
     <label class="f">Quantos produtos?</label>
     <div class="chips">
       <button class="chip ${duelSize===5?"on":""}" data-size="5" aria-pressed="${duelSize===5}">5 produtos</button>
@@ -586,22 +752,33 @@ function renderDuelSetup(){
   $("#duel-join-code").addEventListener("keydown", e=>{ if(e.key==="Enter") join(); });
 }
 function pickDuelProducts(){
-  let pool = catalog.filter(p=>duelCats.size===0 || duelCats.has(p.category));
-  pool = [...pool].sort(()=>Math.random()-0.5);
-  return pool.slice(0, Math.min(duelSize, pool.length));
+  // Duelo só facil+medio, respeitando as categorias escolhidas.
+  const core = tqCore();
+  const pool = core && core.commonPool
+    ? core.commonPool(catalog, [...duelCats])
+    : catalog.filter(p=>difficultyOf(p)!=="dificil" &&
+        (duelCats.size===0 || duelCats.has(p.category)));
+  if(core && core.pickRandomProducts)
+    return core.pickRandomProducts(pool, duelSize);
+  return [...pool].sort(()=>Math.random()-0.5)
+    .slice(0, Math.min(duelSize, pool.length));
 }
 let creatingDuel = false;
 async function createDuel(){
   if(creatingDuel) return;
   creatingDuel = true;
   const products = pickDuelProducts();
-  if(!products.length){ creatingDuel = false;
+  if(products.length<duelSize){ creatingDuel = false;
     const err0 = $("#duel-create-error");
-    if(err0) err0.textContent = "Nenhum produto nessas categorias. Marca outra categoria e tenta de novo.";
+    if(err0) err0.textContent = !products.length
+      ? "Nenhum produto fácil/médio nessas categorias (duelo não tem absurdo). Marca outra categoria e tenta de novo."
+      : `Só há ${products.length} produtos fáceis/médios nessas categorias, mas o duelo pede ${duelSize}. Marca mais categorias${duelSize===10?" ou escolhe 5 produtos":""} e tenta de novo.`;
     return; }
   const nameInput = $("#duel-my-name");
   const me = cleanName(nameInput && nameInput.value) || player().name || "Desafiante";
-  const duel = { code:duelCode(), currency, creator:me, slugs:products.map(p=>p.slug),
+  const duel = { code:duelCode(), currency, creator:me,
+    creatorIcon:window.TQ_currentAvatarIcon ? TQ_currentAvatarIcon() : null,
+    guestIcon:null, slugs:products.map(p=>p.slug),
     creatorGuesses:[], guest:null, guestGuesses:null, status:"waiting" };
   const btn = $("#duel-create"), err = $("#duel-create-error");
   if(btn) btn.disabled = true;
@@ -609,6 +786,7 @@ async function createDuel(){
     btn.textContent = "Criando sala…";
     try{
       await duelWrite("duels","POST",{ code:duel.code, currency:duel.currency, creator_name:duel.creator,
+        creator_icon:duel.creatorIcon,
         product_slugs:duel.slugs, creator_guesses:[], status:"waiting" });
       const saved = await fetchDuelRow(duel.code);
       if(!saved) throw new Error("duelo não confirmado no banco");
@@ -652,8 +830,8 @@ function renderDuelWaiting(duel, role, products){
     <a class="btn duel-whats" id="duel-whats" target="_blank" rel="noopener"
        href="https://wa.me/?text=${encodeURIComponent(`Te desafio no Tá Quanto? ⚔️ Entra no meu duelo com o código ${duel.code} ou pelo link: ${link}`)}">Mandar no WhatsApp</a>
     <div class="duel-players">
-      <div class="duel-player in"><span>✅</span> ${esc(duel.creator)}${role==="creator"?' <span class="muted small">(você)</span>':""}</div>
-      <div class="duel-player ${duel.guest?"in":"waiting"}"><span>${duel.guest?"✅":"⏳"}</span> ${duel.guest?esc(duel.guest)+(role==="guest"?' <span class="muted small">(você)</span>':""):"aguardando adversário…"}</div>
+      <div class="duel-player in">${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.creator,icon:role==="creator"&&window.TQ_currentAvatarIcon?TQ_currentAvatarIcon():duel.creatorIcon,size:34}):"<span>✅</span>"} ${esc(duel.creator)}${role==="creator"?' <span class="muted small">(você)</span>':""}</div>
+      <div class="duel-player ${duel.guest?"in":"waiting"}">${duel.guest?(window.TQ_avatarHtml?TQ_avatarHtml({name:duel.guest,icon:role==="guest"&&window.TQ_currentAvatarIcon?TQ_currentAvatarIcon():duel.guestIcon,size:34}):"<span>✅</span>")+" "+esc(duel.guest)+(role==="guest"?' <span class="muted small">(você)</span>':""):"<span>⏳</span> aguardando adversário…"}</div>
     </div>
     <p class="duel-status" id="duel-status" role="status" aria-live="polite">${bothIn
       ? `🎉 ${esc(role==="creator"?duel.guest:duel.creator)} entrou! ${started?"O duelo já começou — bora!":"Quando quiser, toca em Começar."}`
@@ -705,7 +883,8 @@ function renderDuelWaiting(duel, role, products){
     if(!fresh) return;
     const guestArrived = !duel.guest && fresh.guest;
     const otherStarted = duel.status!=="playing" && fresh.status==="playing";
-    duel.guest = fresh.guest; duel.status = fresh.status;
+    duel.guest = fresh.guest; duel.guestIcon = fresh.guestIcon;
+    duel.creatorIcon = fresh.creatorIcon || duel.creatorIcon; duel.status = fresh.status;
     duel.creatorGuesses = fresh.creatorGuesses; duel.guestGuesses = fresh.guestGuesses;
     if(otherStarted && duel.creator && duel.guest){
       stopDuelPoll();
@@ -828,9 +1007,9 @@ function renderDuelResult(duel, products){
   }).join("");
   const champ = cPts>gPts ? duel.creator : gPts>cPts ? duel.guest : "Empate";
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">${champ==="Empate"?"Empate! 🤝":`🏆 ${esc(champ)} ganhou o duelo!`}</h2>
-    <p class="muted">${esc(duel.creator)} <strong style="color:#fff">${cPts.toLocaleString("pt-BR")} pts</strong> (${cWins} rodadas) ×
-    <strong style="color:#fff">${gPts.toLocaleString("pt-BR")} pts</strong> (${gWins} rodadas) ${esc(duel.guest)}</p>
-    <table class="rank"><tr><th scope="col">Produto</th><th>${esc(duel.creator)}</th><th>${esc(duel.guest)}</th></tr>${rows}</table>
+    <p class="muted">${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.creator,icon:duel.creatorIcon,size:28}):""}${esc(duel.creator)} <strong style="color:#fff">${cPts.toLocaleString("pt-BR")} pts</strong> (${cWins} rodadas) ×
+    <strong style="color:#fff">${gPts.toLocaleString("pt-BR")} pts</strong> (${gWins} rodadas) ${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.guest,icon:duel.guestIcon,size:28}):""}${esc(duel.guest)}</p>
+    <table class="rank"><tr><th scope="col">Produto</th><th>${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.creator,icon:duel.creatorIcon,size:22}):""}${esc(duel.creator)}</th><th>${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.guest,icon:duel.guestIcon,size:22}):""}${esc(duel.guest)}</th></tr>${rows}</table>
     <button class="btn" id="duel-rematch">Criar outro duelo</button>
     <button class="btn secondary" id="duel-share-result">Compartilhar resultado</button></div>
     <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
@@ -856,6 +1035,10 @@ function sanitizeDuel(raw, code){
   return {
     code, currency: CUR[raw.currency] ? raw.currency : "BRL",
     creator: cleanName(raw.creator) || "Desafiante",
+    creatorIcon: (window.TQ_MODOS && TQ_MODOS.normalizeAvatarIcon)
+      ? TQ_MODOS.normalizeAvatarIcon(raw.creatorIcon) : null,
+    guestIcon: (window.TQ_MODOS && TQ_MODOS.normalizeAvatarIcon)
+      ? TQ_MODOS.normalizeAvatarIcon(raw.guestIcon) : null,
     slugs, creatorGuesses: guesses(raw.creatorGuesses) || [],
     guest: raw.guest ? (cleanName(raw.guest) || null) : null,
     guestGuesses: guesses(raw.guestGuesses),
@@ -940,6 +1123,7 @@ async function openDuelFromUrl(){
     guestJoining = true;
     const btn = $("#guest-start"); btn.disabled = true;
     duel.guest = cleanName($("#guest-name").value) || "Desafiado";
+    duel.guestIcon = window.TQ_currentAvatarIcon ? TQ_currentAvatarIcon() : null;
     if(sbOn() && !duel._fromLink){
       btn.disabled = true; btn.textContent = "Entrando na sala…";
       try{
@@ -955,7 +1139,8 @@ async function openDuelFromUrl(){
         if(!row || !row.guest_name){
           const claimed = await duelWrite(
             `duels?code=eq.${encodeURIComponent(code)}&guest_name=is.null`,"PATCH",
-            { guest_name:duel.guest, status:creatorDone?"playing":"ready",
+            { guest_name:duel.guest, guest_icon:duel.guestIcon,
+              status:creatorDone?"playing":"ready",
               guest_joined_at:new Date().toISOString() });
           if(Array.isArray(claimed) && !claimed.length){
             $("#guest-error").textContent = "Ops, outra pessoa entrou nesse duelo antes de você. Pede um código novo.";
