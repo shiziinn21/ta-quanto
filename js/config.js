@@ -4,6 +4,6 @@
 window.TQ_CONFIG = {
   SUPABASE_URL: "https://gfpukxegfbohsyfefmqp.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_XgmrCdRHQpUWuQ0KiIKtPQ_LUG8sPvF",
-  ADSENSE_CLIENT: "",
+  ADSENSE_CLIENT: "ca-pub-9197068154425454",
   SITE_URL: "https://ta-quanto-inky.vercel.app"
 };
