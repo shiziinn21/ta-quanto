@@ -209,25 +209,64 @@
   }
   async function renderProfile(){
     const el = $("#profile"); if(!el) return;
+    // Re-render dentro do painel aberto não joga a rolagem pro topo
+    // (trocar ícone/nick no meio da grade tem que ficar onde estava).
+    const panel = document.querySelector("#profile-panel");
+    const keepScroll = panel && window.TQ_profileIsOpen && TQ_profileIsOpen()
+      ? panel.scrollTop : null;
     const logged = window.TQ_AUTH && TQ_AUTH.loggedIn;
     const data = await profileData();
     const lv = data.level;
-    const head = logged && TQ_AUTH.profile
-      ? `<div class="profile-head">${window.TQ_myAvatarHtml?TQ_myAvatarHtml(56):""}
-         <div><strong>${esc(TQ_AUTH.profile.display_name)}</strong><br>
-         <span class="muted small">${data.totalPoints.toLocaleString("pt-BR")} pts acumulados na conta</span></div></div>`
-      : `<div class="profile-head">${window.TQ_myAvatarHtml?TQ_myAvatarHtml(56):""}
-         <div><strong>${esc(player().name || "Visitante")}</strong><br>
-         <span class="muted small">Entre com o Google para nível, título e medalhas ficarem salvos na conta. Sem entrar, vale neste aparelho.</span></div></div>`;
+    const nick = logged && TQ_AUTH.profile
+      ? TQ_AUTH.profile.display_name : (player().name || "");
+    const streak = window.TQ_streakData ? TQ_streakData()
+      : { current: player().streak || 0, best: player().bestStreak || 0 };
+    const head = `<div class="profile-hero">
+      ${window.TQ_myAvatarHtml?TQ_myAvatarHtml(96):""}
+      <div class="profile-nick-form">
+        <label class="f" for="nick-input" style="margin-top:0">Seu nick${logged?" (único — só você usa)":""}</label>
+        <div class="profile-nick-row">
+          <input type="text" id="nick-input" maxlength="24" autocomplete="nickname"
+            placeholder="Ex.: Shi" value="${esc(nick)}" aria-describedby="nick-status">
+          <button type="button" class="btn" id="nick-save">Salvar</button>
+        </div>
+        <p class="muted small" id="nick-status" role="status" aria-live="polite">${logged
+          ? "Ninguém pode usar o mesmo nick que você — nem com letra maiúscula diferente."
+          : "Sem entrar, o nome vale neste aparelho. Entrando com o Google, o nick fica único e salvo na conta."}</p>
+        <div class="nick-suggestions" id="nick-suggestions"></div>
+      </div>
+    </div>`;
     const progress = lv.nextTitle
       ? `<div class="progress"><i style="width:${Math.round((lv.progress0a1||0)*100)}%"></i></div>
          <div class="level-next">Faltam ${(lv.pointsToNext||0).toLocaleString("pt-BR")} pts para <strong style="color:#fff">${esc(lv.nextTitle)}</strong></div>`
       : `<div class="level-next">Nível máximo — você virou Lenda do Chute. 👑</div>`;
+    const statsRow = `<div class="profile-stats">
+      <button type="button" class="profile-stat" id="profile-streak"
+        aria-haspopup="dialog" aria-label="Foguinho: ${streak.current} dias seguidos. Abrir painel da sequência">
+        <strong>🔥 ${streak.current}</strong>
+        <span>${streak.current===1?"dia seguido":"dias seguidos"} · recorde ${streak.best}</span>
+      </button>
+      <div class="profile-stat" role="img"
+        aria-label="${data.totalPoints.toLocaleString("pt-BR")} pontos acumulados">
+        <strong>${data.totalPoints.toLocaleString("pt-BR")}</strong>
+        <span>pontos acumulados${logged?" na conta":""}</span>
+      </div>
+    </div>`;
+    const account = logged
+      ? `<div class="profile-account">
+           <p class="muted small">Conta Google conectada — nick, ícone, pontos e medalhas salvos nela.</p>
+           <button type="button" class="btn secondary" id="profile-signout">Sair da conta</button>
+         </div>`
+      : `<div class="profile-account">
+           <p class="muted small">Entre com o Google pra garantir seu nick único e salvar nível, título, medalhas e ícone na conta. Sem entrar, dá pra jogar normal.</p>
+           <button type="button" class="btn" id="profile-signin">Entrar com Google</button>
+         </div>`;
     el.innerHTML = `${head}
       <div class="level-line"><span class="level-icon">${esc(lv.icon||"🎯")}</span>
         <div><div class="level-title">${esc(lv.title)}</div>
         <div class="level-next">Nível ${lv.level} de ${M.LEVELS.length}</div></div></div>
       ${progress}
+      ${statsRow}
       <h3 style="margin:18px 0 4px">Medalhas</h3>
       <div class="ach-grid">${data.achievements.map(a=>`
         <div class="ach ${a.unlocked?"unlocked":"locked"}">
@@ -236,9 +275,22 @@
           <div class="ach-desc">${esc(a.description)}</div>
           <div class="ach-prog">${a.unlocked?"Desbloqueada ✅":`${Math.min(a.current,a.goal).toLocaleString("pt-BR")} / ${a.goal.toLocaleString("pt-BR")}`}</div>
         </div>`).join("")}</div>
-      ${window.TQ_profilePickerHtml ? TQ_profilePickerHtml(data.stats) : ""}`;
+      ${window.TQ_profilePickerHtml ? TQ_profilePickerHtml(data.stats) : ""}
+      ${account}`;
     if(window.TQ_bindProfilePicker) TQ_bindProfilePicker(el, data.stats);
+    if(window.TQ_bindNickForm) TQ_bindNickForm(el);
+    const streakBtn = el.querySelector("#profile-streak");
+    if(streakBtn) streakBtn.onclick = ()=>{
+      if(window.TQ_openStreak) TQ_openStreak(); };
+    const signin = el.querySelector("#profile-signin");
+    if(signin) signin.onclick = ()=>{
+      if(window.TQ_AUTH && TQ_AUTH.signIn) TQ_AUTH.signIn(); };
+    const signout = el.querySelector("#profile-signout");
+    if(signout) signout.onclick = ()=>{
+      if(window.TQ_AUTH && TQ_AUTH.signOut) TQ_AUTH.signOut(); };
+    if(window.TQ_refreshProfileButton) TQ_refreshProfileButton();
     if(window.TQ_checkIconUnlocks) TQ_checkIconUnlocks(data.stats);
+    if(keepScroll !== null && panel) panel.scrollTop = keepScroll;
   }
   window.TQ_renderProfile = renderProfile;
 

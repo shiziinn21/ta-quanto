@@ -20,14 +20,17 @@
     catch(e){ return ""; }
   };
 
-  function emit(){ listeners.forEach(fn=>{ try{ fn(user, profile); }catch(e){} }); renderBar(); syncLocalName(); }
+  function emit(){ listeners.forEach(fn=>{ try{ fn(user, profile); }catch(e){} });
+    renderBar(); syncLocalName();
+    if(window.TQ_refreshProfileButton) TQ_refreshProfileButton(); }
   function syncLocalName(){
     if(!profile || !profile.display_name) return;
     try{
       const p = JSON.parse(localStorage.getItem("tq_player") || "{}");
       if(p.name !== profile.display_name){ p.name = profile.display_name; localStorage.setItem("tq_player", JSON.stringify(p)); }
     }catch(e){}
-    const input = $("#player-name"); if(input) input.value = profile.display_name;
+    const input = $("#nick-input");
+    if(input && document.activeElement !== input) input.value = profile.display_name;
   }
 
   function renderBar(){
@@ -60,12 +63,21 @@
       (user.email||"Jogador").split("@")[0]) || "Jogador";
     // Cria o perfil na primeira entrada (trigger no banco também faz isso;
     // aqui é a garantia pelo front). ignoreDuplicates: nunca sobrescreve
-    // um nome que o jogador já editou.
+    // um nome que o jogador já editou. Nick é único: se o nome do Google
+    // já for de outra conta, tenta variações (Shi -> Shi2...) em vez de
+    // quebrar o primeiro login.
     try{
-      await client.from("profiles").upsert(
-        { id:user.id, display_name:fallbackName,
-          avatar_url:safeAvatar(meta.avatar_url || meta.picture) || null },
-        { onConflict:"id", ignoreDuplicates:true });
+      const candidates = [fallbackName,
+        ...((window.TQ_MODOS && TQ_MODOS.nickSuggestions)
+          ? TQ_MODOS.nickSuggestions(fallbackName) : [])];
+      for(const cand of candidates){
+        const { error } = await client.from("profiles").upsert(
+          { id:user.id, display_name:cand,
+            avatar_url:safeAvatar(meta.avatar_url || meta.picture) || null },
+          { onConflict:"id", ignoreDuplicates:true });
+        if(!error) break;
+        if(!isNickTakenError(error)) break;
+      }
       // avatar_icon pode não existir ainda (schema-perfil.sql não rodado):
       // tenta com a coluna e cai pra leitura sem ela, sem quebrar o login.
       let { data, error } = await client.from("profiles")
@@ -114,18 +126,69 @@
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
   }
 
+  /* ---------- Nick único ----------
+     Ninguém com o mesmo nick (case-insensitive): índice único em
+     lower(display_name) no banco (schema-perfil.sql) + checagem aqui
+     antes de salvar, pra mensagem ser clara e vir com sugestões.
+     Convidado/duelo com nome livre não passa por aqui — só a conta. */
+  const nickKey = v => (window.TQ_MODOS && TQ_MODOS.nickKey)
+    ? TQ_MODOS.nickKey(v)
+    : String(v ?? "").replace(/\s+/g," ").trim().toLowerCase();
+  function isNickTakenError(error){
+    if(!error) return false;
+    const msg = String(error.message || error.details || "");
+    return error.code === "23505" ||
+      /tq_profiles_display_name|duplicate key|unique/i.test(msg);
+  }
+  // true = livre (ou já é o meu), false = de outra conta, null = não deu pra checar.
+  async function nickAvailable(name){
+    name = cleanName(name);
+    if(!name || !client) return null;
+    if(profile && nickKey(profile.display_name) === nickKey(name)) return true;
+    try{
+      // ilike com % _ \ escapados = igualdade sem diferenciar caixa.
+      const pattern = name.replace(/[\\%_]/g, "\\$&");
+      const { data, error } = await client.from("profiles")
+        .select("id,display_name").ilike("display_name", pattern).limit(5);
+      if(error) return null;
+      return !(data || []).some(r =>
+        nickKey(r.display_name) === nickKey(name) && (!user || r.id !== user.id));
+    }catch(e){ return null; }
+  }
+  async function freeNickSuggestions(name, max){
+    const cands = (window.TQ_MODOS && TQ_MODOS.nickSuggestions)
+      ? TQ_MODOS.nickSuggestions(name) : [];
+    const free = [];
+    for(const cand of cands){
+      if(free.length >= (max || 3)) break;
+      if(await nickAvailable(cand) !== false) free.push(cand);
+    }
+    return free;
+  }
+  async function nickTakenError(name){
+    const err = new Error("Esse nick já existe, escolhe outro.");
+    err.code = "nick-taken";
+    err.suggestions = await freeNickSuggestions(name, 3).catch(()=>[]);
+    return err;
+  }
+
   async function rename(name){
     name = cleanName(name);
     if(!name) throw new Error("Nome vazio");
     if(!client || !user) return null;
+    if(profile && profile.display_name === name) return profile;
+    if(await nickAvailable(name) === false) throw await nickTakenError(name);
     let { data, error } = await client.from("profiles")
       .update({ display_name:name, updated_at:new Date().toISOString() })
-      .eq("id", user.id).select("id,display_name,avatar_url,avatar_icon").single();
-    if(error){
+      .eq("id", user.id).select("id,display_name,avatar_url,avatar_icon,is_owner").single();
+    if(error && !isNickTakenError(error)){
       ({ data, error } = await client.from("profiles")
         .update({ display_name:name, updated_at:new Date().toISOString() })
         .eq("id", user.id).select("id,display_name,avatar_url").single());
     }
+    // Corrida: alguém pegou o nick entre a checagem e o salvar —
+    // o índice único barra e a mensagem continua a mesma.
+    if(isNickTakenError(error)) throw await nickTakenError(name);
     if(error) throw error;
     profile = { ...(profile||{}), ...data }; emit();
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
@@ -261,7 +324,7 @@
     displayName(){ return profile ? profile.display_name : ""; },
     accessToken(){ return null; }, // supabase-js cuida do token nas chamadas dele
     onChange(fn){ listeners.push(fn); },
-    signIn, signOut, rename, setAvatarIcon, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
+    signIn, signOut, rename, nickAvailable, setAvatarIcon, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
   };
   document.addEventListener("DOMContentLoaded", renderBar);
 })();

@@ -92,17 +92,44 @@ grant select, insert, update, delete on public.profiles to service_role;
 -- Nome vazio/só espaços cai para o próximo candidato e por fim para
 -- 'Jogador': sem isso, um full_name vazio violaria o check de tamanho
 -- dentro do trigger e derrubaria a criação da conta inteira.
+-- Nick é único (índice em schema-perfil.sql): nome do Google igual
+-- ao de outra conta ganha variação (Nome2, Nome3...) em vez de
+-- quebrar o cadastro. Mesma função do schema-perfil.sql.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
+declare
+  base text;
+  candidate text;
+  suffix text;
 begin
+  base := left(coalesce(
+    nullif(trim(new.raw_user_meta_data->>'full_name'), ''),
+    nullif(trim(new.raw_user_meta_data->>'name'), ''),
+    nullif(split_part(coalesce(new.email, ''), '@', 1), ''),
+    'Jogador'), 24);
+  foreach suffix in array array['','2','3','7','21','_tq','_real','_oficial']
+  loop
+    candidate := left(base, 24 - length(suffix)) || suffix;
+    begin
+      insert into public.profiles (id, display_name, avatar_url)
+      values (
+        new.id,
+        candidate,
+        nullif(coalesce(new.raw_user_meta_data->>'avatar_url',
+                        new.raw_user_meta_data->>'picture'), '')
+      )
+      on conflict (id) do nothing;
+      return new;
+    exception when unique_violation then
+      -- nick já é de outra conta: tenta a próxima variação
+      continue;
+    end;
+  end loop;
+  -- Último recurso (todas as variações ocupadas): nick com pedaço do id.
   insert into public.profiles (id, display_name, avatar_url)
   values (
     new.id,
-    left(coalesce(
-      nullif(trim(new.raw_user_meta_data->>'full_name'), ''),
-      nullif(trim(new.raw_user_meta_data->>'name'), ''),
-      nullif(split_part(coalesce(new.email, ''), '@', 1), ''),
-      'Jogador'), 24),
+    left(base, 15) || '-' || left(replace(new.id::text, '-', ''), 8),
     nullif(coalesce(new.raw_user_meta_data->>'avatar_url',
                     new.raw_user_meta_data->>'picture'), '')
   )
@@ -116,16 +143,42 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- Backfill de contas que já existam (não sobrescreve perfil existente).
+-- Nick único: se o nome já for de outra conta (ou repetir entre os
+-- próprios backfills), entra com sufixo do id em vez de quebrar.
 insert into public.profiles (id, display_name, avatar_url)
-select u.id,
-       left(coalesce(
-         nullif(trim(u.raw_user_meta_data->>'full_name'), ''),
-         nullif(trim(u.raw_user_meta_data->>'name'), ''),
-         nullif(split_part(coalesce(u.email, ''), '@', 1), ''),
-         'Jogador'), 24),
-       nullif(coalesce(u.raw_user_meta_data->>'avatar_url',
-                       u.raw_user_meta_data->>'picture'), '')
-from auth.users u
+select id,
+       case when rn = 1 and not taken then base
+            else left(base, 15) || '-' || left(replace(id::text, '-', ''), 8)
+       end,
+       avatar_url
+from (
+  select u.id,
+         left(coalesce(
+           nullif(trim(u.raw_user_meta_data->>'full_name'), ''),
+           nullif(trim(u.raw_user_meta_data->>'name'), ''),
+           nullif(split_part(coalesce(u.email, ''), '@', 1), ''),
+           'Jogador'), 24) as base,
+         nullif(coalesce(u.raw_user_meta_data->>'avatar_url',
+                         u.raw_user_meta_data->>'picture'), '') as avatar_url,
+         row_number() over (
+           partition by regexp_replace(lower(btrim(left(coalesce(
+             nullif(trim(u.raw_user_meta_data->>'full_name'), ''),
+             nullif(trim(u.raw_user_meta_data->>'name'), ''),
+             nullif(split_part(coalesce(u.email, ''), '@', 1), ''),
+             'Jogador'), 24))), '\s+', ' ', 'g')
+           order by u.created_at, u.id) as rn,
+         exists (
+           select 1 from public.profiles p
+           where regexp_replace(lower(btrim(p.display_name)), '\s+', ' ', 'g')
+               = regexp_replace(lower(btrim(left(coalesce(
+                   nullif(trim(u.raw_user_meta_data->>'full_name'), ''),
+                   nullif(trim(u.raw_user_meta_data->>'name'), ''),
+                   nullif(split_part(coalesce(u.email, ''), '@', 1), ''),
+                   'Jogador'), 24))), '\s+', ' ', 'g')
+         ) as taken
+  from auth.users u
+  where not exists (select 1 from public.profiles p where p.id = u.id)
+) b
 on conflict (id) do nothing;
 
 -- =====================================================================

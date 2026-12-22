@@ -19,7 +19,9 @@
 #ranking-card,.prose{animation:tq-fade-in .45s ease-out both}
 .pimg{animation:tq-img-in .38s ease-out both}
 .hero .q{animation:tq-breathe 3.2s ease-in-out infinite;transform-origin:50% 85%}
-#pill-streak{display:inline-block;animation:tq-flame 1.8s ease-in-out infinite;transform-origin:left center}
+/* Foguinho parado e escuro (css/perfil.css): animação infinita no
+   topo irritava — removida a pedido do Shi (22/12). */
+#pill-streak{display:inline-flex;align-items:center;gap:5px}
 .dots span{transform-origin:left center}
 .dots span.done{animation:tq-dot-fill .35s ease-out both}
 .dots span.now{animation:tq-pop .4s ease-out both}
@@ -75,7 +77,9 @@ footer.site-footer{margin-top:44px;border-top:1px solid var(--line);padding:30px
 /* Jogar primeiro: hero, moeda, modos e o jogo; convite de login,
    anúncio, ranking e perfil depois (sem travar quem chegou agora). */
 .hero{order:1}.currency-box{order:2}nav.modes{order:3}#screen{order:4}
-#auth-bar{order:5}.ad-home{order:6}#ranking-card{order:7}#profile-card{order:8}
+#auth-bar{order:5}.ad-home{order:6}#ranking-card{order:7}
+/* Perfil não é mais card lá embaixo: é o botão no topo + painel
+   sobreposto (css/perfil.css). */
 
 /* ---------- Tablet ---------- */
 @media(min-width:700px){

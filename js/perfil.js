@@ -172,6 +172,7 @@
     choosing = false;
     pendingIcon = undefined;
     previewLockedId = null;
+    refreshProfileButton();
     if(window.TQ_renderProfile) await TQ_renderProfile();
     if(window.TQ_refreshRanking) TQ_refreshRanking();
     const st = $("#icon-pick-status");
@@ -224,6 +225,153 @@
     }
   }
 
+
+  /* ---------- Botão de perfil no topo + painel sobreposto ----------
+     Ícones NÃO ficam mais lá embaixo: o botão no topo (avatar + nick)
+     abre uma aba sobreposta (drawer), não outra página. Dentro:
+     avatar grande, nick editável, título/progresso, foguinho, pontos,
+     medalhas e personalização (ícones + foto do Google) — o conteúdo
+     é o #profile renderizado pelo modos.js (TQ_renderProfile). */
+  function myNick(){
+    if(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.profile)
+      return TQ_AUTH.profile.display_name || "Jogador";
+    try{ return player().name || "Perfil"; }catch(e){ return "Perfil"; }
+  }
+  function refreshProfileButton(){
+    const btn = $("#profile-btn"); if(!btn) return;
+    const nick = myNick();
+    const av = $("#profile-btn-avatar");
+    if(av) av.innerHTML = avatarHtml({
+      name: nick === "Perfil" ? "Você" : nick,
+      avatarUrl: (window.TQ_AUTH && TQ_AUTH.profile)
+        ? TQ_AUTH.profile.avatar_url : "",
+      icon: currentIcon(), size: 32});
+    const label = $("#profile-btn-nick");
+    if(label) label.textContent = nick;
+    btn.setAttribute("aria-label",
+      `Abrir meu perfil${nick && nick !== "Perfil" ? " de " + nick : ""}`);
+  }
+  window.TQ_refreshProfileButton = refreshProfileButton;
+
+  let profileLastFocus = null;
+  function ensureProfileOverlay(){
+    let ov = $("#profile-overlay");
+    if(ov) return ov;
+    ov = document.createElement("div");
+    ov.id = "profile-overlay";
+    ov.className = "profile-overlay";
+    ov.hidden = true;
+    ov.innerHTML = `<div class="profile-panel" role="dialog" aria-modal="true"
+        aria-labelledby="profile-title" id="profile-panel">
+      <button type="button" class="profile-close" id="profile-close"
+        aria-label="Fechar perfil">✕</button>
+      <h2 id="profile-title">Meu perfil</h2>
+      <div id="profile"><p class="muted small">Carregando seu perfil…</p></div>
+    </div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener("click", e=>{ if(e.target === ov) closeProfile(); });
+    ov.querySelector("#profile-close").onclick = closeProfile;
+    return ov;
+  }
+  function profileKeys(e){
+    if(e.key !== "Escape") return;
+    // Foguinho aberto por cima: o Esc fecha ele primeiro.
+    if($("#streak-overlay")) return;
+    e.preventDefault(); closeProfile();
+  }
+  function openProfile(){
+    const ov = ensureProfileOverlay();
+    if(!ov.hidden) return;
+    profileLastFocus = document.activeElement;
+    ov.hidden = false;
+    document.body.classList.add("tq-profile-open");
+    document.addEventListener("keydown", profileKeys, true);
+    const panel = $("#profile-panel"); if(panel) panel.scrollTop = 0;
+    refreshProfileButton();
+    if(window.TQ_renderProfile) TQ_renderProfile();
+    const close = $("#profile-close"); if(close) close.focus();
+  }
+  function closeProfile(){
+    const ov = $("#profile-overlay");
+    if(!ov || ov.hidden) return;
+    ov.hidden = true;
+    document.body.classList.remove("tq-profile-open");
+    document.removeEventListener("keydown", profileKeys, true);
+    pendingIcon = undefined; previewLockedId = null;
+    refreshProfileButton();
+    if(profileLastFocus && document.contains(profileLastFocus))
+      profileLastFocus.focus();
+  }
+  window.TQ_openProfile = openProfile;
+  window.TQ_closeProfile = closeProfile;
+  window.TQ_profileIsOpen = ()=>{
+    const ov = $("#profile-overlay"); return !!(ov && !ov.hidden);
+  };
+
+  /* Nick editável dentro do painel. Logado: nick único da conta
+     (TQ_AUTH.rename checa disponibilidade e devolve sugestões).
+     Visitante: nome livre neste aparelho (duelo/convidado continua
+     livre; a unicidade vale pra conta). */
+  window.TQ_bindNickForm = function(root){
+    const scope = root || document;
+    const input = scope.querySelector("#nick-input");
+    const save = scope.querySelector("#nick-save");
+    const status = scope.querySelector("#nick-status");
+    const sugg = scope.querySelector("#nick-suggestions");
+    if(!input || !save) return;
+    const logged = !!(window.TQ_AUTH && TQ_AUTH.loggedIn);
+    const say = (msg, cls)=>{
+      if(status){ status.textContent = msg || "";
+        status.className = cls ? "small " + cls : "muted small"; }
+    };
+    const showSuggestions = list=>{
+      if(!sugg) return;
+      sugg.innerHTML = (list || []).map(n=>
+        `<button type="button" data-nick-suggestion="${esc(n)}">${esc(n)}</button>`).join("");
+      sugg.querySelectorAll("[data-nick-suggestion]").forEach(b=>{
+        b.onclick = ()=>{ input.value = b.dataset.nickSuggestion;
+          sugg.innerHTML = ""; say(""); input.focus(); };
+      });
+    };
+    const submit = async ()=>{
+      if(save.disabled) return;
+      const name = String(input.value || "").replace(/\s+/g," ").trim()
+        .slice(0,24).trim();
+      input.value = name;
+      if(!name){ say("Digita um nick antes de salvar.", "nick-erro"); input.focus(); return; }
+      save.disabled = true; say("Salvando…");
+      try{
+        if(logged){
+          await TQ_AUTH.rename(name);
+          say(`Nick salvo: ${name} ✅ Só você usa esse nick.`, "nick-ok");
+        }else{
+          const p = player(); p.name = name; savePlayer(p);
+          say(`Nome salvo neste aparelho: ${name} ✅ Entrando com o Google, o nick fica único e salvo na conta.`, "nick-ok");
+        }
+        showSuggestions([]);
+        refreshProfileButton();
+        if(window.TQ_renderProfile) await TQ_renderProfile();
+        // O re-render troca o #nick-status: repete a confirmação no novo.
+        const fresh = document.querySelector("#nick-status");
+        if(fresh){ fresh.textContent = logged
+            ? `Nick salvo: ${name} ✅ Só você usa esse nick.`
+            : `Nome salvo neste aparelho: ${name} ✅`;
+          fresh.className = "small nick-ok"; }
+        if(window.TQ_refreshRanking) TQ_refreshRanking();
+      }catch(err){
+        if(err && err.code === "nick-taken"){
+          say("Esse nick já existe, escolhe outro. 👇", "nick-erro");
+          showSuggestions(err.suggestions || []);
+        }else{
+          say("Não consegui salvar o nick agora. Tenta de novo em instantes.", "nick-erro");
+        }
+      }finally{ save.disabled = false; }
+    };
+    save.onclick = submit;
+    input.addEventListener("keydown", e=>{
+      if(e.key === "Enter"){ e.preventDefault(); submit(); }
+    });
+  };
 
   /* ---------- Comemoração de desbloqueio ---------- */
   const SEEN_KEY = "tq_seen_unlocked_icons";
@@ -376,7 +524,20 @@
   document.addEventListener("DOMContentLoaded", ()=>{
     const pill = $("#pill-streak");
     if(pill) pill.addEventListener("click", openStreak);
+    ensureProfileOverlay();
+    // Preenche o painel (escondido) já na abertura da página: abrir
+    // depois é instantâneo e o toast de ícone desbloqueado dispara.
+    if(window.TQ_renderProfile) TQ_renderProfile();
+    const btn = $("#profile-btn");
+    if(btn) btn.addEventListener("click", openProfile);
+    refreshProfileButton();
     syncLocalIconToAccount();
-    if(window.TQ_AUTH && TQ_AUTH.onChange) TQ_AUTH.onChange(syncLocalIconToAccount);
+    if(window.TQ_AUTH && TQ_AUTH.onChange) TQ_AUTH.onChange(()=>{
+      syncLocalIconToAccount();
+      refreshProfileButton();
+      // Painel aberto e conta mudou (entrou/saiu): re-renderiza dentro.
+      if(window.TQ_profileIsOpen && TQ_profileIsOpen() &&
+         window.TQ_renderProfile) TQ_renderProfile();
+    });
   });
 })();

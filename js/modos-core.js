@@ -789,7 +789,7 @@
   /* Ícones de perfil (estilo Netflix: bichinhos pré-definidos)          */
   /* ------------------------------------------------------------------ */
 
-  // Coleção simples aprovada pelo Shi (22 + 4 do jogo, 22/12/2026): vetor chapado,
+  // Coleção simples aprovada pelo Shi (22 + 4 do jogo + 3 objetos, 22/12/2026): vetor chapado,
   // sem cara de IA; garota com moeda na mão (sem saco de dinheiro).
   var PROFILE_ICONS = [
     { id: 'dc-pinguim-moeda', emoji: '🐧', label: 'Pinguim da Moeda', color: '#14406e', fav: true },
@@ -817,7 +817,10 @@
     { id: 'dc-termometro-fofo', emoji: '🌡️', label: 'Termômetro Fofo', color: '#5a7d1e', fav: true },
     { id: 'dc-calculadora-sonolenta', emoji: '🧮', label: 'Calculadora Sonolenta', color: '#d96c1e', fav: true },
     { id: 'dc-calendario-foguinho', emoji: '📅', label: 'Calendário Foguinho', color: '#14406e', fav: true },
-    { id: 'dc-fantasma-pergunta', emoji: '👻', label: 'Fantasminha ?', color: '#5b2a86', fav: true }
+    { id: 'dc-fantasma-pergunta', emoji: '👻', label: 'Fantasminha ?', color: '#5b2a86', fav: true },
+    { id: 'dc-coroa-torta', emoji: '👑', label: 'Coroa Torta', color: '#a31621', fav: true },
+    { id: 'dc-etiqueta-preco', emoji: '🏷️', label: 'Etiqueta de Preço', color: '#5b2a86', fav: true },
+    { id: 'dc-chave-dourada', emoji: '🔑', label: 'Chave Dourada', color: '#5a7d1e', fav: true }
   ];
   /*
    * Ícones especiais desbloqueáveis (ideia do Shi: brincar com
@@ -844,6 +847,15 @@
     { id: 'cerebro-ouro', emoji: '🧠', label: 'Cérebro de Ouro',
       color: '#3a2a5c', tier: 'raro', img: 'img/icons/coruja-lupa.webp',
       unlock: { metric: 'totalPoints', goal: 50000, title: 'Grão-Mestre' } },
+    { id: 'etiqueta-ouro', emoji: '🏷️', label: 'Etiqueta de Ouro',
+      color: '#0a1428', tier: 'raro',
+      unlock: { metric: 'totalPoints', goal: 30000, title: 'Mestre do Preço' } },
+    { id: 'cabra-lendaria', emoji: '🐐', label: 'Cabra Dourada',
+      color: '#101820', tier: 'lendario',
+      unlock: { metric: 'totalPoints', goal: 120000, title: 'Lenda do Chute' } },
+    { id: 'foguinho-coroa', emoji: '🔥', label: 'Foguinho Rei',
+      color: '#200a0a', tier: 'raro',
+      unlock: { metric: 'bestStreak', goal: 14 } },
     // Conquistas
     { id: 'vulcao', emoji: '🌋', label: 'Vulcão',
       color: '#5c1f08', tier: 'especial', fav: true,
@@ -893,16 +905,16 @@
     tartaruga: 'medalha-semana', abelha: 'dc-hamster-moeda', cavalo: 'dc-hamster-moeda',
     peixe: 'dc-pinguim-moeda', borboleta: 'dc-coelho-curioso', flamingo: 'dc-pinguim-moeda',
     estrela: 'gato', raio: 'tempestade', foguete: 'dc-coruja-misteriosa',
-    controle: 'dc-gato-preto', coroa: 'gato', diamante: 'dc-pinguim-moeda',
+    controle: 'dc-gato-preto', coroa: 'dc-coroa-torta', diamante: 'dc-pinguim-moeda',
     fogo: 'vulcao', fantasma: 'estrela-premiada', pirata: 'dc-pinguim-moeda',
-    'etiqueta-pergunta': 'dc-gato-preto', cofrinho: 'dc-pinguim-moeda',
+    'etiqueta-pergunta': 'dc-etiqueta-preco', cofrinho: 'dc-pinguim-moeda',
     'carrinho-mercado': 'dc-pinguim-moeda', 'codigo-barras': 'dc-gato-preto',
     'lupa-preco': 'cerebro-ouro', 'nota-asas': 'dc-pinguim-moeda',
     cofre: 'dc-pinguim-moeda', 'balanca-preco': 'dc-coruja-misteriosa',
     cartao: 'dc-coelho-orelha-caida', 'diamante-pix': 'dc-pinguim-moeda',
     'cerebro-moeda': 'cerebro-ouro', 'olho-preco': 'cerebro-ouro',
     'bau-tesouro': 'dc-pinguim-moeda', 'caixa-registradora': 'dc-coruja-misteriosa',
-    'chave-preco': 'dc-gato-preto', carteira: 'dc-pinguim-moeda',
+    'chave-preco': 'dc-chave-dourada', carteira: 'dc-pinguim-moeda',
     'foguete-preco': 'dc-coruja-misteriosa', 'astronauta-etiqueta': 'dc-hamster-moeda', 'capivara-coroa': 'dc-capivara-coroa',
     // Removidos na curadoria final do Shi -> selecionado mais próximo
     pinguim: 'dc-pinguim-moeda', sapo: 'medalha-semana', raposa: 'dc-coruja-misteriosa',
@@ -918,7 +930,7 @@
     'ourico-carteira': 'dc-pinguim-moeda', 'dino-termometro': 'termometro',
     'luva-ouro': 'trofeu-preco', 'disco-mil': 'alvo-cifrao',
     'alvo-perfeito': 'alvo-cifrao', 'primeiro-duelo': 'tempestade',
-    'pato-oculos': 'dc-pinguim-moeda', 'coelho-fofo': 'dc-coelho-curioso', 'coelho-sacola': 'dc-coelho-orelha-caida', 'raposa-calculadora': 'dc-coruja-misteriosa', 'pinguim-carrinho': 'dc-pinguim-moeda', 'urso-cofrinho': 'dc-pinguim-moeda', 'demonio-moeda': 'dc-gato-preto', 'caveira-laco': 'dc-gato-preto', 'guaxinim-nota': 'dc-pinguim-moeda', 'pato-sacola': 'dc-coelho-orelha-caida', 'etiqueta-ouro': 'dc-pinguim-moeda', 'trofeu-campeao': 'trofeu-preco', 'cabra-lendaria': 'dc-gato-preto', 'centenario': 'alvo-cifrao', 'diamante-50k': 'dc-pinguim-moeda', 'raio-duelo': 'tempestade', 'foguinho-coroa': 'vulcao',
+    'pato-oculos': 'dc-pinguim-moeda', 'coelho-fofo': 'dc-coelho-curioso', 'coelho-sacola': 'dc-coelho-orelha-caida', 'raposa-calculadora': 'dc-coruja-misteriosa', 'pinguim-carrinho': 'dc-pinguim-moeda', 'urso-cofrinho': 'dc-pinguim-moeda', 'demonio-moeda': 'dc-gato-preto', 'caveira-laco': 'dc-gato-preto', 'guaxinim-nota': 'dc-pinguim-moeda', 'pato-sacola': 'dc-coelho-orelha-caida', 'trofeu-campeao': 'trofeu-preco', 'centenario': 'alvo-cifrao', 'diamante-50k': 'dc-pinguim-moeda', 'raio-duelo': 'tempestade', 
     'gato-preto': 'dc-gato-preto', gato: 'dc-gato-preto', ninja: 'dc-gato-preto', astronauta: 'dc-coruja-misteriosa', garoto: 'dc-garoto', coelho: 'dc-coelho-curioso', 'pinguim-moeda': 'dc-pinguim-moeda', 'dino-moeda': 'dc-dino-moeda', corgi: 'dc-hamster-moeda', cachorro: 'dc-raposa-dormindo', 'gato-laranja': 'dc-raposa-confiante', 'gato-interrogacao': 'dc-gato-preto', 'gato-etiqueta': 'dc-gato-preto', 'shiba-feliz': 'dc-hamster-moeda', 'sacola-compras': 'dc-coelho-orelha-caida', calculadora: 'dc-calculadora-sonolenta', 'moeda-pergunta': 'dc-pinguim-moeda',
     // Fora da coleção simples final -> mais próximo
     'dc-axolote': 'dc-hamster-moeda', 'dc-polvo-moedas': 'dc-pinguim-moeda',
@@ -1031,6 +1043,36 @@
     if (v === 'google') return 'google';
     if (profileIconById(v)) return v;
     return LEGACY_ICON_ALIASES[v] || null;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Nickname único (conta logada)                                       */
+  /* ------------------------------------------------------------------ */
+
+  // Chave de comparação do nick: minúsculas, espaços colapsados.
+  // É a mesma normalização do índice único no banco
+  // (schema-perfil.sql): "Shi", " shi " e "SHI" são o mesmo nick.
+  function nickKey(name) {
+    return String(name == null ? '' : name)
+      .replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  // Sugestões quando o nick já existe: variações curtas do próprio
+  // nick, sempre dentro do limite de 24 caracteres do banco.
+  // nickSuggestions('Shi') -> ['Shi2', 'Shi3', 'Shi_oficial', ...]
+  function nickSuggestions(name) {
+    var base = String(name == null ? '' : name).replace(/\s+/g, ' ').trim();
+    if (!base) base = 'Jogador';
+    var suffixes = ['2', '3', '7', '_oficial', '_tq', '?', '21', '_real'];
+    var out = [], seen = {};
+    seen[nickKey(base)] = true;
+    suffixes.forEach(function (suf) {
+      var room = 24 - Array.from(suf).length;
+      var cand = Array.from(base).slice(0, Math.max(1, room)).join('').trim() + suf;
+      var k = nickKey(cand);
+      if (!seen[k]) { seen[k] = true; out.push(cand); }
+    });
+    return out;
   }
 
   /* ------------------------------------------------------------------ */
@@ -1253,6 +1295,8 @@
     iconUnlockState: iconUnlockState,
     specialIconStates: specialIconStates,
     newlyUnlockedIcons: newlyUnlockedIcons,
+    nickKey: nickKey,
+    nickSuggestions: nickSuggestions,
     streakPanelData: streakPanelData,
     nextMatchAction: nextMatchAction,
     flashWinner: flashWinner,

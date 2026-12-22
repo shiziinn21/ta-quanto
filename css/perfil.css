@@ -29,10 +29,98 @@
 .icon-pick.on .tq-avatar{border:none}
 .icon-pick-google .tq-avatar-photo{border:none;border-radius:50%}
 
-/* Foguinho: pill vira botão de verdade */
-button.pill{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+/* Foguinho: pill vira botão de verdade — fundo ESCURO Lima 4 sempre
+   (sem background o navegador pintava de branco, print do Shi 22/12)
+   e parada: nada de animação mexendo/piscando no topo. */
+.pill{background:var(--panel);color:#d8d8d8}
+.pill strong{color:#fff}
+button.pill{font:inherit;cursor:pointer;min-height:44px;animation:none}
 button.pill:hover{border-color:var(--lime)}
 button.pill:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+#pill-streak{animation:none}
+
+/* Botão de perfil no topo: avatar atual + nick */
+header.top .pills{align-items:center;justify-content:flex-end}
+.profile-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px 5px 6px;color:#fff;font:inherit;font-size:14px;font-weight:800;
+  cursor:pointer;max-width:190px}
+.profile-btn:hover{border-color:var(--lime)}
+.profile-btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.profile-btn-avatar{display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;background:var(--panel2);
+  font-size:17px;flex:none;overflow:hidden}
+.profile-btn-avatar .tq-avatar{width:32px!important;height:32px!important}
+.profile-btn-nick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){
+  header.top{gap:8px}
+  .logo{font-size:20px}
+  .pills{gap:6px;flex-wrap:nowrap}
+  .pill{padding:6px 10px;white-space:nowrap}
+  .profile-btn{padding:5px 10px 5px 5px;max-width:124px}
+  .profile-btn-nick{max-width:52px}
+  #pill-points{display:none} /* pontos moram no painel de perfil */
+}
+@media(max-width:380px){
+  .profile-btn-nick{display:none} /* só o avatar; nick dentro do painel */
+  .profile-btn{padding:5px}
+}
+
+/* Painel de perfil sobreposto (drawer): abre por cima, não é página.
+   Celular: folha que sobe de baixo, quase tela cheia, rolagem interna.
+   Desktop: gaveta à direita. */
+.profile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:55;
+  display:flex;align-items:flex-end;justify-content:center}
+.profile-overlay[hidden]{display:none}
+.profile-panel{position:relative;background:var(--panel);width:100%;
+  max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;
+  padding:22px 18px 30px;animation:tq-profile-in .26s ease}
+@keyframes tq-profile-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+body.tq-profile-open{overflow:hidden}
+.profile-close{position:sticky;top:0;float:right;width:44px;height:44px;
+  border-radius:50%;background:var(--panel2);border:1px solid var(--line);
+  color:#fff;font-size:17px;cursor:pointer;z-index:2}
+.profile-close:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.profile-panel h2{margin:0 52px 14px 0;font-size:26px}
+@media(min-width:700px){
+  .profile-overlay{align-items:stretch;justify-content:flex-end}
+  .profile-panel{width:min(460px,94vw);max-height:none;height:100dvh;
+    border-radius:26px 0 0 26px;border-bottom:1px solid var(--line);
+    padding:26px 24px 34px;animation:tq-profile-in-side .26s ease}
+  @keyframes tq-profile-in-side{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-panel{animation:none}
+}
+
+/* Cabeçalho do perfil dentro do painel */
+.profile-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.profile-hero .tq-avatar{border:none}
+.profile-nick-form{width:100%;max-width:360px;margin-top:8px;text-align:left}
+.profile-nick-row{display:flex;gap:8px;align-items:stretch}
+.profile-nick-row input[type=text]{flex:1;min-width:0;font-size:20px;
+  background:#000;border:1px solid var(--line);border-radius:14px;
+  padding:10px 14px;min-height:52px}
+.profile-nick-row input[type=text]:focus{border-color:var(--lime)}
+.profile-nick-row .btn{width:auto;margin-top:0;padding:12px 20px;font-size:16px;flex:none}
+#nick-status{min-height:20px;margin-top:8px}
+#nick-status.nick-erro{color:#ff9a9a}
+#nick-status.nick-ok{color:var(--lime)}
+.nick-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.nick-suggestions button{border:1px solid var(--lime);background:#16210a;color:#fff;
+  border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:800;
+  cursor:pointer;min-height:44px}
+.nick-suggestions button:hover{background:var(--lime);color:var(--lime-dark)}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.profile-stat{border:1px solid var(--line);background:var(--panel2);
+  border-radius:16px;padding:14px 10px;text-align:center;color:#fff;
+  font:inherit;cursor:pointer;min-height:76px}
+.profile-stat strong{display:block;font-size:24px;color:var(--lime)}
+.profile-stat span{color:var(--muted);font-size:12px;font-weight:700}
+button.profile-stat:hover{border-color:var(--lime)}
+button.profile-stat:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.profile-account{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
 
 /* Painel do foguinho */
 .streak-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:60;

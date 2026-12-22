@@ -6,9 +6,9 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const M = require("../js/modos-core.js");
 
-test("grade de ícones: 26 artes da coleção simples + 10 especiais, ids únicos, imagem em todos", () => {
-  assert.equal(M.PROFILE_ICONS.length, 26);
-  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 36); // 26 comuns + 10 especiais
+test("grade de ícones: 29 artes da coleção simples + 13 especiais, ids únicos, imagem em todos", () => {
+  assert.equal(M.PROFILE_ICONS.length, 29);
+  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 42); // 29 comuns + 13 especiais
   for (const i of M.ALL_PROFILE_ICONS) {
     assert.match(i.id, /^[a-z0-9-]+$/);
     assert.ok(i.emoji && i.label && /^#[0-9a-f]{6}$/i.test(i.color), i.id);
@@ -30,7 +30,9 @@ test("normalizeAvatarIcon: válido, google, lixo vira null", () => {
   assert.equal(M.normalizeAvatarIcon("coruja"), "cerebro-ouro");
   assert.equal(M.normalizeAvatarIcon("robo"), "dc-coruja-misteriosa");
   assert.equal(M.normalizeAvatarIcon("fantasma"), "estrela-premiada");
-  assert.equal(M.normalizeAvatarIcon("etiqueta-ouro"), "dc-pinguim-moeda");
+  assert.equal(M.normalizeAvatarIcon("etiqueta-ouro"), "etiqueta-ouro");
+  assert.equal(M.normalizeAvatarIcon("cabra-lendaria"), "cabra-lendaria");
+  assert.equal(M.normalizeAvatarIcon("foguinho-coroa"), "foguinho-coroa");
   assert.equal(M.normalizeAvatarIcon("pato-oculos"), "dc-pinguim-moeda");
   assert.equal(M.normalizeAvatarIcon(""), null);
   assert.equal(M.normalizeAvatarIcon(null), null);
@@ -112,4 +114,57 @@ test("SQL do perfil: coluna, check com os 27 ids (+legados) e views com avatar_i
   for (const v of ["ranking_daily","ranking_geral","ranking_weekly"])
     assert.ok(sql.includes(v), v);
   assert.match(sql, /p\.avatar_icon/);
+});
+
+test("nick único: chave ignora caixa/espaços e sugestões cabem em 24", () => {
+  assert.equal(M.nickKey("Shi"), "shi");
+  assert.equal(M.nickKey("  SHI  "), M.nickKey("shi"));
+  assert.equal(M.nickKey("Shi  Ziin"), "shi ziin");
+  const sug = M.nickSuggestions("Shi");
+  assert.ok(sug.length >= 3);
+  assert.ok(sug.includes("Shi2"));
+  assert.ok(!sug.some(n => M.nickKey(n) === "shi"));
+  assert.equal(new Set(sug.map(M.nickKey)).size, sug.length);
+  for (const n of M.nickSuggestions("UmNickBemCompridoMesmo123"))
+    assert.ok([...n].length <= 24, n);
+});
+
+test("reforma do perfil: botão no topo, painel sobreposto, nada lá embaixo", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="profile-btn"/);
+  assert.match(html, /id="profile-btn-avatar"/);
+  assert.match(html, /id="profile-btn-nick"/);
+  assert.doesNotMatch(html, /profile-card|id="player-name"|id="save-name"/);
+  const perfil = readFileSync(new URL("../js/perfil.js", import.meta.url), "utf8");
+  assert.match(perfil, /profile-overlay/);
+  assert.match(perfil, /TQ_openProfile/);
+  assert.match(perfil, /TQ_bindNickForm/);
+  assert.match(perfil, /Esse nick já existe, escolhe outro/);
+  const modos = readFileSync(new URL("../js/modos.js", import.meta.url), "utf8");
+  assert.match(modos, /id="nick-input"/);
+  assert.match(modos, /id="profile-streak"/);
+  assert.match(modos, /pontos acumulados/);
+  assert.match(modos, /Medalhas/);
+});
+
+test("foguinho: pill escura e parada (sem branco, sem animação infinita)", () => {
+  const perfilCss = readFileSync(new URL("../css/perfil.css", import.meta.url), "utf8");
+  assert.match(perfilCss, /\.pill\{background:var\(--panel\)/);
+  assert.match(perfilCss, /#pill-streak\{animation:none\}/);
+  const polish = readFileSync(new URL("../css/polish.css", import.meta.url), "utf8");
+  assert.doesNotMatch(polish, /#pill-streak\{[^}]*animation:tq-flame/);
+});
+
+test("nick único: checagem no front + índice único condicional no SQL", () => {
+  const auth = readFileSync(new URL("../js/auth.js", import.meta.url), "utf8");
+  assert.match(auth, /nickAvailable/);
+  assert.match(auth, /nick-taken/);
+  assert.match(auth, /23505/);
+  const sql = readFileSync(new URL("../supabase/schema-perfil.sql", import.meta.url), "utf8");
+  assert.match(sql, /create unique index if not exists tq_profiles_display_name_uidx/);
+  assert.match(sql, /lower\(btrim\(display_name\)\)/);
+  // Duplicados existentes: avisa e não quebra (índice só sem duplicado).
+  assert.match(sql, /nicks duplicados já existem/);
+  assert.match(sql, /handle_new_user/);
+  assert.match(sql, /unique_violation/);
 });

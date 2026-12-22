@@ -31,10 +31,10 @@ alter table public.profiles
   drop constraint if exists tq_profiles_avatar_icon_check;
 alter table public.profiles add constraint tq_profiles_avatar_icon_check
   check (avatar_icon is null or avatar_icon in (
-    -- grade atual: 26 coleção simples + 10 especiais; ids removidos/legados
+    -- grade atual: 29 coleção simples + 10 especiais; ids removidos/legados
     -- (axolote, polvo, tubarão, preguiça, corvo etc.) continuam aceitos
     -- pra escolha já salva não quebrar — o front mapeia pro mais próximo
-    'google', 'dc-pinguim-moeda', 'dc-raposa-confiante', 'dc-coelho-curioso', 'dc-raposa-dormindo', 'dc-panda-dinheiro', 'dc-dino-moeda', 'dc-fantasma-curioso', 'dc-capivara-coroa', 'dc-guaxinim-moedas', 'dc-sapo-desconfiado', 'dc-hamster-moeda', 'dc-axolote', 'dc-coruja-misteriosa', 'dc-gato-preto', 'dc-polvo-moedas', 'dc-porquinho-cofrinho', 'dc-dragao-tesouro', 'dc-tubarao-travesso', 'dc-ursinho-sonolento', 'dc-preguica-moedas', 'dc-morcego', 'dc-corvo-moeda', 'dc-coelho-orelha-caida', 'dc-monstrinho', 'dc-raposa-sombria', 'dc-garoto', 'dc-garota', 'dc-termometro-fofo', 'dc-calculadora-sonolenta', 'dc-calendario-foguinho', 'dc-fantasma-pergunta', 'gato-preto', 'gato', 'ninja', 'astronauta', 'garoto', 'coelho', 'pinguim-moeda', 'dino-moeda', 'corgi', 'cachorro', 'gato-laranja', 'gato-interrogacao', 'pato-oculos', 'coelho-fofo', 'gato-etiqueta', 'coelho-sacola', 'raposa-calculadora', 'pinguim-carrinho', 'urso-cofrinho', 'demonio-moeda', 'caveira-laco', 'shiba-feliz', 'guaxinim-nota', 'pato-sacola', 'sacola-compras', 'calculadora', 'moeda-pergunta', 'etiqueta-ouro', 'cerebro-ouro', 'trofeu-campeao', 'cabra-lendaria', 'vulcao', 'sol-30-dias', 'medalha-semana', 'centenario', 'diamante-50k', 'tempestade', 'termometro', 'trofeu-preco', 'raio-duelo', 'foguinho-coroa', 'alvo-cifrao', 'estrela-premiada', 'criador', 'coruja', 'robo', 'alien', 'polvo', 'leao', 'tigre', 'urso', 'koala', 'macaco', 'porco', 'unicornio', 'dragao', 'tartaruga', 'abelha', 'cavalo', 'peixe', 'borboleta', 'flamingo', 'estrela', 'raio', 'foguete', 'controle', 'coroa', 'diamante', 'fogo', 'fantasma', 'pirata', 'etiqueta-pergunta', 'cofrinho', 'carrinho-mercado', 'codigo-barras', 'lupa-preco', 'nota-asas', 'cofre', 'balanca-preco', 'cartao', 'diamante-pix', 'cerebro-moeda', 'olho-preco', 'bau-tesouro', 'caixa-registradora', 'chave-preco', 'carteira', 'foguete-preco', 'astronauta-etiqueta', 'capivara-coroa', 'pinguim', 'sapo', 'raposa', 'panda', 'demonio', 'tubarao', 'dinossauro', 'pinguim-bravo', 'cogumelo', 'lobo-lua', 'caveira', 'raposa-fofa', 'vaca', 'guaxinim', 'foca-laranja', 'pinguim-bone', 'gato-chamas', 'panda-dormindo', 'panda-moeda', 'sapo-coroa-moeda', 'fantasma-pergunta', 'coruja-lupa', 'lobo-dark', 'ourico-carteira', 'dino-termometro', 'luva-ouro', 'disco-mil', 'alvo-perfeito', 'primeiro-duelo'
+    'google', 'dc-pinguim-moeda', 'dc-raposa-confiante', 'dc-coelho-curioso', 'dc-raposa-dormindo', 'dc-panda-dinheiro', 'dc-dino-moeda', 'dc-fantasma-curioso', 'dc-capivara-coroa', 'dc-guaxinim-moedas', 'dc-sapo-desconfiado', 'dc-hamster-moeda', 'dc-axolote', 'dc-coruja-misteriosa', 'dc-gato-preto', 'dc-polvo-moedas', 'dc-porquinho-cofrinho', 'dc-dragao-tesouro', 'dc-tubarao-travesso', 'dc-ursinho-sonolento', 'dc-preguica-moedas', 'dc-morcego', 'dc-corvo-moeda', 'dc-coelho-orelha-caida', 'dc-monstrinho', 'dc-raposa-sombria', 'dc-garoto', 'dc-garota', 'dc-termometro-fofo', 'dc-calculadora-sonolenta', 'dc-calendario-foguinho', 'dc-fantasma-pergunta', 'dc-coroa-torta', 'dc-etiqueta-preco', 'dc-chave-dourada', 'gato-preto', 'gato', 'ninja', 'astronauta', 'garoto', 'coelho', 'pinguim-moeda', 'dino-moeda', 'corgi', 'cachorro', 'gato-laranja', 'gato-interrogacao', 'pato-oculos', 'coelho-fofo', 'gato-etiqueta', 'coelho-sacola', 'raposa-calculadora', 'pinguim-carrinho', 'urso-cofrinho', 'demonio-moeda', 'caveira-laco', 'shiba-feliz', 'guaxinim-nota', 'pato-sacola', 'sacola-compras', 'calculadora', 'moeda-pergunta', 'etiqueta-ouro', 'cerebro-ouro', 'trofeu-campeao', 'cabra-lendaria', 'vulcao', 'sol-30-dias', 'medalha-semana', 'centenario', 'diamante-50k', 'tempestade', 'termometro', 'trofeu-preco', 'raio-duelo', 'foguinho-coroa', 'alvo-cifrao', 'estrela-premiada', 'criador', 'coruja', 'robo', 'alien', 'polvo', 'leao', 'tigre', 'urso', 'koala', 'macaco', 'porco', 'unicornio', 'dragao', 'tartaruga', 'abelha', 'cavalo', 'peixe', 'borboleta', 'flamingo', 'estrela', 'raio', 'foguete', 'controle', 'coroa', 'diamante', 'fogo', 'fantasma', 'pirata', 'etiqueta-pergunta', 'cofrinho', 'carrinho-mercado', 'codigo-barras', 'lupa-preco', 'nota-asas', 'cofre', 'balanca-preco', 'cartao', 'diamante-pix', 'cerebro-moeda', 'olho-preco', 'bau-tesouro', 'caixa-registradora', 'chave-preco', 'carteira', 'foguete-preco', 'astronauta-etiqueta', 'capivara-coroa', 'pinguim', 'sapo', 'raposa', 'panda', 'demonio', 'tubarao', 'dinossauro', 'pinguim-bravo', 'cogumelo', 'lobo-lua', 'caveira', 'raposa-fofa', 'vaca', 'guaxinim', 'foca-laranja', 'pinguim-bone', 'gato-chamas', 'panda-dormindo', 'panda-moeda', 'sapo-coroa-moeda', 'fantasma-pergunta', 'coruja-lupa', 'lobo-dark', 'ourico-carteira', 'dino-termometro', 'luva-ouro', 'disco-mil', 'alvo-perfeito', 'primeiro-duelo'
   ));
 
 -- =====================================================================
@@ -179,5 +179,97 @@ begin
     execute 'grant select on public.ranking_weekly to service_role';
   end if;
 end $$;
+
+-- =====================================================================
+-- Nickname ÚNICO (conta logada): ninguém com o mesmo nick, nem com
+-- caixa diferente ("Shi" = "shi" = " SHI "). Convidado/duelo com nome
+-- livre não entra aqui — a trava é só em profiles.display_name.
+-- =====================================================================
+
+-- Índice único na forma normalizada (minúsculas, espaços colapsados —
+-- mesma normalização de nickKey() em js/modos-core.js).
+-- CUIDADO com duplicados que já existam: se houver, o índice NÃO é
+-- criado (o script não quebra nem apaga nada) e um NOTICE lista os
+-- nicks repetidos pra resolver na mão; rodar de novo depois de
+-- resolver cria o índice. Enquanto isso, o front já barra nick novo
+-- repetido na checagem de disponibilidade (js/auth.js).
+do $$
+declare
+  dupes text;
+begin
+  select string_agg(
+           format('%s (%s contas)', norm, n), ', ' order by norm)
+    into dupes
+  from (
+    select regexp_replace(lower(btrim(display_name)), '\s+', ' ', 'g') as norm,
+           count(*) as n
+    from public.profiles
+    group by 1
+    having count(*) > 1
+  ) d;
+  if dupes is null then
+    create unique index if not exists tq_profiles_display_name_uidx
+      on public.profiles
+      (regexp_replace(lower(btrim(display_name)), '\s+', ' ', 'g'));
+    raise notice 'Nick único ativo: índice tq_profiles_display_name_uidx criado (ou já existia).';
+  else
+    raise notice 'ATENÇÃO: nicks duplicados já existem (%) — índice único NÃO criado. Renomeie as contas repetidas e rode este arquivo de novo.', dupes;
+  end if;
+end $$;
+
+-- Conferência manual dos duplicados (se o NOTICE acima acusar):
+-- select regexp_replace(lower(btrim(display_name)), '\s+', ' ', 'g') as nick,
+--        count(*) as contas, array_agg(display_name) as como_esta_escrito
+-- from public.profiles group by 1 having count(*) > 1;
+
+-- Conta nova com nome do Google igual ao nick de outra conta NÃO pode
+-- quebrar o cadastro: o trigger tenta o nome, depois variações
+-- (Nome2, Nome3, ... Nome21) até achar um livre.
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare
+  base text;
+  candidate text;
+  suffix text;
+begin
+  base := left(coalesce(
+    nullif(trim(new.raw_user_meta_data->>'full_name'), ''),
+    nullif(trim(new.raw_user_meta_data->>'name'), ''),
+    nullif(split_part(coalesce(new.email, ''), '@', 1), ''),
+    'Jogador'), 24);
+  foreach suffix in array array['','2','3','7','21','_tq','_real','_oficial']
+  loop
+    candidate := left(base, 24 - length(suffix)) || suffix;
+    begin
+      insert into public.profiles (id, display_name, avatar_url)
+      values (
+        new.id,
+        candidate,
+        nullif(coalesce(new.raw_user_meta_data->>'avatar_url',
+                        new.raw_user_meta_data->>'picture'), '')
+      )
+      on conflict (id) do nothing;
+      return new;
+    exception when unique_violation then
+      -- nick já é de outra conta: tenta a próxima variação
+      continue;
+    end;
+  end loop;
+  -- Último recurso (todas as variações ocupadas): nick com pedaço do id.
+  insert into public.profiles (id, display_name, avatar_url)
+  values (
+    new.id,
+    left(base, 15) || '-' || left(replace(new.id::text, '-', ''), 8),
+    nullif(coalesce(new.raw_user_meta_data->>'avatar_url',
+                    new.raw_user_meta_data->>'picture'), '')
+  )
+  on conflict (id) do nothing;
+  return new;
+end $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
 
 notify pgrst, 'reload schema';

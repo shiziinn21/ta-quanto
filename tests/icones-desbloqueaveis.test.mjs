@@ -8,11 +8,11 @@ const M = require("../js/modos-core.js");
 const byId = id => M.profileIconById(id);
 const state = (id, stats, opts) => M.iconUnlockState(byId(id), stats, opts);
 
-test("especiais: 10, ids únicos, sem colidir com os 26 comuns", () => {
-  assert.equal(M.PROFILE_ICONS.length, 26);
-  assert.equal(M.SPECIAL_PROFILE_ICONS.length, 10);
-  assert.equal(M.ALL_PROFILE_ICONS.length, 36);
-  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 36);
+test("especiais: 13, ids únicos, sem colidir com os 29 comuns", () => {
+  assert.equal(M.PROFILE_ICONS.length, 29);
+  assert.equal(M.SPECIAL_PROFILE_ICONS.length, 13);
+  assert.equal(M.ALL_PROFILE_ICONS.length, 42);
+  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 42);
   for (const i of M.SPECIAL_PROFILE_ICONS) {
     assert.match(i.id, /^[a-z0-9-]+$/);
     assert.ok(i.emoji && i.label && i.color && i.tier && i.img, i.id);
@@ -23,6 +23,16 @@ test("especiais: 10, ids únicos, sem colidir com os 26 comuns", () => {
 test("título desbloqueia nos pontos certos", () => {
   assert.equal(state("cerebro-ouro", { totalPoints: 49999 }).unlocked, false);
   assert.equal(state("cerebro-ouro", { totalPoints: 50000 }).unlocked, true);
+});
+
+test("mantidos pelo Shi: etiqueta/cabra/foguinho rei desbloqueiam certo", () => {
+  assert.equal(state("etiqueta-ouro", { totalPoints: 29999 }).unlocked, false);
+  assert.equal(state("etiqueta-ouro", { totalPoints: 30000 }).unlocked, true);
+  assert.equal(state("cabra-lendaria", { totalPoints: 119999 }).unlocked, false);
+  assert.equal(state("cabra-lendaria", { totalPoints: 120000 }).unlocked, true);
+  assert.equal(byId("foguinho-coroa").tier, "raro");
+  assert.equal(state("foguinho-coroa", { bestStreak: 13 }).unlocked, false);
+  assert.equal(state("foguinho-coroa", { bestStreak: 14 }).unlocked, true);
 });
 
 test("conquistas e marcos desbloqueiam pela stat certa", () => {

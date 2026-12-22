@@ -45,6 +45,10 @@
     <div class="pills">
       <button type="button" class="pill" id="pill-streak" aria-haspopup="dialog" aria-label="Foguinho: 0 dias seguidos. Abrir painel da sequência">🔥 <strong>0</strong> dias</button>
       <span class="pill" id="pill-points"><strong>0</strong> pts</span>
+      <button type="button" class="profile-btn" id="profile-btn" aria-haspopup="dialog" aria-label="Abrir meu perfil">
+        <span class="profile-btn-avatar" id="profile-btn-avatar" aria-hidden="true">👤</span>
+        <span class="profile-btn-nick" id="profile-btn-nick">Perfil</span>
+      </button>
     </div>
   </header>
 
@@ -65,15 +69,7 @@
       <button id="rank-geral" aria-pressed="false">Geral</button>
     </div>
     <div id="ranking" aria-live="polite"><p class="muted small">Jogue a rodada do dia para entrar no ranking.</p></div>
-    <label class="f" for="player-name">Seu nome no ranking</label>
-    <input type="text" id="player-name" maxlength="24" placeholder="Ex.: Shi" autocomplete="nickname" style="font-size:18px">
-    <button class="btn secondary" id="save-name">Salvar nome</button>
-    <p class="muted small" id="save-name-status" role="status" aria-live="polite"></p>
-  </section>
-
-  <section class="card" id="profile-card">
-    <h2 style="margin-top:0">Meu perfil</h2>
-    <div id="profile"><p class="muted small">Entre com o Google para ver seu nível, título e medalhas.</p></div>
+    <p class="muted small" style="margin-top:12px">Seu nick, ícone, medalhas e foguinho ficam no <strong style="color:#fff">botão de perfil</strong> lá em cima. 👆</p>
   </section>
   </div>
 

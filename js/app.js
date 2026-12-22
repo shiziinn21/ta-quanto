@@ -1224,7 +1224,6 @@ async function setMode(m, opts={}){
 }
 async function boot(){
   $("#currency").value = currency;
-  $("#player-name").value = player().name || "";
   renderPills();
   $("#currency").onchange = e=>{
     if(!CUR[e.target.value]) e.target.value = "BRL";
@@ -1254,26 +1253,7 @@ async function boot(){
   window.addEventListener("offline", syncNet);
   window.addEventListener("online", syncNet);
   syncNet();
-  $("#save-name").onclick = async (e)=>{
-    const btn = e.currentTarget, status = $("#save-name-status");
-    if(btn.disabled) return;
-    const name = cleanName($("#player-name").value);
-    $("#player-name").value = name;
-    btn.disabled = true;
-    try{
-      if(window.TQ_AUTH && TQ_AUTH.loggedIn){
-        // Logado: o nome mora na conta — salvar muda o ranking inteiro.
-        if(!name){ if(status) status.textContent = "Digita um nome antes de salvar."; return; }
-        await TQ_AUTH.rename(name);
-        if(status) status.textContent = `Nome salvo na sua conta: ${name} ✅`;
-        return;
-      }
-      const p = player(); p.name = name; savePlayer(p);
-      if(status) status.textContent = p.name ? `Nome salvo: ${p.name} ✅` : "Nome limpo.";
-    }catch(err){
-      if(status) status.textContent = "Não consegui salvar o nome agora. Tenta de novo em instantes.";
-    }finally{ btn.disabled = false; }
-  };
+  // Nick/ícone moram no painel de perfil (botão no topo, js/perfil.js).
   const rh = $("#rank-hoje"), rg = $("#rank-geral");
   if(rh) rh.onclick = ()=>{ rankingGeral = false; renderRanking(); };
   if(rg) rg.onclick = ()=>{ rankingGeral = true; renderRanking(); };
