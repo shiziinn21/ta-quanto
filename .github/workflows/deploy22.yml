@@ -1,0 +1,31 @@
+name: deploy22
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          cp js/config.js /tmp/config.js 2>/dev/null || true
+          cp ads.txt /tmp/ads.txt 2>/dev/null || true
+          mkdir -p /tmp/pkg
+          unzip -o -q ta-quanto-deploy22.zip -d /tmp/pkg
+          SRC=/tmp/pkg
+          if [ ! -f "$SRC/index.html" ]; then D=$(find /tmp/pkg -maxdepth 3 -name index.html | head -1); if [ -n "$D" ]; then SRC=$(dirname "$D"); fi; fi
+          echo "SRC=$SRC"
+          ls -la "$SRC"
+          rm -f "$SRC/js/config.js" "$SRC/ads.txt"
+          rm -rf "$SRC/.github"
+          cp -a "$SRC"/. ./
+          if [ -f /tmp/config.js ]; then mkdir -p js; cp /tmp/config.js js/config.js; fi
+          if [ -f /tmp/ads.txt ]; then cp /tmp/ads.txt ads.txt; fi
+          rm -f ta-quanto-deploy22.zip .github/workflows/deploy22.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "deploy22: descompacta preservando config/ads"
+          git push
