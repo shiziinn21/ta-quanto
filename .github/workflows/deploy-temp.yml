@@ -1,0 +1,36 @@
+name: Deploy temporario ta-quanto-deploy28
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar pacote preservando js/config.js e ads.txt
+        run: |
+          set -e
+          cp js/config.js /tmp/config.js
+          cp ads.txt /tmp/ads.txt
+          unzip -o ta-quanto-deploy28.zip
+          cp /tmp/config.js js/config.js
+          cp /tmp/ads.txt ads.txt
+          rm -f ta-quanto-deploy28.zip
+      - name: Verificar arquivos preservados e conteudo esperado
+        run: |
+          test -s js/config.js
+          test -s ads.txt
+          grep -R "nick_changed_at" supabase/schema-perfil.sql
+          grep -R "tq_guard_nick_change" supabase/schema-perfil.sql
+          git status --short
+      - name: Commitar deploy28
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy28: troca de nick 30d/anuncios + raros 50/150/10" || echo "Nada para commitar"
+          git push
