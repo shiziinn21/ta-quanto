@@ -521,7 +521,7 @@
     const {item, origin, target} = picks[i];
     $("#screen").innerHTML = `<div class="card"><div class="muted small">🕰️ História do preço · produto ${i+1} de ${picks.length}</div>
       ${dotsHtml(picks.length,i)}
-      <div class="p-head">${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<div class="p-info"><div class="cat">${esc(item.category||"História")}</div>
+      <div class="p-head">${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">`:""}<div class="p-info"><div class="cat">${esc(item.category||"História")}</div>
       <div class="pname">${esc(item.name)}</div>
       ${item.note?`<p class="source">${esc(item.note)}</p>`:""}</div></div>
       <div class="history-then"><div class="muted small">Em ${origin.year} custava</div>

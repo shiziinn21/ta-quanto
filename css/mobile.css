@@ -70,7 +70,9 @@
   body.tq-typing .history-then .source{font-size:12px}
   body.tq-typing .history-q{font-size:17px;margin-top:4px}
   /* Transição suave ao compactar (respeita reduced-motion abaixo) */
-  .p-head .pimg,.p-info .pname,.bigq{transition:width .18s ease,height .18s ease,font-size .18s ease}
+  /* Sem transição de largura/altura na foto: animar o tamanho ao
+     abrir o teclado espremia a imagem numa faixa branca (print 22/12) */
+  .p-info .pname,.bigq{transition:font-size .18s ease}
 }
 
 @media(max-width:380px){
@@ -104,9 +106,12 @@
   /* Foto contida: altura em dvh, largura acompanha a foto (sem bloco
      branco gigante), produto inteiro, sem corte */
   #screen .card:has(.guess-box) .p-head{display:block}
-  #screen .card:has(.guess-box) .p-head .pimg{display:block;width:auto;
-    max-width:100%;height:min(30dvh,230px);min-height:140px;aspect-ratio:auto;
-    object-fit:contain;margin:0 auto 10px;padding:6px;border-radius:14px}
+  #screen .card:has(.guess-box) .p-head .pimg{display:block;
+    /* Largura explícita: width:auto + height fixa + flex-basis herdado
+       colapsava a foto numa faixa branca vertical no Android */
+    width:min(100%,260px);height:min(30dvh,230px);min-height:160px;
+    aspect-ratio:auto;flex:none;object-fit:contain;object-position:center;
+    margin:0 auto 10px;padding:6px;border-radius:14px}
   #screen .card:has(.guess-box) .p-info .pname{font-size:19px;line-height:1.2;
     margin:3px 0 5px;display:-webkit-box;-webkit-line-clamp:2;
     -webkit-box-orient:vertical;overflow:hidden}

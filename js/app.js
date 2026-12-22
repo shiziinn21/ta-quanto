@@ -237,7 +237,7 @@ function dotsHtml(total, done){
 }
 function productCard(p, cur=currency, opts={}){
   const imgUrl = safeUrl(p.imageUrl);
-  const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">` : "";
   const badgeLabel = typeof opts==="string" ? opts : opts.difficultyLabel;
   return `<div class="p-head">${img}<div class="p-info"><div class="cat-row"><span class="cat">${esc(p.category)}</span>${difficultyBadgeHtml(p, badgeLabel)}</div><div class="pname">${esc(p.name)}</div>
     ${p.priceNote?`<p class="source">Detalhe que muda o preço: <strong style="color:#fff">${esc(p.priceNote)}</strong></p>`:""}

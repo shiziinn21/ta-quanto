@@ -20,7 +20,7 @@ nav.modes button.active{background:var(--lime);color:var(--lime-dark);border-col
 .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
 .cat{color:var(--lime);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}
 .pname{font-size:24px;font-weight:800;line-height:1.2;margin:8px 0}
-.pimg{width:100%;border-radius:16px;background:#fff;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:14px;padding:10px;box-sizing:border-box}
+.pimg{width:100%;border-radius:16px;background:#fff;aspect-ratio:4/3;object-fit:contain;object-position:center;display:block;margin-bottom:14px;padding:10px;box-sizing:border-box;flex:none;min-width:0}
 .source{color:var(--muted);font-size:14px}
 .bigq{font-size:64px;font-weight:900;color:var(--lime);letter-spacing:-2px;margin:14px 0}
 .dots{display:flex;gap:6px;margin:12px 0}
