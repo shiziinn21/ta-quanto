@@ -20,7 +20,7 @@ duelo viaja codificado dentro do próprio link.
    enviar o conteúdo desta pasta para a branch `main`.
 2. **Vercel**: Add New → Project → importar `ta-quanto`. Framework preset:
    *Other*. Sem build command, sem output directory (raiz). Deploy.
-   O endereço sai como `ta-quanto.vercel.app` (se o nome estiver livre;
+   O endereço sai como `ta-quanto-inky.vercel.app` (se o nome estiver livre;
    senão a Vercel sugere variação — ajustar `SITE_URL` em `js/config.js`,
    canonical/OG em `index.html`, `robots.txt` e `sitemap.xml`).
 3. **Supabase** (opcional, mas recomendado p/ ranking global + duelo por código):
