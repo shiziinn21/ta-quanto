@@ -1,10 +1,9 @@
 // Tá Quanto? — configuração do deploy.
-// Preencha depois de criar o projeto Supabase gratuito (ver README.md).
-// Sem Supabase, o jogo funciona 100% no navegador: ranking e streak ficam
-// no aparelho e o duelo viaja dentro do próprio link.
+// Supabase gratuito conectado (projeto ta-quanto, São Paulo).
+// Só a chave pública (anon/publishable) vai aqui — nunca a service_role.
 window.TQ_CONFIG = {
-  SUPABASE_URL: "",        // ex.: "https://xxxx.supabase.co"
-  SUPABASE_ANON_KEY: "",   // chave pública (anon) do projeto
-  ADSENSE_CLIENT: "",      // ex.: "ca-pub-0000000000000000" (só após aprovação)
-  SITE_URL: "https://ta-quanto.vercel.app"
+  SUPABASE_URL: "https://gfpukxegfbohsyfefmqp.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_XgmrCdRHQpUWuQ0KiIKtPQ_LUG8sPvF",
+  ADSENSE_CLIENT: "",
+  SITE_URL: "https://ta-quanto-inky.vercel.app"
 };
