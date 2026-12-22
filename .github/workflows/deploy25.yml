@@ -1,0 +1,36 @@
+name: deploy25
+on:
+  push:
+    paths: ['.github/workflows/deploy25.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar preservando config e ads
+        run: |
+          set -e
+          cp js/config.js /tmp/config.js
+          cp ads.txt /tmp/ads.txt
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q ta-quanto-deploy25.zip -d /tmp/pkg
+          SRC=/tmp/pkg
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/pkg -maxdepth 3 -name index.html | head -n 1)
+            if [ -n "$FOUND" ]; then SRC=$(dirname "$FOUND"); fi
+          fi
+          echo "Fonte: $SRC"
+          ls -la "$SRC"
+          cp -a "$SRC"/. .
+          mkdir -p js
+          cp /tmp/config.js js/config.js
+          cp /tmp/ads.txt ads.txt
+          rm -f ta-quanto-deploy25.zip .github/workflows/deploy25.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy25: correcao imagens foto grande sem faixa branca"
+          git push
