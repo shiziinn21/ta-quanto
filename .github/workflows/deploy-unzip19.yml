@@ -1,0 +1,36 @@
+name: deploy-unzip19
+on:
+  push:
+    paths:
+      - 'ta-quanto-deploy19.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar na raiz preservando config e ads
+        run: |
+          set -e
+          cp js/config.js /tmp/config.js.bak 2>/dev/null || true
+          cp ads.txt /tmp/ads.txt.bak 2>/dev/null || true
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q -o ta-quanto-deploy19.zip -d /tmp/pkg
+          SRC=/tmp/pkg
+          if [ ! -f /tmp/pkg/index.html ]; then
+            for d in /tmp/pkg/*/; do
+              if [ -f "${d}index.html" ]; then SRC="${d%/}"; break; fi
+            done
+          fi
+          echo "Origem: $SRC"
+          cp -a "$SRC"/. ./
+          if [ -f /tmp/config.js.bak ]; then mkdir -p js && cp /tmp/config.js.bak js/config.js; fi
+          if [ -f /tmp/ads.txt.bak ]; then cp /tmp/ads.txt.bak ads.txt; fi
+          rm -f ta-quanto-deploy19.zip .github/workflows/deploy-unzip19.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publica pacote final do Ta Quanto (978 arquivos)" || echo "sem mudancas"
+          git push
