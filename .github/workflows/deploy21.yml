@@ -1,0 +1,41 @@
+name: Deploy21 temporario
+on:
+  push:
+    paths:
+      - 'ta-quanto-deploy21.zip'
+      - '.github/workflows/deploy21.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar preservando config e ads
+        run: |
+          set -e
+          cp js/config.js /tmp/config.js.bak
+          cp ads.txt /tmp/ads.txt.bak
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -o -q ta-quanto-deploy21.zip -d /tmp/extract
+          rm -rf /tmp/extract/__MACOSX
+          SRC=/tmp/extract
+          if [ ! -f "$SRC/index.html" ]; then
+            INNER=$(find /tmp/extract -mindepth 2 -maxdepth 2 -name index.html | head -n 1)
+            if [ -n "$INNER" ]; then SRC=$(dirname "$INNER"); fi
+          fi
+          echo "Origem: $SRC"
+          ls -la "$SRC"
+          rm -f "$SRC/js/config.js" "$SRC/ads.txt" "$SRC/ta-quanto-deploy21.zip"
+          cp -a "$SRC"/. .
+          mkdir -p js
+          cp /tmp/config.js.bak js/config.js
+          cp /tmp/ads.txt.bak ads.txt
+          rm -f ta-quanto-deploy21.zip .github/workflows/deploy21.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy21: colecao simples 22 icones garota com moeda"
+          git push origin HEAD:main
