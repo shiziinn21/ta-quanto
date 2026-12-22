@@ -35,18 +35,18 @@ opcional com Google (ver pendências). Jogar não exige cadastro.
 
 ## Catálogo
 
-630 produtos reais com loja, fonte (`sourceUrl`), data de coleta e
+770 produtos reais com loja, fonte (`sourceUrl`), data de coleta e
 especificações que mudam o preço (`priceNote`), coletados em
 21/12/2026 — é um **snapshot**: os preços envelhecem e precisam de
 recoleta periódica (ver "Atualizar catálogo e fotos").
 
 | Arquivo | Moeda | Produtos |
 | --- | --- | ---: |
-| `data/catalog-BRL.json` | Real (Brasil) | 300 |
-| `data/catalog-USD.json` | Dólar (EUA) | 96 |
-| `data/catalog-JPY.json` | Iene (Japão) | 82 |
-| `data/catalog-EUR.json` | Euro (Portugal) | 87 |
-| `data/catalog-GBP.json` | Libra (Reino Unido) | 65 |
+| `data/catalog-BRL.json` | Real (Brasil) | 375 |
+| `data/catalog-USD.json` | Dólar (EUA) | 116 |
+| `data/catalog-JPY.json` | Iene (Japão) | 97 |
+| `data/catalog-EUR.json` | Euro (Portugal) | 102 |
+| `data/catalog-GBP.json` | Libra (Reino Unido) | 80 |
 | `data/historia-precos.json` | História do preço | 33 itens |
 
 ## Estrutura do repositório
@@ -195,6 +195,11 @@ precisar, nunca commite o `.env` e nunca coloque a
   só adicionar com teste completo dos três.
 
 ## Atualizar catálogo e fotos
+
+Rotina completa (fila de vencidos + checklist, sem inventar preço):
+`docs/atualizacao-precos.md`. Resumo: `node scripts/precos-revisao.mjs`
+monta a fila de revisão (30+ dias, fácil/médio primeiro) e audita os
+campos; a conferência é sempre na fonte real.
 
 1. Edite o JSON da moeda em `data/`. Cada produto tem: `slug` (único),
    `name`, `category`, `currency`, `store`, `sourceUrl`, `collectedAt`

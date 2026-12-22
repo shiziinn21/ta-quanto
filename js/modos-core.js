@@ -1290,6 +1290,40 @@
     return Math.max(0, Math.round(1000 * (1 - ratio / Math.log(4))));
   }
 
+
+  /* Próxima recompensa: a conquista/ícone/título travado mais perto
+     de desbloquear (maior progresso; empate = menor falta relativa).
+     Founder e "em breve" ficam fora: recompensa tem que ser jogável. */
+  function nextReward(stats, opts) {
+    stats = stats || {}; opts = opts || {};
+    var candidates = [];
+    achievementsFor(stats).forEach(function (a) {
+      if (a.unlocked) return;
+      candidates.push({ kind: 'conquista', title: a.title, icon: a.icon,
+        current: a.current, goal: a.goal, missing: a.goal - a.current,
+        progress0a1: a.progress0a1,
+        missingText: 'Faltam ' + fmtNum(a.goal - a.current) + ' — ' + a.description });
+    });
+    specialIconStates(stats, opts).forEach(function (x) {
+      if (x.state.unlocked || x.state.comingSoon || x.state.ownerOnly) return;
+      candidates.push({ kind: 'ícone', title: x.icon.label, icon: x.icon.emoji,
+        iconId: x.icon.id, current: x.state.current, goal: x.state.goal,
+        missing: x.state.missing, progress0a1: x.state.progress0a1,
+        missingText: x.state.missingText });
+    });
+    var lv = levelFor(stats.totalPoints);
+    if (lv.nextTitle) candidates.push({ kind: 'título', title: lv.nextTitle,
+      icon: (LEVELS[lv.level] || {}).icon || '🏅',
+      current: nonNegative(stats.totalPoints), goal: lv.nextMinPoints,
+      missing: lv.pointsToNext, progress0a1: lv.progress0a1,
+      missingText: 'Faltam ' + fmtNum(lv.pointsToNext) + ' pontos acumulados' });
+    candidates.sort(function (a, b) {
+      if (b.progress0a1 !== a.progress0a1) return b.progress0a1 - a.progress0a1;
+      return (a.missing / Math.max(1, a.goal)) - (b.missing / Math.max(1, b.goal));
+    });
+    return candidates[0] || null;
+  }
+
   return {
     spDateKey: spDateKey,
     addDaysKey: addDaysKey,
@@ -1335,6 +1369,7 @@
     nextMatchAction: nextMatchAction,
     flashWinner: flashWinner,
     flashExpired: flashExpired,
-    scoreFor: scoreFor
+    scoreFor: scoreFor,
+    nextReward: nextReward
   };
 });

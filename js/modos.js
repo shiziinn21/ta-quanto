@@ -153,8 +153,15 @@
     x.fillText(siteUrl().replace(/^https?:\/\//,""), W/2, 1240);
     return c;
   }
+  let shareBusy = false;
   window.TQ_shareResult = async function(opts){
     opts = opts || {};
+    if(shareBusy) return; // duplo clique não baixa/compartilha 2x
+    shareBusy = true;
+    try{ await shareResultInner(opts); }
+    finally{ shareBusy = false; }
+  };
+  async function shareResultInner(opts){
     let iconImg = null;
     try{
       const myIcon = window.TQ_currentAvatarIcon && TQ_currentAvatarIcon();
@@ -169,7 +176,11 @@
     const canvas = resultCanvas(opts, iconImg);
     const text = (opts.text || `Fiz ${(opts.score||0).toLocaleString("pt-BR")} pontos no Tá Quanto?`) +
       "\n" + siteUrl();
-    canvas.toBlob(async blob=>{
+    await new Promise(resolve=>canvas.toBlob(async blob=>{
+      try{ await shareBlob(blob); }catch(e){}
+      resolve();
+    }, "image/png"));
+    async function shareBlob(blob){
       if(!blob){ shareText([opts.text || "Joguei o Tá Quanto?"]); return; }
       const file = new File([blob], "ta-quanto-resultado.png", {type:"image/png"});
       if(!opts.downloadOnly && navigator.canShare && navigator.canShare({files:[file]})){
@@ -180,9 +191,14 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
       if(!opts.downloadOnly && navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(text).then(()=>alert("Imagem baixada e texto copiado! Cola onde quiser.")).catch(()=>{});
-    }, "image/png");
-  };
+        navigator.clipboard.writeText(text)
+          .then(()=>{ if(window.TQ_toast) TQ_toast("Imagem baixada e texto copiado! Cola onde quiser."); })
+          .catch(()=>{ if(window.TQ_toast) TQ_toast("Imagem baixada! ✅"); });
+      else if(window.TQ_toast)
+        TQ_toast(opts.downloadOnly ? "Imagem baixada! ✅"
+          : "Imagem baixada! Manda ela onde quiser. ✅");
+    }
+  }
   function shareButtonsHtml(idPrefix){
     return `<div class="share-row">
       <button class="btn" id="${idPrefix}-share">Compartilhar resultado</button>
@@ -191,8 +207,18 @@
   function bindShareButtons(idPrefix, opts){
     const s = document.getElementById(idPrefix+"-share");
     const d = document.getElementById(idPrefix+"-download");
-    if(s) s.onclick = ()=>TQ_shareResult(opts);
-    if(d) d.onclick = ()=>TQ_shareResult({...opts, downloadOnly:true});
+    const run = async (btn, o)=>{
+      if(!btn || btn.disabled) return;
+      const label = btn.textContent;
+      [s,d].forEach(b=>{ if(b) b.disabled = true; });
+      btn.setAttribute("aria-busy","true"); btn.textContent = "Preparando…";
+      try{ await TQ_shareResult(o); }
+      finally{ [s,d].forEach(b=>{ if(b) b.disabled = false; });
+        btn.removeAttribute("aria-busy");
+        if(document.contains(btn)) btn.textContent = label; }
+    };
+    if(s) s.onclick = ()=>run(s, opts);
+    if(d) d.onclick = ()=>run(d, {...opts, downloadOnly:true});
   }
 
   /* ---------- Perfil: nível, título, conquistas ---------- */
@@ -241,17 +267,39 @@
       totalPoints
     };
     return { totalPoints, stats, level: M.levelFor(totalPoints),
-             achievements: M.achievementsFor(stats) };
+             achievements: M.achievementsFor(stats),
+             nextReward: M.nextReward ? M.nextReward(stats,
+               {isOwner:!!(window.TQ_isOwner && TQ_isOwner())}) : null };
   }
+  let profileRenderSeq = 0;
   async function renderProfile(){
     const el = $("#profile"); if(!el) return;
+    const seq = ++profileRenderSeq;
     // Re-render dentro do painel aberto não joga a rolagem pro topo
     // (trocar ícone/nick no meio da grade tem que ficar onde estava).
     const panel = document.querySelector("#profile-panel");
     const keepScroll = panel && window.TQ_profileIsOpen && TQ_profileIsOpen()
       ? panel.scrollTop : null;
     const logged = window.TQ_AUTH && TQ_AUTH.loggedIn;
+    el.setAttribute("aria-busy","true");
     const data = await profileData();
+    // Dois renders ao mesmo tempo (ícone + conta mudando): o velho não
+    // sobrescreve o novo.
+    if(seq !== profileRenderSeq) return;
+    /* O innerHTML abaixo troca todos os botões: sem isto, tocar num
+       ícone (ou a conta atualizar no meio) derrubava o foco pro body
+       e apagava o nick sendo digitado. Guarda onde o foco estava. */
+    const active = document.activeElement;
+    const focusInPanel = active && el.contains(active) ? active : null;
+    const focusIcon = focusInPanel && focusInPanel.dataset
+      ? focusInPanel.dataset.avatarIcon : null;
+    const focusId = focusInPanel && focusInPanel.id ? focusInPanel.id : null;
+    const nickEl = el.querySelector("#nick-input");
+    const nickTyped = nickEl && (focusInPanel === nickEl ||
+      nickEl.value !== (logged && TQ_AUTH.profile
+        ? TQ_AUTH.profile.display_name : (player().name || "")))
+      ? { value:nickEl.value,
+          start:nickEl.selectionStart, end:nickEl.selectionEnd } : null;
     const lv = data.level;
     const nick = logged && TQ_AUTH.profile
       ? TQ_AUTH.profile.display_name : (player().name || "");
@@ -278,7 +326,7 @@
       : `<div class="level-next">Nível máximo — você virou Lenda do Chute. 👑</div>`;
     const statsRow = `<div class="profile-stats">
       <button type="button" class="profile-stat" id="profile-streak"
-        aria-haspopup="dialog" aria-label="Foguinho: ${streak.current} dias seguidos. Abrir painel da sequência">
+        aria-haspopup="dialog" aria-expanded="false" aria-label="Foguinho: ${streak.current} dias seguidos. Abrir painel da sequência">
         <strong>🔥 ${streak.current}</strong>
         <span>${streak.current===1?"dia seguido":"dias seguidos"} · recorde ${streak.best}</span>
       </button>
@@ -303,6 +351,12 @@
         <div class="level-next">Nível ${lv.level} de ${M.LEVELS.length}</div></div></div>
       ${progress}
       ${statsRow}
+      ${data.nextReward?`<div class="next-reward">
+        <div class="nr-ico" aria-hidden="true">${esc(data.nextReward.icon||"🎁")}</div>
+        <div class="nr-body"><div class="nr-kicker">Próxima recompensa · ${esc(data.nextReward.kind)}</div>
+        <div class="nr-title">${esc(data.nextReward.title)}</div>
+        <div class="nr-missing">${esc(data.nextReward.missingText)}</div>
+        <div class="progress" role="progressbar" aria-label="Progresso até ${esc(data.nextReward.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((data.nextReward.progress0a1||0)*100)}"><i style="width:${Math.round((data.nextReward.progress0a1||0)*100)}%"></i></div></div></div>`:""}
       <h3 style="margin:18px 0 4px">Medalhas</h3>
       <div class="ach-grid">${data.achievements.map(a=>`
         <div class="ach ${a.unlocked?"unlocked":"locked"}">
@@ -327,12 +381,37 @@
     if(window.TQ_refreshProfileButton) TQ_refreshProfileButton();
     if(window.TQ_checkIconUnlocks) TQ_checkIconUnlocks(data.stats);
     if(keepScroll !== null && panel) panel.scrollTop = keepScroll;
+    el.removeAttribute("aria-busy");
+    // Devolve o foco pra onde estava (ícone tocado, campo, botão).
+    // Alvo que nasceu desabilitado (Salvar/Cancelar após salvar):
+    // foco vai pro ícone selecionado, não pro body.
+    if(focusInPanel && window.TQ_profileIsOpen && TQ_profileIsOpen()){
+      let target = focusIcon
+        ? el.querySelector(`[data-avatar-icon="${focusIcon}"]`)
+        : focusId ? document.getElementById(focusId) : null;
+      if(!target || target.disabled)
+        target = el.querySelector(".icon-pick.on") ||
+                 document.querySelector("#profile-close");
+      if(target) target.focus({preventScroll:true});
+      if(nickTyped && target && target.id === "nick-input"){
+        target.value = nickTyped.value;
+        try{ target.setSelectionRange(nickTyped.start, nickTyped.end); }
+        catch(e){}
+      }
+    } else if(nickTyped){
+      const freshNick = el.querySelector("#nick-input");
+      if(freshNick) freshNick.value = nickTyped.value;
+    }
   }
   window.TQ_renderProfile = renderProfile;
 
   /* ---------- Desafio da semana ---------- */
   async function renderWeekly(){
     const cur = currency;
+    // Busca conta/ranking antes de desenhar: sem isto a tela anterior
+    // (ou "Carregando produtos…") ficava parada fingindo ser a semana.
+    $("#screen").innerHTML =
+      '<div class="card" aria-busy="true"><p class="muted" role="status">Carregando o desafio da semana…</p></div>';
     const wk = M.weeklyProducts(catalog, new Date(), cur, 10);
     const products = wk.products;
     const localKey = "weekly_"+cur+"_"+wk.weekKey;
@@ -363,17 +442,29 @@
       }catch(e){}
     }
     if(mode!=="weekly" || currency!==cur) return; // trocou de aba/moeda no meio
+    const rankingFailed = ranking === null;
     ranking = (Array.isArray(ranking)?ranking:[])
       .filter(r=>r && isFinite(Number(r.score)))
       .map(r=>({name:cleanName(r.name)||"Jogador", score:Math.floor(Number(r.score)),
                 avatar:safeUrl(r.avatar), icon:r.icon, me:!!r.me}));
+    if(rankingFailed) ranking = null;
+    // ranking null = não deu pra buscar (offline/servidor); [] = vazio
+    // de verdade. A mensagem antiga mandava "entrar com o Google" até
+    // pra quem já estava logado e só estava sem internet.
+    const rankEmptyMsg = ranking === null
+      ? (navigator.onLine===false
+          ? "Ranking da semana indisponível offline — o desafio continua jogável."
+          : "Não consegui carregar o ranking da semana agora. O desafio continua jogável.")
+      : (window.TQ_AUTH && TQ_AUTH.loggedIn)
+        ? "Ranking da semana: ninguém pontuou ainda — seja o primeiro desta semana."
+        : "Ranking da semana: entre com o Google e seja o primeiro desta semana.";
     const rankHtml = ranking && ranking.length
       ? `<div class="week-rank"><h3>Ranking da semana</h3><table class="rank">
          <tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Pontos</th></tr>
          ${ranking.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${["🥇","🥈","🥉"][i]||i+1}</td>
            <td>${window.TQ_avatarHtml?TQ_avatarHtml({name:r.name,avatarUrl:r.avatar,icon:r.me&&window.TQ_currentAvatarIcon?TQ_currentAvatarIcon():r.icon,size:26}):""}${esc(r.name)}${r.me?' <span class="you">você</span>':""}</td>
            <td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("")}</table></div>`
-      : `<p class="muted small" style="margin-top:12px">Ranking da semana: entre com o Google e seja o primeiro desta semana.</p>`;
+      : `<p class="muted small" style="margin-top:12px">${rankEmptyMsg}</p>`;
     $("#screen").innerHTML = `<div class="card"><div class="mode-hero">
       <div class="mode-big">🏆</div><h2>Desafio da semana</h2>
       <p class="muted">Tema fechado da semana ${esc(wk.weekKey)} · ${products.length} produtos · uma tentativa valendo${window.TQ_AUTH&&TQ_AUTH.loggedIn?" na sua conta":""}. Depois dá pra treinar sem valer.</p>
@@ -522,11 +613,11 @@
     $("#screen").innerHTML = `<div class="card"><div class="muted small">🕰️ História do preço · produto ${i+1} de ${picks.length}</div>
       ${dotsHtml(picks.length,i)}
       <div class="p-head">${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">`:""}<div class="p-info"><div class="cat">${esc(item.category||"História")}</div>
-      <div class="pname">${esc(item.name)}</div>
+      <div class="pname${[...item.name].length>64?" pname-long":""}">${esc(item.name)}</div>
       ${item.note?`<p class="source">${esc(item.note)}</p>`:""}</div></div>
       <div class="history-then"><div class="muted small">Em ${origin.year} custava</div>
         <div class="then-price">${fmt(origin.priceCents,"BRL")}</div>
-        <div class="source">Fonte: ${esc(origin.source||"")}${safeUrl(origin.sourceUrl)?` · <a href="${esc(safeUrl(origin.sourceUrl))}" target="_blank" rel="noopener noreferrer nofollow">Ver fonte</a>`:""}</div></div>
+        <div class="source-seal"><span class="seal-tag" aria-hidden="true">🏷️</span><span>Fonte: <strong>${esc(origin.source||"")}</strong>${safeUrl(origin.sourceUrl)?` · <a href="${esc(safeUrl(origin.sourceUrl))}" target="_blank" rel="noopener noreferrer nofollow">Ver fonte</a>`:""}</span></div></div>
       <div class="pname history-q">Quanto custava em ${target.year}?</div>
       <div class="bigq" style="text-align:center">R$ ?</div>
       ${guessFormHtml("Chutar","BRL")}</div>`;
@@ -607,6 +698,8 @@
       <div class="ad-slot" data-ad-slot="flash">Publicidade</div>`;
     initAds();
     document.getElementById("flash-go").onclick = startFlashSearch;
+    // Voltou da fila (cancelar/erro): foco no botão, não no body.
+    if(message) document.getElementById("flash-go").focus();
   }
   async function flashInsertQueue(name){
     const row = { player_key:flashKey(), player_name:name, currency, status:"waiting",
@@ -741,18 +834,25 @@
     flashTick();
   }
   function renderFlashSearching(message){
+    // Re-render (60s sem ninguém) não derruba o foco de quem estava
+    // no Cancelar; primeira entrada na fila leva o foco pra ele.
+    const hadFocus = document.activeElement &&
+      ["flash-go","flash-cancel","flash-again"].includes(document.activeElement.id);
     $("#screen").innerHTML = `<div class="card"><div class="flash-search">
-      <div class="flash-radar">⚡</div>
+      <div class="flash-radar" aria-hidden="true">⚡</div>
       <h2>Procurando adversário…</h2>
-      <p class="muted">${message || "Assim que outra pessoa clicar no relâmpago, vocês caem na mesma partida. Pessoa de verdade, sem robô."}</p>
-      <p class="muted small" id="flash-wait-time" role="status" aria-live="polite"></p>
+      <p class="muted" role="status">${message || "Assim que outra pessoa clicar no relâmpago, vocês caem na mesma partida. Pessoa de verdade, sem robô."}</p>
+      <p class="muted small" id="flash-net" role="status"></p>
+      <p class="muted small" id="flash-wait-time"></p>
       <button class="btn secondary" id="flash-cancel">Cancelar busca</button></div></div>`;
-    document.getElementById("flash-cancel").onclick = (e)=>{
+    const cancel = document.getElementById("flash-cancel");
+    cancel.onclick = (e)=>{
       if(e.currentTarget.disabled) return;
       e.currentTarget.disabled = true;
       leaveFlash();
-      renderFlash();
+      renderFlash("Busca cancelada. Toca em procurar quando quiser tentar de novo.");
     };
+    if(hadFocus) cancel.focus();
   }
   let flashTicking = false;
   async function flashTick(){
@@ -766,9 +866,9 @@
     const waitEl = document.getElementById("flash-wait-time");
     const waited = Math.floor((Date.now()-st.startedAt)/1000);
     if(waitEl) waitEl.textContent = waited>=5 ? `Esperando há ${waited}s…` : "";
-    if(waited >= 60 && !st.timeoutShown){
+    if(waited >= 20 && !st.timeoutShown){
       st.timeoutShown = true;
-      renderFlashSearching("Ainda não apareceu ninguém. O relâmpago só pareia com pessoa real — continua esperando, cancela, ou chama um amigo pelo duelo com código.");
+      renderFlashSearching("Ainda não apareceu ninguém. O relâmpago só pareia com pessoa real, sem robô — continua esperando ou sai pra outro modo, sem perder nada.");
       const again = document.createElement("button");
       again.className = "btn"; again.textContent = "Continuar esperando";
       again.onclick = async ()=>{
@@ -780,17 +880,35 @@
       const cancel = document.getElementById("flash-cancel");
       if(cancel) cancel.before(again);
       const duelBtn = document.createElement("button");
-      duelBtn.className = "btn secondary"; duelBtn.textContent = "Chamar amigo no duelo com código";
+      duelBtn.className = "btn secondary"; duelBtn.textContent = "Chamar amigo no duelo com código ⚔️";
       duelBtn.onclick = ()=>{
         leaveFlash();
         setMode("duel",{push:true});
       };
       if(cancel) cancel.before(duelBtn);
+      const freeBtn = document.createElement("button");
+      freeBtn.className = "btn secondary"; freeBtn.textContent = "Jogar modo livre enquanto isso";
+      freeBtn.onclick = ()=>{
+        leaveFlash();
+        setMode("free",{push:true});
+      };
+      if(cancel) cancel.before(freeBtn);
     }
     let rows;
     try{
       rows = await flashFetch(`flash_queue?currency=eq.${st.currency}&status=in.(waiting,matched)&order=created_at.asc&select=*`);
-    }catch(e){ return; }
+      const net = document.getElementById("flash-net");
+      if(net && net.textContent) net.textContent = "";
+    }catch(e){
+      // Sem rede a fila não anda: avisa na tela em vez de só contar
+      // o tempo como se estivesse tudo bem.
+      const net = document.getElementById("flash-net");
+      const msg = navigator.onLine===false
+        ? "Você está offline — a busca pausa até a conexão voltar."
+        : "Sem contato com o servidor agora — tentando de novo…";
+      if(net && net.textContent !== msg) net.textContent = msg;
+      return;
+    }
     if(flashState!==st) return; // cancelou/trocou de modo durante a busca
     const now = Date.now();
     const decision = M.nextMatchAction(rows, flashKey(), now);
@@ -837,9 +955,11 @@
   async function openFlashMatch(matchId){
     let rows;
     try{ rows = await flashFetch(`flash_matches?id=eq.${encodeURIComponent(matchId)}&select=*`); }
-    catch(e){ renderFlash(); return; }
+    catch(e){ renderFlash(navigator.onLine===false
+      ? "Você está offline. Confere a conexão e procura de novo."
+      : "A partida não abriu agora. Procura de novo em instantes."); return; }
     const match = rows && rows[0];
-    if(!match){ renderFlash(); return; }
+    if(!match){ renderFlash("Essa partida não existe mais. Procura outro adversário."); return; }
     const role = match.player_a_key===flashKey() ? "a" : "b";
     if(!CUR[match.currency]) match.currency = currency;
     flashState = { ...(flashState||{}), matchId, role, counted:false,
@@ -934,7 +1054,7 @@
     $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">${title}</h2>
       <div class="cat">${esc(product.category)}</div><div class="pname">${esc(product.name)}</div>
       <div class="reveal" role="status" aria-live="polite"><div class="price">${fmt(match.price_cents, match.currency)}</div>
-      <p class="source">Preço real · ${esc(product.store||"")}${product.collectedAt?` · conferido em ${fmtDate(product.collectedAt)}`:""}</p></div>
+      <div class="source-seal"><span class="seal-tag" aria-hidden="true">🏷️</span><span>Valor tirado de: <strong>${esc(product.store||"")}</strong>${product.collectedAt?` <span class="seal-date">· conferido em ${fmtDate(product.collectedAt)}</span>`:""}</span></div></div>
       <table class="rank"><tr><th scope="col">Jogador</th><th scope="col">Chute</th><th scope="col">Pontos</th></tr>
       <tr class="me"><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:myNameNow,icon:role==="a"?match.player_a_icon:match.player_b_icon,size:26}):""}${esc(myNameNow)} <span class="you">você</span></td><td>${fmt(myGuess,match.currency)}</td><td>${scoreFor(myGuess,match.price_cents)}</td></tr>
       <tr><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:rivalName,icon:role==="a"?match.player_b_icon:match.player_a_icon,size:26}):""}${esc(rivalName)}</td><td>${rivalWo?"não chutou (W.O.)":fmt(rivalGuess,match.currency)}</td><td>${scoreFor(rivalGuess,match.price_cents)}</td></tr></table>
@@ -960,7 +1080,10 @@
         renderFlashSearching();
         stopFlashTimer();
         flashTimer = setInterval(flashTick, 2000); flashTick();
-      }).catch(()=>{ if(flashState===st) flashState=null; renderFlash(); });
+      }).catch(()=>{ if(flashState===st) flashState=null;
+        renderFlash(navigator.onLine===false
+          ? "Você está offline. Confere a conexão e tenta de novo."
+          : "Não consegui entrar na fila agora. Confere a internet e tenta de novo."); });
     };
     document.getElementById("flash-back").onclick = renderFlash;
   }

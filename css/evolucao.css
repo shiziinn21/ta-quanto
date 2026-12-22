@@ -1,0 +1,83 @@
+/* Tá Quanto? — evolução UX (críticas + alta, 22/12/2026)
+   Mesma identidade Lima 4: só hierarquia e caminho, sem cor nova. */
+
+/* Moeda/país: bandeirinha discreta no topo, fora do caminho do jogo */
+.currency-flag{display:inline-flex;align-items:center;min-height:44px}
+.currency-flag select{width:auto;min-height:44px;border:1px solid var(--line);
+  border-radius:999px;padding:7px 28px 7px 12px;background:var(--panel);
+  color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.currency-flag select:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:560px){
+  header.top{gap:6px}
+  .logo{font-size:16px}
+  .pills{gap:5px}
+  .pill{padding:6px 8px}
+  .currency-flag select{padding:6px 20px 6px 8px} /* 16px: sem zoom do iOS */
+  .profile-btn-nick{display:none} /* nick mora no painel; topo respira */
+  .profile-btn{padding:5px}
+}
+
+/* Rodada do dia é o jogo: card herói; os outros são tempero */
+nav.modes button.mode-daily-hero{grid-column:1/-1;min-height:92px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  text-align:left;padding:16px 20px;font-size:23px;line-height:1.1}
+nav.modes button.mode-daily-hero .mode-ico{font-size:28px;margin-bottom:5px}
+nav.modes button.mode-daily-hero .mode-sub{font-size:13.5px;margin-top:5px}
+nav.modes button:not(.mode-daily-hero){min-height:64px}
+@media(min-width:700px){
+  nav.modes{grid-template-columns:repeat(5,1fr)}
+  nav.modes button.mode-daily-hero{grid-column:1/-1;min-height:104px;font-size:27px}
+}
+/* Digitando no celular a fileira de modos volta a ser compacta */
+@media(max-width:699px){
+  body:has(#screen .guess-box) nav.modes button.mode-daily-hero{
+    min-height:44px;padding:8px 14px;font-size:13.5px;flex-direction:row;
+    align-items:center;gap:6px}
+  body:has(#screen .guess-box) nav.modes button.mode-daily-hero .mode-ico{
+    font-size:16px;margin:0}
+  body:has(#screen .guess-box) nav.modes button.mode-daily-hero .mode-sub{display:none}
+}
+
+/* Selo de fonte: etiqueta legível, assinatura do jogo (não textinho) */
+.source-seal{display:inline-flex;align-items:center;gap:7px;max-width:100%;
+  margin-top:8px;padding:7px 12px 7px 10px;border:1px solid var(--lime);
+  border-radius:7px 999px 999px 7px;background:#16210a;color:#eaffd0;
+  font-size:13.5px;font-weight:700;line-height:1.4}
+.source-seal .seal-tag{flex:none;font-size:15px}
+.source-seal strong{color:#fff}
+.source-seal .seal-date{color:#cfe8a8;white-space:nowrap}
+body.tq-typing .source-seal{font-size:12.5px;padding:5px 10px 5px 8px;margin-top:5px}
+
+/* Fim da rodada: próximo passo claro + contagem pra amanhã */
+.daily-done .next-countdown{display:flex;align-items:center;gap:10px;
+  border:1px dashed var(--lime);border-radius:16px;padding:13px 16px;margin:16px 0 4px}
+.daily-done .next-countdown .cd-time{font-size:24px;font-weight:900;color:var(--lime);
+  font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.daily-done .next-countdown .cd-label{color:var(--muted);font-size:13.5px;line-height:1.4}
+.daily-done .next-steps{display:grid;gap:0}
+a.btn.whats-share{text-align:center;text-decoration:none}
+.login-save{border:1px solid var(--line);background:var(--panel2);
+  border-radius:18px;padding:16px;margin-top:18px}
+.login-save p{color:#d8d8d8;line-height:1.55}
+.login-save .btn{margin-top:12px}
+
+/* Próxima recompensa no perfil: um motivo visível pra voltar */
+.next-reward{display:flex;align-items:center;gap:14px;border:1px solid var(--lime);
+  background:#101a05;border-radius:20px;padding:16px;margin:16px 0 4px}
+.next-reward .nr-ico{font-size:38px;line-height:1;flex:none}
+.next-reward .nr-body{flex:1;min-width:0}
+.next-reward .nr-kicker{color:var(--lime);font-size:11px;font-weight:900;
+  letter-spacing:1.4px;text-transform:uppercase}
+.next-reward .nr-title{font-size:19px;font-weight:900;line-height:1.2;margin:2px 0}
+.next-reward .nr-missing{color:#d8d8d8;font-size:13.5px;line-height:1.45}
+.next-reward .progress{margin:9px 0 0}
+
+/* Relâmpago vazio: saídas na mesma tela, sem beco */
+.flash-exits{display:grid;gap:0;margin-top:6px}
+.flash-exits .btn{margin-top:10px}
+
+/* Revanche/histórico do duelo */
+.duel-history{text-align:center;color:#d8d8d8;margin:10px 0 2px}
+.duel-history strong{color:var(--lime)}
+
+#auth-bar:empty{display:none}

@@ -28,7 +28,7 @@ test("toda foto de produto existe localmente e não é arquivo vazio", () => {
 test("CSS da foto não colapsa nem espreme no mobile", () => {
   const mobile = readFileSync(join(root, "css/mobile.css"), "utf8");
   assert.ok(!mobile.includes("width:auto;\n    max-width:100%;height:min(30dvh"), "width:auto com altura fixa colapsa");
-  assert.ok(mobile.includes("width:min(100%,260px)"), "largura explícita no card de chute");
+  assert.ok(/\.p-head \.pimg\{width:\d+px;height:\d+px;flex:0 0 \d+px/.test(mobile) || mobile.includes("width:min(100%,260px)"), "largura explícita no card de chute");
   assert.ok(!/\.p-head \.pimg[^{]*\{transition:width/.test(mobile), "sem transição de largura na foto");
   const style = readFileSync(join(root, "css/style.css"), "utf8");
   assert.ok(style.includes("object-fit:contain"), "object-fit contain");

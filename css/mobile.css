@@ -1,17 +1,20 @@
 /* Tá Quanto? — rodada mobile que cabe na tela (Lima 4)
-   Problema (print do Shi): no celular, com o teclado numérico aberto,
-   o produto sumia pra cima e ele tinha que rolar pra ver o que era.
-   Solução em duas camadas, só até 699px (desktop intacto):
-   1) Card de rodada compacto: foto ao lado de nome/spec/fonte,
-      "R$?" menor, espaçamentos enxutos.
-   2) Modo digitando (body.tq-typing, ligado no foco do campo de
-      chute pelo bindGuess): some o que não é do chute (hero, moeda,
-      abas, cabeçalho), foto vira miniatura, "R$?" some e o card
-      inteiro — produto + infos + campo + botão — cabe na área útil
-      acima do teclado (~360px de altura), sem rolar. */
+   Regra (Shi): tudo num enquadramento, sem puxar a tela — foto
+   inteira visível (inclusive digitando), campo + Chutar visíveis,
+   sem rolagem horizontal, sem texto cortado, alvos ≥44px.
+   Como: o card de chute é flex com teto de altura em svh
+   (viewport estável, com a barra do navegador visível) e quem
+   absorve a falta de altura é a FOTO (flex-shrink + object-fit:
+   contain, nunca corte) — nome/detalhe/fonte nunca são truncados
+   (sem truncamento). Tiers por altura compactam o resto; digitando,
+   o teto é a altura real acima do teclado (--tq-vvh, medida via
+   visualViewport no bindGuess — no iOS o dvh não encolhe com o
+   teclado). Paisagem baixa (celular deitado, até 1023px) vira duas
+   colunas: produto à esquerda, chute à direita. */
 
 @media(max-width:699px){
-  .wrap{padding:14px 14px 40px}
+  .wrap{padding:14px max(14px,env(safe-area-inset-right)) 40px
+    max(14px,env(safe-area-inset-left))}
   header.top{padding:2px 0 10px}
   .hero{gap:10px;margin:4px 0 14px}
   .hero .q{font-size:76px}
@@ -20,120 +23,387 @@
   nav.modes{gap:8px;margin-bottom:12px}
   nav.modes button{min-height:54px;padding:8px 4px;font-size:14px}
   .card{padding:16px;border-radius:20px}
+  .btn{min-height:48px}
+  select{min-height:48px;font-size:16px} /* <16px faz o iOS dar zoom */
+  .ad-slot{max-width:100%;overflow:hidden}
+  .theme-badge{max-width:100%;overflow-wrap:anywhere}
+  table.rank{font-size:14px}
+  .rank-title{white-space:normal} /* título longo não estoura a tabela */
+  .footer-col a{overflow-wrap:anywhere}
 
-  /* Card do produto: foto compacta ao lado das informações */
+  /* Card do produto fora do chute (reveal etc.): foto ao lado */
   .p-head{display:flex;gap:12px;align-items:flex-start}
   .p-head .pimg{width:118px;height:118px;flex:0 0 118px;aspect-ratio:1/1;
     margin:0;padding:6px;border-radius:14px}
   .p-info{min-width:0;flex:1}
   .cat-row{gap:6px}
   .diff-badge{font-size:10px;padding:1px 7px}
-  .p-info .pname{font-size:20px;margin:4px 0 6px}
-  .p-info .source{font-size:13px;line-height:1.45}
+  .p-info .pname{font-size:20px;margin:4px 0 6px;overflow-wrap:anywhere}
+  .p-info .source{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
   .bigq{font-size:44px;margin:8px 0 2px}
   .dots{margin:8px 0}
   label.f{margin:10px 0 4px}
   .guess-box input[type=text]{font-size:30px;padding:8px 2px;min-height:52px}
   .guess-box .btn{margin-top:12px;padding:15px;min-height:54px}
-  #guess-hint:empty{display:none}
-  #guess-hint{margin-top:6px}
+  /* Hint reserva a própria altura: o erro não empurra o Chutar
+     pra baixo do teclado nem faz o card pular. */
+  #guess-hint{min-height:17px;margin-top:4px;font-size:13px;line-height:1.3}
 
-  /* História do preço: caixa do preço de origem mais enxuta */
   .history-then{padding:12px;margin:10px 0}
   .history-then .then-price{font-size:34px;line-height:1.1}
   .history-q{font-size:20px;text-align:center;margin:8px 0 0}
+}
 
-  /* ---------- Modo digitando (teclado aberto) ---------- */
-  body.tq-typing .wrap{padding-top:8px}
+/* ---------- Enquadramento da rodada (card com .guess-box) ----------
+   Topo compacto: hero/moeda/login somem durante o chute, abas viram
+   uma fileira de 44px (ícone+nome; a descrição volta fora do chute)
+   e o card tem teto = tela − topo (8+50+52=110px). */
+@media(max-width:699px){
+  body:has(#screen .guess-box) .hero,
+  body:has(#screen .guess-box) .currency-box,
+  body:has(#screen .guess-box) #auth-bar{display:none}
+  body:has(#screen .guess-box) .wrap{padding-top:8px}
+  body:has(#screen .guess-box) header.top{padding:0 0 6px}
+  body:has(#screen .guess-box) nav.modes{display:flex;overflow-x:auto;
+    gap:6px;margin-bottom:8px;padding-bottom:2px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch}
+  body:has(#screen .guess-box) nav.modes::-webkit-scrollbar{display:none}
+  body:has(#screen .guess-box) nav.modes button{flex:0 0 auto;min-height:44px;
+    padding:8px 12px;font-size:13.5px;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:6px}
+  body:has(#screen .guess-box) nav.modes .mode-ico{display:inline;
+    font-size:16px;margin:0}
+  body:has(#screen .guess-box) nav.modes .mode-sub{display:none}
+
+  #screen .card:has(.guess-box){display:flex;flex-direction:column;
+    padding:12px 14px;margin-bottom:8px;
+    max-height:calc(100vh - 110px);max-height:calc(100svh - 110px)}
+  #screen .card:has(.guess-box)>*{flex:none;min-width:0}
+  #screen .card:has(.guess-box)>.muted.small{font-size:12.5px;
+    line-height:1.3;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .dots{margin:3px 0 6px}
+  /* Foto: única peça que encolhe. Largura explícita via altura +
+     aspect-ratio (width:auto em flex de LINHA colapsava a foto numa
+     faixa no Android — aqui o flex é de coluna e há min-width). */
+  #screen .card:has(.guess-box) .p-head{flex:0 1 auto;min-height:0;
+    display:flex;flex-direction:column}
+  #screen .card:has(.guess-box) .p-head .pimg{align-self:center;
+    flex:1 1 auto;min-height:64px;min-width:64px;max-width:100%;
+    width:auto;height:clamp(120px,30svh,220px);aspect-ratio:1/1;
+    object-fit:contain;object-position:center;
+    margin:0 0 8px;padding:6px;border-radius:14px}
+  #screen .card:has(.guess-box) .p-info{flex:none}
+  #screen .card:has(.guess-box) .cat{font-size:11px;letter-spacing:1.2px}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:18px;
+    line-height:1.18;margin:3px 0 4px;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .p-info .pname-long{font-size:15px;
+    line-height:1.12}
+  #screen .card:has(.guess-box) .p-info .source{font-size:12.5px;
+    line-height:1.35;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .bigq{font-size:32px;line-height:1;
+    margin:6px 0 0}
+  #screen .card:has(.guess-box) label.f{margin:6px 0 2px;font-size:12.5px}
+  #screen .card:has(.guess-box) .guess-box input[type=text]{font-size:28px;
+    min-height:48px;padding:6px 2px}
+  #screen .card:has(.guess-box) .guess-box .btn{margin-top:8px;
+    padding:13px;min-height:50px}
+  /* Relâmpago: adversários numa faixa só, sem roubar a foto */
+  #screen .card:has(.guess-box) .flash-vs{margin:8px 0;gap:8px}
+  #screen .card:has(.guess-box) .flash-vs .who{padding:8px 6px;
+    font-size:14px;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .flash-vs .who br{display:none}
+  #screen .card:has(.guess-box) .flash-vs .tq-avatar{
+    width:32px!important;height:32px!important;vertical-align:-9px}
+  #screen .card:has(.guess-box) .flash-vs .vs{font-size:18px}
+  /* História: origem numa faixa (rótulo+preço, fonte embaixo) */
+  #screen .card:has(.guess-box) .history-then{display:flex;flex-wrap:wrap;
+    align-items:baseline;justify-content:center;gap:2px 10px;
+    padding:8px 12px;margin:8px 0 0}
+  #screen .card:has(.guess-box) .history-then .then-price{font-size:28px;
+    line-height:1.1}
+  #screen .card:has(.guess-box) .history-then .source{flex-basis:100%;
+    font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+  /* Link da fonte: alvo de ~45px sem inflar a linha (padding
+     vertical de elemento inline não entra na altura da caixa). */
+  #screen .card:has(.guess-box) .history-then .source a{display:inline;
+    min-height:0;padding:15px 6px;margin:0 -6px}
+  #screen .card:has(.guess-box) .history-q{font-size:18px;margin:6px 0 0}
+}
+
+/* Telas baixas (≤700px: 360×640, 375×667): dots somem (a meta já diz
+   "produto i de 5"), R$? encolhe, foto cede mais. */
+@media(max-width:699px) and (max-height:700px){
+  #screen .card:has(.guess-box){padding:10px 14px}
+  #screen .card:has(.guess-box)>.muted.small{font-size:12px}
+  #screen .card:has(.guess-box) .dots{display:none}
+  #screen .card:has(.guess-box) .p-head .pimg{
+    height:clamp(88px,24svh,170px);min-height:48px;min-width:48px;
+    margin-bottom:6px}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:17px}
+  #screen .card:has(.guess-box) .p-info .pname-long{font-size:14px}
+  #screen .card:has(.guess-box) .p-info .source{font-size:12px}
+  #screen .card:has(.guess-box) .bigq{font-size:26px;margin-top:4px}
+  #screen .card:has(.guess-box) .flash-vs{margin:6px 0}
+  #screen .card:has(.guess-box) .flash-vs .who{padding:6px 4px;
+    font-size:12.5px}
+  #screen .card:has(.guess-box) .flash-vs .tq-avatar{
+    width:24px!important;height:24px!important;vertical-align:-6px}
+  #screen .card:has(.guess-box) .history-then{padding:6px 10px;margin-top:6px}
+  #screen .card:has(.guess-box) .history-then .then-price{font-size:24px}
+  #screen .card:has(.guess-box) .history-then .source{font-size:11.5px}
+  #screen .card:has(.guess-box) .history-q{font-size:17px;margin-top:4px}
+  #screen .card:has(.guess-box) #guess-hint{min-height:16px;font-size:12px}
+}
+/* Bem baixas (≤660px: 320×568, 360×640): R$? sai (o rótulo já diz a moeda),
+   foto pode ir a miniatura — inteira, nunca cortada. */
+@media(max-width:699px) and (max-height:660px){
+  #screen .card:has(.guess-box){padding:8px 12px}
+  #screen .card:has(.guess-box) .bigq{display:none}
+  #screen .card:has(.guess-box) .p-head .pimg{
+    height:clamp(64px,18svh,120px);min-height:32px;min-width:32px}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:16px}
+  #screen .card:has(.guess-box) .p-info .pname-long{font-size:13.5px}
+  #screen .card:has(.guess-box) .p-info .source{font-size:11px;
+    line-height:1.3}
+  #screen .card:has(.guess-box) .history-then .then-price{font-size:22px}
+  #screen .card:has(.guess-box) .history-q{font-size:16px}
+  #screen .card:has(.guess-box) .flash-vs{margin:2px 0}
+  #screen .card:has(.guess-box) .flash-vs .who{padding:4px;
+    font-size:12px}
+  #screen .card:has(.guess-box) .flash-vs .tq-avatar{
+    width:20px!important;height:20px!important;vertical-align:-5px}
+  #screen .card:has(.guess-box) .flash-vs .vs{font-size:14px}
+}
+
+/* ---------- Modo digitando (teclado aberto) ----------
+   Some tudo que não é o chute; foto miniatura ao lado das infos;
+   campo e Chutar lado a lado (o botão não cai atrás do teclado);
+   teto = altura real acima do teclado (--tq-vvh). */
+@media(max-width:699px){
+  body.tq-typing .wrap{padding-top:6px}
   body.tq-typing header.top,
   body.tq-typing .hero,
   body.tq-typing .currency-box,
   body.tq-typing nav.modes,
   body.tq-typing #auth-bar{display:none}
-  body.tq-typing #screen .card{padding:12px 14px;margin-bottom:8px}
-  body.tq-typing .dots{display:none}
-  body.tq-typing .flash-vs{display:none}
-  body.tq-typing .p-head{gap:10px}
-  body.tq-typing .p-head .pimg{width:64px;height:64px;flex-basis:64px;padding:4px;border-radius:10px}
-  body.tq-typing .p-info .cat{font-size:11px}
-  body.tq-typing .diff-badge{font-size:9.5px;padding:0 6px}
-  body.tq-typing .p-info .pname{font-size:17px;margin:2px 0 4px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  body.tq-typing .p-info .source{font-size:12.5px;line-height:1.4}
-  body.tq-typing .bigq{display:none}
-  body.tq-typing label.f{margin:8px 0 2px}
-  body.tq-typing .guess-box input[type=text]{font-size:28px;min-height:48px;padding:6px 2px}
-  body.tq-typing .guess-box .btn{margin-top:10px;padding:13px;min-height:50px}
-  /* História digitando: origem numa linha só, pergunta curta */
-  body.tq-typing .history-then{padding:6px 12px;margin:6px 0}
-  body.tq-typing .history-then .then-price{font-size:24px}
-  body.tq-typing .history-then .source{font-size:12px}
-  body.tq-typing .history-q{font-size:17px;margin-top:4px}
-  /* Transição suave ao compactar (respeita reduced-motion abaixo) */
-  /* Sem transição de largura/altura na foto: animar o tamanho ao
-     abrir o teclado espremia a imagem numa faixa branca (print 22/12) */
-  .p-info .pname,.bigq{transition:font-size .18s ease}
+  body.tq-typing #screen .card:has(.guess-box){padding:10px 12px;
+    margin-bottom:6px;
+    max-height:calc(var(--tq-vvh,100vh) - 12px);
+    max-height:calc(var(--tq-vvh,100svh) - 12px)}
+  body.tq-typing #screen .card:has(.guess-box)>.muted.small,
+  body.tq-typing #screen .card:has(.guess-box) .dots,
+  body.tq-typing #screen .card:has(.guess-box) .bigq,
+  body.tq-typing #screen .card:has(.guess-box) .flash-vs{display:none}
+  body.tq-typing #screen .card:has(.guess-box) .p-head{
+    flex-direction:row;align-items:flex-start;gap:8px}
+  body.tq-typing #screen .card:has(.guess-box) .p-head .pimg{
+    flex:0 0 auto;align-self:flex-start;margin:0;padding:4px;
+    border-radius:10px;min-width:0;min-height:0;
+    width:clamp(48px,calc(var(--tq-vvh,100svh)*.17),64px);
+    height:clamp(48px,calc(var(--tq-vvh,100svh)*.17),64px)}
+  body.tq-typing #screen .card:has(.guess-box) .p-info{flex:1;min-width:0}
+  body.tq-typing #screen .card:has(.guess-box) .cat{font-size:10.5px;
+    letter-spacing:1px}
+  body.tq-typing #screen .card:has(.guess-box) .diff-badge{font-size:9px;
+    padding:0 6px}
+  body.tq-typing #screen .card:has(.guess-box) .p-info .pname{
+    font-size:15px;line-height:1.15;margin:2px 0 3px}
+  body.tq-typing #screen .card:has(.guess-box) .p-info .pname-long{
+    font-size:13px;line-height:1.12}
+  body.tq-typing #screen .card:has(.guess-box) .p-info .source{
+    font-size:11px;line-height:1.3}
+  body.tq-typing #screen .card:has(.history-then) .p-info .pname{
+    font-size:14.5px}
+  body.tq-typing #screen .card:has(.history-then) .p-info .source{
+    font-size:10.5px}
+  body.tq-typing #screen .card:has(.guess-box) .history-then{
+    padding:4px 10px;margin-top:6px}
+  body.tq-typing #screen .card:has(.guess-box) .history-then .then-price{
+    font-size:19px}
+  body.tq-typing #screen .card:has(.guess-box) .history-then .source{
+    font-size:10px}
+  body.tq-typing #screen .card:has(.guess-box) .history-q{font-size:14.5px;
+    margin-top:4px}
+  body.tq-typing #screen .card:has(.guess-box) .guess-box{display:grid;
+    grid-template-columns:minmax(0,1fr) auto;column-gap:10px;
+    grid-template-areas:"label label" "input btn" "hint hint"}
+  body.tq-typing #screen .card:has(.guess-box) label.f{grid-area:label;
+    margin:6px 0 2px;font-size:12px}
+  body.tq-typing #screen .card:has(.guess-box) .guess-box input[type=text]{
+    grid-area:input;min-width:0;font-size:26px;min-height:48px}
+  body.tq-typing #screen .card:has(.guess-box) .guess-box .btn{
+    grid-area:btn;align-self:stretch;margin:0;padding:10px 12px;
+    min-height:48px;font-size:15px;white-space:nowrap}
+  body.tq-typing #screen .card:has(.guess-box) #guess-hint{grid-area:hint;
+    min-height:16px;margin-top:3px;font-size:12px}
+}
+
+/* ---------- Paisagem baixa (celular deitado) ----------
+   Largura de celular deitado passa de 699px (667–932), então a
+   regra é por altura+orientação, até 1023px (tablet/desktop fora).
+   Produto à esquerda, chute à direita, tudo numa tela. */
+@media(orientation:landscape) and (max-height:500px) and (max-width:1023px){
+  .wrap{max-width:980px;padding:8px max(14px,env(safe-area-inset-right))
+    24px max(14px,env(safe-area-inset-left))}
+  .hero{gap:10px;margin:2px 0 10px}
+  .hero .q{font-size:72px}
+  .hero h1{font-size:26px}
+  .hero p{font-size:13px;margin-top:4px}
+  .card{padding:16px;border-radius:20px}
+  .btn{min-height:48px}
+  select{min-height:48px;font-size:16px}
+  .ad-slot{max-width:100%;overflow:hidden}
+
+  body:has(#screen .guess-box) .hero,
+  body:has(#screen .guess-box) .currency-box,
+  body:has(#screen .guess-box) #auth-bar{display:none}
+  body:has(#screen .guess-box) header.top{padding:0 0 6px}
+  body:has(#screen .guess-box) nav.modes{display:flex;overflow-x:auto;
+    gap:6px;margin-bottom:8px;padding-bottom:2px;scrollbar-width:none}
+  body:has(#screen .guess-box) nav.modes::-webkit-scrollbar{display:none}
+  body:has(#screen .guess-box) nav.modes button{flex:0 0 auto;min-height:44px;
+    padding:8px 12px;font-size:13.5px;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:6px}
+  body:has(#screen .guess-box) nav.modes .mode-ico{display:inline;
+    font-size:16px;margin:0}
+  body:has(#screen .guess-box) nav.modes .mode-sub{display:none}
+
+  #screen .card:has(.guess-box){display:block;padding:12px 16px;
+    margin-bottom:8px;
+    max-height:calc(100vh - 102px);max-height:calc(100svh - 102px)}
+  #screen .card:has(.guess-box)::after{content:"";display:block;clear:both}
+  #screen .card:has(.guess-box)>.muted.small{font-size:12px;
+    line-height:1.3;margin-bottom:6px;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .dots,
+  #screen .card:has(.guess-box) .bigq{display:none}
+  #screen .card:has(.guess-box) .p-head{float:left;width:52%;
+    margin-right:16px;display:flex;flex-direction:column;min-width:0}
+  #screen .card:has(.guess-box) .p-head .pimg{align-self:center;
+    width:auto;max-width:100%;min-width:44px;aspect-ratio:1/1;
+    height:clamp(36px,calc(100svh - 288px),190px);
+    object-fit:contain;object-position:center;
+    margin:0 0 6px;padding:6px;border-radius:14px}
+  #screen .card:has(.guess-box) .cat{font-size:11px;letter-spacing:1.2px}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:15px;
+    line-height:1.12;margin:2px 0 3px;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .p-info .pname-long{font-size:13px}
+  #screen .card:has(.guess-box) .p-info .source{font-size:11px;
+    line-height:1.25;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .flash-vs,
+  #screen .card:has(.guess-box) .history-then,
+  #screen .card:has(.guess-box) .history-q,
+  #screen .card:has(.guess-box) .guess-box{
+    margin-left:calc(52% + 16px)}
+  #screen .card:has(.guess-box) .flash-vs{margin-top:0;margin-bottom:8px;
+    gap:8px}
+  #screen .card:has(.guess-box) .flash-vs .who{padding:6px 4px;
+    font-size:12.5px;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .flash-vs .who br{display:none}
+  #screen .card:has(.guess-box) .flash-vs .tq-avatar{
+    width:24px!important;height:24px!important;vertical-align:-6px}
+  #screen .card:has(.guess-box) .flash-vs .vs{font-size:16px}
+  #screen .card:has(.guess-box) .history-then{display:flex;flex-wrap:wrap;
+    align-items:baseline;justify-content:center;gap:2px 10px;
+    padding:6px 10px;margin-top:0;margin-bottom:0}
+  #screen .card:has(.guess-box) .history-then .then-price{font-size:24px;
+    line-height:1.1}
+  #screen .card:has(.guess-box) .history-then .source{flex-basis:100%;
+    font-size:11.5px;line-height:1.3;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .history-then .source a{display:inline;
+    min-height:0;padding:15px 6px;margin:0 -6px}
+  #screen .card:has(.guess-box) .history-q{font-size:16px;margin-top:6px;
+    text-align:center}
+  #screen .card:has(.guess-box) .guess-box{display:grid;
+    grid-template-columns:minmax(0,1fr) auto;column-gap:10px;
+    grid-template-areas:"label label" "input btn" "hint hint"}
+  #screen .card:has(.guess-box) label.f{grid-area:label;
+    margin:6px 0 2px;font-size:12.5px}
+  #screen .card:has(.guess-box) .guess-box input[type=text]{grid-area:input;
+    min-width:0;font-size:26px;min-height:48px;padding:6px 2px}
+  #screen .card:has(.guess-box) #guess-hint{grid-area:hint;min-height:16px;
+    margin-top:3px;font-size:12px;line-height:1.3}
+  #screen .card:has(.guess-box) .guess-box .btn{grid-area:btn;
+    align-self:stretch;margin:0;padding:10px 14px;min-height:48px;
+    font-size:16px;line-height:1.1;max-width:150px}
+
+  /* Digitando deitado: topo some, teto é a área acima do teclado */
+  body.tq-typing .wrap{padding-top:6px}
+  body.tq-typing header.top,
+  body.tq-typing .hero,
+  body.tq-typing .currency-box,
+  body.tq-typing nav.modes,
+  body.tq-typing #auth-bar{display:none}
+  body.tq-typing #screen .card:has(.guess-box){padding:10px 14px;
+    margin-bottom:6px;
+    max-height:calc(var(--tq-vvh,100vh) - 12px);
+    max-height:calc(var(--tq-vvh,100svh) - 12px)}
+  body.tq-typing #screen .card:has(.guess-box)>.muted.small,
+  body.tq-typing #screen .card:has(.guess-box) .flash-vs{display:none}
+  body.tq-typing #screen .card:has(.guess-box) .p-head{width:50%;
+    margin-right:14px;flex-direction:column}
+  body.tq-typing #screen .card:has(.guess-box) .p-head .pimg{width:auto;
+    height:clamp(40px,calc(var(--tq-vvh,100svh) - 140px),100px);
+    padding:4px;border-radius:10px}
+  body.tq-typing #screen .card:has(.guess-box) .cat-row,
+  body.tq-typing #screen .card:has(.guess-box) .p-info>.cat{display:none}
+  body.tq-typing #screen .card:has(.guess-box) .p-info .pname{
+    font-size:14px}
+  body.tq-typing #screen .card:has(.guess-box) .p-info .pname-long{
+    font-size:12px}
+  /* Deitado + teclado sobra pouquíssima altura: detalhe/fonte (já
+     visíveis antes de tocar no campo) somem só enquanto digita e
+     voltam ao sair do campo. Foto, nome, pergunta, preço de origem,
+     campo e Chutar ficam. No retrato digitando nada some. */
+  body.tq-typing #screen .card:has(.guess-box) .p-info .source,
+  body.tq-typing #screen .card:has(.guess-box) .history-then .source{
+    display:none}
+  body.tq-typing #screen .card:has(.guess-box) .flash-vs,
+  body.tq-typing #screen .card:has(.guess-box) .history-then,
+  body.tq-typing #screen .card:has(.guess-box) .history-q,
+  body.tq-typing #screen .card:has(.guess-box) .guess-box{
+    margin-left:calc(50% + 14px)}
+  body.tq-typing #screen .card:has(.guess-box) .history-then{
+    padding:4px 10px}
+  body.tq-typing #screen .card:has(.guess-box) .history-then .then-price{
+    font-size:20px}
+  body.tq-typing #screen .card:has(.guess-box) .history-then .source{
+    font-size:10.5px}
+  body.tq-typing #screen .card:has(.guess-box) .history-q{font-size:15px;
+    margin-top:2px}
+  body.tq-typing #screen .card:has(.guess-box) .guess-box{display:grid;
+    grid-template-columns:minmax(0,1fr) auto;column-gap:10px;
+    grid-template-areas:"label label" "input btn" "hint hint"}
+  body.tq-typing #screen .card:has(.guess-box) label.f{grid-area:label;
+    margin:6px 0 2px;font-size:12px}
+  body.tq-typing #screen .card:has(.guess-box) .guess-box input[type=text]{
+    grid-area:input;min-width:0;min-height:48px}
+  body.tq-typing #screen .card:has(.guess-box) .guess-box .btn{
+    grid-area:btn;align-self:stretch;margin:0;padding:10px 12px;
+    min-height:48px;font-size:15px;white-space:nowrap}
+  body.tq-typing #screen .card:has(.guess-box) #guess-hint{grid-area:hint}
 }
 
 @media(max-width:380px){
   .p-head .pimg{width:100px;height:100px;flex-basis:100px}
   .hero .q{font-size:64px}
   .hero h1{font-size:24px}
+  nav.modes button{font-size:13px;padding:8px 2px}
+  nav.modes .mode-sub{font-size:10.5px}
+}
+@media(max-width:360px){
+  .wrap{padding-left:max(12px,env(safe-area-inset-left));
+    padding-right:max(12px,env(safe-area-inset-right))}
+  .hero .q{font-size:60px}
+  .hero h1{font-size:23px}
+  .card{padding:14px}
+  #screen .card:has(.guess-box){padding:10px 12px}
 }
 
 @media(prefers-reduced-motion:reduce){
   .p-head .pimg,.p-info .pname,.bigq{transition:none}
 }
 
-/* ---------- Enquadramento da rodada (print do Shi, 22/12) ----------
-   Foto gigante com bloco branco e produto cortado: durante o chute
-   (card com .guess-box) o topo compacta e o card inteiro — foto
-   contida + nome + detalhe + fonte + R$? + campo + Chutar — cabe
-   numa tela de celular sem puxar a tela. */
-@media(max-width:699px){
-  body:has(#screen .guess-box) .hero,
-  body:has(#screen .guess-box) .currency-box,
-  body:has(#screen .guess-box) #auth-bar{display:none}
-  body:has(#screen .guess-box) .wrap{padding-top:10px}
-  body:has(#screen .guess-box) header.top{padding:0 0 8px}
-  body:has(#screen .guess-box) nav.modes{display:flex;overflow-x:auto;
-    gap:6px;margin-bottom:10px;padding-bottom:2px;scrollbar-width:none}
-  body:has(#screen .guess-box) nav.modes::-webkit-scrollbar{display:none}
-  body:has(#screen .guess-box) nav.modes button{flex:0 0 auto;min-height:44px;
-    padding:8px 14px;font-size:13.5px;white-space:nowrap}
-  #screen .card:has(.guess-box){padding:14px 16px;margin-bottom:10px}
-  #screen .card:has(.guess-box) .dots{margin:4px 0 8px}
-  /* Foto contida: altura em dvh, largura acompanha a foto (sem bloco
-     branco gigante), produto inteiro, sem corte */
-  #screen .card:has(.guess-box) .p-head{display:block}
-  #screen .card:has(.guess-box) .p-head .pimg{display:block;
-    /* Largura explícita: width:auto + height fixa + flex-basis herdado
-       colapsava a foto numa faixa branca vertical no Android */
-    width:min(100%,260px);height:min(30dvh,230px);min-height:160px;
-    aspect-ratio:auto;flex:none;object-fit:contain;object-position:center;
-    margin:0 auto 10px;padding:6px;border-radius:14px}
-  #screen .card:has(.guess-box) .p-info .pname{font-size:19px;line-height:1.2;
-    margin:3px 0 5px;display:-webkit-box;-webkit-line-clamp:2;
-    -webkit-box-orient:vertical;overflow:hidden}
-  #screen .card:has(.guess-box) .p-info .source{font-size:13px;line-height:1.4;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  #screen .card:has(.guess-box) .bigq{font-size:36px;line-height:1;margin:8px 0 0}
-  #screen .card:has(.guess-box) label.f{margin:8px 0 2px}
-  #screen .card:has(.guess-box) .guess-box input[type=text]{font-size:29px;
-    min-height:50px;padding:6px 2px}
-  #screen .card:has(.guess-box) .guess-box .btn{margin-top:10px;padding:14px;min-height:52px}
-  /* História: origem e pergunta enxutas pra caber junto */
-  #screen .card:has(.guess-box) .history-then{padding:8px 12px;margin:8px 0 4px}
-  #screen .card:has(.guess-box) .history-then .then-price{font-size:28px;line-height:1.1}
-  #screen .card:has(.guess-box) .history-q{font-size:18px;margin:4px 0 0}
-  /* Digitando: volta a foto miniatura ao lado (teclado aberto) */
-  body.tq-typing #screen .card:has(.guess-box) .p-head{display:flex}
-  body.tq-typing #screen .card:has(.guess-box) .p-head .pimg{width:64px;height:64px;
-    min-height:0;flex:0 0 64px;margin:0;padding:4px}
-}
-/* Telas baixas (≤700px de altura, ex. 360×640): foto menor ainda */
-@media(max-width:699px) and (max-height:700px){
-  #screen .card:has(.guess-box) .p-head .pimg{height:min(24dvh,180px);min-height:120px}
-  #screen .card:has(.guess-box) .bigq{font-size:30px}
-  #screen .card:has(.guess-box) .p-info .pname{font-size:18px}
+@media(orientation:landscape) and (max-height:360px) and (max-width:1023px){
+  #screen .card:has(.guess-box)>.muted.small{display:none}
+  #screen .card:has(.guess-box){padding:10px 14px}
 }

@@ -164,6 +164,10 @@
       return;
     }
     choosing = true;
+    const stSaving = $("#icon-pick-status");
+    if(stSaving) stSaving.textContent = "Salvando ícone…";
+    const saveBtn = $("#icon-save");
+    if(saveBtn){ saveBtn.disabled = true; saveBtn.setAttribute("aria-busy","true"); }
     // Aparelho primeiro (visitante e reserva), conta em seguida.
     try{ const p = player(); p.avatarIcon = icon; savePlayer(p); }catch(e){}
     let accountSaved = null;
@@ -255,6 +259,32 @@
   }
   window.TQ_refreshProfileButton = refreshProfileButton;
 
+  /* Modal de verdade: Tab circula dentro do painel do topo e o fundo
+     fica inert (sem clique/foco atrás). Sem inert (navegador velho),
+     a armadilha de Tab continua segurando o teclado. */
+  function trapTab(e, container){
+    if(e.key !== "Tab" || !container) return;
+    const items = [...container.querySelectorAll(
+      'button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')]
+      .filter(el=>el.offsetParent !== null || el === document.activeElement);
+    if(!items.length){ e.preventDefault(); return; }
+    const first = items[0], last = items[items.length-1];
+    if(e.shiftKey && (document.activeElement === first ||
+        !container.contains(document.activeElement))){
+      e.preventDefault(); last.focus();
+    }else if(!e.shiftKey && (document.activeElement === last ||
+        !container.contains(document.activeElement))){
+      e.preventDefault(); first.focus();
+    }
+  }
+  function setInert(el, on){
+    if(el && "inert" in el) el.inert = !!on;
+  }
+  function setExpanded(sel, on){
+    document.querySelectorAll(sel).forEach(b=>
+      b.setAttribute("aria-expanded", on ? "true" : "false"));
+  }
+
   let profileLastFocus = null;
   function ensureProfileOverlay(){
     let ov = $("#profile-overlay");
@@ -268,7 +298,7 @@
       <button type="button" class="profile-close" id="profile-close"
         aria-label="Fechar perfil">✕</button>
       <h2 id="profile-title">Meu perfil</h2>
-      <div id="profile"><p class="muted small">Carregando seu perfil…</p></div>
+      <div id="profile" aria-busy="true"><p class="muted small" role="status">Carregando seu perfil…</p></div>
     </div>`;
     document.body.appendChild(ov);
     ov.addEventListener("click", e=>{ if(e.target === ov) closeProfile(); });
@@ -276,9 +306,10 @@
     return ov;
   }
   function profileKeys(e){
-    if(e.key !== "Escape") return;
-    // Foguinho aberto por cima: o Esc fecha ele primeiro.
+    // Foguinho aberto por cima: Esc/Tab são dele primeiro.
     if($("#streak-overlay")) return;
+    if(e.key === "Tab"){ trapTab(e, $("#profile-panel")); return; }
+    if(e.key !== "Escape") return;
     e.preventDefault(); closeProfile();
   }
   function openProfile(){
@@ -287,22 +318,28 @@
     profileLastFocus = document.activeElement;
     ov.hidden = false;
     document.body.classList.add("tq-profile-open");
+    setInert(document.querySelector(".wrap"), true);
+    setExpanded("#profile-btn", true);
     document.addEventListener("keydown", profileKeys, true);
     const panel = $("#profile-panel"); if(panel) panel.scrollTop = 0;
     refreshProfileButton();
     if(window.TQ_renderProfile) TQ_renderProfile();
     const close = $("#profile-close"); if(close) close.focus();
   }
-  function closeProfile(){
+  function closeProfile(opts){
     const ov = $("#profile-overlay");
     if(!ov || ov.hidden) return;
     ov.hidden = true;
     document.body.classList.remove("tq-profile-open");
+    setInert(document.querySelector(".wrap"), false);
+    setExpanded("#profile-btn", false);
     document.removeEventListener("keydown", profileKeys, true);
     pendingIcon = undefined; previewLockedId = null;
     refreshProfileButton();
-    if(profileLastFocus && document.contains(profileLastFocus))
+    if(!(opts && opts.noFocus) &&
+       profileLastFocus && document.contains(profileLastFocus))
       profileLastFocus.focus();
+    profileLastFocus = null;
   }
   window.TQ_openProfile = openProfile;
   window.TQ_closeProfile = closeProfile;
@@ -335,13 +372,22 @@
           sugg.innerHTML = ""; say(""); input.focus(); };
       });
     };
+    input.addEventListener("input", ()=>input.removeAttribute("aria-invalid"));
     const submit = async ()=>{
       if(save.disabled) return;
-      const name = String(input.value || "").replace(/\s+/g," ").trim()
-        .slice(0,24).trim();
+      // Mesma limpeza dos outros nomes: sem controle/bidi (finge outro
+      // nick e quebra o layout) e 24 caracteres de verdade, sem cortar
+      // emoji no meio. Visitante e conta salvam o mesmo formato.
+      const name = [...String(input.value || "")
+        .replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"")
+        .replace(/\s+/g," ").trim()].slice(0,24).join("").trim();
       input.value = name;
-      if(!name){ say("Digita um nick antes de salvar.", "nick-erro"); input.focus(); return; }
-      save.disabled = true; say("Salvando…");
+      if(!name){ input.setAttribute("aria-invalid","true");
+        say("Digita um nick antes de salvar.", "nick-erro"); input.focus(); return; }
+      input.removeAttribute("aria-invalid");
+      save.disabled = true; save.setAttribute("aria-busy","true");
+      const saveLabel = save.textContent; save.textContent = "Salvando…";
+      say("Salvando…");
       try{
         if(logged){
           await TQ_AUTH.rename(name);
@@ -362,12 +408,14 @@
         if(window.TQ_refreshRanking) TQ_refreshRanking();
       }catch(err){
         if(err && err.code === "nick-taken"){
+          input.setAttribute("aria-invalid","true");
           say("Esse nick já existe, escolhe outro. 👇", "nick-erro");
           showSuggestions(err.suggestions || []);
         }else{
           say("Não consegui salvar o nick agora. Tenta de novo em instantes.", "nick-erro");
         }
-      }finally{ save.disabled = false; }
+      }finally{ save.disabled = false; save.removeAttribute("aria-busy");
+        if(document.contains(save)) save.textContent = saveLabel; }
     };
     save.onclick = submit;
     input.addEventListener("keydown", e=>{
@@ -418,11 +466,31 @@
       document.body.appendChild(box);
       setTimeout(()=>box.remove(), 2400);
     }
-    const dismiss = ()=>{ toast.remove(); celebrating = false; };
+    let timer = null;
+    const dismiss = ()=>{
+      if(timer) clearTimeout(timer);
+      const hadFocus = toast.contains(document.activeElement);
+      toast.remove(); celebrating = false;
+      // Fechou sozinho com o foco dentro: devolve pro botão de perfil
+      // em vez de largar o foco no body.
+      if(hadFocus){
+        const b = $(".streak-close") ||
+          (window.TQ_profileIsOpen && TQ_profileIsOpen()
+            ? $("#profile-close") : $("#profile-btn"));
+        if(b) b.focus();
+      }
+    };
     toast.querySelector(".icon-unlock-close").onclick = dismiss;
     const equip = toast.querySelector(".icon-unlock-equip");
     if(equip) equip.onclick = ()=>{ dismiss(); chooseIcon(fresh[0].id); };
-    setTimeout(dismiss, 7000);
+    // Pausa a contagem com mouse/foco no toast: dá tempo de ler/usar.
+    const arm = ()=>{ if(timer) clearTimeout(timer);
+      timer = setTimeout(dismiss, 7000); };
+    toast.addEventListener("mouseenter", ()=>{ if(timer) clearTimeout(timer); });
+    toast.addEventListener("mouseleave", arm);
+    toast.addEventListener("focusin", ()=>{ if(timer) clearTimeout(timer); });
+    toast.addEventListener("focusout", arm);
+    arm();
   }
   window.TQ_checkIconUnlocks = checkIconUnlocks;
 
@@ -453,19 +521,29 @@
   window.TQ_streakData = streakData;
 
   let lastFocus = null;
-  function closeStreak(){
+  function closeStreak(opts){
     const ov = $("#streak-overlay");
-    if(ov) ov.remove();
+    if(!ov) return; // já fechado: não mexe no foco de ninguém
+    ov.remove();
+    document.body.classList.remove("tq-streak-open");
+    setInert($("#profile-overlay"), false);
+    if(!window.TQ_profileIsOpen || !TQ_profileIsOpen())
+      setInert(document.querySelector(".wrap"), false);
+    setExpanded("#pill-streak,#profile-streak", false);
     document.removeEventListener("keydown", streakKeys, true);
-    if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
+    if(!(opts && opts.noFocus) &&
+       lastFocus && document.contains(lastFocus)) lastFocus.focus();
+    lastFocus = null;
   }
   function streakKeys(e){
+    if(e.key === "Tab"){ trapTab(e, $(".streak-panel")); return; }
     if(e.key === "Escape"){ e.preventDefault(); closeStreak(); }
   }
   function openStreak(){
-    closeStreak();
+    const trigger = document.activeElement;
+    if($("#streak-overlay")) closeStreak({noFocus:true});
     const d = streakData();
-    lastFocus = document.activeElement;
+    lastFocus = trigger;
     const weekday = ["D","S","T","Q","Q","S","S"];
     const blanks = d.calendar.length ? d.calendar[0].weekday : 0;
     const month = k => { const [,m,dd] = k.split("-"); return `${dd}/${m}`; };
@@ -510,16 +588,22 @@
         : `<button type="button" class="btn" id="streak-play">Jogar a rodada de hoje 🔥</button>`}
     </div>`;
     document.body.appendChild(ov);
+    document.body.classList.add("tq-streak-open");
+    setInert(document.querySelector(".wrap"), true);
+    setInert($("#profile-overlay"), true);
+    setExpanded("#pill-streak,#profile-streak", true);
     document.addEventListener("keydown", streakKeys, true);
     ov.addEventListener("click", e=>{ if(e.target === ov) closeStreak(); });
     $("#streak-close").onclick = closeStreak;
     const ok = $("#streak-ok"); if(ok) ok.onclick = closeStreak;
     const play = $("#streak-play");
     if(play) play.onclick = ()=>{
-      closeStreak();
+      closeStreak({noFocus:true});
+      closeProfile({noFocus:true});
       if(typeof setMode === "function") setMode("daily", {push:true});
       const screen = $("#screen");
-      if(screen) screen.scrollIntoView({behavior:"smooth", block:"start"});
+      if(screen){ screen.scrollIntoView({behavior:"smooth", block:"start"});
+        screen.focus({preventScroll:true}); }
     };
     $("#streak-close").focus();
   }

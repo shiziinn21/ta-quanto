@@ -61,6 +61,24 @@
     }
   }
 
-  new MutationObserver(scan).observe(screen, {childList:true, subtree:true});
+  /* Teclado: chip de setup re-renderiza a tela inteira e o foco caía
+     no body (tab recomeçava do topo). Restaura no chip equivalente. */
+  let pendingChip = null, pendingTimer = 0;
+  document.addEventListener("click", e=>{
+    const chip = e.target.closest && e.target.closest("#screen .chip");
+    if(!chip){ pendingChip = null; return; }
+    const key = ["diff","cat","size"].find(k=>chip.dataset[k] !== undefined);
+    pendingChip = key ? `.chip[data-${key}="${CSS.escape(chip.dataset[key])}"]` : null;
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(()=>{ pendingChip = null; }, 1000);
+  }, true);
+  function restoreChipFocus(){
+    if(!pendingChip || document.activeElement !== document.body) return;
+    const el = screen.querySelector(pendingChip);
+    if(el){ pendingChip = null; el.focus({preventScroll:true}); }
+  }
+
+  new MutationObserver(()=>{ scan(); restoreChipFocus(); })
+    .observe(screen, {childList:true, subtree:true});
   scan();
 })();

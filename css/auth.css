@@ -14,3 +14,9 @@
 table.rank tr.me td{background:rgba(180,255,57,.12);color:#fff}
 table.rank .you{color:var(--lime);font-weight:800;font-size:12px}
 table.rank .ravatar{width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:8px}
+
+/* Reserva a altura da barra antes do JS preencher: sem empurrão (CLS)
+   no desktop, onde ela fica acima do jogo. 74px = padding+botão+borda. */
+@media(min-width:700px){#auth-bar{min-height:74px}}
+/* 320px: botão + texto lado a lado espreme o texto numa coluna fina */
+@media(max-width:480px){.auth-user{flex-wrap:wrap}}

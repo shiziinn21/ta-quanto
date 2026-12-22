@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="css/modos.css">
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/perfil.css">
+<link rel="stylesheet" href="css/evolucao.css">
 </head>
 <body>
 <a class="skip-link" href="#screen">Pular para o jogo</a>
@@ -43,9 +44,16 @@
   <header class="top">
     <a class="logo" href="./">tá quanto<b>?</b></a>
     <div class="pills">
-      <button type="button" class="pill" id="pill-streak" aria-haspopup="dialog" aria-label="Foguinho: 0 dias seguidos. Abrir painel da sequência">🔥 <strong>0</strong> dias</button>
+      <button type="button" class="pill" id="pill-streak" aria-haspopup="dialog" aria-expanded="false" aria-label="Foguinho: 0 dias seguidos. Abrir painel da sequência">🔥 <strong>0</strong> dias</button>
       <span class="pill" id="pill-points"><strong>0</strong> pts</span>
-      <button type="button" class="profile-btn" id="profile-btn" aria-haspopup="dialog" aria-label="Abrir meu perfil">
+      <span class="currency-flag"><label class="sr-only" for="currency">Moeda / país</label><select id="currency" title="Moeda / país" aria-label="Moeda / país">
+        <option value="BRL">🇧🇷 R$</option>
+        <option value="USD">🇺🇸 US$</option>
+        <option value="JPY">🇯🇵 ¥</option>
+        <option value="EUR">🇵🇹 €</option>
+        <option value="GBP">🇬🇧 £</option>
+      </select></span>
+      <button type="button" class="profile-btn" id="profile-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Abrir meu perfil">
         <span class="profile-btn-avatar" id="profile-btn-avatar" aria-hidden="true">👤</span>
         <span class="profile-btn-nick" id="profile-btn-nick">Perfil</span>
       </button>
@@ -64,11 +72,11 @@
 
   <section class="card" id="ranking-card">
     <h2 style="margin-top:0">Ranking</h2>
-    <div class="rank-tabs">
-      <button id="rank-hoje" class="active" aria-pressed="true">Hoje</button>
-      <button id="rank-geral" aria-pressed="false">Geral</button>
+    <div class="rank-tabs" role="group" aria-label="Período do ranking">
+      <button type="button" id="rank-hoje" class="active" aria-pressed="true">Hoje</button>
+      <button type="button" id="rank-geral" aria-pressed="false">Geral</button>
     </div>
-    <div id="ranking" aria-live="polite"><p class="muted small">Jogue a rodada do dia para entrar no ranking.</p></div>
+    <div id="ranking"><p class="muted small">Jogue a rodada do dia para entrar no ranking.</p></div>
     <p class="muted small" style="margin-top:12px">Seu nick, ícone, medalhas e foguinho ficam no <strong style="color:#fff">botão de perfil</strong> lá em cima. 👆</p>
   </section>
   </div>
@@ -76,20 +84,8 @@
   <div class="col-main">
   <div id="auth-bar"></div>
 
-  <div class="currency-box">
-  <label class="f" for="currency">Moeda / país</label>
-  <select id="currency">
-    <option value="BRL">🇧🇷 Real (R$) — Brasil</option>
-    <option value="USD">🇺🇸 Dólar (US$) — Estados Unidos</option>
-    <option value="JPY">🇯🇵 Iene (¥) — Japão</option>
-    <option value="EUR">🇵🇹 Euro (€) — Portugal</option>
-    <option value="GBP">🇬🇧 Libra (£) — Reino Unido</option>
-  </select>
-  <div style="height:14px"></div>
-  </div>
-
   <nav class="modes" aria-label="Modos de jogo">
-    <button id="tab-daily" aria-pressed="true" class="active"><span class="mode-ico" aria-hidden="true">📅</span>Rodada do dia<span class="mode-sub">5 produtos · ranking</span></button>
+    <button id="tab-daily" aria-pressed="true" class="active mode-daily-hero"><span class="mode-ico" aria-hidden="true">📅</span>Rodada do dia<span class="mode-sub">jogo de hoje · 5 produtos · todo mundo joga os mesmos</span></button>
     <button id="tab-weekly" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🏆</span>Desafio da semana<span class="mode-sub">tema fechado</span></button>
     <button id="tab-free" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🎲</span>Modo livre<span class="mode-sub">você escolhe</span></button>
     <button id="tab-duel" aria-pressed="false"><span class="mode-ico" aria-hidden="true">⚔️</span>Duelo<span class="mode-sub">com código</span></button>
@@ -97,7 +93,7 @@
     <button id="tab-history" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🕰️</span>História do preço<span class="mode-sub">quanto custava?</span></button>
   </nav>
 
-  <main id="screen" tabindex="-1"><div class="card"><p class="muted">Carregando produtos…</p></div></main>
+  <main id="screen" tabindex="-1"><div class="card"><p class="muted" role="status">Carregando produtos…</p></div></main>
 
   <div class="ad-slot ad-home" data-ad-slot="home">Publicidade</div>
   </div>
@@ -118,7 +114,7 @@
         <p class="footer-tag">O jogo de adivinhar o preço de produtos reais. Chute perto, faça pontos, desafie um amigo.</p>
       </div>
       <nav class="footer-col" aria-label="Páginas do site">
-        <h3>O jogo</h3>
+        <h2>O jogo</h2>
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
         <a href="mailto:taquanto.jogo@gmail.com">taquanto.jogo@gmail.com</a>
@@ -126,13 +122,13 @@
         <a href="termos.html">Termos</a>
       </nav>
       <div class="footer-col">
-        <h3>Moedas / países</h3>
-        <p class="footer-countries">🇧🇷 Brasil · R$<br>🇺🇸 Estados Unidos · US$<br>🇯🇵 Japão · ¥<br>🇵🇹 Portugal · €<br>🇬🇧 Reino Unido · £</p>
+        <h2>Moedas / países</h2>
+        <p class="footer-countries"><span aria-hidden="true">🇧🇷</span> Brasil · R$<br><span aria-hidden="true">🇺🇸</span> Estados Unidos · US$<br><span aria-hidden="true">🇯🇵</span> Japão · ¥<br><span aria-hidden="true">🇵🇹</span> Portugal · €<br><span aria-hidden="true">🇬🇧</span> Reino Unido · £</p>
       </div>
       <div class="footer-seal"><b>tá quanto<i>?</i></b>um jogo diário de chutar preços</div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Tá Quanto? · feito no Brasil 🇧🇷</span>
+      <span>© 2026 Tá Quanto? · feito no Brasil <span aria-hidden="true">🇧🇷</span></span>
       <span>Preços coletados nas lojas indicadas, na data de cada produto — podem mudar depois da coleta.</span>
     </div>
   </footer>

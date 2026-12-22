@@ -164,7 +164,7 @@ button.profile-stat:focus-visible{outline:3px solid var(--lime);outline-offset:2
 .tq-avatar-mystery{color:var(--muted);filter:grayscale(1)}
 .icon-pick{position:relative}
 .icon-pick.locked .tq-avatar{filter:grayscale(1) brightness(.45);opacity:.8}
-.icon-pick.locked{color:#777}
+.icon-pick.locked{color:#a8a8a8} /* #777 dava 3.9:1 no panel2 — AA pede 4.5 */
 .icon-pick.peeking{border-color:#ffd23f;color:#fff}
 .icon-lock{position:absolute;top:6px;right:8px;font-size:14px;line-height:1}
 .icon-req{font-size:10px;font-weight:700;color:#8a8a8a;line-height:1.25}
@@ -191,3 +191,42 @@ button.profile-stat:focus-visible{outline:3px solid var(--lime);outline-offset:2
 .icon-unlock-equip{margin-top:8px;background:var(--lime);color:var(--lime-dark,#16210a);
   border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:900;cursor:pointer;min-height:44px}
 @media(prefers-reduced-motion:reduce){.icon-progress i{transition:none}}
+
+/* ---------- Auditoria modais/perfil (22/12) ---------- */
+/* Banner offline nunca cobre o topo do modal (fechar ficava embaixo). */
+.net-banner{z-index:50}
+/* Rolagem interna sem vazar pra página atrás (drawer + foguinho). */
+.profile-panel{overscroll-behavior:contain}
+body.tq-streak-open{overflow:hidden}
+.streak-overlay{overscroll-behavior:contain}
+/* Painel do foguinho mais alto que a tela (320px/celular baixo):
+   margin:auto centra quando cabe e rola inteiro quando não cabe —
+   align-items:center sozinho cortava o topo sem deixar rolar até ele. */
+.streak-panel{margin:auto} /* quem rola é o overlay, com body travado */
+/* Prévia do ícone em 320px: texto/progresso encolhem, nada vaza. */
+.icon-preview>div{min-width:0;flex:1;overflow-wrap:anywhere}
+.icon-progress{width:min(180px,100%)}
+.icon-preview .tq-avatar{flex:none}
+/* Toast de desbloqueio em 320px: texto quebra, botão não espreme. */
+.icon-unlock-toast{width:max-content;max-width:calc(100vw - 24px);
+  bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+.icon-unlock-toast>div{min-width:0;overflow-wrap:anywhere}
+.icon-unlock-toast .tq-avatar{flex:none}
+/* Toast genérico (copiar/compartilhar/conexão) — substitui alert(). */
+.tq-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;
+  width:max-content;max-width:calc(100vw - 24px);
+  background:var(--panel);border:2px solid var(--lime);border-radius:20px;
+  padding:12px 12px 12px 18px;box-shadow:0 12px 40px rgba(0,0,0,.65);
+  color:#fff;font-size:15px;font-weight:700;line-height:1.4;
+  animation:tq-streak-in .3s ease}
+.tq-toast span{min-width:0;overflow-wrap:anywhere}
+.tq-toast-close{flex:none;width:44px;height:44px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--line);color:#fff;cursor:pointer}
+.tq-toast-close:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.tq-toast{animation:none}}
+/* Barra de login em 320px: botão e texto quebram de linha, sem vazar. */
+.auth-user{flex-wrap:wrap}
+.auth-hello{min-width:0;overflow-wrap:anywhere}
+/* Nick inválido: borda vermelha além da mensagem (não só cor no texto). */
+#nick-input[aria-invalid="true"]{border-color:#ff7a7a}

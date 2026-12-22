@@ -33,8 +33,25 @@
     if(input && document.activeElement !== input) input.value = profile.display_name;
   }
 
+  /* Login só depois da 1ª rodada: quem chega joga sem cadastro e
+     sem pedido de Google na primeira tela. O convite ("salva seu
+     foguinho") aparece no resultado da rodada do dia e, daí em
+     diante, nesta barra. Logado, a barra some (perfil mora no topo). */
+  function hasCompletedDaily(){
+    try{
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if(k && /^tq_daily_[A-Z]{3}_\d{4}-\d{2}-\d{2}$/.test(k)){
+          const v = JSON.parse(localStorage.getItem(k) || "null");
+          if(v && v.done) return true;
+        }
+      }
+    }catch(e){}
+    return false;
+  }
   function renderBar(){
     const bar = $("#auth-bar"); if(!bar) return;
+    if(!user && !hasCompletedDaily()){ bar.innerHTML = ""; return; }
     if(user && profile){
       const avatar = safeAvatar(profile.avatar_url);
       const displayName = cleanName(profile.display_name) || "Jogador";
@@ -42,7 +59,7 @@
         ? TQ_avatarHtml({name:displayName, avatarUrl:avatar,
             icon:window.TQ_currentAvatarIcon ? TQ_currentAvatarIcon() : profile.avatar_icon,
             size:40, className:"auth-avatar"})
-        : (avatar?`<img class="auth-avatar" src="${esc(avatar)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="auth-avatar auth-avatar-fallback">${esc(displayName.slice(0,1).toUpperCase())}</span>`);
+        : (avatar?`<img class="auth-avatar" src="${esc(avatar)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:`<span class="auth-avatar auth-avatar-fallback">${esc(displayName.slice(0,1).toUpperCase())}</span>`);
       bar.innerHTML = `<div class="auth-user">
         ${avatarHtml}
         <span class="auth-hello">Olá, <strong>${esc(displayName)}</strong><br><span class="muted small">pontuação salva na sua conta</span></span>
@@ -50,8 +67,8 @@
       $("#auth-signout").onclick = signOut;
     } else {
       bar.innerHTML = `<div class="auth-user">
-        <button class="auth-btn google" id="auth-signin"><span class="g">G</span> Entrar com Google</button>
-        <span class="muted small">Entre para salvar sua pontuação no ranking com a sua conta. Sem entrar, dá pra jogar normal.</span></div>`;
+        <button class="auth-btn google" id="auth-signin"><span class="g" aria-hidden="true">G</span> Entrar com Google</button>
+        <span class="muted small">Salva seu foguinho, seu nick único e sua pontuação na conta. Sem entrar, dá pra jogar normal.</span></div>`;
       $("#auth-signin").onclick = signIn;
     }
   }
@@ -105,7 +122,7 @@
     if(!configured || !client){
       signingIn = false;
       if(btn){ btn.disabled = false; btn.removeAttribute("aria-busy"); }
-      alert("Login com Google ainda não foi configurado neste endereço. O jogo funciona sem login por enquanto.");
+      (window.TQ_toast||alert)("Login com Google ainda não foi configurado neste endereço. O jogo funciona sem login por enquanto.");
       return;
     }
     const { error } = await client.auth.signInWithOAuth({
@@ -113,7 +130,7 @@
       options:{ redirectTo: location.origin + location.pathname + location.search }
     });
     if(error){ signingIn = false; if(btn){ btn.disabled = false; btn.removeAttribute("aria-busy"); }
-      alert(navigator.onLine===false
+      (window.TQ_toast||alert)(navigator.onLine===false
         ? "Você está offline. Confere a conexão e tenta entrar de novo."
         : "Não consegui abrir o login do Google agora. Tenta de novo em instantes — o jogo funciona sem login."); }
   }
@@ -324,7 +341,7 @@
     displayName(){ return profile ? profile.display_name : ""; },
     accessToken(){ return null; }, // supabase-js cuida do token nas chamadas dele
     onChange(fn){ listeners.push(fn); },
-    signIn, signOut, rename, nickAvailable, setAvatarIcon, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
+    signIn, signOut, rename, refreshBar:renderBar, hasCompletedDaily, nickAvailable, setAvatarIcon, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
   };
   document.addEventListener("DOMContentLoaded", renderBar);
 })();

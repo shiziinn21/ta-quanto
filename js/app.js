@@ -144,6 +144,64 @@ function yesterdayStr(){
 }
 function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=String(iso).slice(0,10).split("-"); return d&&m&&y?`${d}/${m}/${y}`:iso; }
 
+/* Selo de fonte estilo etiqueta: loja + data conferida, legível antes
+   do chute (assinatura de confiança do jogo, não textinho cinza). */
+function sourceSealHtml(p){
+  return `<div class="source-seal"><span class="seal-tag" aria-hidden="true">🏷️</span><span>Valor tirado de: <strong>${esc(p.store)}</strong> <span class="seal-date">· conferido em ${fmtDate(p.collectedAt)}</span></span></div>`;
+}
+/* Próxima meia-noite de São Paulo (a rodada vira no fuso do jogo,
+   não no do aparelho). Brasil sem horário de verão: UTC-3; a conta
+   confirma pelo Intl e ajusta se o fuso um dia mudar. */
+function nextDailyAt(nowMs){
+  const now = nowMs==null ? Date.now() : nowMs;
+  const key = (window.TQ_MODOS && TQ_MODOS.spDateKey)
+    ? TQ_MODOS.spDateKey(new Date(now)) : todayStr();
+  const nextKey = (window.TQ_MODOS && TQ_MODOS.addDaysKey)
+    ? TQ_MODOS.addDaysKey(key,1) : key;
+  const [y,m,d] = nextKey.split("-").map(Number);
+  let t = Date.UTC(y,m-1,d,3,0,0);
+  if(window.TQ_MODOS && TQ_MODOS.spDateKey){
+    for(let i=0;i<4 && TQ_MODOS.spDateKey(new Date(t))!==nextKey;i++)
+      t += TQ_MODOS.spDateKey(new Date(t)) < nextKey ? 3600000 : -3600000;
+    while(t>now && TQ_MODOS.spDateKey(new Date(t-60000))===nextKey) t -= 60000;
+  }
+  return t;
+}
+function fmtCountdown(ms){
+  const s = Math.max(0, Math.floor(ms/1000));
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  const pad = n=>String(n).padStart(2,"0");
+  return `${pad(h)}:${pad(m)}:${pad(sec)}`;
+}
+let dailyCountdownTimer = null;
+function startDailyCountdown(){
+  const el = $("#next-countdown-time"); if(!el) return;
+  clearInterval(dailyCountdownTimer);
+  const tick = ()=>{
+    if(!document.contains(el)){ clearInterval(dailyCountdownTimer); return; }
+    const left = nextDailyAt() - Date.now();
+    el.textContent = fmtCountdown(left);
+    if(left<=0){ clearInterval(dailyCountdownTimer); renderDaily(); }
+  };
+  tick(); dailyCountdownTimer = setInterval(tick,1000);
+}
+/* Compartilhar sem spoiler: só quadradinhos de desempenho, pontos e
+   foguinho — nenhum produto, preço ou chute (quem recebe ainda joga). */
+function dailySquares(guesses, products){
+  return guesses.map((g,j)=>{
+    const pts = scoreFor(g, products[j].priceCents);
+    return pts>=900 ? "🟩" : pts>=700 ? "🟨" : pts>=400 ? "🟧" : "🟥";
+  }).join("");
+}
+function whatsappDailyUrl(saved, products){
+  const p = player();
+  const lines = ["Tá Quanto? — rodada de hoje 📅",
+    dailySquares(saved.guesses, products),
+    `${saved.score.toLocaleString("pt-BR")} / 5.000 pts${p.streak?` · 🔥 ${p.streak} ${p.streak===1?"dia":"dias"}`:""}`,
+    "Consegue passar de mim? " + SITE_URL];
+  return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+}
+
 async function loadCatalog(cur){
   if(catalogCache[cur]) return catalogCache[cur];
   const r = await fetchTimeout(`data/catalog-${cur}.json`);
@@ -239,9 +297,9 @@ function productCard(p, cur=currency, opts={}){
   const imgUrl = safeUrl(p.imageUrl);
   const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">` : "";
   const badgeLabel = typeof opts==="string" ? opts : opts.difficultyLabel;
-  return `<div class="p-head">${img}<div class="p-info"><div class="cat-row"><span class="cat">${esc(p.category)}</span>${difficultyBadgeHtml(p, badgeLabel)}</div><div class="pname">${esc(p.name)}</div>
+  return `<div class="p-head">${img}<div class="p-info"><div class="cat-row"><span class="cat">${esc(p.category)}</span>${difficultyBadgeHtml(p, badgeLabel)}</div><div class="pname${[...p.name].length>64?" pname-long":""}">${esc(p.name)}</div>
     ${p.priceNote?`<p class="source">Detalhe que muda o preço: <strong style="color:#fff">${esc(p.priceNote)}</strong></p>`:""}
-    <div class="source">Valor tirado de: <strong style="color:#fff">${esc(p.store)}</strong> · conferido em ${fmtDate(p.collectedAt)}</div></div></div>
+    ${sourceSealHtml(p)}</div></div>
     <div class="bigq">${(CUR[cur]||CUR.BRL).symbol} ?</div>`;
 }
 function revealHtml(p, guessCents, cur=currency){
@@ -271,10 +329,13 @@ function bindGuess(onGuess, opts={}){
       if(hint) hint.textContent = input.value
         ? "O chute precisa ser maior que zero."
         : "Digita um valor pra chutar — só os números, a vírgula entra sozinha.";
-      input.setAttribute("aria-invalid","true"); input.focus(); return;
+      input.setAttribute("aria-invalid","true");
+      try{ input.focus({preventScroll:true}); }catch(e){ input.focus(); }
+      return;
     }
     sent = true;
     document.body.classList.remove("tq-typing");
+    document.documentElement.style.removeProperty("--tq-vvh");
     const btn = $("#guess-btn"); if(btn) btn.disabled = true;
     input.disabled = true;
     if(opts && opts.priceCents && window.TQ_recordGuess)
@@ -287,42 +348,89 @@ function bindGuess(onGuess, opts={}){
      caberem acima do teclado, sem rolar. Sai no blur com atraso (pra
      o toque no Chutar não perder o alvo) e ao enviar. */
   let typingTimer = null;
-  const setTyping = on=>{
-    clearTimeout(typingTimer);
-    if(on){ document.body.classList.add("tq-typing"); alignGuessCard(); }
-    else typingTimer = setTimeout(()=>document.body.classList.remove("tq-typing"), 350);
+  /* Altura real acima do teclado: no iOS o dvh/svh NÃO encolhe com o
+     teclado (só o visualViewport), então o CSS usa --tq-vvh como teto
+     do card digitando. Sem visualViewport, cai no svh do CSS. */
+  const syncVvVar = ()=>{
+    const vv = window.visualViewport;
+    if(vv) document.documentElement.style.setProperty(
+      "--tq-vvh", Math.round(vv.height) + "px");
+  };
+  const clearTyping = ()=>{
+    document.body.classList.remove("tq-typing");
+    document.documentElement.style.removeProperty("--tq-vvh");
   };
   const alignGuessCard = ()=>{
-    if(!window.matchMedia("(max-width:699px)").matches) return;
+    if(!window.matchMedia("(max-width:1023px)").matches) return;
     const card = input.closest(".card"); if(!card) return;
     requestAnimationFrame(()=>{
+      syncVvVar();
       const vv = window.visualViewport;
-      const top = card.getBoundingClientRect().top + window.scrollY - 8;
-      window.scrollTo({top: Math.max(0, top), behavior:"auto"});
-      void vv;
+      /* offsetTop: onde a área visível começa dentro do layout
+         viewport (iOS rola o layout ao abrir o teclado). */
+      const delta = card.getBoundingClientRect().top
+        - (vv ? vv.offsetTop : 0) - 6;
+      if(Math.abs(delta) > 1)
+        window.scrollTo({top: Math.max(0, window.scrollY + delta),
+          behavior:"auto"});
     });
   };
-  /* Só compacta quando o toque é do usuário: o focus() automático ao
-     abrir a rodada não esconde hero/abas antes de ele decidir jogar. */
+  const setTyping = on=>{
+    clearTimeout(typingTimer);
+    if(on){ syncVvVar(); document.body.classList.add("tq-typing");
+      alignGuessCard(); }
+    else typingTimer = setTimeout(clearTyping, 350);
+  };
+  /* Compacta no toque do usuário e também quando o foco veio de um
+     gesto (ex.: tocou "Próximo produto" e o focus() abriu o teclado
+     sozinho). O focus() automático ao abrir a rodada, sem gesto, não
+     esconde topo/abas antes de ele decidir jogar. */
   let userTouchedGuess = false;
-  input.addEventListener("pointerdown", ()=>{ userTouchedGuess = true; setTyping(true); });
-  input.addEventListener("focus", ()=>{ if(userTouchedGuess) setTyping(true); });
-  input.addEventListener("blur", ()=>setTyping(false));
+  input.addEventListener("pointerdown",
+    ()=>{ userTouchedGuess = true; setTyping(true); });
+  input.addEventListener("focus", ()=>{
+    if(userTouchedGuess ||
+       (navigator.userActivation && navigator.userActivation.isActive))
+      setTyping(true);
+  });
+  const guessBtn = $("#guess-btn");
+  input.addEventListener("blur", e=>{
+    /* Tab/teclado pro Chutar: não descompacta embaixo do foco. */
+    if(e.relatedTarget && e.relatedTarget === guessBtn) return;
+    setTyping(false);
+  });
   if(window.visualViewport && !window.__tqVvBound){
     window.__tqVvBound = true;
-    let vvTimer = null;
+    let vvTimer = null, vvFullH = window.visualViewport.height,
+        vvFullW = window.visualViewport.width;
     window.visualViewport.addEventListener("resize", ()=>{
+      const vv = window.visualViewport;
+      if(Math.abs(vv.width - vvFullW) > 40){ vvFullW = vv.width;
+        vvFullH = vv.height; } /* girou a tela: nova referência */
+      else if(vv.height > vvFullH) vvFullH = vv.height;
+      const el = document.getElementById("guess");
+      if(!el || document.activeElement !== el) return;
+      /* Teclado abriu sem toque no campo (focus programático):
+         a área visível encolheu — compacta do mesmo jeito. */
+      if(vv.height < vvFullH * 0.82)
+        document.body.classList.add("tq-typing");
       if(!document.body.classList.contains("tq-typing")) return;
+      document.documentElement.style.setProperty(
+        "--tq-vvh", Math.round(vv.height) + "px");
       clearTimeout(vvTimer);
       vvTimer = setTimeout(()=>{
-        const el = document.getElementById("guess");
-        const card = el && el.closest(".card");
-        if(card && document.activeElement===el)
-          window.scrollTo({top: Math.max(0, card.getBoundingClientRect().top + window.scrollY - 8), behavior:"auto"});
+        const cur = document.getElementById("guess");
+        const card = cur && cur.closest(".card");
+        if(card && document.activeElement === cur){
+          const delta = card.getBoundingClientRect().top
+            - vv.offsetTop - 6;
+          if(Math.abs(delta) > 1)
+            window.scrollTo({top: Math.max(0, window.scrollY + delta),
+              behavior:"auto"});
+        }
       }, 60);
     });
   }
-  const guessBtn = $("#guess-btn");
   if(guessBtn) guessBtn.addEventListener("pointerdown", e=>e.preventDefault());
   input.addEventListener("input", ()=>{
     input.removeAttribute("aria-invalid");
@@ -333,8 +441,46 @@ function bindGuess(onGuess, opts={}){
     try{ input.setSelectionRange(input.value.length, input.value.length); }catch(e){}
   });
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
-  input.focus();
+  /* preventScroll: o foco automático não pode puxar a tela e esconder
+     a foto (o enquadramento é o card inteiro, não só o campo). */
+  try{ input.focus({preventScroll:true}); }catch(e){ input.focus(); }
+  if(typeof syncTabs === "function") syncTabs();
 }
+/* Toast discreto Lima 4: confirma copiar/compartilhar/conexão sem o
+   alerta do navegador travando a tela. Não rouba foco; pausa com
+   mouse/foco em cima; um de cada vez. */
+let tqToastTimer = null;
+function tqToast(msg){
+  const old = document.querySelector(".tq-toast");
+  if(old) old.remove();
+  if(tqToastTimer) clearTimeout(tqToastTimer);
+  const t = document.createElement("div");
+  t.className = "tq-toast"; t.setAttribute("role","status");
+  t.innerHTML = `<span></span><button type="button" class="tq-toast-close" aria-label="Fechar aviso">✕</button>`;
+  t.querySelector("span").textContent = msg;
+  const dismiss = ()=>{
+    if(tqToastTimer) clearTimeout(tqToastTimer);
+    const hadFocus = t.contains(document.activeElement);
+    t.remove();
+    if(hadFocus){
+      const b = document.querySelector(".streak-close") ||
+        (window.TQ_profileIsOpen && TQ_profileIsOpen()
+          ? $("#profile-close") : $("#profile-btn"));
+      if(b) b.focus();
+    }
+  };
+  t.querySelector(".tq-toast-close").onclick = dismiss;
+  const arm = ()=>{ if(tqToastTimer) clearTimeout(tqToastTimer);
+    tqToastTimer = setTimeout(dismiss, 5000); };
+  t.addEventListener("mouseenter", ()=>{ if(tqToastTimer) clearTimeout(tqToastTimer); });
+  t.addEventListener("mouseleave", arm);
+  t.addEventListener("focusin", ()=>{ if(tqToastTimer) clearTimeout(tqToastTimer); });
+  t.addEventListener("focusout", arm);
+  document.body.appendChild(t);
+  arm();
+}
+window.TQ_toast = tqToast;
+
 async function shareText(lines){
   const txt = lines.join("\n") + "\n" + siteUrl();
   if(navigator.share){
@@ -342,14 +488,14 @@ async function shareText(lines){
     catch(e){ if(e && e.name==="AbortError") return; }
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
-    try{ await navigator.clipboard.writeText(txt); alert("Resultado copiado! Cola onde quiser."); return; }
+    try{ await navigator.clipboard.writeText(txt); tqToast("Resultado copiado! Cola onde quiser."); return; }
     catch(e){/* cai pro prompt */}
   }
   prompt("Copie seu resultado:", txt);
 }
 async function copyText(txt, msg){
   if(navigator.clipboard && navigator.clipboard.writeText){
-    try{ await navigator.clipboard.writeText(txt); if(msg) alert(msg); return true; }
+    try{ await navigator.clipboard.writeText(txt); if(msg) tqToast(msg); return true; }
     catch(e){/* cai pro prompt */}
   }
   prompt("Copie:", txt); return false;
@@ -386,6 +532,7 @@ async function submitDailyToRanking(score, dayKey=todayStr()){
 }
 let rankingGeral = false;
 let rankingSeq = 0;
+let rankingShownGeral = null; // aba que está desenhada agora
 async function renderRanking(){
   const seq = ++rankingSeq;
   const cur = currency, day = todayStr(), geral = rankingGeral;
@@ -393,7 +540,19 @@ async function renderRanking(){
   const hojeBtn = $("#rank-hoje"), geralBtn = $("#rank-geral");
   if(hojeBtn){ hojeBtn.classList.toggle("active", !rankingGeral); hojeBtn.setAttribute("aria-pressed", String(!rankingGeral)); }
   if(geralBtn){ geralBtn.classList.toggle("active", rankingGeral); geralBtn.setAttribute("aria-pressed", String(rankingGeral)); }
+  if(el){
+    el.setAttribute("aria-busy","true");
+    // Trocou de aba: as linhas velhas não podem fingir ser a outra aba
+    // enquanto busca. Atualização da mesma aba mantém a tabela.
+    if(rankingShownGeral !== geral)
+      el.innerHTML = '<p class="muted small" role="status">Carregando ranking…</p>';
+  }
   let rows = null;
+  // Títulos vêm do ranking geral: busca junto, não depois (a tabela
+  // esperava duas idas ao servidor em fila).
+  const geralPromise = (!geral && window.TQ_MODOS &&
+      window.TQ_AUTH && TQ_AUTH.fetchRanking)
+    ? TQ_AUTH.fetchRanking(cur, day, true).catch(()=>null) : null;
   // Ranking por conta: nome lido do profiles (renomeou, mudou aqui).
   if(window.TQ_AUTH && TQ_AUTH.fetchRanking){
     try{ rows = await TQ_AUTH.fetchRanking(cur, day, geral); }catch(e){}
@@ -406,6 +565,8 @@ async function renderRanking(){
     }catch(e){ rankingError = true; }
   } else if(!rows && sbOn()) rankingError = true;
   if(seq!==rankingSeq) return; // troca de moeda/aba no meio: descarta
+  rankingShownGeral = geral;
+  if(el) el.removeAttribute("aria-busy");
   rows = (Array.isArray(rows)?rows:[])
     .filter(r=>r && isFinite(Number(r.score)))
     .map(r=>({name:cleanName(r.name)||"Jogador", score:Math.max(0,Math.floor(Number(r.score))),
@@ -425,14 +586,19 @@ async function renderRanking(){
   }
   if(!rows.length){
     el.innerHTML = '<p class="muted small">' + (rankingError
-      ? "Não consegui atualizar o ranking agora — confere a internet. O jogo continua normal."
+      ? (navigator.onLine===false
+          ? "Ranking indisponível offline — o jogo continua normal."
+          : "Não consegui atualizar o ranking agora — confere a internet. O jogo continua normal.")
       : "Ninguém no ranking de hoje ainda. Seja o primeiro!") + '</p>';
     return;
   }
+  const localFallbackNote = rankingError && !geral
+    ? '<p class="muted small" style="margin-top:8px">Sem contato com o servidor: mostrando seu resultado salvo neste aparelho.</p>'
+    : "";
   const medal = i => ["🥇","🥈","🥉"][i] || (i+1);
-  if(window.TQ_MODOS && window.TQ_AUTH && TQ_AUTH.fetchRanking){
+  if(window.TQ_MODOS && (geral || geralPromise)){
     try{
-      const geralRows = await TQ_AUTH.fetchRanking(cur, day, true);
+      const geralRows = geral ? rows : await geralPromise;
       const byName = {};
       (geralRows||[]).forEach(r=>{ byName[cleanName(r.name)] = r.score; });
       rows.forEach(r=>{ const pts = geral ? r.score : byName[r.name];
@@ -440,8 +606,9 @@ async function renderRanking(){
     }catch(e){}
   }
   if(seq!==rankingSeq) return;
-  el.innerHTML = `<table class="rank"><tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Pontos</th></tr>` +
-    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:r.name,avatarUrl:r.avatar,icon:r.me&&window.TQ_currentAvatarIcon?TQ_currentAvatarIcon():r.icon,size:26}):""}${esc(r.name)}${r.title?` <span class="rank-title">${esc(r.title)}</span>`:""}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
+  el.innerHTML = `<table class="rank"><caption class="sr-only">Ranking ${geral?"geral":"de hoje"}</caption><tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Pontos</th></tr>` +
+    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${i<3?`<span role="img" aria-label="${i+1}º lugar">${medal(i)}</span>`:medal(i)}</td><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:r.name,avatarUrl:r.avatar,icon:r.me&&window.TQ_currentAvatarIcon?TQ_currentAvatarIcon():r.icon,size:26}):""}${esc(r.name)}${r.title?` <span class="rank-title">${esc(r.title)}</span>`:""}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
+    localFallbackNote +
     (window.TQ_AUTH && TQ_AUTH.loggedIn ? "" : '<p class="muted small" style="margin-top:8px">Entre com o Google para sua pontuação ficar salva na sua conta.</p>');
 }
 
@@ -457,21 +624,44 @@ function renderDaily(){
     score:isFinite(Number(saved.score)) ? Math.floor(Number(saved.score)) : 0};
   const products = dailyProducts();
   if(saved && saved.done){
-    $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Rodada de hoje feita ✅</h2>
-      <p class="muted">Você fez <strong style="color:var(--lime)">${saved.score.toLocaleString("pt-BR")} pts</strong> de 5.000. Volta amanhã pra nova rodada — ou joga o modo livre e desafia um amigo no duelo.</p>
-      <button class="btn" id="share-daily">Compartilhar resultado</button>
+    const guest = !(window.TQ_AUTH && TQ_AUTH.loggedIn);
+    $("#screen").innerHTML = `<div class="card daily-done"><h2 style="margin-top:0">Rodada de hoje feita ✅</h2>
+      <p class="muted">Você fez <strong style="color:var(--lime)">${saved.score.toLocaleString("pt-BR")} pts</strong> de 5.000.</p>
+      <div class="next-countdown"><span aria-hidden="true">⏳</span><span class="cd-time" id="next-countdown-time" role="timer" aria-label="Tempo até a próxima rodada">--:--:--</span><span class="cd-label">pra próxima rodada do dia<br>volta amanhã e mantém o foguinho 🔥</span></div>
+      <div class="next-steps">
+      <a class="btn whats-share" id="share-whats" target="_blank" rel="noopener" href="${esc(whatsappDailyUrl(saved, products))}">Desafiar no WhatsApp (sem spoiler)</a>
+      <button class="btn secondary" id="share-daily">Compartilhar resultado</button>
+      <button class="btn secondary" id="go-duel">Desafiar um amigo no duelo ⚔️</button>
       <button class="btn secondary" id="go-free">Jogar modo livre</button></div>
+      ${guest?`<div class="login-save"><strong>Salva seu foguinho 🔥</strong>
+        <p class="small">Entra com o Google que já tá logado no seu aparelho — sem cadastro, sem senha nova. Seu foguinho, nick único e pontuação ficam salvos na conta.</p>
+        <button class="btn" id="daily-login"><span aria-hidden="true">G</span> Entrar com Google</button></div>`:""}
+      </div>
       <div class="ad-slot" data-ad-slot="result">Publicidade</div>`;
-    $("#share-daily").onclick = ()=>{
-      if(window.TQ_shareResult) TQ_shareResult({modeLabel:"Rodada do dia", score:saved.score, max:5000,
-        text:`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`});
-      else shareText([`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`]);
+    const shareDaily = async (btn, downloadOnly)=>{
+      if(btn.disabled) return;
+      const label = btn.textContent;
+      btn.disabled = true; btn.setAttribute("aria-busy","true");
+      btn.textContent = "Preparando…";
+      try{
+        if(window.TQ_shareResult) await TQ_shareResult({modeLabel:"Rodada do dia", score:saved.score, max:5000,
+          downloadOnly:!!downloadOnly,
+          text:`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`});
+        else await shareText([`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`]);
+      }finally{ btn.disabled = false; btn.removeAttribute("aria-busy");
+        if(document.contains(btn)) btn.textContent = label; }
     };
+    $("#share-daily").onclick = e=>shareDaily(e.currentTarget, false);
     const dl = document.createElement("button");
     dl.className = "btn secondary"; dl.textContent = "Baixar imagem do resultado";
-    dl.onclick = ()=>{ if(window.TQ_shareResult) TQ_shareResult({modeLabel:"Rodada do dia", score:saved.score, max:5000, downloadOnly:true}); else shareText([`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`]); };
+    dl.onclick = e=>shareDaily(e.currentTarget, true);
     $("#share-daily").after(dl);
     $("#go-free").onclick = ()=>setMode("free");
+    $("#go-duel").onclick = ()=>setMode("duel");
+    const loginBtn = $("#daily-login");
+    if(loginBtn) loginBtn.onclick = ()=>{ if(window.TQ_AUTH) TQ_AUTH.signIn(); };
+    if(window.TQ_AUTH && TQ_AUTH.refreshBar) TQ_AUTH.refreshBar();
+    startDailyCountdown();
     initAds(); return;
   }
   let i = saved ? saved.guesses.length : 0;
@@ -560,12 +750,12 @@ function renderFreeSetup(message){
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Modo livre</h2>
     <p class="muted">Escolhe a dificuldade e as variedades que você quer jogar — pode marcar várias categorias.</p>
     ${notice}
-    <label class="f">Dificuldade</label>
-    <div class="chips">${FREE_DIFF_OPTIONS.map(o=>
+    <div class="f" id="free-diff-label">Dificuldade</div>
+    <div class="chips" role="group" aria-labelledby="free-diff-label">${FREE_DIFF_OPTIONS.map(o=>
       `<button class="chip ${o.key===freeDifficulty?"on":""}" data-diff="${o.key}" aria-pressed="${o.key===freeDifficulty}">${o.label}</button>`).join("")}</div>
     <p class="muted small">${opt.label}: ${opt.desc}.</p>
-    <label class="f">Categorias</label>
-    <div class="chips"><button class="chip ${freeCats.size===0?"on":""}" data-cat="__all" aria-pressed="${freeCats.size===0}">Todas (${inDiff.length})</button>
+    <div class="f" id="free-cat-label">Categorias</div>
+    <div class="chips" role="group" aria-labelledby="free-cat-label"><button class="chip ${freeCats.size===0?"on":""}" data-cat="__all" aria-pressed="${freeCats.size===0}">Todas (${inDiff.length})</button>
     ${categories.map(c=>`<button class="chip ${freeCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${freeCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
     ${empty
       ? `<p class="setup-warn" role="alert">Nenhum produto ${esc(opt.desc)} ${freeCats.size?"nas categorias marcadas":"nesta moeda"} — nessa combinação não tem o que sortear. Troca a dificuldade ou as categorias, ou usa um atalho:</p>
@@ -695,12 +885,12 @@ function renderDuelSetup(){
     <p class="muted">Você cria o duelo e recebe um <strong style="color:#fff">código</strong>. Manda o código (ou o link) pro seu amigo: <strong style="color:#fff">o jogo só começa quando ele entrar</strong>. Vocês jogam os mesmos produtos — quem chegar mais perto ganha a rodada e no final sai o campeão.</p>
     <label class="f" for="duel-my-name">Seu nome no duelo</label>
     <input type="text" id="duel-my-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(player().name||"")}">
-    <label class="f">Categorias do duelo</label>
+    <div class="f" id="duel-cat-label">Categorias do duelo</div>
     <p class="muted small">Só produtos fáceis e médios no duelo — absurdo fica pro modo livre. O número é quantos podem cair.</p>
-    <div class="chips"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all" aria-pressed="${duelCats.size===0}">Todas</button>
+    <div class="chips" role="group" aria-labelledby="duel-cat-label"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all" aria-pressed="${duelCats.size===0}">Todas</button>
     ${categories.map(c=>`<button class="chip ${duelCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${duelCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
-    <label class="f">Quantos produtos?</label>
-    <div class="chips">
+    <div class="f" id="duel-size-label">Quantos produtos?</div>
+    <div class="chips" role="group" aria-labelledby="duel-size-label">
       <button class="chip ${duelSize===5?"on":""}" data-size="5" aria-pressed="${duelSize===5}">5 produtos</button>
       <button class="chip ${duelSize===10?"on":""}" data-size="10" aria-pressed="${duelSize===10}">10 produtos</button>
     </div>
@@ -810,6 +1000,9 @@ async function createDuel(){
 
 /* Sala de espera: código é o herói. Começar só libera com os dois dentro. */
 function renderDuelWaiting(duel, role, products){
+  // Adversário entrou e a sala redesenha: quem estava num botão
+  // (copiar/voltar) não perde o foco pro body.
+  const focusId = document.activeElement && document.activeElement.id;
   stopDuelPoll(); setCurrencyLocked(true);
   if(!duel._waitSince) duel._waitSince = Date.now();
   const link = duel._fromLink || !sbOn()
@@ -837,10 +1030,15 @@ function renderDuelWaiting(duel, role, products){
     <p class="duel-status" id="duel-status" role="status" aria-live="polite">${bothIn
       ? `🎉 ${esc(role==="creator"?duel.guest:duel.creator)} entrou! ${started?"O duelo já começou — bora!":"Quando quiser, toca em Começar."}`
       : "⏳ Aguardando seu adversário entrar… o jogo só começa com os dois na sala."}</p>
+    <p class="muted small" id="duel-net" role="status" style="text-align:center"></p>
     <button class="btn" id="duel-start" ${bothIn?"":"disabled"}>${bothIn?"Começar duelo":"Aguardando adversário…"}</button>
     <button class="btn secondary" id="duel-leave">Voltar</button></div>
     <div class="ad-slot" data-ad-slot="duel-waiting">Publicidade</div>`;
   initAds();
+  if(focusId && ["duel-copy-code","duel-copy-link","duel-whats","duel-leave"].includes(focusId)){
+    const again = document.getElementById(focusId);
+    if(again) again.focus({preventScroll:true});
+  }
   const copy = (txt,msg)=>copyText(txt,msg);
   $("#duel-copy-code").onclick = ()=>copy(duel.code, "Código copiado!");
   $("#duel-copy-link").onclick = ()=>copy(link, "Link copiado! Manda pro seu amigo.");
@@ -869,8 +1067,21 @@ function renderDuelWaiting(duel, role, products){
     if(polling || gen!==duelPollGen) return;
     polling = true;
     let row;
-    try{ row = await fetchDuelRow(duel.code); }catch(e){ polling=false; return; }
+    try{ row = await fetchDuelRow(duel.code); }
+    catch(e){
+      polling=false;
+      // Polling falhando em silêncio parecia "adversário não veio":
+      // avisa que é a conexão (só troca o texto quando muda).
+      const net = $("#duel-net");
+      const msg = navigator.onLine===false
+        ? "Você está offline — a sala atualiza quando a conexão voltar."
+        : "Sem contato com o servidor agora — tentando de novo…";
+      if(net && net.textContent !== msg) net.textContent = msg;
+      return;
+    }
     polling = false;
+    const netOk = $("#duel-net");
+    if(netOk && netOk.textContent) netOk.textContent = "";
     if(gen!==duelPollGen || !row) return;
     if(!slowWarned && Date.now()-duel._waitSince > 180000){
       slowWarned = true;
@@ -992,6 +1203,62 @@ async function finishDuel(duel, role, products, guesses){
   }
   renderDuelResult(duel, products);
 }
+
+/* Revanche + histórico contra o mesmo adversário (neste aparelho):
+   placar de duelos entre os dois nomes, contado 1x por código. */
+function duelHistoryKey(a,b){
+  return [String(a||"").trim().toLowerCase(), String(b||"").trim().toLowerCase()]
+    .sort().join(" × ");
+}
+function recordDuelHistory(duel, cPts, gPts){
+  const doneKey = "duel_history_done_"+duel.code;
+  if(store.get(doneKey,false)) return store.get("duel_history",{});
+  const all = store.get("duel_history",{}) || {};
+  const k = duelHistoryKey(duel.creator, duel.guest);
+  const h = all[k] || {names:[duel.creator,duel.guest], wins:{}, draws:0, games:0};
+  h.games++;
+  if(cPts===gPts) h.draws++;
+  else { const w = cPts>gPts ? duel.creator : duel.guest;
+    h.wins[w] = (h.wins[w]||0)+1; }
+  all[k]=h; store.set("duel_history",all); store.set(doneKey,true);
+  return all;
+}
+let rematching = false;
+async function startRematch(duel, products){
+  if(rematching) return; rematching = true;
+  const mine = myDuelRole(duel.code);
+  const me = cleanName(mine && mine.name) ||
+    cleanName(mine && mine.role==="guest" ? duel.guest : duel.creator) ||
+    player().name || "Desafiante";
+  duelSize = products.length; duelCats.clear();
+  const next = pickDuelProducts();
+  const btn = $("#duel-rematch");
+  if(next.length<duelSize){ rematching=false;
+    if(btn) btn.textContent = "Não achei produtos pra revanche — tenta de novo";
+    return; }
+  const nd = { code:duelCode(), currency:duel.currency, creator:me,
+    creatorIcon:window.TQ_currentAvatarIcon ? TQ_currentAvatarIcon() : null,
+    guestIcon:null, slugs:next.map(p=>p.slug), creatorGuesses:[],
+    guest:null, guestGuesses:null, status:"waiting" };
+  if(btn){ btn.disabled=true; btn.textContent="Criando revanche…"; }
+  try{
+    if(sbOn() && !duel._fromLink){
+      await duelWrite("duels","POST",{ code:nd.code, currency:nd.currency,
+        creator_name:nd.creator, creator_icon:nd.creatorIcon,
+        product_slugs:nd.slugs, creator_guesses:[], status:"waiting" });
+      const saved = await fetchDuelRow(nd.code);
+      if(!saved) throw new Error("revanche não confirmada");
+    } else if(duel._fromLink || !sbOn()){
+      nd._fromLink = true;
+    }
+  }catch(e){ rematching=false;
+    if(btn){ btn.disabled=false; btn.textContent="Revanche — tenta de novo"; }
+    return; }
+  rememberDuelRole(nd.code,"creator",me);
+  history.pushState({duelo:nd.code},"",location.pathname+"?duelo="+nd.code);
+  rematching=false;
+  renderDuelWaiting(nd,"creator",next);
+}
 function renderDuelResult(duel, products){
   stopDuelPoll(); setCurrencyLocked(false);
   let cPts=0,gPts=0,cWins=0,gWins=0;
@@ -1007,14 +1274,23 @@ function renderDuelResult(duel, products){
       <td>${fmt(gg,duel.currency)}<br><span class="muted small">${gs} pts ${winner==="guest"?"🏆":""}</span></td></tr>`;
   }).join("");
   const champ = cPts>gPts ? duel.creator : gPts>cPts ? duel.guest : "Empate";
+  const mineRole = myDuelRole(duel.code);
+  const myName = mineRole && mineRole.role==="guest" ? duel.guest : duel.creator;
+  const oppName = myName===duel.creator ? duel.guest : duel.creator;
+  const hist = recordDuelHistory(duel, cPts, gPts)[duelHistoryKey(duel.creator, duel.guest)];
+  const histHtml = hist && hist.games>1
+    ? `<p class="duel-history">Histórico contra ${esc(oppName)}: <strong>você ${(hist.wins[myName]||0)} × ${(hist.wins[oppName]||0)}</strong>${hist.draws?` · ${hist.draws} empate${hist.draws===1?"":"s"}`:""} em ${hist.games} duelos</p>` : "";
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">${champ==="Empate"?"Empate! 🤝":`🏆 ${esc(champ)} ganhou o duelo!`}</h2>
     <p class="muted">${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.creator,icon:duel.creatorIcon,size:28}):""}${esc(duel.creator)} <strong style="color:#fff">${cPts.toLocaleString("pt-BR")} pts</strong> (${cWins} rodadas) ×
     <strong style="color:#fff">${gPts.toLocaleString("pt-BR")} pts</strong> (${gWins} rodadas) ${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.guest,icon:duel.guestIcon,size:28}):""}${esc(duel.guest)}</p>
-    <table class="rank"><tr><th scope="col">Produto</th><th>${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.creator,icon:duel.creatorIcon,size:22}):""}${esc(duel.creator)}</th><th>${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.guest,icon:duel.guestIcon,size:22}):""}${esc(duel.guest)}</th></tr>${rows}</table>
-    <button class="btn" id="duel-rematch">Criar outro duelo</button>
+    <table class="rank"><tr><th scope="col">Produto</th><th scope="col">${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.creator,icon:duel.creatorIcon,size:22}):""}${esc(duel.creator)}</th><th scope="col">${window.TQ_avatarHtml?TQ_avatarHtml({name:duel.guest,icon:duel.guestIcon,size:22}):""}${esc(duel.guest)}</th></tr>${rows}</table>
+    ${histHtml}
+    <button class="btn" id="duel-rematch">🔁 Revanche contra ${esc(oppName)}</button>
+    <button class="btn secondary" id="duel-new">Criar outro duelo</button>
     <button class="btn secondary" id="duel-share-result">Compartilhar resultado</button></div>
     <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
-  $("#duel-rematch").onclick = ()=>{ history.replaceState(null,"",location.pathname); setMode("duel"); };
+  $("#duel-rematch").onclick = ()=>startRematch(duel, products);
+  $("#duel-new").onclick = ()=>{ history.replaceState(null,"",location.pathname); setMode("duel"); };
   $("#duel-share-result").onclick = ()=>{
     const text = `Duelo no Tá Quanto? ⚔️ ${duel.creator} ${cPts} × ${gPts} ${duel.guest} — ${champ==="Empate"?"empate!":champ+" ganhou!"}`;
     if(window.TQ_shareResult) TQ_shareResult({modeLabel:"Duelo ⚔️", score:Math.max(cPts,gPts), max:products.length*1000,
@@ -1194,6 +1470,17 @@ function syncTabs(){
     const el = $("#tab-"+m); if(el){ el.classList.toggle("active", m===mode);
       el.setAttribute("aria-pressed", m===mode ? "true" : "false"); }
   });
+  /* Durante o chute as abas viram fileira rolável: a ativa (ex.:
+     História, a última) não pode ficar fora da tela. */
+  const active = $("#tab-"+mode);
+  const nav = active && active.closest("nav.modes");
+  if(active && nav && nav.scrollWidth > nav.clientWidth + 4){
+    const delta = active.getBoundingClientRect().left
+      - nav.getBoundingClientRect().left
+      - (nav.clientWidth - active.offsetWidth) / 2;
+    nav.scrollTo({left: Math.max(0, nav.scrollLeft + delta),
+      behavior:"auto"});
+  }
 }
 let navSeq = 0;
 async function setMode(m, opts={}){
@@ -1206,7 +1493,7 @@ async function setMode(m, opts={}){
     const url = location.pathname + (m==="daily" ? "" : "?modo="+m);
     history.pushState({modo:m}, "", url);
   }
-  $("#screen").innerHTML = '<div class="card"><p class="muted">Carregando produtos…</p></div>';
+  $("#screen").innerHTML = '<div class="card"><p class="muted" role="status">Carregando produtos…</p></div>';
   try{ catalog = await loadCatalog(currency); }
   catch(e){
     if(seq!==navSeq) return;
@@ -1245,11 +1532,17 @@ async function boot(){
     setMode(["weekly","free","duel","flash","history"].includes(m) ? m : "daily");
   });
   const netBanner = $("#net-banner");
+  let wasOffline = navigator.onLine===false;
   const syncNet = ()=>{
     if(!netBanner) return;
     const off = navigator.onLine===false;
     netBanner.hidden = !off;
     if(off) netBanner.textContent = "Você está offline — o jogo continua com o que já carregou, mas ranking, duelo e relâmpago precisam de internet.";
+    if(wasOffline && !off){
+      tqToast("Conexão voltou! ✅");
+      renderRanking();
+    }
+    wasOffline = off;
   };
   window.addEventListener("offline", syncNet);
   window.addEventListener("online", syncNet);
