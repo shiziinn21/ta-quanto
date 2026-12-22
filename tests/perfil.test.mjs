@@ -6,9 +6,9 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const M = require("../js/modos-core.js");
 
-test("grade de ícones: 22 artes da coleção simples + 10 especiais, ids únicos, imagem em todos", () => {
-  assert.equal(M.PROFILE_ICONS.length, 22);
-  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 32); // 22 comuns + 10 especiais
+test("grade de ícones: 26 artes da coleção simples + 10 especiais, ids únicos, imagem em todos", () => {
+  assert.equal(M.PROFILE_ICONS.length, 26);
+  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 36); // 26 comuns + 10 especiais
   for (const i of M.ALL_PROFILE_ICONS) {
     assert.match(i.id, /^[a-z0-9-]+$/);
     assert.ok(i.emoji && i.label && /^#[0-9a-f]{6}$/i.test(i.color), i.id);

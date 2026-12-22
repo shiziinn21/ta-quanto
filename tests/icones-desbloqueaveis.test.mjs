@@ -8,11 +8,11 @@ const M = require("../js/modos-core.js");
 const byId = id => M.profileIconById(id);
 const state = (id, stats, opts) => M.iconUnlockState(byId(id), stats, opts);
 
-test("especiais: 10, ids únicos, sem colidir com os 22 comuns", () => {
-  assert.equal(M.PROFILE_ICONS.length, 22);
+test("especiais: 10, ids únicos, sem colidir com os 26 comuns", () => {
+  assert.equal(M.PROFILE_ICONS.length, 26);
   assert.equal(M.SPECIAL_PROFILE_ICONS.length, 10);
-  assert.equal(M.ALL_PROFILE_ICONS.length, 32);
-  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 32);
+  assert.equal(M.ALL_PROFILE_ICONS.length, 36);
+  assert.equal(new Set(M.PROFILE_ICON_IDS).size, 36);
   for (const i of M.SPECIAL_PROFILE_ICONS) {
     assert.match(i.id, /^[a-z0-9-]+$/);
     assert.ok(i.emoji && i.label && i.color && i.tier && i.img, i.id);
