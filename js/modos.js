@@ -175,7 +175,7 @@
     const data = await profileData();
     const lv = data.level;
     const head = logged && TQ_AUTH.profile
-      ? `<div class="profile-head">${TQ_AUTH.profile.avatar_url?`<img src="${esc(TQ_AUTH.profile.avatar_url)}" alt="">`:""}
+      ? `<div class="profile-head">${TQ_AUTH.profile.avatar_url?`<img src="${esc(TQ_AUTH.profile.avatar_url)}" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}
          <div><strong>${esc(TQ_AUTH.profile.display_name)}</strong><br>
          <span class="muted small">${data.totalPoints.toLocaleString("pt-BR")} pts acumulados na conta</span></div></div>`
       : `<p class="muted small">Entre com o Google para seu nível, título e medalhas ficarem salvos na sua conta. Jogando sem entrar, vale neste aparelho.</p>`;
@@ -238,7 +238,7 @@
       ? `<div class="week-rank"><h3>Ranking da semana</h3><table class="rank">
          <tr><th>#</th><th>Jogador</th><th>Pontos</th></tr>
          ${ranking.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${["🥇","🥈","🥉"][i]||i+1}</td>
-           <td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="">`:""}${esc(r.name)}${r.me?' <span class="you">você</span>':""}</td>
+           <td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}${esc(r.name)}${r.me?' <span class="you">você</span>':""}</td>
            <td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("")}</table></div>`
       : `<p class="muted small" style="margin-top:12px">Ranking da semana: entre com o Google e seja o primeiro desta semana.</p>`;
     $("#screen").innerHTML = `<div class="card"><div class="mode-hero">
@@ -332,8 +332,10 @@
     let items;
     try{ items = await loadHistory(); }
     catch(e){
-      $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">🕰️ História do preço</h2>
-        <p class="muted">Não consegui carregar os preços históricos agora. Tenta de novo em instantes.</p></div>`;
+      $("#screen").innerHTML = `<div class="card" role="alert"><h2 style="margin-top:0">🕰️ História do preço</h2>
+        <p class="muted">Não consegui carregar os preços históricos agora. Confere a internet e tenta de novo.</p>
+        <button class="btn" id="history-retry">Tentar de novo</button></div>`;
+      document.getElementById("history-retry").onclick = renderHistory;
       return;
     }
     const points = items.reduce((n,it)=>n+it.prices.length,0);
@@ -372,7 +374,7 @@
     $("#screen").innerHTML = `<div class="card"><div class="muted small">🕰️ História do preço · produto ${i+1} de ${picks.length}</div>
       ${dotsHtml(picks.length,i)}
       <div class="cat">${esc(item.category||"História")}</div>
-      ${item.imageUrl?`<img class="pimg" src="${esc(item.imageUrl)}" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
+      ${item.imageUrl?`<img class="pimg" src="${esc(item.imageUrl)}" alt="${esc(item.name)}" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
       <div class="pname">${esc(item.name)}</div>
       ${item.note?`<p class="source">${esc(item.note)}</p>`:""}
       <div class="history-then"><div class="muted small">Em ${origin.year} custava</div>
@@ -387,7 +389,7 @@
       const ordered = [origin,target].sort((a,b)=>a.year-b.year);
       $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(item.category||"História")}</div>
         <div class="pname">${esc(item.name)}</div>
-        <div class="reveal"><div class="band">${bandFor(g,target.priceCents)} <span style="color:var(--lime)">+${pts} pts</span></div></div>
+        <div class="reveal" role="status" aria-live="polite"><div class="band">${bandFor(g,target.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div></div>
         <div class="history-reveal-grid">
           ${historyPriceBox("Em "+ordered[0].year, ordered[0])}
           ${historyPriceBox("Em "+ordered[1].year, ordered[1])}
@@ -420,10 +422,10 @@
     $("#screen").innerHTML = `<div class="card"><div class="mode-hero"><div class="mode-big">⚡</div>
       <h2>Duelo relâmpago</h2>
       <p class="muted">Um produto só, contra uma <strong style="color:#fff">pessoa aleatória de verdade</strong> (sem robô). Você entra na fila e, quando outra pessoa clicar também, vocês jogam em tempo real. Quem chegar mais perto ganha.</p></div>
-      <label class="f">Seu nome no relâmpago</label>
+      <label class="f" for="flash-name">Seu nome no relâmpago</label>
       <input type="text" id="flash-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(myName())}">
       <button class="btn" id="flash-go">⚡ Procurar adversário</button>
-      <p class="muted small" id="flash-error" style="color:#ff7a7a"></p></div>
+      <p class="muted small" id="flash-error" role="alert" style="color:#ff7a7a"></p></div>
       <div class="ad-slot" data-ad-slot="flash">Publicidade</div>`;
     initAds();
     document.getElementById("flash-go").onclick = startFlashSearch;
@@ -489,11 +491,18 @@
     const rows = await r.json();
     return rows[0];
   }
+  let flashStarting = false;
   async function startFlashSearch(){
+    if(flashStarting) return;
+    flashStarting = true;
+    const goBtn = document.getElementById("flash-go");
+    if(goBtn){ goBtn.disabled = true; goBtn.textContent = "Entrando na fila…"; }
     const nameInput = document.getElementById("flash-name");
     const name = (nameInput && nameInput.value.trim()) || myName() || "Jogador";
     const err = document.getElementById("flash-error");
     if(!sbOn()){
+      flashStarting = false;
+      if(goBtn){ goBtn.disabled = false; goBtn.textContent = "⚡ Procurar adversário"; }
       err.textContent = "O relâmpago precisa do servidor do jogo, que não está configurado neste endereço.";
       return;
     }
@@ -501,9 +510,12 @@
     flashState = { name, startedAt:Date.now(), matchId:null, role:null, counted:false };
     try{ await flashInsertQueue(name); }
     catch(e){
+      flashStarting = false;
+      if(goBtn){ goBtn.disabled = false; goBtn.textContent = "⚡ Procurar adversário"; }
       err.textContent = "Não consegui entrar na fila agora. Confere a internet e tenta de novo.";
       return;
     }
+    flashStarting = false;
     renderFlashSearching();
     flashTimer = setInterval(flashTick, 2000);
     flashTick();
@@ -515,7 +527,9 @@
       <p class="muted">${message || "Assim que outra pessoa clicar no relâmpago, vocês caem na mesma partida. Pessoa de verdade, sem robô."}</p>
       <p class="muted small" id="flash-wait-time" role="status" aria-live="polite"></p>
       <button class="btn secondary" id="flash-cancel">Cancelar busca</button></div></div>`;
-    document.getElementById("flash-cancel").onclick = async ()=>{
+    document.getElementById("flash-cancel").onclick = async (e)=>{
+      if(e.currentTarget.disabled) return;
+      e.currentTarget.disabled = true;
       stopFlash();
       try{ await flashPatch(`flash_queue?player_key=eq.${encodeURIComponent(flashKey())}`,
         {status:"cancelled"}); }catch(e){}
@@ -652,7 +666,7 @@
     const title = winner==="tie" ? "Empate! 🤝" : winner===role ? "🏆 Você ganhou o relâmpago!" : `⚡ ${esc(rivalName)} ganhou dessa vez`;
     $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">${title}</h2>
       <div class="cat">${esc(product.category)}</div><div class="pname">${esc(product.name)}</div>
-      <div class="reveal"><div class="price">${fmt(match.price_cents, match.currency)}</div>
+      <div class="reveal" role="status" aria-live="polite"><div class="price">${fmt(match.price_cents, match.currency)}</div>
       <p class="source">Preço real · ${esc(product.store||"")}${product.collectedAt?` · conferido em ${fmtDate(product.collectedAt)}`:""}</p></div>
       <table class="rank"><tr><th>Jogador</th><th>Chute</th><th>Pontos</th></tr>
       <tr class="me"><td>${esc(myNameNow)} <span class="you">você</span></td><td>${fmt(myGuess,match.currency)}</td><td>${scoreFor(myGuess,match.price_cents)}</td></tr>
@@ -666,7 +680,9 @@
       score:scoreFor(myGuess,match.price_cents), max:1000,
       subtitle:`${myNameNow} × ${rivalName}`,
       text:`Duelo relâmpago no Tá Quanto? ⚡ ${myNameNow} ${fmt(myGuess,match.currency)} × ${fmt(rivalGuess,match.currency)} ${rivalName} (preço: ${fmt(match.price_cents,match.currency)})`});
-    document.getElementById("flash-again").onclick = ()=>{
+    document.getElementById("flash-again").onclick = (e)=>{
+      if(e.currentTarget.disabled) return;
+      e.currentTarget.disabled = true; e.currentTarget.textContent = "Entrando na fila…";
       newFlashKey();
       flashState = { name:myNameNow, startedAt:Date.now(), matchId:null, role:null, counted:false };
       flashInsertQueue(myNameNow).then(()=>{

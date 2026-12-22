@@ -7,17 +7,22 @@
 <meta name="description" content="Jogue o Tá Quanto?: adivinhe o preço real de produtos de verdade, com loja e fonte. Rodada diária, modo livre, duelo com amigos e ranking. Sem cadastro.">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://ta-quanto.vercel.app/">
+<link rel="canonical" href="https://ta-quanto-inky.vercel.app/">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tá Quanto?">
 <meta property="og:title" content="Tá Quanto? — jogo de adivinhar o preço de produtos reais">
 <meta property="og:description" content="Quanto custa de verdade? Chute o preço, acerte perto e suba no ranking. Rodada nova todo dia.">
-<meta property="og:url" content="https://ta-quanto.vercel.app/">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ta-quanto-inky.vercel.app/">
+<meta property="og:image" content="https://ta-quanto-inky.vercel.app/og-image.png">
+<meta property="og:image:alt" content="Tá Quanto? — jogo de adivinhar o preço de produtos reais">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ta-quanto-inky.vercel.app/og-image.png">
 <meta name="twitter:title" content="Tá Quanto? — jogo de adivinhar o preço de produtos reais">
 <meta name="twitter:description" content="Quanto custa de verdade? Chute o preço de produtos reais e duele com amigos.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Tá Quanto?","url":"https://ta-quanto.vercel.app/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Jogo diário de adivinhar o preço real de produtos, com loja e fonte, modo livre, duelo com amigos e ranking.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tá Quanto?","url":"https://ta-quanto-inky.vercel.app/","image":"https://ta-quanto-inky.vercel.app/og-image.png","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Jogo diário de adivinhar o preço real de produtos, com loja e fonte, modo livre, duelo com amigos e ranking.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
 </script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/auth.css">
@@ -26,6 +31,7 @@
 <link rel="stylesheet" href="css/modos.css">
 </head>
 <body>
+<a class="skip-link" href="#screen">Pular para o jogo</a>
 <div class="wrap">
   <header class="top">
     <a class="logo" href="./">tá quanto<b>?</b></a>
@@ -38,7 +44,7 @@
   <div class="layout">
   <div class="col-side">
   <div class="hero">
-    <div class="q">?</div>
+    <div class="q" aria-hidden="true">?</div>
     <div>
       <h1>quanto custa<br>de verdade?</h1>
       <p id="hero-sub">Produtos reais, preços reais, com loja e fonte. Chute perto e faça pontos.</p>
@@ -48,13 +54,14 @@
   <section class="card" id="ranking-card">
     <h2 style="margin-top:0">Ranking</h2>
     <div class="rank-tabs">
-      <button id="rank-hoje" class="active">Hoje</button>
-      <button id="rank-geral">Geral</button>
+      <button id="rank-hoje" class="active" aria-pressed="true">Hoje</button>
+      <button id="rank-geral" aria-pressed="false">Geral</button>
     </div>
-    <div id="ranking"><p class="muted small">Jogue a rodada do dia para entrar no ranking.</p></div>
+    <div id="ranking" aria-live="polite"><p class="muted small">Jogue a rodada do dia para entrar no ranking.</p></div>
     <label class="f" for="player-name">Seu nome no ranking</label>
     <input type="text" id="player-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:18px">
     <button class="btn secondary" id="save-name">Salvar nome</button>
+    <p class="muted small" id="save-name-status" role="status" aria-live="polite"></p>
   </section>
 
   <section class="card" id="profile-card">
@@ -78,16 +85,16 @@
   <div style="height:14px"></div>
   </div>
 
-  <nav class="modes" aria-label="Modos de jogo" role="tablist">
-    <button id="tab-daily" role="tab" aria-selected="true" class="active"><span class="mode-ico">📅</span>Rodada do dia<span class="mode-sub">5 produtos · ranking</span></button>
-    <button id="tab-weekly" role="tab" aria-selected="false"><span class="mode-ico">🏆</span>Desafio da semana<span class="mode-sub">tema fechado</span></button>
-    <button id="tab-free" role="tab" aria-selected="false"><span class="mode-ico">🎲</span>Modo livre<span class="mode-sub">você escolhe</span></button>
-    <button id="tab-duel" role="tab" aria-selected="false"><span class="mode-ico">⚔️</span>Duelo<span class="mode-sub">com código</span></button>
-    <button id="tab-flash" role="tab" aria-selected="false"><span class="mode-ico">⚡</span>Relâmpago<span class="mode-sub">pessoa aleatória</span></button>
-    <button id="tab-history" role="tab" aria-selected="false"><span class="mode-ico">🕰️</span>História do preço<span class="mode-sub">quanto custava?</span></button>
+  <nav class="modes" aria-label="Modos de jogo">
+    <button id="tab-daily" aria-pressed="true" class="active"><span class="mode-ico" aria-hidden="true">📅</span>Rodada do dia<span class="mode-sub">5 produtos · ranking</span></button>
+    <button id="tab-weekly" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🏆</span>Desafio da semana<span class="mode-sub">tema fechado</span></button>
+    <button id="tab-free" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🎲</span>Modo livre<span class="mode-sub">você escolhe</span></button>
+    <button id="tab-duel" aria-pressed="false"><span class="mode-ico" aria-hidden="true">⚔️</span>Duelo<span class="mode-sub">com código</span></button>
+    <button id="tab-flash" aria-pressed="false"><span class="mode-ico" aria-hidden="true">⚡</span>Relâmpago<span class="mode-sub">pessoa aleatória</span></button>
+    <button id="tab-history" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🕰️</span>História do preço<span class="mode-sub">quanto custava?</span></button>
   </nav>
 
-  <main id="screen"><div class="card"><p class="muted">Carregando produtos…</p></div></main>
+  <main id="screen" tabindex="-1"><div class="card"><p class="muted">Carregando produtos…</p></div></main>
 
   <div class="ad-slot ad-home" data-ad-slot="home">Publicidade</div>
   </div>
@@ -126,13 +133,13 @@
     </div>
   </footer>
 </div>
-<script src="js/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/auth.js"></script>
-<script src="js/modos-core.js"></script>
-<script src="js/app.js"></script>
-<script src="js/modos.js"></script>
-<script src="js/polish.js"></script>
-<script src="js/termometro.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/auth.js"></script>
+<script defer src="js/modos-core.js"></script>
+<script defer src="js/app.js"></script>
+<script defer src="js/modos.js"></script>
+<script defer src="js/polish.js"></script>
+<script defer src="js/termometro.js"></script>
 </body>
 </html>

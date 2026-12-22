@@ -27,7 +27,7 @@
     const bar = $("#auth-bar"); if(!bar) return;
     if(user && profile){
       bar.innerHTML = `<div class="auth-user">
-        ${profile.avatar_url?`<img class="auth-avatar" src="${esc(profile.avatar_url)}" alt="">`:`<span class="auth-avatar auth-avatar-fallback">${esc((profile.display_name||"?").slice(0,1).toUpperCase())}</span>`}
+        ${profile.avatar_url?`<img class="auth-avatar" src="${esc(profile.avatar_url)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<span class="auth-avatar auth-avatar-fallback">${esc((profile.display_name||"?").slice(0,1).toUpperCase())}</span>`}
         <span class="auth-hello">Olá, <strong>${esc(profile.display_name)}</strong><br><span class="muted small">pontuação salva na sua conta</span></span>
         <button class="auth-btn secondary" id="auth-signout">Sair</button></div>`;
       $("#auth-signout").onclick = signOut;
@@ -53,8 +53,15 @@
     profile = data || { id:user.id, display_name:fallbackName, avatar_url:null };
   }
 
+  let signingIn = false;
   async function signIn(){
+    if(signingIn) return;
+    signingIn = true;
+    const btn = $("#auth-signin");
+    if(btn){ btn.disabled = true; btn.setAttribute("aria-busy","true"); }
     if(!configured || !client){
+      signingIn = false;
+      if(btn){ btn.disabled = false; btn.removeAttribute("aria-busy"); }
       alert("Login com Google ainda não foi configurado neste endereço. O jogo funciona sem login por enquanto.");
       return;
     }
@@ -62,9 +69,12 @@
       provider:"google",
       options:{ redirectTo: location.origin + location.pathname + location.search }
     });
-    if(error) alert("Não consegui abrir o login do Google: " + error.message);
+    if(error){ signingIn = false; if(btn){ btn.disabled = false; btn.removeAttribute("aria-busy"); } alert("Não consegui abrir o login do Google: " + error.message); }
   }
   async function signOut(){
+    const btn = $("#auth-signout");
+    if(btn && btn.disabled) return;
+    if(btn) btn.disabled = true;
     if(client) await client.auth.signOut();
     user = null; profile = null; emit();
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();

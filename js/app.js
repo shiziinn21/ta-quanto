@@ -123,36 +123,48 @@ function dotsHtml(total, done){
   return h+"</div>";
 }
 function productCard(p){
-  const img = p.imageUrl ? `<img class="pimg" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  const img = p.imageUrl ? `<img class="pimg" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
   return `<div class="cat">${esc(p.category)}</div>${img}<div class="pname">${esc(p.name)}</div>
     <div class="source">Valor tirado de: <strong style="color:#fff">${esc(p.store)}</strong> · conferido em ${fmtDate(p.collectedAt)}</div>
     <div class="bigq">${CUR[currency].symbol} ?</div>`;
 }
 function revealHtml(p, guessCents){
   const pts = scoreFor(guessCents, p.priceCents);
-  return `<div class="reveal"><div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)">+${pts} pts</span></div>
+  return `<div class="reveal" role="status" aria-live="polite"><div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div>
     <div class="price">${fmt(p.priceCents)}</div>
     <p class="source">Seu chute: ${fmt(guessCents)} · ${esc(p.store)} · conferido em ${fmtDate(p.collectedAt)}${p.priceNote?` · ${esc(p.priceNote)}`:""}
     ${p.sourceUrl?` · <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener nofollow">Ver fonte</a>`:""}</p></div>`;
 }
 function guessFormHtml(btnLabel, cur=currency){
   const ph = CUR[cur].decimals===0 ? "0" : "0" + MASK_SEP[cur].dec + "00";
-  return `<label class="f">Seu chute em ${CUR[cur].symbol}</label>
-    <input type="text" inputmode="numeric" id="guess" placeholder="${ph}" autocomplete="off" aria-label="Seu chute em ${CUR[cur].symbol}">
+  return `<label class="f" for="guess">Seu chute em ${CUR[cur].symbol}</label>
+    <input type="text" inputmode="numeric" id="guess" placeholder="${ph}" autocomplete="off" aria-describedby="guess-hint">
+    <p class="muted small" id="guess-hint" role="status" aria-live="polite"></p>
     <button class="btn" id="guess-btn">${btnLabel}</button>`;
 }
 function bindGuess(onGuess, opts={}){
   const cur = typeof opts==="string" ? opts : (opts.cur || currency);
   const input = $("#guess");
+  let sent = false;
   const go = ()=>{
+    if(sent) return;
     const g = input.dataset.cents!==undefined ? Number(input.dataset.cents) : parseGuess(input.value);
-    if(!g){ input.focus(); return; }
+    if(!g){
+      const hint = $("#guess-hint");
+      if(hint) hint.textContent = "Digita um valor pra chutar — só os números, a vírgula entra sozinha.";
+      input.setAttribute("aria-invalid","true"); input.focus(); return;
+    }
+    sent = true;
+    const btn = $("#guess-btn"); if(btn) btn.disabled = true;
+    input.disabled = true;
     if(opts && opts.priceCents && window.TQ_recordGuess)
       TQ_recordGuess(g, opts.priceCents, opts.context || mode);
     onGuess(g);
   };
   $("#guess-btn").onclick = go;
   input.addEventListener("input", ()=>{
+    input.removeAttribute("aria-invalid");
+    const hint = $("#guess-hint"); if(hint) hint.textContent = "";
     const digits = String(input.value||"").replace(/\D/g,"").slice(0,12);
     input.dataset.cents = String(maskCentsFromDigits(digits, cur));
     input.value = digits ? formatMaskDigits(digits, cur) : "";
@@ -198,8 +210,8 @@ let rankingGeral = false;
 async function renderRanking(){
   const el = $("#ranking");
   const hojeBtn = $("#rank-hoje"), geralBtn = $("#rank-geral");
-  if(hojeBtn) hojeBtn.classList.toggle("active", !rankingGeral);
-  if(geralBtn) geralBtn.classList.toggle("active", rankingGeral);
+  if(hojeBtn){ hojeBtn.classList.toggle("active", !rankingGeral); hojeBtn.setAttribute("aria-pressed", String(!rankingGeral)); }
+  if(geralBtn){ geralBtn.classList.toggle("active", rankingGeral); geralBtn.setAttribute("aria-pressed", String(rankingGeral)); }
   let rows = null;
   // Ranking por conta: nome lido do profiles (renomeou, mudou aqui).
   if(window.TQ_AUTH && TQ_AUTH.fetchRanking){
@@ -227,7 +239,7 @@ async function renderRanking(){
     }catch(e){}
   }
   el.innerHTML = `<table class="rank"><tr><th>#</th><th>Jogador</th><th>Pontos</th></tr>` +
-    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="">`:""}${esc(r.name)}${r.title?` <span class="rank-title">${esc(r.title)}</span>`:""}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
+    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}${esc(r.name)}${r.title?` <span class="rank-title">${esc(r.title)}</span>`:""}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
     (window.TQ_AUTH && TQ_AUTH.loggedIn ? "" : '<p class="muted small" style="margin-top:8px">Entre com o Google para sua pontuação ficar salva na sua conta.</p>');
 }
 
@@ -249,7 +261,7 @@ function renderDaily(){
     };
     const dl = document.createElement("button");
     dl.className = "btn secondary"; dl.textContent = "Baixar imagem do resultado";
-    dl.onclick = ()=>{ if(window.TQ_shareResult) TQ_shareResult({modeLabel:"Rodada do dia", score:saved.score, max:5000, downloadOnly:true}); };
+    dl.onclick = ()=>{ if(window.TQ_shareResult) TQ_shareResult({modeLabel:"Rodada do dia", score:saved.score, max:5000, downloadOnly:true}); else shareText([`Fiz ${saved.score.toLocaleString("pt-BR")} pontos no Tá Quanto? de hoje (${CUR[currency].symbol})`]); };
     $("#share-daily").after(dl);
     $("#go-free").onclick = ()=>setMode("free");
     initAds(); return;
@@ -294,8 +306,8 @@ function renderFreeSetup(){
   categories = Object.keys(counts).sort();
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Modo livre</h2>
     <p class="muted">Escolhe as variedades que você quer jogar — pode marcar várias.</p>
-    <div class="chips"><button class="chip ${freeCats.size===0?"on":""}" data-cat="__all">Todas (${catalog.length})</button>
-    ${categories.map(c=>`<button class="chip ${freeCats.has(c)?"on":""}" data-cat="${esc(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
+    <div class="chips"><button class="chip ${freeCats.size===0?"on":""}" data-cat="__all" aria-pressed="${freeCats.size===0}">Todas (${catalog.length})</button>
+    ${categories.map(c=>`<button class="chip ${freeCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${freeCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
     <button class="btn" id="free-start">Começar</button></div>`;
   document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{
     const c = ch.dataset.cat;
@@ -369,30 +381,31 @@ async function duelWrite(path, method, body){
 }
 
 function renderDuelSetup(){
+  creatingDuel = false;
   stopDuelPoll();
   const counts = {};
   catalog.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
   categories = Object.keys(counts).sort();
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Duelo com amigo ⚔️</h2>
     <p class="muted">Você cria o duelo e recebe um <strong style="color:#fff">código</strong>. Manda o código (ou o link) pro seu amigo: <strong style="color:#fff">o jogo só começa quando ele entrar</strong>. Vocês jogam os mesmos produtos — quem chegar mais perto ganha a rodada e no final sai o campeão.</p>
-    <label class="f">Seu nome no duelo</label>
+    <label class="f" for="duel-my-name">Seu nome no duelo</label>
     <input type="text" id="duel-my-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(player().name||"")}">
     <label class="f">Categorias do duelo</label>
-    <div class="chips"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all">Todas</button>
-    ${categories.map(c=>`<button class="chip ${duelCats.has(c)?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+    <div class="chips"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all" aria-pressed="${duelCats.size===0}">Todas</button>
+    ${categories.map(c=>`<button class="chip ${duelCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${duelCats.has(c)}">${esc(c)}</button>`).join("")}</div>
     <label class="f">Quantos produtos?</label>
     <div class="chips">
-      <button class="chip ${duelSize===5?"on":""}" data-size="5">5 produtos</button>
-      <button class="chip ${duelSize===10?"on":""}" data-size="10">10 produtos</button>
+      <button class="chip ${duelSize===5?"on":""}" data-size="5" aria-pressed="${duelSize===5}">5 produtos</button>
+      <button class="chip ${duelSize===10?"on":""}" data-size="10" aria-pressed="${duelSize===10}">10 produtos</button>
     </div>
     <button class="btn" id="duel-create">Criar duelo e ver o código</button>
-    <p class="muted small" id="duel-create-error" style="color:#ff7a7a"></p></div>
+    <p class="muted small" id="duel-create-error" role="alert" style="color:#ff7a7a"></p></div>
     <div class="card"><h2 style="margin-top:0">Entrar com código</h2>
     <p class="muted">Te mandaram um código? Cola aqui pra entrar na sala do duelo.</p>
-    <label class="f">Código do duelo</label>
+    <label class="f" for="duel-join-code">Código do duelo</label>
     <input type="text" id="duel-join-code" maxlength="12" placeholder="Ex.: K7P2QX" autocomplete="off" style="font-size:28px;font-weight:900;letter-spacing:3px;text-transform:uppercase;text-align:center">
     <button class="btn secondary" id="duel-join">Entrar no duelo</button>
-    <p class="muted small" id="duel-join-error" style="color:#ff7a7a"></p></div>`;
+    <p class="muted small" id="duel-join-error" role="alert" style="color:#ff7a7a"></p></div>`;
   document.querySelectorAll("[data-cat]").forEach(ch=>ch.onclick=()=>{
     const c=ch.dataset.cat;
     if(c==="__all") duelCats.clear(); else duelCats.has(c)?duelCats.delete(c):duelCats.add(c);
@@ -405,20 +418,23 @@ function renderDuelSetup(){
     renderDuelSetup(); $("#duel-my-name").value = name;
   });
   $("#duel-create").onclick = createDuel;
+  let joining = false;
   const join = async ()=>{
+    if(joining) return;
     const code = $("#duel-join-code").value.trim().toUpperCase();
     const err = $("#duel-join-error");
     if(!code){ err.textContent = "Digita o código que te mandaram."; $("#duel-join-code").focus(); return; }
+    joining = true; $("#duel-join").disabled = true;
     if(sbOn()){
       err.textContent = "Procurando o duelo…";
       try{
         const row = await fetchDuelRow(code);
-        if(!row){ err.textContent = `Não achei nenhum duelo com o código ${code}. Confere as letras e tenta de novo.`; return; }
+        if(!row){ err.textContent = `Não achei nenhum duelo com o código ${code}. Confere as letras e tenta de novo.`; joining=false; $("#duel-join").disabled=false; return; }
         const mine = myDuelRole(code);
         const full = row.guest_name && !(mine && mine.role==="guest") && !(mine && mine.role==="creator");
         const done = row.guest_guesses && row.guest_guesses.length;
-        if(done){ err.textContent = "Esse duelo já terminou. Pede um código novo pra quem te desafiou."; return; }
-        if(full){ err.textContent = "Esse duelo já tem os dois jogadores. Pede um código novo."; return; }
+        if(done){ err.textContent = "Esse duelo já terminou. Pede um código novo pra quem te desafiou."; joining=false; $("#duel-join").disabled=false; return; }
+        if(full){ err.textContent = "Esse duelo já tem os dois jogadores. Pede um código novo."; joining=false; $("#duel-join").disabled=false; return; }
       }catch(e){ /* sem resposta do banco: tenta abrir mesmo assim */ }
     }
     location.search = "?duelo="+encodeURIComponent(code);
@@ -431,21 +447,26 @@ function pickDuelProducts(){
   pool = [...pool].sort(()=>Math.random()-0.5);
   return pool.slice(0, Math.min(duelSize, pool.length));
 }
+let creatingDuel = false;
 async function createDuel(){
+  if(creatingDuel) return;
+  creatingDuel = true;
   const products = pickDuelProducts();
   const nameInput = $("#duel-my-name");
   const me = (nameInput && nameInput.value.trim()) || player().name || "Desafiante";
   const duel = { code:duelCode(), currency, creator:me, slugs:products.map(p=>p.slug),
     creatorGuesses:[], guest:null, guestGuesses:null, status:"waiting" };
   const btn = $("#duel-create"), err = $("#duel-create-error");
+  if(btn) btn.disabled = true;
   if(sbOn()){
-    btn.disabled = true; btn.textContent = "Criando sala…";
+    btn.textContent = "Criando sala…";
     try{
       await duelWrite("duels","POST",{ code:duel.code, currency:duel.currency, creator_name:duel.creator,
         product_slugs:duel.slugs, creator_guesses:[], status:"waiting" });
       const saved = await fetchDuelRow(duel.code);
       if(!saved) throw new Error("duelo não confirmado no banco");
     }catch(e){
+      creatingDuel = false;
       btn.disabled = false; btn.textContent = "Criar duelo e ver o código";
       err.textContent = "Não consegui criar a sala agora. Confere a internet e tenta de novo.";
       return;
@@ -486,7 +507,7 @@ function renderDuelWaiting(duel, role, products){
       <div class="duel-player in"><span>✅</span> ${esc(duel.creator)}${role==="creator"?' <span class="muted small">(você)</span>':""}</div>
       <div class="duel-player ${duel.guest?"in":"waiting"}"><span>${duel.guest?"✅":"⏳"}</span> ${duel.guest?esc(duel.guest)+(role==="guest"?' <span class="muted small">(você)</span>':""):"aguardando adversário…"}</div>
     </div>
-    <p class="duel-status" id="duel-status">${bothIn
+    <p class="duel-status" id="duel-status" role="status" aria-live="polite">${bothIn
       ? `🎉 ${esc(role==="creator"?duel.guest:duel.creator)} entrou! ${started?"O duelo já começou — bora!":"Quando quiser, toca em Começar."}`
       : "⏳ Aguardando seu adversário entrar… o jogo só começa com os dois na sala."}</p>
     <button class="btn" id="duel-start" ${bothIn?"":"disabled"}>${bothIn?"Começar duelo":"Aguardando adversário…"}</button>
@@ -497,8 +518,9 @@ function renderDuelWaiting(duel, role, products){
   $("#duel-copy-code").onclick = ()=>copy(duel.code, "Código copiado!");
   $("#duel-copy-link").onclick = ()=>copy(link, "Link copiado! Manda pro seu amigo.");
   $("#duel-leave").onclick = ()=>{ stopDuelPoll(); history.replaceState(null,"",location.pathname); setMode("duel"); };
-  $("#duel-start").onclick = async ()=>{
-    if(!duel.creator || !duel.guest) return;
+  $("#duel-start").onclick = async (e)=>{
+    if(!duel.creator || !duel.guest || e.currentTarget.disabled) return;
+    e.currentTarget.disabled = true;
     stopDuelPoll();
     if(sbOn() && !duel._fromLink){
       duel.status = "playing";
@@ -577,7 +599,7 @@ async function finishDuel(duel, role, products, guesses){
     $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Você terminou! ⚔️</h2>
       <p class="muted">Você fez <strong style="color:var(--lime)">${myScore.toLocaleString("pt-BR")} pts</strong> nos ${products.length} produtos.</p>
       <div class="codebox">${esc(duel.code)}</div>
-      <p class="duel-status">⏳ Aguardando ${esc(otherName)} terminar de jogar… o placar aparece aqui sozinho.</p>
+      <p class="duel-status" role="status" aria-live="polite">⏳ Aguardando ${esc(otherName)} terminar de jogar… o placar aparece aqui sozinho.</p>
       <button class="btn secondary" id="duel-leave">Voltar</button></div>
       <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
     initAds();
@@ -689,14 +711,17 @@ async function openDuelFromUrl(){
     <p class="muted">Código do duelo:</p>
     <div class="codebox code-hero">${esc(code)}</div>
     <p class="muted">${products.length} produtos, mesmos pra vocês dois. Quem chegar mais perto ganha a rodada.${creatorDone?" "+esc(duel.creator)+" já jogou — sua vez de tentar ganhar.":" Assim que você entrar, o duelo libera pra começar."}</p>
-    <label class="f">Seu nome</label>
+    <label class="f" for="guest-name">Seu nome</label>
     <input type="text" id="guest-name" maxlength="24" placeholder="Ex.: Maria" style="font-size:20px" value="${esc(player().name||"")}">
     <button class="btn" id="guest-start">${creatorDone?"Aceitar e jogar":"Entrar na sala do duelo"}</button>
-    <p class="muted small" id="guest-error" style="color:#ff7a7a"></p></div>`;
+    <p class="muted small" id="guest-error" role="alert" style="color:#ff7a7a"></p></div>`;
+  let guestJoining = false;
   $("#guest-start").onclick = async ()=>{
+    if(guestJoining) return;
+    guestJoining = true;
+    const btn = $("#guest-start"); btn.disabled = true;
     duel.guest = $("#guest-name").value.trim() || "Desafiado";
     if(creatorDone){ playDuel(duel, "guest", products); return; }
-    const btn = $("#guest-start");
     if(sbOn() && !duel._fromLink){
       btn.disabled = true; btn.textContent = "Entrando na sala…";
       try{
@@ -704,6 +729,7 @@ async function openDuelFromUrl(){
         const row = await fetchDuelRow(code);
         if(row && row.guest_name && row.guest_name!==duel.guest){
           $("#guest-error").textContent = "Ops, outra pessoa entrou nesse duelo antes de você. Pede um código novo.";
+          guestJoining = false;
           btn.disabled = false; btn.textContent = "Entrar na sala do duelo";
           return;
         }
@@ -711,6 +737,7 @@ async function openDuelFromUrl(){
           { guest_name:duel.guest, status:"ready", guest_joined_at:new Date().toISOString() });
       }catch(e){
         $("#guest-error").textContent = "Não consegui entrar na sala agora. Confere a internet e tenta de novo.";
+        guestJoining = false;
         btn.disabled = false; btn.textContent = "Entrar na sala do duelo";
         return;
       }
@@ -746,7 +773,7 @@ function initAds(){
 function syncTabs(){
   ["daily","weekly","free","duel","flash","history"].forEach(m=>{
     const el = $("#tab-"+m); if(el){ el.classList.toggle("active", m===mode);
-      el.setAttribute("aria-selected", m===mode ? "true" : "false"); }
+      el.setAttribute("aria-pressed", m===mode ? "true" : "false"); }
   });
 }
 async function setMode(m){
@@ -755,7 +782,8 @@ async function setMode(m){
   mode = m; syncTabs();
   $("#screen").innerHTML = '<div class="card"><p class="muted">Carregando produtos…</p></div>';
   try{ catalog = await loadCatalog(currency); }
-  catch(e){ $("#screen").innerHTML = '<div class="card"><p>Não consegui carregar o catálogo. Tenta de novo em instantes.</p></div>'; return; }
+  catch(e){ $("#screen").innerHTML = '<div class="card" role="alert"><p>Não consegui carregar o catálogo. Confere a internet e tenta de novo.</p><button class="btn" id="retry-load">Tentar de novo</button></div>';
+    const rb = $("#retry-load"); if(rb) rb.onclick = ()=>setMode(m); return; }
   $("#hero-sub").textContent = `${catalog.length} produtos reais de ${CUR[currency].label}, preços com loja e fonte. Chute perto e faça pontos.`;
   if(m==="daily") renderDaily();
   else if(m==="free") renderFreeSetup();
@@ -776,16 +804,24 @@ async function boot(){
   ["daily","weekly","free","duel","flash","history"].forEach(m=>{
     const el = $("#tab-"+m); if(el) el.onclick = ()=>setMode(m);
   });
-  $("#save-name").onclick = async ()=>{
+  $("#save-name").onclick = async (e)=>{
+    const btn = e.currentTarget, status = $("#save-name-status");
+    if(btn.disabled) return;
     const name = $("#player-name").value.trim();
-    if(window.TQ_AUTH && TQ_AUTH.loggedIn){
-      // Logado: o nome mora na conta — salvar muda o ranking inteiro.
-      try{ await TQ_AUTH.rename(name); alert(`Nome salvo na sua conta: ${name}`); }
-      catch(e){ alert("Não consegui salvar o nome: " + e.message); }
-      return;
-    }
-    const p = player(); p.name = name; savePlayer(p);
-    alert(p.name ? `Nome salvo: ${p.name}` : "Nome limpo.");
+    btn.disabled = true;
+    try{
+      if(window.TQ_AUTH && TQ_AUTH.loggedIn){
+        // Logado: o nome mora na conta — salvar muda o ranking inteiro.
+        if(!name){ if(status) status.textContent = "Digita um nome antes de salvar."; return; }
+        await TQ_AUTH.rename(name);
+        if(status) status.textContent = `Nome salvo na sua conta: ${name} ✅`;
+        return;
+      }
+      const p = player(); p.name = name; savePlayer(p);
+      if(status) status.textContent = p.name ? `Nome salvo: ${p.name} ✅` : "Nome limpo.";
+    }catch(err){
+      if(status) status.textContent = "Não consegui salvar o nome agora. Tenta de novo em instantes.";
+    }finally{ btn.disabled = false; }
   };
   const rh = $("#rank-hoje"), rg = $("#rank-geral");
   if(rh) rh.onclick = ()=>{ rankingGeral = false; renderRanking(); };
