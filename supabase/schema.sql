@@ -32,11 +32,15 @@ create table if not exists public.duels (
   currency text not null,
   creator_name text not null,
   product_slugs jsonb not null,
-  creator_guesses jsonb not null,
+  creator_guesses jsonb not null default '[]'::jsonb,
   guest_name text,
   guest_guesses jsonb,
+  status text not null default 'waiting', -- waiting | ready | playing | done
+  guest_joined_at timestamptz,
+  started_at timestamptz,
   created_at timestamptz not null default now()
 );
+-- Projeto já existente: rode supabase/schema-duelo-fix.sql uma vez.
 
 alter table public.products enable row level security;
 alter table public.daily_results enable row level security;
@@ -54,14 +58,20 @@ drop policy if exists "daily insert" on public.daily_results;
 create policy "daily insert" on public.daily_results for insert
   with check (char_length(player_name) <= 24 and score between 0 and 5000);
 
--- Duelos: leitura por código, criação livre, e o desafiado completa uma vez
--- (update só enquanto guest_guesses ainda é nulo).
+-- Duelos: leitura por código, criação livre (sala de espera), update público
+-- enquanto não terminou: adversário entra (guest_name), um dos dois começa
+-- (status='playing') e cada lado grava os próprios chutes. 'done' trava.
 drop policy if exists "duels read" on public.duels;
 create policy "duels read" on public.duels for select using (true);
 drop policy if exists "duels insert" on public.duels;
 create policy "duels insert" on public.duels for insert
   with check (char_length(code) between 4 and 12 and char_length(creator_name) <= 24);
 drop policy if exists "duels complete" on public.duels;
-create policy "duels complete" on public.duels for update
-  using (guest_guesses is null)
-  with check (char_length(coalesce(guest_name,'')) <= 24);
+drop policy if exists "duels update" on public.duels;
+create policy "duels update" on public.duels for update
+  using (status <> 'done')
+  with check (
+    char_length(coalesce(creator_name,'')) <= 24
+    and char_length(coalesce(guest_name,'')) <= 24
+    and status in ('waiting','ready','playing','done')
+  );

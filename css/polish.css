@@ -1,0 +1,128 @@
+/* Tá Quanto? — polish: animações, rodapé e responsivo desktop (Lima 4)
+   Carregado depois de style.css/auth.css. Não altera lógica nem dados. */
+
+/* ---------- Animações curtas ---------- */
+@keyframes tq-card-in{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes tq-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes tq-img-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes tq-breathe{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.04) rotate(-2deg)}}
+@keyframes tq-flame{0%,100%{transform:scale(1)}30%{transform:scale(1.12) rotate(-3deg)}60%{transform:scale(1.05) rotate(2deg)}}
+@keyframes tq-pop{0%{transform:scale(.85)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes tq-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes tq-hot-pulse{0%{color:#ff7847}100%{color:#fff}}
+@keyframes tq-cold-pulse{0%{color:#7ac7ff}100%{color:#fff}}
+@keyframes tq-shimmer{from{background-position:-400px 0}to{background-position:400px 0}}
+@keyframes tq-dot-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tq-confetti-fall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(640deg);opacity:.9}}
+
+#screen .card{animation:tq-card-in .32s ease-out both}
+#ranking-card,.prose{animation:tq-fade-in .45s ease-out both}
+.pimg{animation:tq-img-in .38s ease-out both}
+.hero .q{animation:tq-breathe 3.2s ease-in-out infinite;transform-origin:50% 85%}
+#pill-streak{display:inline-block;animation:tq-flame 1.8s ease-in-out infinite;transform-origin:left center}
+.dots span{transform-origin:left center}
+.dots span.done{animation:tq-dot-fill .35s ease-out both}
+.dots span.now{animation:tq-pop .4s ease-out both}
+.reveal{animation:tq-card-in .3s ease-out both}
+.reveal .band{animation:tq-pop .45s ease-out both}
+.reveal.hot .band{animation:tq-pop .45s ease-out both,tq-hot-pulse .9s ease-out both}
+.reveal.cold .band{animation:tq-shake .4s ease-in-out both,tq-cold-pulse .9s ease-out both}
+.reveal .price{animation:tq-pop .5s .08s ease-out both}
+.code-hero{animation:tq-pop .45s ease-out both}
+.duel-player.in{animation:tq-card-in .35s ease-out both}
+
+/* Micro-interações */
+.btn,nav.modes button,.chip,.rank-tabs button,.auth-btn{transition:transform .13s ease,background-color .18s ease,border-color .18s ease,opacity .18s ease}
+.btn:not(:disabled):hover,nav.modes button:hover,.chip:hover,.rank-tabs button:hover{transform:translateY(-2px)}
+.btn:not(:disabled):active,nav.modes button:active,.chip:active{transform:scale(.97)}
+.btn:not(:disabled):hover{filter:brightness(1.06)}
+input[type=text],input[type=number]{transition:border-color .18s ease}
+select{transition:border-color .18s ease}
+select:hover,select:focus{border-color:var(--lime)}
+.logo{transition:transform .15s ease;display:inline-block}
+.logo:hover{transform:rotate(-2deg) scale(1.04)}
+table.rank tr{transition:background-color .15s ease}
+table.rank tr:hover td{background:rgba(180,255,57,.06)}
+
+/* Skeleton leve enquanto carrega */
+#screen .card:has(>p.muted:only-child){
+  background:linear-gradient(100deg,var(--panel) 40%,#1d1d1d 50%,var(--panel) 60%);
+  background-size:800px 100%;animation:tq-shimmer 1.2s linear infinite}
+#screen .card:has(>p.muted:only-child) p{color:var(--muted)}
+
+/* Confete discreto (criado pelo polish.js) */
+.tq-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.tq-confetti i{position:absolute;top:0;width:9px;height:14px;border-radius:2px;animation:tq-confetti-fall 1.6s ease-in both}
+
+/* ---------- Rodapé ---------- */
+footer.site-footer{margin-top:44px;border-top:1px solid var(--line);padding:30px 0 8px;line-height:1.6}
+.footer-grid{display:grid;gap:24px}
+.footer-logo{font-weight:900;font-size:26px;letter-spacing:-.5px;color:#fff;text-decoration:none}
+.footer-logo b{color:var(--lime)}
+.footer-tag{color:var(--muted);font-size:14px;margin-top:6px;max-width:34ch}
+.footer-col h3{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.footer-col a{display:block;color:var(--muted);text-decoration:none;padding:3px 0;font-size:15px;transition:color .15s ease,transform .15s ease}
+.footer-col a:hover{color:var(--lime);transform:translateX(3px)}
+.footer-countries{color:var(--muted);font-size:15px;line-height:2}
+.footer-seal{border:1px dashed #333;border-radius:14px;padding:14px 16px;color:#666;font-size:13px;text-align:center}
+.footer-seal b{color:var(--muted);font-size:20px;display:block;line-height:1.2}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:#777;font-size:13px}
+
+/* ---------- Layout: mobile (ordem original preservada) ---------- */
+.layout{display:flex;flex-direction:column}
+.col-side,.col-main{display:contents}
+.hero{order:1}#auth-bar{order:2}.currency-box{order:3}nav.modes{order:4}
+#screen{order:5}.ad-home{order:6}#ranking-card{order:7}
+
+/* ---------- Tablet ---------- */
+@media(min-width:700px){
+  .wrap{max-width:720px;padding:28px 24px 56px}
+  .hero .q{font-size:180px}
+  .hero h1{font-size:42px}
+  .pname{font-size:28px}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+  .footer-seal{grid-column:1/-1}
+}
+
+/* ---------- Desktop de verdade ---------- */
+@media(min-width:1024px){
+  .wrap{max-width:1180px;padding:30px 32px 64px}
+  header.top{padding-bottom:24px}
+  .logo{font-size:26px}
+  .layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:36px;align-items:start}
+  .col-side,.col-main{display:block;min-width:0}
+  .col-side{position:sticky;top:28px}
+  .hero{flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 26px}
+  .hero .q{font-size:210px}
+  .hero h1{font-size:52px}
+  .hero p{font-size:17px;max-width:32ch}
+  #ranking-card{margin-top:22px}
+  nav.modes button{padding:16px 6px;font-size:16px}
+  .card{padding:28px;border-radius:26px}
+  .pname{font-size:32px}
+  .bigq{font-size:76px}
+  .reveal .price{font-size:56px}
+  .reveal .band{font-size:36px}
+  input[type=text],input[type=number]{font-size:32px}
+  .btn{padding:18px;font-size:19px}
+  .prose{max-width:820px;margin:34px auto 0}
+  .prose h2{font-size:30px}
+  .prose p{font-size:17px}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1.2fr 1fr;align-items:start}
+  .footer-seal{grid-column:auto}
+
+  /* Produto com foto: foto grande à esquerda, chute à direita */
+  #screen .card:has(.pimg){overflow:hidden}
+  #screen .card:has(.pimg)::after{content:"";display:block;clear:both}
+  #screen .card .pimg{float:left;width:44%;margin:6px 28px 6px 0;aspect-ratio:1/1;max-height:460px}
+  #screen .card:has(.pimg) .btn,
+  #screen .card:has(.pimg) input[type=text]{width:calc(56% - 28px);margin-left:auto}
+  #screen .card:has(.pimg) label.f{margin-left:calc(44% + 28px)}
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .tq-confetti{display:none}
+}

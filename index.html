@@ -7,19 +7,21 @@
 <meta name="description" content="Jogue o Tá Quanto?: adivinhe o preço real de produtos de verdade, com loja e fonte. Rodada diária, modo livre, duelo com amigos e ranking. Sem cadastro.">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://ta-quanto-inky.vercel.app/">
+<link rel="canonical" href="https://ta-quanto.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tá Quanto?">
 <meta property="og:title" content="Tá Quanto? — jogo de adivinhar o preço de produtos reais">
 <meta property="og:description" content="Quanto custa de verdade? Chute o preço, acerte perto e suba no ranking. Rodada nova todo dia.">
-<meta property="og:url" content="https://ta-quanto-inky.vercel.app/">
+<meta property="og:url" content="https://ta-quanto.vercel.app/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tá Quanto? — jogo de adivinhar o preço de produtos reais">
 <meta name="twitter:description" content="Quanto custa de verdade? Chute o preço de produtos reais e duele com amigos.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Tá Quanto?","url":"https://ta-quanto-inky.vercel.app/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Jogo diário de adivinhar o preço real de produtos, com loja e fonte, modo livre, duelo com amigos e ranking.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tá Quanto?","url":"https://ta-quanto.vercel.app/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Jogo diário de adivinhar o preço real de produtos, com loja e fonte, modo livre, duelo com amigos e ranking.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
 </script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
 <div class="wrap">
@@ -31,6 +33,8 @@
     </div>
   </header>
 
+  <div class="layout">
+  <div class="col-side">
   <div class="hero">
     <div class="q">?</div>
     <div>
@@ -39,6 +43,23 @@
     </div>
   </div>
 
+  <section class="card" id="ranking-card">
+    <h2 style="margin-top:0">Ranking</h2>
+    <div class="rank-tabs">
+      <button id="rank-hoje" class="active">Hoje</button>
+      <button id="rank-geral">Geral</button>
+    </div>
+    <div id="ranking"><p class="muted small">Jogue a rodada do dia para entrar no ranking.</p></div>
+    <label class="f" for="player-name">Seu nome no ranking</label>
+    <input type="text" id="player-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:18px">
+    <button class="btn secondary" id="save-name">Salvar nome</button>
+  </section>
+  </div>
+
+  <div class="col-main">
+  <div id="auth-bar"></div>
+
+  <div class="currency-box">
   <label class="f" for="currency">Moeda / país</label>
   <select id="currency">
     <option value="BRL">🇧🇷 Real (R$) — Brasil</option>
@@ -48,6 +69,7 @@
     <option value="GBP">🇬🇧 Libra (£) — Reino Unido</option>
   </select>
   <div style="height:14px"></div>
+  </div>
 
   <nav class="modes">
     <button id="tab-daily" class="active">Rodada do dia</button>
@@ -57,15 +79,9 @@
 
   <main id="screen"><div class="card"><p class="muted">Carregando produtos…</p></div></main>
 
-  <div class="ad-slot" data-ad-slot="home">Publicidade</div>
-
-  <section class="card" id="ranking-card">
-    <h2 style="margin-top:0">Ranking</h2>
-    <div id="ranking"><p class="muted small">Jogue a rodada do dia para entrar no ranking.</p></div>
-    <label class="f" for="player-name">Seu nome no ranking</label>
-    <input type="text" id="player-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:18px">
-    <button class="btn secondary" id="save-name">Salvar nome</button>
-  </section>
+  <div class="ad-slot ad-home" data-ad-slot="home">Publicidade</div>
+  </div>
+  </div>
 
   <section class="prose">
     <h2>Como jogar</h2>
@@ -75,12 +91,35 @@
 
   <div class="ad-slot" data-ad-slot="footer">Publicidade</div>
 
-  <footer>
-    <a href="sobre.html">Sobre</a> · <a href="contato.html">Contato</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a><br>
-    Tá Quanto? — preços coletados nas lojas indicadas, na data mostrada em cada produto. Preço pode mudar depois da coleta.
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="./">tá quanto<b>?</b></a>
+        <p class="footer-tag">O jogo de adivinhar o preço de produtos reais. Chute perto, faça pontos, desafie um amigo.</p>
+      </div>
+      <nav class="footer-col" aria-label="Páginas do site">
+        <h3>O jogo</h3>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Moedas / países</h3>
+        <p class="footer-countries">🇧🇷 Brasil · R$<br>🇺🇸 Estados Unidos · US$<br>🇯🇵 Japão · ¥<br>🇵🇹 Portugal · €<br>🇬🇧 Reino Unido · £</p>
+      </div>
+      <div class="footer-seal" aria-hidden="true"><b>?</b>em breve, mais jogos por aqui</div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tá Quanto? · feito no Brasil 🇧🇷</span>
+      <span>Preços coletados nas lojas indicadas, na data de cada produto — podem mudar depois da coleta.</span>
+    </div>
   </footer>
 </div>
 <script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/auth.js"></script>
 <script src="js/app.js"></script>
+<script src="js/polish.js"></script>
 </body>
 </html>

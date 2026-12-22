@@ -20,7 +20,7 @@ nav.modes button.active{background:var(--lime);color:var(--lime-dark);border-col
 .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
 .cat{color:var(--lime);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}
 .pname{font-size:24px;font-weight:800;line-height:1.2;margin:8px 0}
-.pimg{width:100%;border-radius:16px;background:var(--panel2);aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:14px}
+.pimg{width:100%;border-radius:16px;background:#fff;aspect-ratio:4/3;object-fit:contain;display:block;margin-bottom:14px;padding:10px;box-sizing:border-box}
 .source{color:var(--muted);font-size:14px}
 .bigq{font-size:64px;font-weight:900;color:var(--lime);letter-spacing:-2px;margin:14px 0}
 .dots{display:flex;gap:6px;margin:12px 0}
@@ -51,3 +51,14 @@ footer a{color:var(--muted)}
 h2{font-size:24px;margin:18px 0 10px;letter-spacing:-.5px}
 .prose p{color:#d8d8d8;line-height:1.65;margin:10px 0}
 @media(max-width:420px){.hero .q{font-size:110px}.hero h1{font-size:28px}.bigq{font-size:52px}}
+/* Duelo: sala de espera — código é o herói */
+.code-hero{font-size:64px;letter-spacing:8px;padding:22px 10px;margin:16px 0;border-width:2px;word-break:break-all}
+.duel-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duel-actions .btn{margin-top:0}
+a.btn.duel-whats{text-align:center;text-decoration:none}
+.duel-players{margin:20px 0 6px;display:grid;gap:10px}
+.duel-player{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:18px;font-weight:800;background:var(--panel2)}
+.duel-player.waiting{color:var(--muted);font-weight:600;animation:duel-pulse 1.6s ease-in-out infinite}
+.duel-status{text-align:center;color:var(--muted);margin:16px 0 4px;line-height:1.5}
+@keyframes duel-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media(max-width:420px){.code-hero{font-size:48px;letter-spacing:5px}}

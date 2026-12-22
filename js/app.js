@@ -90,7 +90,7 @@ function dotsHtml(total, done){
   return h+"</div>";
 }
 function productCard(p){
-  const img = p.imageUrl ? `<img class="pimg" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy">` : "";
+  const img = p.imageUrl ? `<img class="pimg" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
   return `<div class="cat">${esc(p.category)}</div>${img}<div class="pname">${esc(p.name)}</div>
     <div class="source">Valor tirado de: <strong style="color:#fff">${esc(p.store)}</strong> · conferido em ${fmtDate(p.collectedAt)}</div>
     <div class="bigq">${CUR[currency].symbol} ?</div>`;
@@ -133,7 +133,11 @@ async function sb(path, opts={}){
 }
 async function submitDailyToRanking(score){
   const p = player();
-  if(sbOn()){
+  if(window.TQ_AUTH && TQ_AUTH.loggedIn){
+    // Logado: pontuação fica na conta do Google (uma linha por dia/moeda).
+    try{ await TQ_AUTH.saveDaily(score, currency, todayStr()); }
+    catch(e){/* ranking é bônus; jogo não quebra */}
+  } else if(sbOn()){
     try{ await sb("daily_results",{method:"POST",body:JSON.stringify({
       player_name:p.name||"Jogador anônimo", currency, play_date:todayStr(), score })});
     }catch(e){/* ranking é bônus; jogo não quebra */}
@@ -142,22 +146,32 @@ async function submitDailyToRanking(score){
   local.push({name:p.name||"Você", score, date:todayStr()});
   store.set("ranking_"+currency, local.sort((a,b)=>b.score-a.score).slice(0,50));
 }
+let rankingGeral = false;
 async function renderRanking(){
   const el = $("#ranking");
-  let rows = [];
-  if(sbOn()){
+  const hojeBtn = $("#rank-hoje"), geralBtn = $("#rank-geral");
+  if(hojeBtn) hojeBtn.classList.toggle("active", !rankingGeral);
+  if(geralBtn) geralBtn.classList.toggle("active", rankingGeral);
+  let rows = null;
+  // Ranking por conta: nome lido do profiles (renomeou, mudou aqui).
+  if(window.TQ_AUTH && TQ_AUTH.fetchRanking){
+    try{ rows = await TQ_AUTH.fetchRanking(currency, todayStr(), rankingGeral); }catch(e){}
+  }
+  if(!rows && sbOn() && !rankingGeral){
     try{
-      const data = await sb(`daily_results?currency=eq.${currency}&play_date=eq.${todayStr()}&order=score.desc&limit=10&select=player_name,score`);
+      const data = await sb(`daily_results?currency=eq.${currency}&play_date=eq.${todayStr()}&order=score.desc&limit=20&select=player_name,score`);
       rows = (data||[]).map(r=>({name:r.player_name, score:r.score}));
     }catch(e){}
   }
-  if(!rows.length){
-    rows = store.get("ranking_"+currency,[]).filter(r=>r.date===todayStr()).slice(0,10);
+  if(!rows || !rows.length){
+    if(rankingGeral){ el.innerHTML = '<p class="muted small">Ranking geral é de quem entra com o Google — sua pontuação soma dia após dia na sua conta.</p>'; return; }
+    rows = store.get("ranking_"+currency,[]).filter(r=>r.date===todayStr()).slice(0,20);
   }
   if(!rows.length){ el.innerHTML = '<p class="muted small">Ninguém no ranking de hoje ainda. Seja o primeiro!</p>'; return; }
+  const medal = i => ["🥇","🥈","🥉"][i] || (i+1);
   el.innerHTML = `<table class="rank"><tr><th>#</th><th>Jogador</th><th>Pontos</th></tr>` +
-    rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
-    (sbOn()?"":'<p class="muted small" style="margin-top:8px">Ranking deste aparelho. Com o banco conectado, vira ranking de todo mundo.</p>');
+    rows.map((r,i)=>`<tr class="${r.me?"me":""}"><td>${medal(i)}</td><td>${r.avatar?`<img class="ravatar" src="${esc(r.avatar)}" alt="">`:""}${esc(r.name)}${r.me?' <span class="you">você</span>':""}</td><td>${r.score.toLocaleString("pt-BR")}</td></tr>`).join("") + "</table>" +
+    (window.TQ_AUTH && TQ_AUTH.loggedIn ? "" : '<p class="muted small" style="margin-top:8px">Entre com o Google para sua pontuação ficar salva na sua conta.</p>');
 }
 
 /* ---------- Rodada diária ---------- */
@@ -248,20 +262,56 @@ function renderFreeNext(){
 }
 
 /* ---------- Duelo ----------
+   Sala de espera: cria o duelo, o CÓDIGO aparece grandão na tela e o jogo
+   só começa quando o adversário entrar (com Supabase, a entrada é detectada
+   por polling na tabela duels; o "Começar" de um lado chama o outro).
    Com Supabase: duelo salvo no banco, código curto, link ?duelo=CODIGO.
-   Sem Supabase: o estado do duelo viaja codificado no próprio link,
-   então funciona entre aparelhos diferentes sem servidor. */
+   Sem Supabase: não dá pra detectar a entrada — o estado viaja no link e a
+   tela avisa que é só mandar o link pro amigo jogar.
+   Duelos antigos (criador já jogou, sem adversário) continuam aceitando
+   o desafiado direto, como antes. */
 const b64e = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
 function duelCode(){ const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<6;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
 let duelCats = new Set(), duelSize = 5;
+let duelPollTimer = null;
+function stopDuelPoll(){ if(duelPollTimer){ clearInterval(duelPollTimer); duelPollTimer = null; } }
+function duelLink(code){ return `${location.origin}${location.pathname}?duelo=${code}`; }
+function duelRoleKey(code){ return "duel_role_"+code; }
+function rememberDuelRole(code, role, name){ store.set(duelRoleKey(code), {role, name}); }
+function myDuelRole(code){ return store.get(duelRoleKey(code), null); }
+
+async function fetchDuelRow(code){
+  const rows = await sb(`duels?code=eq.${encodeURIComponent(code)}&select=*`);
+  return rows && rows[0] ? rows[0] : null;
+}
+function rowToDuel(r){
+  return { code:r.code, currency:r.currency, creator:r.creator_name, slugs:r.product_slugs||[],
+    creatorGuesses:r.creator_guesses||[], guest:r.guest_name||null, guestGuesses:r.guest_guesses||null,
+    status:r.status||null };
+}
+/* Grava no banco tolerando banco ainda sem a coluna status (migração
+   supabase/schema-duelo-fix.sql): se o PostgREST recusar por coluna
+   desconhecida, repete sem os campos novos e o fluxo segue pelo
+   guest_name (entrada detectada do mesmo jeito, só sem o sinal de início). */
+async function duelWrite(path, method, body){
+  try{ return await sb(path, {method, body:JSON.stringify(body)}); }
+  catch(e){
+    const slim = {...body}; delete slim.status; delete slim.started_at; delete slim.guest_joined_at;
+    if(Object.keys(slim).length === Object.keys(body).length) throw e;
+    return sb(path, {method, body:JSON.stringify(slim)});
+  }
+}
 
 function renderDuelSetup(){
+  stopDuelPoll();
   const counts = {};
   catalog.forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
   categories = Object.keys(counts).sort();
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Duelo com amigo ⚔️</h2>
-    <p class="muted">Você joga, manda o link, seu amigo joga os mesmos produtos. Quem chegar mais perto ganha a rodada; no final sai o campeão.</p>
+    <p class="muted">Você cria o duelo e recebe um <strong style="color:#fff">código</strong>. Manda o código (ou o link) pro seu amigo: <strong style="color:#fff">o jogo só começa quando ele entrar</strong>. Vocês jogam os mesmos produtos — quem chegar mais perto ganha a rodada e no final sai o campeão.</p>
+    <label class="f">Seu nome no duelo</label>
+    <input type="text" id="duel-my-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(player().name||"")}">
     <label class="f">Categorias do duelo</label>
     <div class="chips"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all">Todas</button>
     ${categories.map(c=>`<button class="chip ${duelCats.has(c)?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
@@ -270,21 +320,46 @@ function renderDuelSetup(){
       <button class="chip ${duelSize===5?"on":""}" data-size="5">5 produtos</button>
       <button class="chip ${duelSize===10?"on":""}" data-size="10">10 produtos</button>
     </div>
-    <label class="f">Código de um duelo que te mandaram</label>
-    <input type="text" id="duel-join-code" placeholder="Ex.: K7P2QX" style="font-size:20px;text-transform:uppercase">
-    <button class="btn secondary" id="duel-join">Entrar com código</button>
-    <button class="btn" id="duel-create">Criar duelo e jogar</button></div>`;
+    <button class="btn" id="duel-create">Criar duelo e ver o código</button>
+    <p class="muted small" id="duel-create-error" style="color:#ff7a7a"></p></div>
+    <div class="card"><h2 style="margin-top:0">Entrar com código</h2>
+    <p class="muted">Te mandaram um código? Cola aqui pra entrar na sala do duelo.</p>
+    <label class="f">Código do duelo</label>
+    <input type="text" id="duel-join-code" maxlength="12" placeholder="Ex.: K7P2QX" autocomplete="off" style="font-size:28px;font-weight:900;letter-spacing:3px;text-transform:uppercase;text-align:center">
+    <button class="btn secondary" id="duel-join">Entrar no duelo</button>
+    <p class="muted small" id="duel-join-error" style="color:#ff7a7a"></p></div>`;
   document.querySelectorAll("[data-cat]").forEach(ch=>ch.onclick=()=>{
     const c=ch.dataset.cat;
     if(c==="__all") duelCats.clear(); else duelCats.has(c)?duelCats.delete(c):duelCats.add(c);
-    renderDuelSetup();
+    const name = $("#duel-my-name").value;
+    renderDuelSetup(); $("#duel-my-name").value = name;
   });
-  document.querySelectorAll("[data-size]").forEach(ch=>ch.onclick=()=>{ duelSize=+ch.dataset.size; renderDuelSetup(); });
+  document.querySelectorAll("[data-size]").forEach(ch=>ch.onclick=()=>{
+    duelSize=+ch.dataset.size;
+    const name = $("#duel-my-name").value;
+    renderDuelSetup(); $("#duel-my-name").value = name;
+  });
   $("#duel-create").onclick = createDuel;
-  $("#duel-join").onclick = ()=>{
+  const join = async ()=>{
     const code = $("#duel-join-code").value.trim().toUpperCase();
-    if(code) location.search = "?duelo="+encodeURIComponent(code);
+    const err = $("#duel-join-error");
+    if(!code){ err.textContent = "Digita o código que te mandaram."; $("#duel-join-code").focus(); return; }
+    if(sbOn()){
+      err.textContent = "Procurando o duelo…";
+      try{
+        const row = await fetchDuelRow(code);
+        if(!row){ err.textContent = `Não achei nenhum duelo com o código ${code}. Confere as letras e tenta de novo.`; return; }
+        const mine = myDuelRole(code);
+        const full = row.guest_name && !(mine && mine.role==="guest") && !(mine && mine.role==="creator");
+        const done = row.guest_guesses && row.guest_guesses.length;
+        if(done){ err.textContent = "Esse duelo já terminou. Pede um código novo pra quem te desafiou."; return; }
+        if(full){ err.textContent = "Esse duelo já tem os dois jogadores. Pede um código novo."; return; }
+      }catch(e){ /* sem resposta do banco: tenta abrir mesmo assim */ }
+    }
+    location.search = "?duelo="+encodeURIComponent(code);
   };
+  $("#duel-join").onclick = join;
+  $("#duel-join-code").addEventListener("keydown", e=>{ if(e.key==="Enter") join(); });
 }
 function pickDuelProducts(){
   let pool = catalog.filter(p=>duelCats.size===0 || duelCats.has(p.category));
@@ -293,16 +368,112 @@ function pickDuelProducts(){
 }
 async function createDuel(){
   const products = pickDuelProducts();
-  const me = player().name || "Desafiante";
-  const duel = { code:duelCode(), currency, creator:me, slugs:products.map(p=>p.slug), creatorGuesses:[], guest:null, guestGuesses:null };
-  playDuel(duel, "creator", products);
+  const nameInput = $("#duel-my-name");
+  const me = (nameInput && nameInput.value.trim()) || player().name || "Desafiante";
+  const duel = { code:duelCode(), currency, creator:me, slugs:products.map(p=>p.slug),
+    creatorGuesses:[], guest:null, guestGuesses:null, status:"waiting" };
+  const btn = $("#duel-create"), err = $("#duel-create-error");
+  if(sbOn()){
+    btn.disabled = true; btn.textContent = "Criando sala…";
+    try{
+      await duelWrite("duels","POST",{ code:duel.code, currency:duel.currency, creator_name:duel.creator,
+        product_slugs:duel.slugs, creator_guesses:[], status:"waiting" });
+      const saved = await fetchDuelRow(duel.code);
+      if(!saved) throw new Error("duelo não confirmado no banco");
+    }catch(e){
+      btn.disabled = false; btn.textContent = "Criar duelo e ver o código";
+      err.textContent = "Não consegui criar a sala agora. Confere a internet e tenta de novo.";
+      return;
+    }
+    rememberDuelRole(duel.code, "creator", me);
+    history.replaceState(null,"",location.pathname+"?duelo="+duel.code);
+    renderDuelWaiting(duel, "creator", products);
+    return;
+  }
+  // Sem banco: não há como saber quando o adversário entra. Mostra o código
+  // e o link com o duelo dentro; o criador joga e manda o link.
+  rememberDuelRole(duel.code, "creator", me);
+  renderDuelWaiting(duel, "creator", products);
 }
+
+/* Sala de espera: código é o herói. Começar só libera com os dois dentro. */
+function renderDuelWaiting(duel, role, products){
+  stopDuelPoll();
+  const link = duel._fromLink || !sbOn()
+    ? `${duelLink(duel.code)}&d=${b64e({...duel, _fromLink:undefined})}`
+    : duelLink(duel.code);
+  const meName = role==="creator" ? duel.creator : duel.guest;
+  const bothIn = !!(duel.creator && duel.guest);
+  const started = duel.status === "playing";
+  $("#screen").innerHTML = `<div class="card duel-wait">
+    <div class="muted small" style="text-align:center">⚔️ Duelo · ${products.length} produtos · ${CUR[duel.currency].symbol}</div>
+    <p class="muted" style="text-align:center;margin-top:10px">${role==="creator"
+      ? "Manda esse código pro seu amigo entrar:"
+      : "Você entrou na sala! Código do duelo:"}</p>
+    <div class="codebox code-hero">${esc(duel.code)}</div>
+    <div class="duel-actions">
+      <button class="btn secondary" id="duel-copy-code">Copiar código</button>
+      <button class="btn secondary" id="duel-copy-link">Copiar link</button>
+    </div>
+    <a class="btn duel-whats" id="duel-whats" target="_blank" rel="noopener"
+       href="https://wa.me/?text=${encodeURIComponent(`Te desafio no Tá Quanto? ⚔️ Entra no meu duelo com o código ${duel.code} ou pelo link: ${link}`)}">Mandar no WhatsApp</a>
+    <div class="duel-players">
+      <div class="duel-player in"><span>✅</span> ${esc(duel.creator)}${role==="creator"?' <span class="muted small">(você)</span>':""}</div>
+      <div class="duel-player ${duel.guest?"in":"waiting"}"><span>${duel.guest?"✅":"⏳"}</span> ${duel.guest?esc(duel.guest)+(role==="guest"?' <span class="muted small">(você)</span>':""):"aguardando adversário…"}</div>
+    </div>
+    <p class="duel-status" id="duel-status">${bothIn
+      ? `🎉 ${esc(role==="creator"?duel.guest:duel.creator)} entrou! ${started?"O duelo já começou — bora!":"Quando quiser, toca em Começar."}`
+      : "⏳ Aguardando seu adversário entrar… o jogo só começa com os dois na sala."}</p>
+    <button class="btn" id="duel-start" ${bothIn?"":"disabled"}>${bothIn?"Começar duelo":"Aguardando adversário…"}</button>
+    <button class="btn secondary" id="duel-leave">Voltar</button></div>
+    <div class="ad-slot" data-ad-slot="duel-waiting">Publicidade</div>`;
+  initAds();
+  const copy = (txt,msg)=>{ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert(msg)); else prompt("Copie:",txt); };
+  $("#duel-copy-code").onclick = ()=>copy(duel.code, "Código copiado!");
+  $("#duel-copy-link").onclick = ()=>copy(link, "Link copiado! Manda pro seu amigo.");
+  $("#duel-leave").onclick = ()=>{ stopDuelPoll(); history.replaceState(null,"",location.pathname); setMode("duel"); };
+  $("#duel-start").onclick = async ()=>{
+    if(!duel.creator || !duel.guest) return;
+    stopDuelPoll();
+    if(sbOn() && !duel._fromLink){
+      duel.status = "playing";
+      try{ await duelWrite(`duels?code=eq.${duel.code}`,"PATCH",{status:"playing", started_at:new Date().toISOString()}); }catch(e){}
+    }
+    playDuel(duel, role, products);
+  };
+  if(!sbOn() || duel._fromLink){
+    // Sem banco não dá pra detectar a entrada: libera jogar e avisar na tela.
+    const st = $("#duel-status"), start = $("#duel-start");
+    st.textContent = "É só mandar o código ou o link pro seu amigo. Você pode jogar agora — ele joga os mesmos produtos quando abrir o link.";
+    start.disabled = false; start.textContent = "Jogar e mandar o link";
+    return;
+  }
+  // Polling leve: detecta o adversário entrando e o outro lado começando.
+  duelPollTimer = setInterval(async ()=>{
+    let row;
+    try{ row = await fetchDuelRow(duel.code); }catch(e){ return; }
+    if(!row) return;
+    const fresh = rowToDuel(row);
+    const guestArrived = !duel.guest && fresh.guest;
+    const otherStarted = duel.status!=="playing" && fresh.status==="playing";
+    duel.guest = fresh.guest; duel.status = fresh.status;
+    duel.creatorGuesses = fresh.creatorGuesses; duel.guestGuesses = fresh.guestGuesses;
+    if(otherStarted && duel.creator && duel.guest){
+      stopDuelPoll();
+      playDuel(duel, role, products);
+      return;
+    }
+    if(guestArrived) renderDuelWaiting(duel, role, products);
+  }, 2500);
+}
+
 function playDuel(duel, role, products){
+  stopDuelPoll();
   let i = 0; const guesses = [];
   const step = ()=>{
     if(i>=products.length){ finishDuel(duel, role, products, guesses); return; }
     const p = products[i];
-    $("#screen").innerHTML = `<div class="card"><div class="muted small">Duelo ${esc(duel.code)} · produto ${i+1} de ${products.length}</div>
+    $("#screen").innerHTML = `<div class="card"><div class="muted small">Duelo ${esc(duel.code)} · ${esc(duel.creator)} × ${esc(duel.guest||"…")} · produto ${i+1} de ${products.length}</div>
       ${dotsHtml(products.length,i)}${productCard(p)}${guessFormHtml("Chutar")}</div>`;
     bindGuess(g=>{
       guesses.push(g); i++;
@@ -314,38 +485,67 @@ function playDuel(duel, role, products){
   step();
 }
 async function finishDuel(duel, role, products, guesses){
-  if(role==="creator"){
-    duel.creatorGuesses = guesses;
-    let link;
-    if(sbOn()){
-      try{
-        await sb("duels",{method:"POST",body:JSON.stringify({
-          code:duel.code, currency:duel.currency, creator_name:duel.creator,
-          product_slugs:duel.slugs, creator_guesses:guesses })});
-        link = `${location.origin}${location.pathname}?duelo=${duel.code}`;
-      }catch(e){ link = null; }
+  stopDuelPoll();
+  if(role==="creator") duel.creatorGuesses = guesses; else duel.guestGuesses = guesses;
+  const myScore = guesses.reduce((s,g,j)=>s+scoreFor(g,products[j].priceCents),0);
+  if(sbOn() && !duel._fromLink){
+    const body = role==="creator"
+      ? { creator_guesses:guesses }
+      : { guest_name:duel.guest, guest_guesses:guesses };
+    const otherDone = role==="creator"
+      ? (duel.guestGuesses && duel.guestGuesses.length===products.length)
+      : (duel.creatorGuesses && duel.creatorGuesses.length===products.length);
+    if(otherDone) body.status = "done";
+    try{ await duelWrite(`duels?code=eq.${duel.code}`,"PATCH",body); }catch(e){}
+    // Confere se o adversário já terminou; senão espera na tela de placar.
+    try{
+      const row = await fetchDuelRow(duel.code);
+      if(row){ const fresh = rowToDuel(row);
+        duel.creatorGuesses = fresh.creatorGuesses.length?fresh.creatorGuesses:duel.creatorGuesses;
+        duel.guestGuesses = fresh.guestGuesses; duel.guest = fresh.guest||duel.guest; }
+    }catch(e){}
+    if(duel.creatorGuesses.length===products.length && duel.guestGuesses && duel.guestGuesses.length===products.length){
+      try{ await duelWrite(`duels?code=eq.${duel.code}`,"PATCH",{status:"done"}); }catch(e){}
+      renderDuelResult(duel, products); return;
     }
-    if(!link) link = `${location.origin}${location.pathname}?duelo=${duel.code}&d=${b64e(duel)}`;
-    const myScore = guesses.reduce((s,g,j)=>s+scoreFor(g,products[j].priceCents),0);
-    $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Duelo criado ⚔️</h2>
-      <p class="muted">Você fez <strong style="color:var(--lime)">${myScore.toLocaleString("pt-BR")} pts</strong>. Manda o link pro seu amigo — ele joga os mesmos ${products.length} produtos e vocês veem quem ganhou.</p>
+    const otherName = role==="creator" ? (duel.guest||"seu adversário") : duel.creator;
+    $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Você terminou! ⚔️</h2>
+      <p class="muted">Você fez <strong style="color:var(--lime)">${myScore.toLocaleString("pt-BR")} pts</strong> nos ${products.length} produtos.</p>
       <div class="codebox">${esc(duel.code)}</div>
-      <button class="btn" id="duel-share">Mandar link pro amigo</button>
+      <p class="duel-status">⏳ Aguardando ${esc(otherName)} terminar de jogar… o placar aparece aqui sozinho.</p>
+      <button class="btn secondary" id="duel-leave">Voltar</button></div>
+      <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
+    initAds();
+    $("#duel-leave").onclick = ()=>{ stopDuelPoll(); history.replaceState(null,"",location.pathname); setMode("duel"); };
+    duelPollTimer = setInterval(async ()=>{
+      let row; try{ row = await fetchDuelRow(duel.code); }catch(e){ return; }
+      if(!row) return;
+      const fresh = rowToDuel(row);
+      if(fresh.creatorGuesses.length===products.length && fresh.guestGuesses && fresh.guestGuesses.length===products.length){
+        stopDuelPoll();
+        duel.creatorGuesses = fresh.creatorGuesses; duel.guestGuesses = fresh.guestGuesses; duel.guest = fresh.guest;
+        renderDuelResult(duel, products);
+      }
+    }, 3000);
+    return;
+  }
+  // Sem banco: criador manda o link com os chutes; desafiado vê o placar.
+  if(role==="creator"){
+    const link = `${duelLink(duel.code)}&d=${b64e({...duel, _fromLink:undefined})}`;
+    $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Sua parte foi! ⚔️</h2>
+      <p class="muted">Você fez <strong style="color:var(--lime)">${myScore.toLocaleString("pt-BR")} pts</strong>. Manda o link pro seu amigo — ele joga os mesmos ${products.length} produtos e vocês veem quem ganhou.</p>
+      <div class="codebox code-hero">${esc(duel.code)}</div>
+      <a class="btn duel-whats" target="_blank" rel="noopener"
+         href="https://wa.me/?text=${encodeURIComponent(`Te desafio no Tá Quanto? ⚔️ Código ${duel.code} — entra e tenta ganhar de mim: ${link}`)}">Mandar no WhatsApp</a>
       <button class="btn secondary" id="duel-copy">Copiar link</button></div>
       <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
-    $("#duel-share").onclick = ()=>shareText([`Te desafio no Tá Quanto? ⚔️ Código ${duel.code} — entra e tenta ganhar de mim:`, link]);
-    $("#duel-copy").onclick = ()=>{ navigator.clipboard && navigator.clipboard.writeText(link).then(()=>alert("Link copiado!")); };
+    $("#duel-copy").onclick = ()=>{ if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>alert("Link copiado!")); };
     initAds(); return;
-  }
-  // guest terminou: placar final
-  duel.guestGuesses = guesses;
-  if(sbOn() && !duel._fromLink){
-    try{ await sb(`duels?code=eq.${duel.code}`,{method:"PATCH",body:JSON.stringify({
-      guest_name:duel.guest, guest_guesses:guesses })}); }catch(e){}
   }
   renderDuelResult(duel, products);
 }
 function renderDuelResult(duel, products){
+  stopDuelPoll();
   let cPts=0,gPts=0,cWins=0,gWins=0;
   const rows = products.map((p,j)=>{
     const cg=duel.creatorGuesses[j], gg=duel.guestGuesses[j];
@@ -372,41 +572,87 @@ function renderDuelResult(duel, products){
 }
 async function openDuelFromUrl(){
   const q = new URLSearchParams(location.search);
-  const code = q.get("duelo"); if(!code) return false;
+  const rawCode = q.get("duelo"); if(!rawCode) return false;
+  const code = rawCode.trim().toUpperCase();
   mode = "duel"; syncTabs();
   let duel = null;
   if(q.get("d")){ try{ duel = b64d(q.get("d")); duel._fromLink = true; }catch(e){} }
   if(!duel && sbOn()){
     try{
-      const rows = await sb(`duels?code=eq.${encodeURIComponent(code.toUpperCase())}&select=*`);
-      if(rows && rows[0]){
-        const r = rows[0];
-        duel = { code:r.code, currency:r.currency, creator:r.creator_name, slugs:r.product_slugs,
-          creatorGuesses:r.creator_guesses||[], guest:r.guest_name, guestGuesses:r.guest_guesses };
-      }
+      const row = await fetchDuelRow(code);
+      if(row) duel = rowToDuel(row);
     }catch(e){}
   }
   if(!duel){
     $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Duelo não encontrado</h2>
-      <p class="muted">Confira o código ou peça o link completo pra quem te desafiou.</p>
+      <p class="muted">Não achei nenhum duelo com o código <strong style="color:#fff">${esc(code)}</strong>. Confere as letras ou peça o link completo pra quem te desafiou.</p>
       <button class="btn" onclick="location.href=location.pathname">Voltar pro jogo</button></div>`;
     return true;
   }
+  duel.code = code;
   if(duel.currency !== currency){ currency = duel.currency; store.set("currency",currency); $("#currency").value = currency; }
   catalog = await loadCatalog(currency);
   const bySlug = Object.fromEntries(catalog.map(p=>[p.slug,p]));
   const products = duel.slugs.map(s=>bySlug[s]).filter(Boolean);
-  if(duel.guestGuesses && duel.guestGuesses.length===products.length){ renderDuelResult(duel, products); return true; }
+  const creatorDone = duel.creatorGuesses && duel.creatorGuesses.length===products.length;
+  const guestDone = duel.guestGuesses && duel.guestGuesses.length===products.length;
+  if(creatorDone && guestDone){ renderDuelResult(duel, products); return true; }
+  const mine = myDuelRole(code);
+  // Quem criou reabrindo o link volta pra sala de espera (ou pro placar).
+  if(mine && mine.role==="creator" && !duel._fromLink){
+    if(creatorDone){ finishDuelWait(duel, "creator", products); return true; }
+    renderDuelWaiting(duel, "creator", products); return true;
+  }
+  if(mine && mine.role==="guest" && duel.guest && !duel._fromLink){
+    if(guestDone){ finishDuelWait(duel, "guest", products); return true; }
+    renderDuelWaiting(duel, "guest", products); return true;
+  }
+  if(duel.guest && !duel._fromLink){
+    $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Duelo já está cheio</h2>
+      <p class="muted">O duelo <strong style="color:#fff">${esc(code)}</strong> já tem os dois jogadores (${esc(duel.creator)} × ${esc(duel.guest)}). Pede um código novo pra jogar.</p>
+      <button class="btn" onclick="location.href=location.pathname">Voltar pro jogo</button></div>`;
+    return true;
+  }
+  // Desafiado chegando: nome -> entra na sala -> espera o começar.
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">⚔️ ${esc(duel.creator)} te desafiou!</h2>
-    <p class="muted">${products.length} produtos, mesmos pra vocês dois. Quem chegar mais perto ganha a rodada.</p>
+    <p class="muted">Código do duelo:</p>
+    <div class="codebox code-hero">${esc(code)}</div>
+    <p class="muted">${products.length} produtos, mesmos pra vocês dois. Quem chegar mais perto ganha a rodada.${creatorDone?" "+esc(duel.creator)+" já jogou — sua vez de tentar ganhar.":" Assim que você entrar, o duelo libera pra começar."}</p>
     <label class="f">Seu nome</label>
     <input type="text" id="guest-name" maxlength="24" placeholder="Ex.: Maria" style="font-size:20px" value="${esc(player().name||"")}">
-    <button class="btn" id="guest-start">Aceitar e jogar</button></div>`;
-  $("#guest-start").onclick = ()=>{
+    <button class="btn" id="guest-start">${creatorDone?"Aceitar e jogar":"Entrar na sala do duelo"}</button>
+    <p class="muted small" id="guest-error" style="color:#ff7a7a"></p></div>`;
+  $("#guest-start").onclick = async ()=>{
     duel.guest = $("#guest-name").value.trim() || "Desafiado";
-    playDuel(duel, "guest", products);
+    if(creatorDone){ playDuel(duel, "guest", products); return; }
+    const btn = $("#guest-start");
+    if(sbOn() && !duel._fromLink){
+      btn.disabled = true; btn.textContent = "Entrando na sala…";
+      try{
+        // Reconfere se ninguém entrou na frente.
+        const row = await fetchDuelRow(code);
+        if(row && row.guest_name && row.guest_name!==duel.guest){
+          $("#guest-error").textContent = "Ops, outra pessoa entrou nesse duelo antes de você. Pede um código novo.";
+          btn.disabled = false; btn.textContent = "Entrar na sala do duelo";
+          return;
+        }
+        await duelWrite(`duels?code=eq.${code}`,"PATCH",
+          { guest_name:duel.guest, status:"ready", guest_joined_at:new Date().toISOString() });
+      }catch(e){
+        $("#guest-error").textContent = "Não consegui entrar na sala agora. Confere a internet e tenta de novo.";
+        btn.disabled = false; btn.textContent = "Entrar na sala do duelo";
+        return;
+      }
+    }
+    rememberDuelRole(code, "guest", duel.guest);
+    renderDuelWaiting(duel, "guest", products);
   };
   return true;
+}
+/* Reabriu o link já tendo jogado: volta pra espera do placar. */
+function finishDuelWait(duel, role, products){
+  const guesses = role==="creator" ? duel.creatorGuesses : duel.guestGuesses;
+  finishDuel(duel, role, products, guesses);
 }
 
 /* ---------- Anúncios ---------- */
@@ -430,6 +676,7 @@ function syncTabs(){
   ["daily","free","duel"].forEach(m=>$("#tab-"+m).classList.toggle("active", m===mode));
 }
 async function setMode(m){
+  if(typeof stopDuelPoll==="function") stopDuelPoll();
   mode = m; syncTabs();
   $("#screen").innerHTML = '<div class="card"><p class="muted">Carregando produtos…</p></div>';
   try{ catalog = await loadCatalog(currency); }
@@ -452,10 +699,21 @@ async function boot(){
   $("#tab-daily").onclick = ()=>setMode("daily");
   $("#tab-free").onclick = ()=>setMode("free");
   $("#tab-duel").onclick = ()=>setMode("duel");
-  $("#save-name").onclick = ()=>{
-    const p = player(); p.name = $("#player-name").value.trim(); savePlayer(p);
+  $("#save-name").onclick = async ()=>{
+    const name = $("#player-name").value.trim();
+    if(window.TQ_AUTH && TQ_AUTH.loggedIn){
+      // Logado: o nome mora na conta — salvar muda o ranking inteiro.
+      try{ await TQ_AUTH.rename(name); alert(`Nome salvo na sua conta: ${name}`); }
+      catch(e){ alert("Não consegui salvar o nome: " + e.message); }
+      return;
+    }
+    const p = player(); p.name = name; savePlayer(p);
     alert(p.name ? `Nome salvo: ${p.name}` : "Nome limpo.");
   };
+  const rh = $("#rank-hoje"), rg = $("#rank-geral");
+  if(rh) rh.onclick = ()=>{ rankingGeral = false; renderRanking(); };
+  if(rg) rg.onclick = ()=>{ rankingGeral = true; renderRanking(); };
+  window.TQ_refreshRanking = renderRanking;
   initAds();
   const inDuel = await openDuelFromUrl().catch(()=>false);
   if(!inDuel) setMode("daily"); else renderRanking();
