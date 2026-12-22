@@ -54,6 +54,26 @@ test("durante o chute o topo compacta e a foto sai do float sem distorcer", () =
     "tela bem baixa esconde o R$? gigante (o rótulo do campo fica)");
 });
 
+test("desktop >=1024px: preço mora na coluna direita, sem bloco embaixo", () => {
+  const wide = rodada.slice(rodada.indexOf("Desktop largo"));
+  assert.match(wide, /@media\(min-width:1024px\) and \(min-height:501px\)\{/);
+  assert.match(wide, /\.card:has\(\.guess-box\)\{display:grid;\s*grid-template-columns:minmax\(0,36%\) minmax\(0,1fr\)/,
+    "card vira grade: foto à esquerda, resto à direita");
+  assert.match(wide, /\.p-head\{display:contents\}/,
+    "p-head transparente pra foto e infos entrarem na grade do card");
+  assert.match(wide, /\.p-head \.pimg\{grid-column:1;\s*grid-row:span 3;width:100%;max-width:330px\}/,
+    "foto na coluna 1 atravessando as linhas da direita");
+  assert.match(wide, /:has\(\.history-then\) \.p-head \.pimg\{\s*grid-row:span 5;width:100%\}/,
+    "história: foto atravessa origem + pergunta + R$? + chute");
+  for(const sel of [".p-info", ".history-then", ".history-q", ".bigq", ".guess-box"])
+    assert.match(wide, new RegExp(sel.replace(".", "\\.") + ",?\\s*\\n?[^}]*grid-column:2"),
+      `${sel} na coluna direita`);
+  assert.match(wide, /\.guess-box\{grid-column:2\}/);
+  assert.match(wide, />\.flash-vs\{grid-column:1\/-1\}/,
+    "relâmpago: o versus continua na largura toda, acima das colunas");
+  assert.doesNotMatch(wide, /object-fit:(cover|fill)/, "foto nunca distorce na grade");
+});
+
 /* ---------- 1b) Orçamento de altura desktop ---------- */
 const tierOf = h => h > 820 ? "base" : h > 700 ? "A" : h > 640 ? "B" : "C";
 function mainWidth(vw){
@@ -108,6 +128,16 @@ function cardModel(vw, vh, mode){
     const marg = { base: 20, A: 16, B: 16, C: 16 }[tier];
     const seal = lines("Valor tirado de: Amazon.com.br · conferido em 21/11/2026", inner - 24, 13.5) * 19 + 22;
     extra = pad + 17 + price + seal + marg;
+  }
+  if(vw >= 1024){
+    /* Grade >=1024px: foto na coluna 1; infos + (origem) + R$? +
+       chute empilham na coluna 2 — a altura é o MAIOR dos dois
+       lados, não a soma. O versus do relâmpago é linha própria. */
+    const right = infoH + extra + bigq + guess;
+    const flashRow = mode === "flash" ? extra : 0;
+    const rightCol = mode === "flash" ? infoH + bigq + guess : right;
+    return { total: padV + meta + dots + flashRow + Math.max(boxH, rightCol),
+      budget: vh - chrome, tier };
   }
   return { total: padV + meta + dots + headH + extra + bigq + guess, budget: vh - chrome, tier };
 }

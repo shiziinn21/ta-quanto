@@ -145,6 +145,46 @@
   #screen .card:has(.guess-box) .history-q{font-size:18px}
 }
 
+/* ---------- Desktop largo (>=1024px): preço na coluna da direita ----------
+   Print do Shi (Corolla, 22/12): a foto à esquerda e um vão enorme
+   vazio à direita/abaixo, com o bloco de chute separado embaixo.
+   Aqui o card vira uma grade de 2 colunas: foto à esquerda (contain,
+   sem distorcer) e a coluna direita COMPLETA — título, detalhe,
+   selo de fonte, R$?, campo e botão Chutar um embaixo do outro,
+   sem bloco de chute separado embaixo. O .p-head vira
+   display:contents pra foto e infos entrarem na grade do card
+   como itens próprios. Revelação (sem .guess-box) não muda. */
+@media(min-width:1024px) and (min-height:501px){
+  #screen .card:has(.guess-box){display:grid;
+    grid-template-columns:minmax(0,36%) minmax(0,1fr);
+    column-gap:22px;align-items:start}
+  #screen .card:has(.guess-box)>*{min-width:0}
+  /* Linhas de cima ocupam a largura toda */
+  #screen .card:has(.guess-box)>.muted.small,
+  #screen .card:has(.guess-box)>.dots,
+  #screen .card:has(.guess-box)>.flash-vs{grid-column:1/-1}
+  #screen .card:has(.guess-box) .p-head{display:contents}
+  /* Foto: coluna esquerda, atravessa as linhas da coluna direita */
+  #screen .card:has(.guess-box) .p-head .pimg{grid-column:1;
+    grid-row:span 3;width:100%;max-width:330px}
+  #screen .card:has(.guess-box):has(.history-then) .p-head .pimg{
+    grid-row:span 5;width:100%}
+  /* Coluna direita completa: infos, (origem/pergunta), R$? e chute */
+  #screen .card:has(.guess-box) .p-info,
+  #screen .card:has(.guess-box) .history-then,
+  #screen .card:has(.guess-box) .history-q,
+  #screen .card:has(.guess-box) .bigq,
+  #screen .card:has(.guess-box) .guess-box{grid-column:2}
+  #screen .card:has(.guess-box) .history-then{margin:10px 0 0}
+  #screen .card:has(.guess-box) .bigq{margin:10px 0 0}
+  #screen .card:has(.guess-box) .guess-box{max-width:640px;width:100%}
+}
+
+/* Desktop largo e baixo: respiro menor entre as colunas */
+@media(min-width:1024px) and (min-height:501px) and (max-height:700px){
+  #screen .card:has(.guess-box){column-gap:18px}
+}
+
 /* ---------- Bem baixa (<=640px úteis): o R$? sai, o rótulo fica ---------- */
 @media(min-width:700px) and (min-height:501px) and (max-height:640px){
   #screen .card:has(.guess-box) .bigq{display:none}
