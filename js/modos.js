@@ -315,7 +315,7 @@
     const nickFormFields = hint => `
         <div class="profile-nick-row">
           <input type="text" id="nick-input" maxlength="24" autocomplete="nickname"
-            placeholder="Ex.: Shi" value="${esc(nick)}" aria-describedby="nick-status">
+            placeholder="Ex.: ChuteCerto" value="${esc(nick)}" aria-describedby="nick-status">
           <button type="button" class="btn" id="nick-save">Salvar</button>
         </div>
         <p class="muted small" id="nick-status" role="status" aria-live="polite">${hint}</p>
@@ -560,8 +560,14 @@
         savedProg.every(g=>isFinite(Number(g)) && Number(g)>0))
       ? savedProg.map(Number) : [];
     let i=guesses.length;
+    let finished = false;
     const step = ()=>{
-      if(i>=products.length){ finishWeekly(wk, products, guesses, scoring); return; }
+      if(i>=products.length){
+        /* Fechar é uma vez só: clique repetido em "Ver resultado"
+           não soma os pontos de novo (o saveWeekly já é upsert). */
+        if(finished) return;
+        finished = true;
+        finishWeekly(wk, products, guesses, scoring); return; }
       const p = products[i];
       $("#screen").innerHTML = `<div class="card"><div class="muted small">🏆 Semana ${esc(wk.weekKey)} · ${esc(wk.theme)} · produto ${i+1} de ${products.length}${scoring?"":" · treino"}</div>
         ${dotsHtml(products.length,i)}${productCard(p)}${guessFormHtml("Chutar")}</div>`;
@@ -759,7 +765,7 @@
       <h2>Duelo relâmpago</h2>
       <p class="muted">Um produto só, contra uma <strong style="color:#fff">pessoa aleatória de verdade</strong> (sem robô). Você entra na fila e, quando outra pessoa clicar também, vocês jogam em tempo real. Quem chegar mais perto ganha. Produto fácil ou médio — sem absurdo no relâmpago.</p></div>
       <label class="f" for="flash-name">Seu nome no relâmpago</label>
-      <input type="text" id="flash-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(myName())}">
+      <input type="text" id="flash-name" maxlength="24" placeholder="Ex.: ChuteCerto" style="font-size:20px" value="${esc(myName())}">
       <button class="btn" id="flash-go">⚡ Procurar adversário</button>
       <p class="muted small" id="flash-error" role="alert" style="color:#ff7a7a">${message?esc(message):""}</p></div>
       <div class="ad-slot" data-ad-slot="flash">Publicidade</div>`;

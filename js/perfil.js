@@ -34,7 +34,12 @@
 
   /* Avatar em qualquer lugar (perfil, ranking, duelo, relâmpago):
      bichinho escolhido > foto do Google > inicial do nome.
-     icon 'google' = foto do Google de propósito. */
+     icon 'google' = foto do Google de propósito.
+     Placeholder de VISITANTE (sem ícone, sem foto, sem conta) não é
+     letra: é a logo do site, o "?" lima no círculo (pedido do Shi). */
+  function guestLogoHtml(cls, style, size){
+    return `<span class="${cls} tq-avatar-logo" style="${style}" role="img" aria-label="Visitante"><span aria-hidden="true">?</span></span>`;
+  }
   function avatarHtml(opts){
     opts = opts || {};
     const name = String(opts.name || "Jogador");
@@ -50,6 +55,8 @@
       return `<span class="${cls} tq-avatar-icon${tier}" style="${style};background:${def.color}" role="img" aria-label="Ícone de perfil: ${esc(def.label)}"><span aria-hidden="true">${def.emoji}</span><img class="tq-avatar-img" src="${esc(def.img)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
     }
     if(pic) return `<img class="${cls} tq-avatar-photo" src="${esc(pic)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'${cls} tq-avatar-initial\\' style=\\'${style}\\'>${esc(name.slice(0,1).toUpperCase())}</span>'">`;
+    if(opts.guest || name === "Jogador anônimo")
+      return guestLogoHtml(cls, style, size);
     return `<span class="${cls} tq-avatar-initial" style="${style}" aria-hidden="true">${esc(name.slice(0,1).toUpperCase())}</span>`;
   }
   window.TQ_avatarHtml = avatarHtml;
@@ -58,7 +65,8 @@
     return avatarHtml({
       name: logged ? TQ_AUTH.profile.display_name : (player().name || "Você"),
       avatarUrl: logged ? TQ_AUTH.profile.avatar_url : "",
-      icon: currentIcon(), size: size || 24
+      icon: currentIcon(), size: size || 24,
+      guest: !logged && !currentIcon()
     });
   };
 
@@ -101,11 +109,13 @@
       ? `<span class="tq-avatar tq-avatar-icon tq-avatar-tier-criador tq-avatar-mystery" style="width:92px;height:92px;font-size:57px;background:#111" role="img" aria-label="Ícone misterioso exclusivo do criador">❔</span>`
       : avatarHtml({name,
           avatarUrl: logged ? TQ_AUTH.profile.avatar_url : "",
-          icon: previewIcon, size: 92});
+          icon: previewIcon, size: 92,
+          guest: !logged && !previewIcon});
     const selLabel = peek
       ? `${peek.ownerOnly?"???":peek.label} 🔒 — ${peekState.requirement}. ${peekState.missingText}`
       : sel === "google" ? "Foto do Google"
-      : sel ? M.profileIconById(sel).label : "Inicial do nome";
+      : sel ? M.profileIconById(sel).label
+      : (logged ? "Inicial do nome" : "Logo do Tá Quanto?");
     const dirty = pendingIcon !== undefined && pendingIcon !== cur;
     const googleBtn = logged
       ? `<button type="button" class="icon-pick icon-pick-google ${sel==="google"?"on":""}"
@@ -119,12 +129,19 @@
     return `<div class="icon-picker">
       <h3 style="margin:18px 0 4px">Seu ícone de perfil</h3>
       <p class="muted small">Escolhe um ícone — ele aparece no perfil, no ranking e nos duelos.${logged?" Fica salvo na sua conta.":" Fica salvo neste aparelho; entrando com o Google, salva na conta."}</p>
+      <div class="icon-picker-bar">
       <div class="icon-preview" aria-live="polite">
         ${preview}
         <div><strong>${esc(name)}</strong><br>
         <span class="muted small">${esc(selLabel)}${dirty && !peek?" · toque em Salvar pra confirmar":""}</span>
         ${peek && !peek.ownerOnly ? `<span class="icon-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${peekState.goal}" aria-valuenow="${Math.min(peekState.current,peekState.goal)}" aria-label="Progresso: ${peekState.current} de ${peekState.goal}"><i style="width:${Math.round(peekState.progress0a1*100)}%"></i></span><span class="muted small">${peekState.current.toLocaleString("pt-BR")} / ${peekState.goal.toLocaleString("pt-BR")}</span>` : ""}
         </div>
+      </div>
+      <div class="icon-actions">
+        <button type="button" class="btn" id="icon-save" ${dirty?"":"disabled"}>Salvar ícone</button>
+        <button type="button" class="btn secondary" id="icon-cancel" ${dirty||peek?"":"disabled"}>Cancelar</button>
+      </div>
+      <p class="muted small" id="icon-pick-status" role="status" aria-live="polite"></p>
       </div>
       <div class="icon-grid" role="group" aria-label="Ícones de perfil">
         ${googleBtn}
@@ -141,11 +158,6 @@
       <div class="icon-grid" role="group" aria-label="Ícones especiais desbloqueáveis">
         ${specials.map(s=>specialButtonHtml(s.icon, s.state, sel)).join("")}
       </div>
-      <div class="icon-actions">
-        <button type="button" class="btn" id="icon-save" ${dirty?"":"disabled"}>Salvar ícone</button>
-        <button type="button" class="btn secondary" id="icon-cancel" ${dirty||peek?"":"disabled"}>Cancelar</button>
-      </div>
-      <p class="muted small" id="icon-pick-status" role="status" aria-live="polite"></p>
     </div>`;
   }
   window.TQ_profilePickerHtml = pickerHtml;
@@ -254,7 +266,8 @@
       name: nick === "Perfil" ? "Você" : nick,
       avatarUrl: (window.TQ_AUTH && TQ_AUTH.profile)
         ? TQ_AUTH.profile.avatar_url : "",
-      icon: currentIcon(), size: 32});
+      icon: currentIcon(), size: 32,
+      guest: !(window.TQ_AUTH && TQ_AUTH.loggedIn) && !currentIcon()});
     const label = $("#profile-btn-nick");
     if(label) label.textContent = nick;
     btn.setAttribute("aria-label",
@@ -403,7 +416,8 @@
         <div class="pop-avatar-wrap">
           ${avatarHtml({ name: nick === "Perfil" ? "Você" : nick,
               avatarUrl: logged ? TQ_AUTH.profile.avatar_url : "",
-              icon: currentIcon(), size: 76 })}
+              icon: currentIcon(), size: 76,
+              guest: !logged && !currentIcon() })}
           <button type="button" class="pop-pencil" id="pop-edit-icon"
             aria-label="Trocar ícone de perfil" title="Trocar ícone">✏️</button>
         </div>

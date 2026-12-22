@@ -268,12 +268,11 @@ $$;
 
 drop view if exists public.ranking_daily;
 create view public.ranking_daily as
+-- Contas: uma linha por conta/moeda/dia (o upsert do saveDaily garante).
 select d.user_id,
        coalesce(p.display_name, d.player_name) as display_name,
        p.avatar_url,
-       case when d.user_id is null then null
-            else public.tq_title_for_points(coalesce(g.total, 0))
-       end as title,
+       public.tq_title_for_points(coalesce(g.total, 0)) as title,
        d.currency, d.play_date, d.score
 from public.daily_results d
 left join public.profiles p on p.id = d.user_id
@@ -282,7 +281,18 @@ left join (
   from public.daily_results
   where user_id is not null
   group by user_id, currency
-) g on g.user_id = d.user_id and g.currency = d.currency;
+) g on g.user_id = d.user_id and g.currency = d.currency
+where d.user_id is not null
+union all
+-- Visitante: envios repetidos com o mesmo nome+pontos no mesmo
+-- dia/moeda são a mesma pessoa — UMA linha no mural (distinct).
+select null, g.player_name, null, null,
+       g.currency, g.play_date, g.score
+from (
+  select distinct player_name, currency, play_date, score
+  from public.daily_results
+  where user_id is null
+) g;
 
 -- Ranking geral: soma de todas as rodadas diárias da conta, por moeda.
 -- Só conta logada entra (anônimo não acumula).

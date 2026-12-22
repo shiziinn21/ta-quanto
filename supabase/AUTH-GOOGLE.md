@@ -6,6 +6,18 @@ credencial OAuth ainda não foi criada. Sem login o jogo funciona
 normal (ranking anônimo, duelo, semana e relâmpago); entrar com Google
 é só para salvar pontuação/perfil na conta.
 
+**Atualização 22/12/2026 — One Tap implementado:** o `js/auth.js` já
+traz o login automático (Google Identity Services + One Tap com
+`auto_select`, token via `signInWithIdToken` do Supabase, Client ID
+público do projeto no próprio auth.js, substituível por
+`GOOGLE_CLIENT_ID` no `js/config.js`). Quem já está logado numa
+conta Google no aparelho entra sem clicar em nada; o botão manual
+continua de reserva e quem clica em Sair não é logado de novo na
+mesma sessão. **A ativação final depende da credencial OAuth abaixo**
+(o provedor Google do Supabase segue respondendo 401
+`disabled_client`): enquanto ela não estiver ativa, o One Tap
+desiste em silêncio e nada muda pro jogador.
+
 **Conta certa:** a credencial OAuth será criada na conta da empresa,
 `taquanto.jogo@gmail.com` — **não** na conta pessoal do dono. Essa
 conta ainda está em criação, aguardando a verificação por QR code no

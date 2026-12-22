@@ -146,7 +146,62 @@
     if(btn) btn.disabled = true;
     try{ if(client) await client.auth.signOut(); }catch(e){/* sai local mesmo assim */}
     user = null; profile = null; emit();
+    /* Quem clicou em Sair não quer entrar de novo sozinho:
+       o One Tap fica quieto nesta sessão do navegador. */
+    try{ sessionStorage.setItem("tq_onetap_off","1"); }catch(e){}
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
+  }
+
+  /* ---------- Login automático (Google One Tap) ----------
+     Ao abrir o site, se a pessoa já está conectada a uma conta
+     Google no aparelho/navegador, o Google Identity Services
+     oferece a entrada com um toque (ou automática, com auto_select)
+     e o token entra no Supabase via signInWithIdToken — sem precisar
+     caçar o botão "Entrar com Google", que continua como reserva.
+     Visitante sem conta Google: nada aparece, joga normal.
+     Silencioso por desenho: se o provedor Google do Supabase
+     recusar (hoje ele responde 401 disabled_client — a ativação
+     final depende da credencial OAuth da conta da empresa, ver
+     supabase/AUTH-GOOGLE.md), o One Tap desiste sem erro na tela
+     e o botão manual segue funcionando como sempre.
+     O Client ID é identificador PÚBLICO (vai na URL de qualquer
+     login Google); o segredo nunca passa pelo front. */
+  const GOOGLE_CLIENT_ID = CFG.GOOGLE_CLIENT_ID ||
+    "923953788217-s886d7ac7r17lrs721523kjf875vtumo.apps.googleusercontent.com";
+  let oneTapStarted = false;
+  function initOneTap(){
+    if(oneTapStarted || user || !client || !GOOGLE_CLIENT_ID) return;
+    try{ if(sessionStorage.getItem("tq_onetap_off")) return; }catch(e){}
+    oneTapStarted = true;
+    const start = ()=>{
+      if(user || !(window.google && google.accounts && google.accounts.id)) return;
+      try{
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          auto_select: true,
+          cancel_on_tap_outside: true,
+          callback: async resp=>{
+            if(!resp || !resp.credential || user) return;
+            try{
+              const { error } = await client.auth.signInWithIdToken({
+                provider: "google", token: resp.credential });
+              if(error) return; /* provedor ainda não ativo: fica no manual */
+              /* onAuthStateChange assume: perfil, barra e ranking. */
+            }catch(e){/* idem: silêncio, botão manual é a reserva */}
+          }
+        });
+        google.accounts.id.prompt();
+      }catch(e){/* GSI indisponível: jogo segue sem login automático */}
+    };
+    if(window.google && google.accounts && google.accounts.id) start();
+    else{
+      const s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client";
+      s.async = true; s.defer = true;
+      s.onload = start;
+      s.onerror = ()=>{}; /* sem GSI, sem One Tap — e sem erro pro jogador */
+      document.head.appendChild(s);
+    }
   }
 
   /* ---------- Nick único, troca a cada 30 dias ou com anúncio -------
@@ -341,6 +396,7 @@
     const { data } = await client.auth.getSession();
     user = data && data.session ? data.session.user : null;
     await ensureProfile(); emit();
+    if(!user) initOneTap();
     let authSeq = 0;
     client.auth.onAuthStateChange(async (_event, session)=>{
       const seq = ++authSeq;

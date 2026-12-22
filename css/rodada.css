@@ -1,0 +1,162 @@
+/* Tá Quanto? — rodada que cabe na tela no tablet/desktop (Lima 4)
+   Pedido do Shi (print desktop 22/12): produto, infos e o chute
+   TUDO na mesma tela, sem cortar nada, sem distorcer a foto e sem
+   coluna esticada com vazio no meio — no PC, no celular e em
+   qualquer plataforma. O mobile (<=699px) já tinha esse tratamento
+   (css/mobile.css); aqui é o equivalente pra >=700px.
+   Causa raiz do corte: no desktop nada compactava durante o chute
+   (hero de 210px + abas grandes acima do card) e a foto era float
+   por largura (44%) com a coluna do nome espremida ao lado — o card
+   passava de 700px e a tela de ~640px úteis cortava o nome em cima
+   e o campo embaixo.
+   Como resolve: durante o chute (body:has(.guess-box)) o topo
+   compacta igual ao mobile (hero some, abas viram uma fileira), a
+   foto sai do float e senta ao lado das infos com tamanho limitado
+   pela LARGURA e pela ALTURA da tela (object-fit:contain, nunca
+   distorce nem corta), e tiers por altura encolhem o resto —
+   quem cede é sempre a foto, nunca nome/detalhe/fonte.
+   Guarda min-height:501px: a paisagem de celular (<=500px de
+   altura, até 1023px de largura) continua com o layout próprio
+   do css/mobile.css, sem briga. */
+
+/* ---------- Topo compacto durante o chute ---------- */
+@media(min-width:700px) and (min-height:501px){
+  body:has(#screen .guess-box) .hero,
+  body:has(#screen .guess-box) #auth-bar{display:none}
+  body:has(#screen .guess-box) .wrap{padding-top:14px}
+  body:has(#screen .guess-box) header.top{padding-bottom:10px}
+  body:has(#screen .guess-box) nav.modes{display:flex;overflow-x:auto;
+    gap:6px;margin-bottom:10px;padding-bottom:2px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch}
+  body:has(#screen .guess-box) nav.modes::-webkit-scrollbar{display:none}
+  body:has(#screen .guess-box) nav.modes button{flex:0 0 auto;
+    min-height:48px;padding:8px 14px;font-size:14px;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:6px}
+  body:has(#screen .guess-box) nav.modes .mode-ico{display:inline;
+    font-size:16px;margin:0}
+  body:has(#screen .guess-box) nav.modes .mode-sub{display:none}
+  body:has(#screen .guess-box) nav.modes button.mode-daily-hero{
+    min-height:48px;padding:8px 14px;font-size:14px;flex-direction:row;
+    align-items:center;justify-content:flex-start;text-align:left}
+  body:has(#screen .guess-box) nav.modes button.mode-daily-hero .mode-ico{
+    font-size:16px;margin:0}
+
+  /* ---------- Card da rodada: foto e infos juntas ---------- */
+  /* Sem max-height no card de propósito: o orçamento de altura dos
+     tiers é o que faz caber; se algum aparelho passar uns px, a
+     página rola esses px em vez de CORTAR o botão (cortar era a
+     reclamação). Quem tem teto é a foto (contain, nunca corta). */
+  #screen .card:has(.guess-box){padding:20px 22px;margin-bottom:10px}
+  #screen .card:has(.guess-box)>*{min-width:0}
+  #screen .card:has(.guess-box)>.muted.small{font-size:13px;
+    line-height:1.35;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .dots{margin:8px 0}
+  #screen .card:has(.guess-box) .p-head{display:flex;flex-direction:row;
+    gap:22px;align-items:flex-start}
+  /* Foto fora do float: quadrada por largura, teto por altura.
+     Se o teto de altura apertar, a caixa achata e o contain
+     centraliza a foto inteira (o fundo da foto já é branco). */
+  #screen .card:has(.guess-box) .p-head .pimg{float:none;flex:none;
+    width:clamp(120px,36%,330px);height:auto;aspect-ratio:1/1;
+    max-height:calc(100svh - 470px);
+    object-fit:contain;object-position:center;
+    margin:0;padding:8px;border-radius:14px}
+  #screen .card:has(.guess-box) .p-info{flex:1;min-width:0}
+  #screen .card:has(.guess-box) .p-info .pname{overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .bigq{font-size:58px;line-height:1;
+    margin:10px 0 2px}
+  #screen .card:has(.guess-box) .guess-box{max-width:640px}
+  #screen .card:has(.guess-box) .guess-box label.f{margin:10px 0 4px;
+    margin-left:0}
+  #screen .card:has(.guess-box) .guess-box input[type=text]{
+    width:100%;margin-left:0;font-size:28px}
+  #screen .card:has(.guess-box) .guess-box #guess-hint{
+    margin-left:0;min-height:17px;margin-top:4px;font-size:13px;
+    line-height:1.3}
+  #screen .card:has(.guess-box) .guess-box .btn{width:100%;
+    margin-left:0;margin-top:12px}
+  /* Relâmpago: adversários compactos, sem roubar a foto */
+  #screen .card:has(.guess-box) .flash-vs{margin:10px 0;gap:8px}
+  #screen .card:has(.guess-box) .flash-vs .who{padding:10px 6px;
+    font-size:15px;overflow-wrap:anywhere}
+  #screen .card:has(.guess-box) .flash-vs .tq-avatar{
+    width:34px!important;height:34px!important}
+  /* História: origem compacta, pergunta junto */
+  #screen .card:has(.guess-box) .history-then{padding:10px 12px;
+    margin:10px 0}
+  #screen .card:has(.guess-box) .history-then .then-price{
+    font-size:32px;line-height:1.1}
+  #screen .card:has(.guess-box) .history-q{font-size:22px;margin:6px 0 0}
+}
+
+/* ---------- Tela média-baixa (<=820px: 1280x720, 1366x768) ---------- */
+@media(min-width:700px) and (min-height:501px) and (max-height:820px){
+  #screen .card:has(.guess-box){padding:16px 20px}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:26px;
+    line-height:1.15}
+  #screen .card:has(.guess-box) .bigq{font-size:42px;margin:6px 0 0}
+  #screen .card:has(.guess-box) .p-head .pimg{
+    max-height:calc(100svh - 440px)}
+  #screen .card:has(.guess-box) .guess-box input[type=text]{
+    font-size:26px;padding:8px 2px}
+  #screen .card:has(.guess-box) .guess-box .btn{padding:14px;
+    margin-top:10px}
+  #screen .card:has(.guess-box) .dots{display:none}
+  #screen .card:has(.guess-box) .flash-vs{margin:6px 0}
+  #screen .card:has(.guess-box) .flash-vs .who{padding:8px 6px;
+    font-size:14px}
+  #screen .card:has(.guess-box) .flash-vs .tq-avatar{
+    width:28px!important;height:28px!important}
+  #screen .card:has(.guess-box) .history-then{padding:8px 10px;
+    margin:8px 0}
+  #screen .card:has(.guess-box) .history-then .then-price{font-size:26px}
+  #screen .card:has(.guess-box) .history-q{font-size:20px}
+  /* História tem a caixa de origem extra: a foto dela é menor */
+  #screen .card:has(.guess-box):has(.history-then) .p-head .pimg{
+    width:clamp(120px,30%,330px)}
+}
+
+/* ---------- Tela baixa (<=700px úteis: notebook com navegador) ---------- */
+@media(min-width:700px) and (min-height:501px) and (max-height:700px){
+  body:has(#screen .guess-box) .wrap{padding-top:10px}
+  body:has(#screen .guess-box) header.top{padding-bottom:6px}
+  body:has(#screen .guess-box) nav.modes{margin-bottom:8px}
+  #screen .card:has(.guess-box){padding:14px 18px}
+  #screen .card:has(.guess-box) .p-head .pimg{
+    width:clamp(120px,32%,330px)}
+  #screen .card:has(.guess-box):has(.history-then) .p-head .pimg{
+    width:clamp(120px,28%,330px)}
+  #screen .card:has(.guess-box) .dots{display:none}
+  #screen .card:has(.guess-box) .bigq{font-size:42px}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:24px}
+  #screen .card:has(.guess-box) .p-head{gap:18px}
+  #screen .card:has(.guess-box) .p-head .pimg{
+    max-height:calc(100svh - 430px);padding:6px}
+  #screen .card:has(.guess-box) .p-info .source{font-size:12.5px;
+    line-height:1.35}
+  #screen .card:has(.guess-box) .source-seal{font-size:12.5px;
+    padding:5px 10px 5px 8px;margin-top:6px}
+  #screen .card:has(.guess-box) .flash-vs .who{padding:6px}
+  #screen .card:has(.guess-box) .flash-vs .tq-avatar{
+    width:24px!important;height:24px!important}
+  #screen .card:has(.guess-box) .history-then{padding:8px 10px;
+    margin:8px 0}
+  #screen .card:has(.guess-box) .history-then .then-price{font-size:25px}
+  #screen .card:has(.guess-box) .history-q{font-size:18px}
+}
+
+/* ---------- Bem baixa (<=640px úteis): o R$? sai, o rótulo fica ---------- */
+@media(min-width:700px) and (min-height:501px) and (max-height:640px){
+  #screen .card:has(.guess-box) .bigq{display:none}
+  #screen .card:has(.guess-box) .p-info .pname{font-size:22px}
+  #screen .card:has(.guess-box) .p-head .pimg{
+    max-height:calc(100svh - 415px)}
+  /* História tem a caixa de origem extra: a foto dela cede mais */
+  #screen .card:has(.guess-box):has(.history-then) .p-head .pimg{
+    max-height:calc(100svh - 440px)}
+  #screen .card:has(.guess-box) .history-then{padding:6px 10px}
+  #screen .card:has(.guess-box) .history-then .then-price{font-size:22px}
+  #screen .card:has(.guess-box) .guess-box label.f{margin:6px 0 2px}
+  #screen .card:has(.guess-box) .guess-box .btn{margin-top:8px;
+    padding:13px}
+}

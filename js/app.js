@@ -512,23 +512,59 @@ async function sb(path, opts={}){
   if(!r.ok) throw new Error("Supabase "+r.status);
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }
+/* Um jogador, uma linha: no ranking do dia (por moeda) cada nome
+   aparece UMA vez com a sua pontuação. Linhas repetidas com o mesmo
+   nome+pontos são a mesma pessoa gravada mais de uma vez (envio
+   duplicado de visitante) — colapsa mantendo a primeira (a lista já
+   vem ordenada por pontos). Função pura, sem depender de globais. */
+function dedupeRankingRows(rows){
+  const seen = new Set();
+  return (Array.isArray(rows)?rows:[]).filter(r=>{
+    if(!r) return false;
+    const key = String(r.name ?? "") + "|" + Math.floor(Number(r.score));
+    if(seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+let dailySubmitBusy = false;
 async function submitDailyToRanking(score, dayKey=todayStr()){
+  /* Idempotente: terminar a rodada grava UMA vez por dia/moeda.
+     A marca vai pro aparelho ANTES do envio (clique repetido em
+     "Ver resultado", recarregar na tela de resultado ou reentrar no
+     fluxo não insere outra linha); se o envio falhar, a marca sai
+     pra uma próxima tentativa poder gravar. */
+  if(dailySubmitBusy) return;
+  const sentKey = "daily_sent_"+currency+"_"+dayKey;
+  if(store.get(sentKey,0)) { pushLocalRankingOnce(score, dayKey); return; }
+  dailySubmitBusy = true;
+  store.set(sentKey, score);
+  try{
+    const p = player();
+    if(window.TQ_AUTH && TQ_AUTH.loggedIn){
+      // Logado: pontuação fica na conta do Google (uma linha por dia/moeda).
+      await TQ_AUTH.saveDaily(score, currency, dayKey);
+    } else if(sbOn()){
+      await sb("daily_results",{method:"POST",body:JSON.stringify({
+        player_name:p.name||"Jogador anônimo", currency, play_date:dayKey, score })});
+    }
+  }catch(e){
+    store.set(sentKey, 0); /* ranking é bônus; jogo não quebra */
+  }finally{
+    dailySubmitBusy = false;
+  }
+  pushLocalRankingOnce(score, dayKey);
+}
+function pushLocalRankingOnce(score, dayKey){
   const p = player();
-  if(window.TQ_AUTH && TQ_AUTH.loggedIn){
-    // Logado: pontuação fica na conta do Google (uma linha por dia/moeda).
-    try{ await TQ_AUTH.saveDaily(score, currency, dayKey); }
-    catch(e){/* ranking é bônus; jogo não quebra */}
-  } else if(sbOn()){
-    try{ await sb("daily_results",{method:"POST",body:JSON.stringify({
-      player_name:p.name||"Jogador anônimo", currency, play_date:dayKey, score })});
-    }catch(e){/* ranking é bônus; jogo não quebra */}
-  }
   const local = store.get("ranking_"+currency,[]);
-  if(Array.isArray(local)){
-    local.push({name:p.name||"Você", score, date:dayKey});
-    store.set("ranking_"+currency, local.filter(r=>r&&isFinite(Number(r.score)))
-      .sort((a,b)=>b.score-a.score).slice(0,50));
-  }
+  if(!Array.isArray(local)) return;
+  const mine = {name:p.name||"Você", score, date:dayKey};
+  const kept = local.filter(r=>!(r && r.date===dayKey &&
+    String(r.name||"")===mine.name && Math.floor(Number(r.score))===score));
+  kept.push(mine);
+  store.set("ranking_"+currency, kept.filter(r=>r&&isFinite(Number(r.score)))
+    .sort((a,b)=>b.score-a.score).slice(0,50));
 }
 let rankingGeral = false;
 let rankingSeq = 0;
@@ -567,10 +603,10 @@ async function renderRanking(){
   if(seq!==rankingSeq) return; // troca de moeda/aba no meio: descarta
   rankingShownGeral = geral;
   if(el) el.removeAttribute("aria-busy");
-  rows = (Array.isArray(rows)?rows:[])
+  rows = dedupeRankingRows((Array.isArray(rows)?rows:[])
     .filter(r=>r && isFinite(Number(r.score)))
     .map(r=>({name:cleanName(r.name)||"Jogador", score:Math.max(0,Math.floor(Number(r.score))),
-              avatar:safeUrl(r.avatar), icon:r.icon, me:!!r.me}));
+              avatar:safeUrl(r.avatar), icon:r.icon, me:!!r.me})));
   if(!rows.length){
     if(geral){
       el.innerHTML = '<p class="muted small">' + (rankingError
@@ -579,9 +615,9 @@ async function renderRanking(){
       return;
     }
     const local = store.get("ranking_"+cur,[]);
-    rows = (Array.isArray(local)?local:[])
+    rows = dedupeRankingRows((Array.isArray(local)?local:[])
       .filter(r=>r && r.date===day && isFinite(Number(r.score)))
-      .map(r=>({name:cleanName(r.name)||"Você", score:Math.floor(Number(r.score))}))
+      .map(r=>({name:cleanName(r.name)||"Você", score:Math.floor(Number(r.score))})))
       .slice(0,20);
   }
   if(!rows.length){
@@ -666,8 +702,13 @@ function renderDaily(){
   }
   let i = saved ? saved.guesses.length : 0;
   const guesses = saved ? saved.guesses : [];
+  let finished = false;
   const step = ()=>{
     if(i>=products.length){
+      /* Fechar a rodada é uma vez só: clique repetido em
+         "Ver resultado" não soma pontos de novo nem reenvia. */
+      if(finished) return;
+      finished = true;
       const score = guesses.reduce((s,g,j)=>s+scoreFor(g,products[j].priceCents),0);
       store.set(key,{done:true,guesses,score});
       if(window.TQ_recordMatch) TQ_recordMatch("daily", key);
@@ -884,7 +925,7 @@ function renderDuelSetup(){
   $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">Duelo com amigo ⚔️</h2>
     <p class="muted">Você cria o duelo e recebe um <strong style="color:#fff">código</strong>. Manda o código (ou o link) pro seu amigo: <strong style="color:#fff">o jogo só começa quando ele entrar</strong>. Vocês jogam os mesmos produtos — quem chegar mais perto ganha a rodada e no final sai o campeão.</p>
     <label class="f" for="duel-my-name">Seu nome no duelo</label>
-    <input type="text" id="duel-my-name" maxlength="24" placeholder="Ex.: Shi" style="font-size:20px" value="${esc(player().name||"")}">
+    <input type="text" id="duel-my-name" maxlength="24" placeholder="Ex.: ChuteCerto" style="font-size:20px" value="${esc(player().name||"")}">
     <div class="f" id="duel-cat-label">Categorias do duelo</div>
     <p class="muted small">Só produtos fáceis e médios no duelo — absurdo fica pro modo livre. O número é quantos podem cair.</p>
     <div class="chips" role="group" aria-labelledby="duel-cat-label"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all" aria-pressed="${duelCats.size===0}">Todas</button>

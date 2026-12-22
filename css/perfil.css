@@ -6,6 +6,8 @@
 .icon-fav{position:absolute;top:6px;left:8px;font-size:13px;line-height:1;z-index:1}
 .tq-avatar-icon{border:none}
 .tq-avatar-initial{background:var(--panel2);border:2px solid var(--lime);color:var(--lime);font-weight:900}
+/* Placeholder de visitante = a logo: "?" lima no círculo preto */
+.tq-avatar-logo{background:var(--bg);border:2px solid var(--lime);color:var(--lime);font-weight:900;letter-spacing:-.02em}
 .rank .tq-avatar,.week-rank .tq-avatar{margin-right:6px}
 .duel-player .tq-avatar,.flash-vs .tq-avatar{margin-right:6px}
 .profile-head .tq-avatar{border:none}
@@ -16,6 +18,20 @@
   border:1px solid var(--line);background:var(--panel2);border-radius:20px}
 .icon-preview .tq-avatar{border:none}
 .icon-preview strong{font-size:20px}
+/* Barra fixa do seletor de ícone (pedido do Shi): prévia do
+   escolhido + Salvar/Cancelar grudados no topo da área que rola —
+   no painel completo e no cardzinho — sem precisar rolar a grade
+   inteira pra confirmar. O fundo é o do painel pra grade passar
+   por baixo sem se misturar. */
+.icon-picker-bar{position:sticky;top:-1px;z-index:5;background:var(--panel);
+  padding:10px 0;border-bottom:1px solid var(--line)}
+.icon-picker-bar .icon-preview{margin:0}
+.icon-picker-bar .icon-actions{margin-top:10px}
+.icon-picker-bar #icon-pick-status{margin:8px 0 0;min-height:17px}
+.profile-pop .icon-picker-bar .icon-preview{flex-direction:row;
+  text-align:left;gap:12px;padding:10px 12px}
+.profile-pop .icon-picker-bar .icon-preview .tq-avatar{
+  width:52px!important;height:52px!important;font-size:32px!important}
 .icon-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .icon-actions .btn{margin-top:0}
 .icon-actions .btn:disabled{opacity:.45;cursor:default}
