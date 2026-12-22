@@ -60,6 +60,7 @@
    e o card tem teto = tela − topo (8+50+52=110px). */
 @media(max-width:699px){
   body:has(#screen .guess-box) .hero,
+
   body:has(#screen .guess-box) .currency-box,
   body:has(#screen .guess-box) #auth-bar{display:none}
   body:has(#screen .guess-box) .wrap{padding-top:8px}
@@ -406,4 +407,17 @@
 @media(orientation:landscape) and (max-height:360px) and (max-width:1023px){
   #screen .card:has(.guess-box)>.muted.small{display:none}
   #screen .card:has(.guess-box){padding:10px 14px}
+}
+
+@media(max-width:1023px){
+#screen .card:has(.reveal){max-height:calc(100svh - 96px);overflow:hidden}
+#screen .card:has(.reveal) .pname{font-size:19px;line-height:1.25}
+#screen .card:has(.reveal) .reveal .price{font-size:30px;line-height:1.1}
+#screen .card:has(.reveal) #next{margin-top:auto;position:sticky;bottom:0}
+}
+@media(max-width:1023px) and (max-height:700px){
+#screen .card:has(.guess-box){padding:10px 12px;gap:6px}
+#screen .card:has(.guess-box) .pimg{height:clamp(110px,24svh,170px)}
+#screen .card:has(.guess-box) .pname{font-size:17px}
+#screen .card:has(.reveal) .p-head .pimg{width:88px;height:88px;flex-basis:88px}
 }
