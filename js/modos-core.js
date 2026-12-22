@@ -993,8 +993,11 @@
   /*
    * iconUnlockState(icon, stats) -> estado de desbloqueio de um ícone.
    * Ícone comum (sem unlock): sempre desbloqueado. Especial: compara a
-   * stat com a meta. comingSoon nunca desbloqueia (mesmo se a stat um
-   * dia existir, só sai do "em breve" tirando a flag no código).
+   * stat com a meta. comingSoon nunca desbloqueia jogando (mesmo se a
+   * stat um dia existir, só sai do "em breve" tirando a flag no código).
+   * Exceção: opts.isOwner (conta do criador/desenvolvedor, marcada
+   * profiles.is_owner no banco) libera TODOS os especiais — Founder,
+   * raros, épicos, lendário e até o "em breve" — sem requisito.
    * -> { unlocked, comingSoon, current, goal, missing,
    *      requirement, missingText, progress0a1 }
    */
@@ -1043,6 +1046,17 @@
     } else {
       missingText = 'Faltam ' + fmtNum(missing) + ' ' + text.unit +
         ' (' + fmtNum(current) + ' / ' + fmtNum(goal) + ')';
+    }
+    // Dono/desenvolvedor: tudo liberado, sem requisito — inclusive
+    // raros por partida/cravada e o ícone "em breve" (anúncio premiado).
+    if (opts && opts.isOwner) {
+      return {
+        unlocked: true, comingSoon: false, ownerUnlock: true,
+        current: current, goal: goal, missing: 0,
+        requirement: requirement,
+        missingText: 'Desbloqueado! ✅ (conta do desenvolvedor)',
+        progress0a1: 1
+      };
     }
     return {
       unlocked: !icon.comingSoon && missing <= 0,

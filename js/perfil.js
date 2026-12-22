@@ -180,6 +180,7 @@
     previewLockedId = null;
     refreshProfileButton();
     if(window.TQ_renderProfile) await TQ_renderProfile();
+    refreshPopPicker();
     if(window.TQ_refreshRanking) TQ_refreshRanking();
     const st = $("#icon-pick-status");
     if(st) st.textContent = accountSaved === false
@@ -202,6 +203,7 @@
           pendingIcon = id;
         }
         if(window.TQ_renderProfile) TQ_renderProfile();
+        refreshPopPicker();
       };
     });
     const save = scope.querySelector("#icon-save");
@@ -211,6 +213,7 @@
       pendingIcon = undefined;
       previewLockedId = null;
       if(window.TQ_renderProfile) TQ_renderProfile();
+      refreshPopPicker();
     };
   };
 
@@ -347,6 +350,175 @@
     const ov = $("#profile-overlay"); return !!(ov && !ov.hidden);
   };
 
+  /* ---------- Cardzinho de perfil (popover) ----------
+     Clicar na bolinha do avatar abre SÓ o essencial, num cardzinho
+     perto do avatar: ícone atual (com lápis de edição por cima),
+     nick, título, foguinho e pontos. Conquistas, estatísticas e o
+     resto moram no painel completo, que abre pelo "Ver tudo".
+     O lápis troca a vista do cardzinho pra grade de ícones. */
+  let popLastFocus = null;
+  function popNickLocked(){
+    return !!(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.profile &&
+      TQ_AUTH.profile.nick_locked);
+  }
+  function ensureProfilePop(){
+    let pop = $("#profile-pop");
+    if(pop) return pop;
+    pop = document.createElement("div");
+    pop.id = "profile-pop";
+    pop.className = "profile-pop";
+    pop.hidden = true;
+    pop.innerHTML = `<div class="profile-pop-card" role="dialog"
+        aria-label="Meu perfil" id="profile-pop-card"></div>`;
+    document.body.appendChild(pop);
+    pop.addEventListener("click", e=>{ if(e.target === pop) closeProfilePop(); });
+    return pop;
+  }
+  function popKeys(e){
+    if($("#streak-overlay")) return;
+    if(e.key === "Tab"){ trapTab(e, $("#profile-pop-card")); return; }
+    if(e.key !== "Escape") return;
+    e.preventDefault(); closeProfilePop();
+  }
+  function renderProfilePop(){
+    const pop = ensureProfilePop();
+    const card = pop.querySelector("#profile-pop-card");
+    const logged = !!(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.profile);
+    const nick = myNick();
+    let pts = 0, lv = { title:"Novato", icon:"🪙", level:1 };
+    try{
+      pts = (player() && player().totalPoints) || 0;
+      lv = M.levelFor(pts);
+    }catch(e){}
+    const streak = streakData();
+    const locked = popNickLocked();
+    card.innerHTML = `
+      <div class="pop-view" id="pop-view-card">
+        <button type="button" class="pop-close" id="pop-close"
+          aria-label="Fechar perfil">✕</button>
+        <div class="pop-avatar-wrap">
+          ${avatarHtml({ name: nick === "Perfil" ? "Você" : nick,
+              avatarUrl: logged ? TQ_AUTH.profile.avatar_url : "",
+              icon: currentIcon(), size: 76 })}
+          <button type="button" class="pop-pencil" id="pop-edit-icon"
+            aria-label="Trocar ícone de perfil" title="Trocar ícone">✏️</button>
+        </div>
+        <div class="pop-nick">${esc(nick)}${locked
+          ? ` <span class="nick-lock" title="Nick permanente" aria-label="Nick permanente">🔒</span>` : ""}</div>
+        <div class="pop-title">${esc(lv.icon || "🎯")} ${esc(lv.title)} · Nível ${lv.level}</div>
+        <div class="pop-stats">
+          <button type="button" class="pop-stat" id="pop-streak"
+            aria-haspopup="dialog" aria-expanded="false"
+            aria-label="Foguinho: ${streak.current} dias seguidos. Abrir painel da sequência">
+            <strong>🔥 ${streak.current}</strong>
+            <span>${streak.current === 1 ? "dia seguido" : "dias seguidos"}</span>
+          </button>
+          <div class="pop-stat" role="img"
+            aria-label="${pts.toLocaleString("pt-BR")} pontos">
+            <strong>${pts.toLocaleString("pt-BR")}</strong><span>pontos</span>
+          </div>
+        </div>
+        ${logged && !locked
+          ? `<p class="pop-hint">Você ainda não escolheu seu nick — e ele é <strong>permanente</strong>.
+               <button type="button" class="pop-link" id="pop-set-nick">Escolher nick</button></p>`
+          : ""}
+        <button type="button" class="btn secondary pop-see-all" id="pop-see-all">Ver tudo</button>
+        ${logged
+          ? `<button type="button" class="pop-link pop-account" id="pop-signout">Sair da conta</button>`
+          : `<button type="button" class="pop-link pop-account" id="pop-signin">Entrar com Google pra salvar nick, ícone e pontos</button>`}
+      </div>
+      <div class="pop-view" id="pop-view-picker" hidden>
+        <div class="pop-picker-top">
+          <button type="button" class="pop-back" id="pop-picker-back"
+            aria-label="Voltar pro card de perfil">←</button>
+          <strong>Trocar ícone</strong>
+        </div>
+        <div id="pop-picker-body"></div>
+      </div>`;
+    card.querySelector("#pop-close").onclick = closeProfilePop;
+    card.querySelector("#pop-edit-icon").onclick = ()=>{
+      card.querySelector("#pop-view-card").hidden = true;
+      card.querySelector("#pop-view-picker").hidden = false;
+      renderPopPicker();
+      const back = card.querySelector("#pop-picker-back");
+      if(back) back.focus();
+    };
+    card.querySelector("#pop-picker-back").onclick = ()=>renderProfilePop();
+    const streakBtn = card.querySelector("#pop-streak");
+    if(streakBtn) streakBtn.onclick = ()=>{
+      closeProfilePop({noFocus:true}); openStreak(); };
+    const seeAll = card.querySelector("#pop-see-all");
+    if(seeAll) seeAll.onclick = ()=>{
+      closeProfilePop({noFocus:true}); openProfile(); };
+    const setNick = card.querySelector("#pop-set-nick");
+    if(setNick) setNick.onclick = ()=>{
+      closeProfilePop({noFocus:true}); openProfile();
+      setTimeout(()=>{ const i = document.querySelector("#nick-input");
+        if(i) i.focus(); }, 80); };
+    const signin = card.querySelector("#pop-signin");
+    if(signin) signin.onclick = ()=>{
+      if(window.TQ_AUTH && TQ_AUTH.signIn) TQ_AUTH.signIn(); };
+    const signout = card.querySelector("#pop-signout");
+    if(signout) signout.onclick = ()=>{
+      closeProfilePop({noFocus:true});
+      if(window.TQ_AUTH && TQ_AUTH.signOut) TQ_AUTH.signOut(); };
+  }
+  function renderPopPicker(){
+    const body = $("#pop-picker-body");
+    if(!body) return;
+    body.innerHTML = pickerHtml(lastStats);
+    window.TQ_bindProfilePicker(body, lastStats);
+  }
+  /* Grade aberta dentro do cardzinho acompanha preview/salvar/cancelar
+     (o estado vive neste arquivo; o painel completo se atualiza junto
+     pelo TQ_renderProfile que os handlers já chamam). */
+  function refreshPopPicker(){
+    const pop = $("#profile-pop");
+    const view = $("#pop-view-picker");
+    if(pop && !pop.hidden && view && !view.hidden) renderPopPicker();
+  }
+  function openProfilePop(){
+    const pop = ensureProfilePop();
+    if(!pop.hidden) return;
+    if(window.TQ_profileIsOpen && TQ_profileIsOpen())
+      closeProfile({noFocus:true});
+    popLastFocus = document.activeElement;
+    renderProfilePop();
+    pop.hidden = false;
+    document.body.classList.add("tq-pop-open");
+    setInert(document.querySelector(".wrap"), true);
+    setExpanded("#profile-btn", true);
+    document.addEventListener("keydown", popKeys, true);
+    // Stats frescos pra grade do lápis (o render do painel alimenta
+    // lastStats, usado pelo picker do cardzinho e do painel).
+    if(window.TQ_renderProfile) TQ_renderProfile();
+    const close = pop.querySelector("#pop-close");
+    if(close) close.focus();
+  }
+  function closeProfilePop(opts){
+    const pop = $("#profile-pop");
+    if(!pop || pop.hidden) return;
+    pop.hidden = true;
+    document.body.classList.remove("tq-pop-open");
+    setInert(document.querySelector(".wrap"), false);
+    setExpanded("#profile-btn", false);
+    document.removeEventListener("keydown", popKeys, true);
+    pendingIcon = undefined; previewLockedId = null;
+    if(!(opts && opts.noFocus) &&
+       popLastFocus && document.contains(popLastFocus))
+      popLastFocus.focus();
+    popLastFocus = null;
+  }
+  function toggleProfilePop(){
+    const pop = $("#profile-pop");
+    if(pop && !pop.hidden) closeProfilePop(); else openProfilePop();
+  }
+  window.TQ_openProfilePop = openProfilePop;
+  window.TQ_closeProfilePop = closeProfilePop;
+  window.TQ_profilePopIsOpen = ()=>{
+    const p = $("#profile-pop"); return !!(p && !p.hidden);
+  };
+
   /* Nick editável dentro do painel. Logado: nick único da conta
      (TQ_AUTH.rename checa disponibilidade e devolve sugestões).
      Visitante: nome livre neste aparelho (duelo/convidado continua
@@ -407,7 +579,11 @@
           fresh.className = "small nick-ok"; }
         if(window.TQ_refreshRanking) TQ_refreshRanking();
       }catch(err){
-        if(err && err.code === "nick-taken"){
+        if(err && err.code === "nick-permanent"){
+          say("Seu nick é permanente e não pode ser trocado. 🔒", "nick-erro");
+          showSuggestions([]);
+          if(window.TQ_renderProfile) await TQ_renderProfile();
+        }else if(err && err.code === "nick-taken"){
           input.setAttribute("aria-invalid","true");
           say("Esse nick já existe, escolhe outro. 👇", "nick-erro");
           showSuggestions(err.suggestions || []);
@@ -614,11 +790,14 @@
     const pill = $("#pill-streak");
     if(pill) pill.addEventListener("click", openStreak);
     ensureProfileOverlay();
+    ensureProfilePop();
     // Preenche o painel (escondido) já na abertura da página: abrir
     // depois é instantâneo e o toast de ícone desbloqueado dispara.
     if(window.TQ_renderProfile) TQ_renderProfile();
+    // Bolinha do avatar abre o CARDZINHO; o painel completo ("Ver
+    // tudo") só abre de dentro dele.
     const btn = $("#profile-btn");
-    if(btn) btn.addEventListener("click", openProfile);
+    if(btn) btn.addEventListener("click", toggleProfilePop);
     refreshProfileButton();
     syncLocalIconToAccount();
     if(window.TQ_AUTH && TQ_AUTH.onChange) TQ_AUTH.onChange(()=>{
@@ -627,6 +806,9 @@
       // Painel aberto e conta mudou (entrou/saiu): re-renderiza dentro.
       if(window.TQ_profileIsOpen && TQ_profileIsOpen() &&
          window.TQ_renderProfile) TQ_renderProfile();
+      // Cardzinho aberto acompanha a conta (nick travou, ícone, dono).
+      if(window.TQ_profilePopIsOpen && TQ_profilePopIsOpen())
+        renderProfilePop();
     });
   });
 })();

@@ -272,4 +272,72 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- =====================================================================
+-- Nick PERMANENTE (estilo jogo online) — decisão do Shi, 22/12/2026
+-- =====================================================================
+-- A pessoa escolhe o nick UMA vez (único, ver índice acima) e depois
+-- NÃO troca mais: profiles.nick_locked vira true na primeira escolha
+-- (o front grava display_name + nick_locked=true no mesmo update) e o
+-- trigger abaixo recusa qualquer update de display_name a partir daí.
+-- Conta nova nasce com nick_locked=false (o nome inicial vem do
+-- Google e ainda não é "a escolha" — a escolha é o primeiro Salvar).
+-- Visitante sem login não passa por aqui: nome livre no aparelho.
+
+alter table public.profiles
+  add column if not exists nick_locked boolean not null default false;
+
+-- Quem JÁ tem nick fica com ele travado (regra do Shi: "quem já tem
+-- nick fica com ele travado"). Só marca; não muda nome de ninguém.
+update public.profiles
+set nick_locked = true
+where display_name is not null and btrim(display_name) <> '';
+
+create or replace function public.tq_guard_nick_permanente()
+returns trigger language plpgsql as $$
+begin
+  -- Correção manual continua possível: service_role / SQL Editor.
+  if coalesce(auth.role(), '') in ('service_role')
+     or current_user in ('postgres', 'service_role', 'supabase_admin') then
+    return new;
+  end if;
+  if tg_op = 'UPDATE' then
+    if coalesce(old.nick_locked, false)
+       and new.display_name is distinct from old.display_name then
+      raise exception 'nick permanente: esse nick nao pode ser trocado';
+    end if;
+    -- Ninguém destrava o próprio nick pela API (true -> false volta).
+    if coalesce(old.nick_locked, false)
+       and not coalesce(new.nick_locked, false) then
+      new.nick_locked := true;
+    end if;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists tq_profiles_nick_permanente on public.profiles;
+create trigger tq_profiles_nick_permanente
+  before update on public.profiles
+  for each row execute function public.tq_guard_nick_permanente();
+
+-- =====================================================================
+-- DONO/DESENVOLVEDOR — as duas contas do Shi com is_owner = true
+-- =====================================================================
+-- is_owner libera TODOS os ícones no front (Founder, raros, épicos,
+-- lendário e "em breve"), sem requisito — ver iconUnlockState com
+-- opts.isOwner em js/modos-core.js e o trigger tq_guard_owner_icon
+-- acima, que só deixa gravar o ícone 'criador' com is_owner = true.
+-- Rodar depois que ele logar no jogo com cada conta (a linha em
+-- profiles só existe depois do primeiro login); se voltar 0 linhas
+-- pra um e-mail, é porque aquela conta ainda não entrou no jogo.
+update public.profiles p
+set is_owner = true
+from auth.users u
+where u.id = p.id
+  and lower(u.email) in ('robsonjr0712@gmail.com', 'taquanto.jogo@gmail.com');
+
+-- Conferência: tem que voltar no máximo as duas contas dele.
+-- select u.email, p.display_name, p.is_owner, p.nick_locked
+-- from public.profiles p join auth.users u on u.id = p.id
+-- where p.is_owner;
+
 notify pgrst, 'reload schema';

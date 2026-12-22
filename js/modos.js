@@ -305,9 +305,8 @@
       ? TQ_AUTH.profile.display_name : (player().name || "");
     const streak = window.TQ_streakData ? TQ_streakData()
       : { current: player().streak || 0, best: player().bestStreak || 0 };
-    const head = `<div class="profile-hero">
-      ${window.TQ_myAvatarHtml?TQ_myAvatarHtml(96):""}
-      <div class="profile-nick-form">
+    const nickLocked = !!(logged && TQ_AUTH.profile && TQ_AUTH.profile.nick_locked);
+    const nickForm = `<div class="profile-nick-form">
         <label class="f" for="nick-input" style="margin-top:0">Seu nick${logged?" (único — só você usa)":""}</label>
         <div class="profile-nick-row">
           <input type="text" id="nick-input" maxlength="24" autocomplete="nickname"
@@ -315,10 +314,18 @@
           <button type="button" class="btn" id="nick-save">Salvar</button>
         </div>
         <p class="muted small" id="nick-status" role="status" aria-live="polite">${logged
-          ? "Ninguém pode usar o mesmo nick que você — nem com letra maiúscula diferente."
+          ? "Escolhe bem: o nick é único e PERMANENTE — depois de salvar, não dá pra trocar, igual jogo online."
           : "Sem entrar, o nome vale neste aparelho. Entrando com o Google, o nick fica único e salvo na conta."}</p>
         <div class="nick-suggestions" id="nick-suggestions"></div>
-      </div>
+      </div>`;
+    const nickLockedBlock = `<div class="profile-nick-form profile-nick-locked">
+        <span class="f" style="margin-top:0">Seu nick</span>
+        <div class="profile-nick-value">${esc(nick)} <span class="nick-lock" title="Nick permanente" aria-label="Nick permanente">🔒</span></div>
+        <p class="muted small" id="nick-status">Nick permanente: você escolheu esse nome, ele é só seu e não dá pra trocar — igual jogo online.</p>
+      </div>`;
+    const head = `<div class="profile-hero">
+      ${window.TQ_myAvatarHtml?TQ_myAvatarHtml(96):""}
+      ${nickLocked ? nickLockedBlock : nickForm}
     </div>`;
     const progress = lv.nextTitle
       ? `<div class="progress"><i style="width:${Math.round((lv.progress0a1||0)*100)}%"></i></div>

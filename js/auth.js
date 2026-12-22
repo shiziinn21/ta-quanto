@@ -98,7 +98,7 @@
       // avatar_icon pode não existir ainda (schema-perfil.sql não rodado):
       // tenta com a coluna e cai pra leitura sem ela, sem quebrar o login.
       let { data, error } = await client.from("profiles")
-        .select("id,display_name,avatar_url,avatar_icon,is_owner").eq("id", user.id).maybeSingle();
+        .select("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked").eq("id", user.id).maybeSingle();
       if(error){
         ({ data, error } = await client.from("profiles")
           .select("id,display_name,avatar_url,avatar_icon").eq("id", user.id).maybeSingle());
@@ -143,10 +143,12 @@
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
   }
 
-  /* ---------- Nick único ----------
+  /* ---------- Nick único e PERMANENTE ----------
      Ninguém com o mesmo nick (case-insensitive): índice único em
      lower(display_name) no banco (schema-perfil.sql) + checagem aqui
      antes de salvar, pra mensagem ser clara e vir com sugestões.
+     E é permanente: a primeira escolha grava nick_locked=true e o
+     trigger no banco recusa qualquer troca depois (igual jogo online).
      Convidado/duelo com nome livre não passa por aqui — só a conta. */
   const nickKey = v => (window.TQ_MODOS && TQ_MODOS.nickKey)
     ? TQ_MODOS.nickKey(v)
@@ -189,16 +191,29 @@
     return err;
   }
 
+  function nickPermanentError(){
+    const err = new Error("Seu nick é permanente e não pode ser trocado.");
+    err.code = "nick-permanent";
+    return err;
+  }
   async function rename(name){
     name = cleanName(name);
     if(!name) throw new Error("Nome vazio");
     if(!client || !user) return null;
+    // Nick PERMANENTE (estilo jogo online): escolheu uma vez, travou.
+    // Quem já travou não renomeia — nem por chamada direta. O banco
+    // reforça com trigger (schema-perfil.sql: tq_guard_nick_permanente).
+    if(profile && profile.nick_locked) throw nickPermanentError();
     if(profile && profile.display_name === name) return profile;
     if(await nickAvailable(name) === false) throw await nickTakenError(name);
+    // Primeira escolha grava display_name + nick_locked=true juntos:
+    // a partir daí o banco recusa qualquer troca de display_name.
     let { data, error } = await client.from("profiles")
-      .update({ display_name:name, updated_at:new Date().toISOString() })
-      .eq("id", user.id).select("id,display_name,avatar_url,avatar_icon,is_owner").single();
+      .update({ display_name:name, nick_locked:true, updated_at:new Date().toISOString() })
+      .eq("id", user.id).select("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked").single();
     if(error && !isNickTakenError(error)){
+      // Coluna nick_locked ainda não existe (SQL não rodado): salva o
+      // nick sem travar no banco — o front trava na sessão assim mesmo.
       ({ data, error } = await client.from("profiles")
         .update({ display_name:name, updated_at:new Date().toISOString() })
         .eq("id", user.id).select("id,display_name,avatar_url").single());
@@ -206,8 +221,11 @@
     // Corrida: alguém pegou o nick entre a checagem e o salvar —
     // o índice único barra e a mensagem continua a mesma.
     if(isNickTakenError(error)) throw await nickTakenError(name);
+    // Banco já travado (front desatualizado): trigger recusou a troca.
+    if(error && /nick permanente|nick_permanente/i.test(String(error.message || "")))
+      throw nickPermanentError();
     if(error) throw error;
-    profile = { ...(profile||{}), ...data }; emit();
+    profile = { ...(profile||{}), ...data, nick_locked:true }; emit();
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
     return profile;
   }
