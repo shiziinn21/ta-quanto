@@ -371,8 +371,12 @@
      O lápis troca a vista do cardzinho pra grade de ícones. */
   let popLastFocus = null;
   function popNickLocked(){
-    return !!(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.profile &&
-      TQ_AUTH.profile.nick_locked);
+    if(window.TQ_AUTH && TQ_AUTH.loggedIn && TQ_AUTH.profile)
+      return !!TQ_AUTH.profile.nick_locked;
+    // Visitante: nick local escolhido também mostra o cadeado.
+    try{ const st = M.localNickChangeState
+        ? M.localNickChangeState(player()) : null;
+      return !!(st && st.hasNick); }catch(e){ return false; }
   }
   function ensureProfilePop(){
     let pop = $("#profile-pop");
@@ -406,9 +410,11 @@
     const streak = streakData();
     const locked = popNickLocked();
     // Troca de nick no cardzinho: só o resumo — a troca em si (form,
-    // anúncios) mora no painel completo ("Ver tudo").
+    // anúncios) mora no painel completo ("Ver tudo"). Visitante vê o
+    // resumo da regra local (mesma contagem de dias do aparelho).
     const changeState = (logged && window.TQ_AUTH && TQ_AUTH.nickChangeState)
-      ? TQ_AUTH.nickChangeState() : null;
+      ? TQ_AUTH.nickChangeState()
+      : (!logged && M.localNickChangeState ? M.localNickChangeState(player()) : null);
     card.innerHTML = `
       <div class="pop-view" id="pop-view-card">
         <button type="button" class="pop-close" id="pop-close"
@@ -440,7 +446,7 @@
           ? `<p class="pop-hint">Você ainda não escolheu seu nick — ele é <strong>único</strong>, só seu.
                <button type="button" class="pop-link" id="pop-set-nick">Escolher nick</button></p>`
           : ""}
-        ${logged && locked && changeState
+        ${locked && changeState
           ? (changeState.canChange
             ? `<p class="pop-hint">Troca de nick liberada.
                  <button type="button" class="pop-link" id="pop-change-nick">Trocar nick</button></p>`
@@ -552,8 +558,10 @@
 
   /* Nick editável dentro do painel. Logado: nick único da conta
      (TQ_AUTH.rename checa disponibilidade e devolve sugestões).
-     Visitante: nome livre neste aparelho (duelo/convidado continua
-     livre; a unicidade vale pra conta). */
+     Visitante: o nick local segue a MESMA regra de troca da conta
+     (1x a cada 30 dias, data em player.nickChangedAt no localStorage;
+     anúncio premiado segue "em breve", sem crédito local) — só a
+     unicidade é que vale pra conta. Duelo/convidado não passa aqui. */
   window.TQ_bindNickForm = function(root){
     const scope = root || document;
     const input = scope.querySelector("#nick-input");
@@ -596,7 +604,20 @@
           await TQ_AUTH.rename(name);
           say(`Nick salvo: ${name} ✅ Só você usa esse nick.`, "nick-ok");
         }else{
-          const p = player(); p.name = name; savePlayer(p);
+          const p = player();
+          // Regra local: primeira escolha livre; troca dentro dos
+          // 30 dias é bloqueada (erro nick-cooldown com o estado,
+          // tratado no catch abaixo igual ao da conta).
+          const decision = M.localNickSaveDecision
+            ? M.localNickSaveDecision(p, name) : null;
+          if(decision && decision.blocked){
+            const err = new Error("Troca de nick local em espera.");
+            err.code = "nick-cooldown"; err.state = decision.state;
+            throw err;
+          }
+          p.name = name;
+          if(decision) p.nickChangedAt = decision.nickChangedAt || "";
+          savePlayer(p);
           say(`Nome salvo neste aparelho: ${name} ✅ Entrando com o Google, o nick fica único e salvo na conta.`, "nick-ok");
         }
         showSuggestions([]);
@@ -612,7 +633,9 @@
       }catch(err){
         if(err && (err.code === "nick-cooldown" || err.code === "nick-permanent")){
           say(err.code === "nick-cooldown"
-            ? "Troca em espera: 1x a cada 30 dias — ou com crédito de anúncio premiado. 🔒"
+            ? (err.state && err.state.daysLeft
+              ? `Troca em espera: 1x a cada 30 dias — a sua libera em ${err.state.daysLeft} ${err.state.daysLeft===1?"dia":"dias"}. 🔒`
+              : "Troca em espera: 1x a cada 30 dias — ou com crédito de anúncio premiado. 🔒")
             : "Seu nick ainda não pode ser trocado. 🔒", "nick-erro");
           showSuggestions([]);
           if(window.TQ_renderProfile) await TQ_renderProfile();

@@ -1156,6 +1156,59 @@
     return Object.assign(base, { canChange: false, reason: 'cooldown' });
   }
 
+  /* Nick LOCAL do visitante (sem conta): a MESMA regra da conta vale
+     pro nome salvo neste aparelho — pedido do Shi (22/12/2026), que
+     trocava o nick local quantas vezes queria. O "profile" local é
+     montado do player (localStorage): nome escolhido = nick_locked, e
+     a data da última escolha/troca fica em player.nickChangedAt.
+     Crédito de anúncio NÃO existe pra visitante: a RPC que credita é
+     só de conta logada e o formato premiado segue "em breve" — por
+     isso credits/progresso nascem sempre 0 aqui, nunca crédito falso.
+     Dono (is_owner) é conta logada e não passa por este caminho. */
+  function localNickProfile(local) {
+    var l = local || {};
+    var name = String(l.name == null ? '' : l.name)
+      .replace(/\s+/g, ' ').trim();
+    var changedAt = l.nickChangedAt ? String(l.nickChangedAt) : null;
+    if (changedAt && isNaN(Date.parse(changedAt))) changedAt = null;
+    return {
+      nick_locked: !!name,
+      nick_changed_at: changedAt,
+      nick_change_credits: 0,
+      nick_ads_progress: 0
+    };
+  }
+
+  // Estado da troca do nick local, pela mesma nickChangeState da conta.
+  // Nome antigo sem data registrada (de antes da regra) não trava à
+  // toa: a primeira troca depois da regra carimba a data e trava.
+  function localNickChangeState(local, nowMs) {
+    return nickChangeState(localNickProfile(local), nowMs);
+  }
+
+  // Decisão ao SALVAR o nick local: troca dentro do prazo é bloqueada;
+  // salvar o MESMO nick não é troca (não mexe na data); toda escolha
+  // ou troca de verdade carimba a data de agora (começa a contagem).
+  // Devolve { blocked, same, state, nickChangedAt } — quem persiste é
+  // o front (player + savePlayer no localStorage).
+  function localNickSaveDecision(local, name, nowMs) {
+    var profile = localNickProfile(local);
+    var state = nickChangeState(profile, nowMs);
+    var same = profile.nick_locked &&
+      nickKey(local && local.name) === nickKey(name);
+    if (same) {
+      return { blocked: false, same: true, state: state,
+               nickChangedAt: profile.nick_changed_at };
+    }
+    if (profile.nick_locked && !state.canChange) {
+      return { blocked: true, same: false, state: state,
+               nickChangedAt: profile.nick_changed_at };
+    }
+    var now = typeof nowMs === 'number' ? nowMs : Date.now();
+    return { blocked: false, same: false, state: state,
+             nickChangedAt: new Date(now).toISOString() };
+  }
+
   // Sugestões quando o nick já existe: variações curtas do próprio
   // nick, sempre dentro do limite de 24 caracteres do banco.
   // nickSuggestions('Shi') -> ['Shi2', 'Shi3', 'Shi_oficial', ...]
@@ -1434,6 +1487,9 @@
     nickSuggestions: nickSuggestions,
     NICK_CHANGE_CONFIG: NICK_CHANGE_CONFIG,
     nickChangeState: nickChangeState,
+    localNickProfile: localNickProfile,
+    localNickChangeState: localNickChangeState,
+    localNickSaveDecision: localNickSaveDecision,
     streakPanelData: streakPanelData,
     nextMatchAction: nextMatchAction,
     flashWinner: flashWinner,

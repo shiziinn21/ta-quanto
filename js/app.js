@@ -264,10 +264,15 @@ function dailyProducts(){
 }
 function player(){
   const p = store.get("player",null);
-  const base = {name:"",streak:0,bestStreak:0,lastDaily:"",totalPoints:0,freePoints:0,avatarIcon:null,playedDays:[]};
+  const base = {name:"",nickChangedAt:"",streak:0,bestStreak:0,lastDaily:"",totalPoints:0,freePoints:0,avatarIcon:null,playedDays:[]};
   if(!p || typeof p!=="object") return base;
   const num = v => isFinite(Number(v)) && Number(v)>0 ? Math.floor(Number(v)) : 0;
-  return { name:cleanName(p.name), streak:num(p.streak), bestStreak:num(p.bestStreak),
+  return { name:cleanName(p.name),
+    // Data (ISO) da última escolha/troca do nick LOCAL do visitante:
+    // é o que faz a regra de 30 dias valer sem conta (localStorage).
+    nickChangedAt:(typeof p.nickChangedAt==="string" && !isNaN(Date.parse(p.nickChangedAt)))
+      ? p.nickChangedAt : "",
+    streak:num(p.streak), bestStreak:num(p.bestStreak),
     lastDaily:/^\d{4}-\d{2}-\d{2}$/.test(p.lastDaily||"") ? p.lastDaily : "",
     totalPoints:num(p.totalPoints), freePoints:num(p.freePoints),
     avatarIcon:(window.TQ_MODOS && TQ_MODOS.normalizeAvatarIcon)

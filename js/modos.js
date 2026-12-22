@@ -305,13 +305,19 @@
       ? TQ_AUTH.profile.display_name : (player().name || "");
     const streak = window.TQ_streakData ? TQ_streakData()
       : { current: player().streak || 0, best: player().bestStreak || 0 };
-    const nickLocked = !!(logged && TQ_AUTH.profile && TQ_AUTH.profile.nick_locked);
+    // Visitante: a MESMA regra vale pro nick local do aparelho
+    // (localNickChangeState em modos-core.js, data no localStorage).
+    // Sem crédito de anúncio: premiado de visitante segue "em breve".
+    const guestNickState = (!logged && M.localNickChangeState)
+      ? M.localNickChangeState(player()) : null;
+    const nickLocked = !!(logged && TQ_AUTH.profile && TQ_AUTH.profile.nick_locked)
+      || !!(guestNickState && guestNickState.hasNick);
     // Troca de nick: 1x a cada 30 dias ou com crédito de anúncio
     // premiado (nickChangeState em modos-core.js; banco reforça).
     const nickState = (logged && window.TQ_AUTH && TQ_AUTH.nickChangeState)
       ? TQ_AUTH.nickChangeState()
-      : { canChange:!nickLocked, reason: nickLocked ? "cooldown" : "first-choice",
-          credits:0, adsProgress:0, adsNeeded:2, daysLeft:0, nextChangeAt:null };
+      : (guestNickState || { canChange:!nickLocked, reason: nickLocked ? "cooldown" : "first-choice",
+          credits:0, adsProgress:0, adsNeeded:2, daysLeft:0, nextChangeAt:null });
     const nickFormFields = hint => `
         <div class="profile-nick-row">
           <input type="text" id="nick-input" maxlength="24" autocomplete="nickname"
@@ -324,20 +330,26 @@
         <label class="f" for="nick-input" style="margin-top:0">Seu nick${logged?" (único — só você usa)":""}</label>
         ${nickFormFields(logged
           ? "Escolhe bem: o nick é único. Depois de salvar, trocar só 1x a cada 30 dias — ou na hora, assistindo 2 anúncios premiados."
-          : "Sem entrar, o nome vale neste aparelho. Entrando com o Google, o nick fica único e salvo na conta.")}
+          : "Sem entrar, o nome vale neste aparelho — e a regra é a mesma: primeira escolha livre, depois de salvar trocar só 1x a cada 30 dias (ou com anúncio premiado, em breve). Entrando com o Google, o nick fica único e salvo na conta.")}
       </div>`;
     const nickChangeForm = `<div class="profile-nick-form" id="nick-change-form" hidden>
-        <label class="f" for="nick-input" style="margin-top:0">Novo nick (único — só você usa)</label>
+        <label class="f" for="nick-input" style="margin-top:0">Novo nick${logged?" (único — só você usa)":""}</label>
         ${nickFormFields(nickState.reason === "credit"
           ? `Você tem ${nickState.credits} ${nickState.credits===1?"crédito":"créditos"} de troca: salvar usa 1 crédito e reinicia a contagem de 30 dias.`
-          : "Já passaram 30 dias: pode trocar agora. A próxima troca libera em 30 dias — ou com 2 anúncios premiados.")}
+          : logged
+            ? "Já passaram 30 dias: pode trocar agora. A próxima troca libera em 30 dias — ou com 2 anúncios premiados."
+            : "Já passaram 30 dias: pode trocar agora. A próxima troca libera em 30 dias — ou com anúncio premiado (em breve).")}
       </div>`;
     const rewardedReady = !!(window.TQ_REWARDED && TQ_REWARDED.available());
+    // Anúncio premiado que credita é só de conta logada (RPC
+    // authenticated): pra visitante o caminho segue "em breve",
+    // botão desabilitado e nenhum crédito nasce neste aparelho.
+    const nickAdsReady = !!(logged && rewardedReady);
     const nickAdsBox = nickState.canChange ? "" : `<div class="nick-ads-box">
         <p class="small" style="margin:0">Quer trocar agora? Assiste <strong>${nickState.adsNeeded} anúncios premiados</strong> (inteiros) pra liberar a troca sem esperar.</p>
         <div class="progress" role="progressbar" aria-label="Progresso de anúncios premiados pra liberar a troca" aria-valuemin="0" aria-valuemax="${nickState.adsNeeded}" aria-valuenow="${nickState.adsProgress}"><i style="width:${Math.round(nickState.adsProgress/nickState.adsNeeded*100)}%"></i></div>
         <p class="muted small" style="margin:4px 0 8px">Progresso: ${nickState.adsProgress}/${nickState.adsNeeded} anúncios</p>
-        ${rewardedReady
+        ${nickAdsReady
           ? `<button type="button" class="btn secondary" id="nick-ad-watch">Assistir anúncio premiado</button>`
           : `<button type="button" class="btn secondary" id="nick-ad-watch" disabled>Assistir anúncio pra liberar — em breve</button>
              <p class="muted small" style="margin:6px 0 0">O anúncio premiado entra quando o formato for aprovado. Crédito só vale com o anúncio assistido inteiro — clique não conta.</p>`}
@@ -345,7 +357,7 @@
       </div>`;
     const nickLockedBlock = `<div class="profile-nick-form profile-nick-locked">
         <span class="f" style="margin-top:0">Seu nick</span>
-        <div class="profile-nick-value">${esc(nick)} <span class="nick-lock" title="Nick único — só você usa" aria-label="Nick único">🔒</span></div>
+        <div class="profile-nick-value">${esc(nick)} <span class="nick-lock" title="${logged?"Nick único — só você usa":"Nick deste aparelho — troca a cada 30 dias"}" aria-label="Nick único">🔒</span></div>
         ${nickState.canChange
           ? `<p class="muted small" id="nick-status">${nickState.reason === "credit"
               ? `Troca liberada: você tem ${nickState.credits} ${nickState.credits===1?"crédito":"créditos"} de anúncio premiado.`
