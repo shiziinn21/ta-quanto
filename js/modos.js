@@ -783,8 +783,10 @@
       <div class="ad-slot" data-ad-slot="flash">Publicidade</div>`;
     initAds();
     document.getElementById("flash-go").onclick = startFlashSearch;
-    // Voltou da fila (cancelar/erro): foco no botão, não no body.
-    if(message) document.getElementById("flash-go").focus();
+    // Voltou da fila (cancelar/erro): foco no botão, não no body —
+    // e sem rolar a página junto (âncora da rodada, js/app.js).
+    if(message){ const fg = document.getElementById("flash-go");
+      try{ fg.focus({preventScroll:true}); }catch(e){ fg.focus(); } }
   }
   async function flashInsertQueue(name){
     const row = { player_key:flashKey(), player_name:name, currency, status:"waiting",

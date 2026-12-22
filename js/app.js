@@ -375,9 +375,7 @@ function bindGuess(onGuess, opts={}){
          viewport (iOS rola o layout ao abrir o teclado). */
       const delta = card.getBoundingClientRect().top
         - (vv ? vv.offsetTop : 0) - 6;
-      if(Math.abs(delta) > 1)
-        window.scrollTo({top: Math.max(0, window.scrollY + delta),
-          behavior:"auto"});
+      if(Math.abs(delta) > 1) tqScrollToInstant(window.scrollY + delta);
     });
   };
   const setTyping = on=>{
@@ -429,9 +427,7 @@ function bindGuess(onGuess, opts={}){
         if(card && document.activeElement === cur){
           const delta = card.getBoundingClientRect().top
             - vv.offsetTop - 6;
-          if(Math.abs(delta) > 1)
-            window.scrollTo({top: Math.max(0, window.scrollY + delta),
-              behavior:"auto"});
+          if(Math.abs(delta) > 1) tqScrollToInstant(window.scrollY + delta);
         }
       }, 60);
     });
@@ -451,6 +447,73 @@ function bindGuess(onGuess, opts={}){
   try{ input.focus({preventScroll:true}); }catch(e){ input.focus(); }
   if(typeof syncTabs === "function") syncTabs();
 }
+/* ---------- Âncora da rodada (Shi, 22/12) ----------
+   Reclamação: clicou em começar e a página "ia lá pra baixo";
+   chutou e a página "pulava lá pra cima" — tinha que descer de
+   novo pra ver o resultado. Causas: (1) o scroll-behavior:smooth
+   global fazia TODA rolagem programada (inclusive a do navegador
+   ao focar o campo) virar um deslize visível; (2) trocar o
+   innerHTML de #screen não preserva a posição visual do card —
+   o topo compacta durante o chute e expande na revelação (hero
+   e abas voltam), e o navegador devolvia a tela pra onde queria
+   quando o teclado fechava.
+   Regra agora: a rodada é ÂNCORA. Guardamos o topo visual do
+   card atual (atualizado a cada rolagem); a cada troca de tela
+   dentro de #screen, o card novo é recolocado no MESMO topo —
+   na hora, sem animação — do começo da rodada à revelação e ao
+   próximo produto. No celular/tablet o topo é limitado à faixa
+   do enquadramento (0–76px): o card nunca começa lá embaixo
+   nem fora da tela. */
+function tqScrollToInstant(y){
+  const de = document.documentElement, prev = de.style.scrollBehavior;
+  de.style.scrollBehavior = "auto";
+  window.scrollTo({top: Math.max(0, y), behavior:"instant"});
+  de.style.scrollBehavior = prev;
+}
+let tqLiveCardTop = null, tqAnchorExpectedY = null;
+function tqTrackCardTop(){
+  const card = document.querySelector("#screen .card");
+  if(card) tqLiveCardTop = card.getBoundingClientRect().top;
+}
+function tqApplyAnchor(){
+  const card = document.querySelector("#screen .card");
+  if(!card || tqLiveCardTop === null) return;
+  let target = tqLiveCardTop;
+  if(window.matchMedia("(max-width:1023px)").matches)
+    target = Math.max(0, Math.min(target, 76));
+  const delta = card.getBoundingClientRect().top - target;
+  if(Math.abs(delta) > 1){
+    tqScrollToInstant(window.scrollY + delta);
+    tqAnchorExpectedY = window.scrollY;
+  }
+  tqTrackCardTop();
+}
+(function initScreenAnchor(){
+  const scr = document.getElementById("screen");
+  if(!scr || !window.MutationObserver) return;
+  tqTrackCardTop();
+  let raf = 0, scrollRaf = 0;
+  new MutationObserver(()=>{
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(tqApplyAnchor);
+    /* Teclado fechando / layout assentando pode mover o card
+       depois do frame: reconfere uma vez, mas só se ninguém
+       rolou a tela na mão nesse meio-tempo. */
+    setTimeout(()=>{
+      if(tqAnchorExpectedY !== null &&
+         Math.abs(window.scrollY - tqAnchorExpectedY) <= 2)
+        tqApplyAnchor();
+    }, 320);
+  }).observe(scr, {childList:true});
+  window.addEventListener("scroll", ()=>{
+    if(scrollRaf) return;
+    scrollRaf = requestAnimationFrame(()=>{
+      scrollRaf = 0; tqTrackCardTop();
+    });
+  }, {passive:true});
+  window.addEventListener("resize", tqTrackCardTop);
+})();
+
 /* Toast discreto Lima 4: confirma copiar/compartilhar/conexão sem o
    alerta do navegador travando a tela. Não rouba foco; pausa com
    mouse/foco em cima; um de cada vez. */

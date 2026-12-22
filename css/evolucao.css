@@ -17,16 +17,21 @@
   .profile-btn{padding:5px}
 }
 
-/* Rodada do dia é o jogo: card herói; os outros são tempero */
-nav.modes button.mode-daily-hero{grid-column:1/-1;min-height:92px;
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-  text-align:left;padding:16px 20px;font-size:23px;line-height:1.1}
-nav.modes button.mode-daily-hero .mode-ico{font-size:28px;margin-bottom:5px}
-nav.modes button.mode-daily-hero .mode-sub{font-size:13.5px;margin-top:5px}
-nav.modes button:not(.mode-daily-hero){min-height:64px}
+/* Rodada do dia é o jogo, mas SEM quadradão (Shi, 22/12: "essa
+   barra quadradona tá muito feia, tava mais bonitinho antes").
+   A diária continua em destaque — fileira inteira, é o botão que
+   acende em lima — só que na altura simples dos outros botões:
+   uma linha leve, ícone ao lado do nome, nada de bloco gigante. */
+nav.modes button.mode-daily-hero{grid-column:1/-1;min-height:60px;
+  display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;
+  justify-content:flex-start;gap:4px 9px;
+  text-align:left;padding:12px 16px;font-size:16px;line-height:1.15}
+nav.modes button.mode-daily-hero .mode-ico{font-size:20px;margin:0}
+nav.modes button.mode-daily-hero .mode-sub{font-size:12px;margin:0}
+nav.modes button:not(.mode-daily-hero){min-height:58px}
 @media(min-width:700px){
   nav.modes{grid-template-columns:repeat(5,1fr)}
-  nav.modes button.mode-daily-hero{grid-column:1/-1;min-height:104px;font-size:27px}
+  nav.modes button.mode-daily-hero{grid-column:1/-1;min-height:64px;font-size:17px}
 }
 /* Digitando no celular a fileira de modos volta a ser compacta */
 @media(max-width:699px){
@@ -38,19 +43,22 @@ nav.modes button:not(.mode-daily-hero){min-height:64px}
   body:has(#screen .guess-box) nav.modes button.mode-daily-hero .mode-sub{display:none}
 }
 
-/* Selo de fonte: etiqueta legível, assinatura do jogo (não textinho) */
-.source-seal{display:inline-flex;align-items:center;gap:7px;max-width:100%;
-  margin-top:8px;padding:7px 12px 7px 10px;border:1px solid var(--lime);
-  border-radius:7px 999px 999px 7px;background:#16210a;color:#eaffd0;
-  font-size:13.5px;font-weight:700;line-height:1.4}
-.source-seal .seal-tag{flex:none;font-size:15px}
+/* Fonte do preço: linha leve e legível ANTES do chute — a
+   informação continua (loja em branco + data), mas a BARRA com
+   borda lima e fundo verde saiu (Shi, 22/12: barra quadradona
+   feia). Voltou a ser texto simples Lima 4, como era antes:
+   🏷️ + "Valor tirado de: LOJA · conferido em DATA", sem caixa. */
+.source-seal{display:flex;align-items:baseline;gap:6px;max-width:100%;
+  margin-top:6px;padding:0;border:0;background:transparent;color:var(--muted);
+  font-size:13.5px;font-weight:600;line-height:1.45}
+.source-seal .seal-tag{flex:none;font-size:14px}
 .source-seal strong{color:#fff}
-.source-seal .seal-date{color:#cfe8a8;white-space:nowrap}
-body.tq-typing .source-seal{font-size:12.5px;padding:5px 10px 5px 8px;margin-top:5px}
+.source-seal .seal-date{color:var(--muted);white-space:nowrap}
+body.tq-typing .source-seal{font-size:12.5px;margin-top:4px}
 
 /* Fim da rodada: próximo passo claro + contagem pra amanhã */
 .daily-done .next-countdown{display:flex;align-items:center;gap:10px;
-  border:1px dashed var(--lime);border-radius:16px;padding:13px 16px;margin:16px 0 4px}
+  border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin:16px 0 4px}
 .daily-done .next-countdown .cd-time{font-size:24px;font-weight:900;color:var(--lime);
   font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .daily-done .next-countdown .cd-label{color:var(--muted);font-size:13.5px;line-height:1.4}
@@ -62,8 +70,8 @@ a.btn.whats-share{text-align:center;text-decoration:none}
 .login-save .btn{margin-top:12px}
 
 /* Próxima recompensa no perfil: um motivo visível pra voltar */
-.next-reward{display:flex;align-items:center;gap:14px;border:1px solid var(--lime);
-  background:#101a05;border-radius:20px;padding:16px;margin:16px 0 4px}
+.next-reward{display:flex;align-items:center;gap:14px;border:1px solid var(--line);
+  background:var(--panel2);border-radius:20px;padding:16px;margin:16px 0 4px}
 .next-reward .nr-ico{font-size:38px;line-height:1;flex:none}
 .next-reward .nr-body{flex:1;min-width:0}
 .next-reward .nr-kicker{color:var(--lime);font-size:11px;font-weight:900;
@@ -81,3 +89,9 @@ a.btn.whats-share{text-align:center;text-decoration:none}
 .duel-history strong{color:var(--lime)}
 
 #auth-bar:empty{display:none}
+
+/* Fileira de modos durante o chute no celular: pílulas leves,
+   não uma fileira de quadradinhos com borda (Shi, 22/12). */
+@media(max-width:1023px){
+  body:has(#screen .guess-box) nav.modes button{border-radius:999px}
+}

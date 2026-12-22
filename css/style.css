@@ -1,6 +1,10 @@
 :root{color-scheme:dark;--bg:#000;--panel:#111;--panel2:#1a1a1a;--line:#2a2a2a;--txt:#fff;--muted:#9a9a9a;--lime:#b4ff39;--lime-dark:#0d1a00}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+/* Sem smooth global: ele fazia toda rolagem programada (foco no
+   campo, troca de tela) virar um deslize visível — a página "ia lá
+   pra baixo" ao começar e "pulava pra cima" ao chutar (Shi, 22/12).
+   A âncora da rodada (js/app.js) posiciona o card na hora. */
+html{scroll-behavior:auto}
 body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
 a{color:var(--lime)}
 .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}

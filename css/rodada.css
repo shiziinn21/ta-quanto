@@ -31,6 +31,7 @@
   body:has(#screen .guess-box) nav.modes::-webkit-scrollbar{display:none}
   body:has(#screen .guess-box) nav.modes button{flex:0 0 auto;
     min-height:48px;padding:8px 14px;font-size:14px;white-space:nowrap;
+    border-radius:999px;
     display:inline-flex;align-items:center;gap:6px}
   body:has(#screen .guess-box) nav.modes .mode-ico{display:inline;
     font-size:16px;margin:0}

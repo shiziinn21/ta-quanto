@@ -8,12 +8,15 @@ const require = createRequire(import.meta.url);
 const M = require("../js/modos-core.js");
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 
-test("home: rodada do dia é card herói, outros modos menores", () => {
+test("home: rodada do dia em destaque SIMPLES (sem quadradão), outros modos juntos", () => {
   const html = read("index.html"), css = read("css/evolucao.css");
   assert.match(html, /id="tab-daily"[^>]*class="active mode-daily-hero"/);
   assert.match(html, /jogo de hoje · 5 produtos/);
-  assert.match(css, /mode-daily-hero\{grid-column:1\/-1;min-height:92px/);
-  assert.match(css, /button:not\(\.mode-daily-hero\)\{min-height:64px\}/);
+  // Destaque = fileira inteira na altura dos outros botões (60px),
+  // NÃO o bloco gigante de 92–104px que o Shi chamou de quadradão.
+  assert.match(css, /mode-daily-hero\{grid-column:1\/-1;min-height:60px/);
+  assert.doesNotMatch(css, /mode-daily-hero\{[^}]*min-height:(9[0-9]|1[0-9][0-9])px/);
+  assert.match(css, /button:not\(\.mode-daily-hero\)\{min-height:58px\}/);
   for (const id of ["tab-weekly", "tab-free", "tab-duel", "tab-flash", "tab-history"])
     assert.ok(html.includes(`id="${id}"`), id); // nenhum modo removido
 });
@@ -37,13 +40,17 @@ test("login só depois da 1ª rodada; visitante joga sem cadastro", () => {
   assert.match(app, /sem cadastro, sem senha nova/);
 });
 
-test("selo de fonte estilo etiqueta, legível antes do chute", () => {
+test("fonte do preço: linha leve e legível antes do chute (sem barra)", () => {
   const app = read("js/app.js"), modos = read("js/modos.js"), css = read("css/evolucao.css");
   assert.match(app, /function sourceSealHtml/);
   assert.match(app, /Valor tirado de: <strong>\$\{esc\(p\.store\)\}<\/strong>/);
   assert.match(app, /\$\{sourceSealHtml\(p\)\}/); // dentro do productCard
-  assert.ok(modos.includes("source-seal"), "história/relâmpago também usam o selo");
-  assert.match(css, /\.source-seal\{[^}]*border:1px solid var\(--lime\)/);
+  assert.ok(modos.includes("source-seal"), "história/relâmpago também usam a linha de fonte");
+  // A informação fica; a BARRA (borda lima + fundo verde) saiu —
+  // Shi: "essa barra quadradona tá muito feia".
+  assert.match(css, /\.source-seal\{[^}]*background:transparent/);
+  assert.doesNotMatch(css, /\.source-seal\{[^}]*border:1px solid/);
+  assert.doesNotMatch(css, /\.source-seal\{[^}]*background:#16210a/);
 });
 
 test("fim de rodada: próximo passo + contagem pra próxima (fuso SP)", () => {

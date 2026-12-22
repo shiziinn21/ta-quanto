@@ -23,8 +23,10 @@
    no painel completo e no cardzinho — sem precisar rolar a grade
    inteira pra confirmar. O fundo é o do painel pra grade passar
    por baixo sem se misturar. */
-.icon-picker-bar{position:sticky;top:-1px;z-index:5;background:var(--panel);
-  padding:10px 0;border-bottom:1px solid var(--line)}
+/* Grudada no topo continua (Salvar sem rolar), mas sem a laje:
+   fundo transparente e sem borda — só a prévia e os botões. */
+.icon-picker-bar{position:sticky;top:-1px;z-index:5;background:transparent;
+  padding:6px 0 2px;border-bottom:0}
 .icon-picker-bar .icon-preview{margin:0}
 .icon-picker-bar .icon-actions{margin-top:10px}
 .icon-picker-bar #icon-pick-status{margin:8px 0 0;min-height:17px}
