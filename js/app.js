@@ -1560,7 +1560,7 @@ function finishDuelWait(duel, role, products){
 /* ---------- Anúncios ---------- */
 function initAds(){
   if(!/^ca-pub-\d{10,}$/.test(String(CFG.ADSENSE_CLIENT||""))) return; // slots ficam "Publicidade"
-  if(!document.querySelector('script[data-adsense]')){
+  const __t=(document.querySelector("#screen")||{}).innerText||""; const __ok=__t.length>40&&!["Carregando","Não consegui","não foi possível","Ninguém","Sem produtos","Sem resultado","Aguardando","Esperando","tente de novo","offline"].some(function(w){return __t.indexOf(w)>-1}); document.body.classList.toggle("ads-ready",__ok); if(!__ok) return; if(!document.querySelector('script[data-adsense]')){
     const s = document.createElement("script");
     s.async = true; s.dataset.adsense = "1";
     s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CFG.ADSENSE_CLIENT;
