@@ -152,10 +152,18 @@ button.pop-stat:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .profile-pop .icon-preview{flex-direction:column;text-align:center;gap:10px}
 .profile-pop .icon-grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
 
-/* Nick permanente travado (painel completo): valor + cadeado, sem campo */
+/* Nick escolhido (painel completo): valor + cadeado; troca a cada
+   30 dias ou com crédito de anúncio premiado */
 .profile-nick-value{font-size:24px;font-weight:900;color:#fff;
   margin-top:4px;overflow-wrap:anywhere}
 .profile-nick-locked{text-align:center}
+#nick-change-start{margin-top:6px}
+#nick-change-form{margin-top:12px}
+.nick-ads-box{margin-top:12px;border:1px solid var(--line);
+  background:var(--panel2);border-radius:14px;padding:12px 14px;text-align:left}
+.nick-ads-box .progress{margin-top:10px}
+.nick-ads-box .btn{width:100%}
+.nick-ads-box .btn[disabled]{opacity:.55;cursor:not-allowed}
 
 /* Cabeçalho do perfil dentro do painel */
 .profile-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}

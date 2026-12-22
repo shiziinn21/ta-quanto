@@ -103,7 +103,13 @@ test("UI: pill é botão, grade tem prévia e Salvar/Cancelar", () => {
   assert.match(perfil, /id="icon-cancel"/);
   assert.match(perfil, /role="dialog" aria-modal="true"/);
   assert.match(perfil, /Escape/);
-  assert.doesNotMatch(perfil, /anúncio premiado|rewarded/i);
+  // A GRADE de ícones não promete anúncio premiado (o ícone "em breve"
+  // se descreve sozinho em modos-core.js). Fora da grade, o cardzinho
+  // do nick pode citar a liberação por anúncios — sempre "(em breve)",
+  // coberto por tests/nick-troca.test.mjs.
+  const pickerBlock = perfil.slice(perfil.indexOf("function pickerHtml"),
+                                   perfil.indexOf("window.TQ_profilePickerHtml"));
+  assert.doesNotMatch(pickerBlock, /anúncio premiado|rewarded/i);
 });
 
 test("SQL do perfil: coluna, check com os 27 ids (+legados) e views com avatar_icon", () => {

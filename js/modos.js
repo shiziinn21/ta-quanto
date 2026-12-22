@@ -306,22 +306,54 @@
     const streak = window.TQ_streakData ? TQ_streakData()
       : { current: player().streak || 0, best: player().bestStreak || 0 };
     const nickLocked = !!(logged && TQ_AUTH.profile && TQ_AUTH.profile.nick_locked);
-    const nickForm = `<div class="profile-nick-form">
-        <label class="f" for="nick-input" style="margin-top:0">Seu nick${logged?" (único — só você usa)":""}</label>
+    // Troca de nick: 1x a cada 30 dias ou com crédito de anúncio
+    // premiado (nickChangeState em modos-core.js; banco reforça).
+    const nickState = (logged && window.TQ_AUTH && TQ_AUTH.nickChangeState)
+      ? TQ_AUTH.nickChangeState()
+      : { canChange:!nickLocked, reason: nickLocked ? "cooldown" : "first-choice",
+          credits:0, adsProgress:0, adsNeeded:2, daysLeft:0, nextChangeAt:null };
+    const nickFormFields = hint => `
         <div class="profile-nick-row">
           <input type="text" id="nick-input" maxlength="24" autocomplete="nickname"
             placeholder="Ex.: Shi" value="${esc(nick)}" aria-describedby="nick-status">
           <button type="button" class="btn" id="nick-save">Salvar</button>
         </div>
-        <p class="muted small" id="nick-status" role="status" aria-live="polite">${logged
-          ? "Escolhe bem: o nick é único e PERMANENTE — depois de salvar, não dá pra trocar, igual jogo online."
-          : "Sem entrar, o nome vale neste aparelho. Entrando com o Google, o nick fica único e salvo na conta."}</p>
-        <div class="nick-suggestions" id="nick-suggestions"></div>
+        <p class="muted small" id="nick-status" role="status" aria-live="polite">${hint}</p>
+        <div class="nick-suggestions" id="nick-suggestions"></div>`;
+    const nickForm = `<div class="profile-nick-form">
+        <label class="f" for="nick-input" style="margin-top:0">Seu nick${logged?" (único — só você usa)":""}</label>
+        ${nickFormFields(logged
+          ? "Escolhe bem: o nick é único. Depois de salvar, trocar só 1x a cada 30 dias — ou na hora, assistindo 2 anúncios premiados."
+          : "Sem entrar, o nome vale neste aparelho. Entrando com o Google, o nick fica único e salvo na conta.")}
+      </div>`;
+    const nickChangeForm = `<div class="profile-nick-form" id="nick-change-form" hidden>
+        <label class="f" for="nick-input" style="margin-top:0">Novo nick (único — só você usa)</label>
+        ${nickFormFields(nickState.reason === "credit"
+          ? `Você tem ${nickState.credits} ${nickState.credits===1?"crédito":"créditos"} de troca: salvar usa 1 crédito e reinicia a contagem de 30 dias.`
+          : "Já passaram 30 dias: pode trocar agora. A próxima troca libera em 30 dias — ou com 2 anúncios premiados.")}
+      </div>`;
+    const rewardedReady = !!(window.TQ_REWARDED && TQ_REWARDED.available());
+    const nickAdsBox = nickState.canChange ? "" : `<div class="nick-ads-box">
+        <p class="small" style="margin:0">Quer trocar agora? Assiste <strong>${nickState.adsNeeded} anúncios premiados</strong> (inteiros) pra liberar a troca sem esperar.</p>
+        <div class="progress" role="progressbar" aria-label="Progresso de anúncios premiados pra liberar a troca" aria-valuemin="0" aria-valuemax="${nickState.adsNeeded}" aria-valuenow="${nickState.adsProgress}"><i style="width:${Math.round(nickState.adsProgress/nickState.adsNeeded*100)}%"></i></div>
+        <p class="muted small" style="margin:4px 0 8px">Progresso: ${nickState.adsProgress}/${nickState.adsNeeded} anúncios</p>
+        ${rewardedReady
+          ? `<button type="button" class="btn secondary" id="nick-ad-watch">Assistir anúncio premiado</button>`
+          : `<button type="button" class="btn secondary" id="nick-ad-watch" disabled>Assistir anúncio pra liberar — em breve</button>
+             <p class="muted small" style="margin:6px 0 0">O anúncio premiado entra quando o formato for aprovado. Crédito só vale com o anúncio assistido inteiro — clique não conta.</p>`}
+        <p class="muted small" id="nick-ad-status" role="status" aria-live="polite"></p>
       </div>`;
     const nickLockedBlock = `<div class="profile-nick-form profile-nick-locked">
         <span class="f" style="margin-top:0">Seu nick</span>
-        <div class="profile-nick-value">${esc(nick)} <span class="nick-lock" title="Nick permanente" aria-label="Nick permanente">🔒</span></div>
-        <p class="muted small" id="nick-status">Nick permanente: você escolheu esse nome, ele é só seu e não dá pra trocar — igual jogo online.</p>
+        <div class="profile-nick-value">${esc(nick)} <span class="nick-lock" title="Nick único — só você usa" aria-label="Nick único">🔒</span></div>
+        ${nickState.canChange
+          ? `<p class="muted small" id="nick-status">${nickState.reason === "credit"
+              ? `Troca liberada: você tem ${nickState.credits} ${nickState.credits===1?"crédito":"créditos"} de anúncio premiado.`
+              : "Troca liberada: já passaram 30 dias da última troca."}</p>
+             <button type="button" class="btn secondary" id="nick-change-start">Trocar nick</button>
+             ${nickChangeForm}`
+          : `<p class="muted small" id="nick-status">Troca de nick disponível em ${nickState.daysLeft} ${nickState.daysLeft===1?"dia":"dias"} — 1 troca a cada 30 dias.</p>
+             ${nickAdsBox}`}
       </div>`;
     const head = `<div class="profile-hero">
       ${window.TQ_myAvatarHtml?TQ_myAvatarHtml(96):""}
@@ -376,6 +408,34 @@
       ${account}`;
     if(window.TQ_bindProfilePicker) TQ_bindProfilePicker(el, data.stats);
     if(window.TQ_bindNickForm) TQ_bindNickForm(el);
+    // Trocar nick: o botão revela o formulário (a regra de 30 dias /
+    // crédito quem aplica é TQ_AUTH.rename + o trigger no banco).
+    const changeStart = el.querySelector("#nick-change-start");
+    if(changeStart) changeStart.onclick = ()=>{
+      const form = el.querySelector("#nick-change-form");
+      if(form){ form.hidden = false; changeStart.hidden = true;
+        const inp = form.querySelector("#nick-input"); if(inp) inp.focus(); }
+    };
+    // Anúncio premiado pra liberar a troca: só credita na confirmação
+    // de exibição completa do provedor (js/anuncios.js). Sem provedor
+    // o botão nasce desabilitado ("em breve") e este handler nem roda.
+    const adWatch = el.querySelector("#nick-ad-watch");
+    if(adWatch && !adWatch.disabled) adWatch.onclick = async ()=>{
+      const st = el.querySelector("#nick-ad-status");
+      adWatch.disabled = true; adWatch.setAttribute("aria-busy","true");
+      if(st) st.textContent = "Abrindo anúncio premiado…";
+      const r = await window.TQ_REWARDED.watchRewarded();
+      if(r.status === "credited"){
+        if(st) st.textContent = `Anúncio completo ✅ Progresso: ${r.adsProgress}/2${r.credits>0?" — troca liberada!":""}`;
+        await renderProfile();
+      }else if(r.status === "coming-soon"){
+        if(st) st.textContent = "Anúncio premiado ainda não disponível.";
+        adWatch.disabled = false; adWatch.removeAttribute("aria-busy");
+      }else{
+        if(st) st.textContent = "Pra valer, precisa assistir o anúncio até o fim.";
+        adWatch.disabled = false; adWatch.removeAttribute("aria-busy");
+      }
+    };
     const streakBtn = el.querySelector("#profile-streak");
     if(streakBtn) streakBtn.onclick = ()=>{
       if(window.TQ_openStreak) TQ_openStreak(); };

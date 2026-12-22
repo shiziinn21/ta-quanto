@@ -847,7 +847,11 @@
      um lugar só. Comum: desde o início. Raro/Épico: partidas válidas
      concluídas (matchesPlayed). Lendário: preços cravados exatos
      (exactGuesses). Cada ícone novo só declara rarity; meta/métrica
-     saem daqui. */
+     saem daqui. Distribuição dos 7 da coleção (decisão do Shi
+     22/12/2026, régua do prompt original dele): Panda = Raro;
+     Dino e Fantasma = Épico; Pinguim, Garoto raro, Garota rara e
+     Raposa = Lendário. (Os ids mantêm o prefixo de quando entraram;
+     quem manda é o campo rarity, não o nome do id.) */
   var RARITY_CONFIG = {
     comum:    { label: 'Comum',    metric: null,           goal: 0 },
     raro:     { label: 'Raro',     metric: 'matchesPlayed', goal: 50 },
@@ -861,11 +865,11 @@
   var SPECIAL_PROFILE_ICONS = [
     // Coleção rara por progresso (arte chapada simples, 22/12/2026)
     { id: 'raro-panda', emoji: '🐼', label: 'Panda da Bolsa', color: '#101410', tier: 'raro', rarity: 'raro' },
-    { id: 'raro-dino', emoji: '🦕', label: 'Dino do Tesouro', color: '#1c0b33', tier: 'raro', rarity: 'raro' },
-    { id: 'raro-fantasma', emoji: '👻', label: 'Fantasma da Moeda', color: '#0a1622', tier: 'raro', rarity: 'raro' },
-    { id: 'epico-pinguim', emoji: '🐧', label: 'Pinguim dos Louros', color: '#0a1428', tier: 'epico', rarity: 'epico' },
-    { id: 'epico-garoto', emoji: '🧑', label: 'Garoto da Moeda Rara', color: '#170d24', tier: 'epico', rarity: 'epico' },
-    { id: 'epico-garota', emoji: '👩', label: 'Garota da Moeda Rara', color: '#240a38', tier: 'epico', rarity: 'epico' },
+    { id: 'raro-dino', emoji: '🦕', label: 'Dino do Tesouro', color: '#1c0b33', tier: 'epico', rarity: 'epico' },
+    { id: 'raro-fantasma', emoji: '👻', label: 'Fantasma da Moeda', color: '#0a1622', tier: 'epico', rarity: 'epico' },
+    { id: 'epico-pinguim', emoji: '🐧', label: 'Pinguim dos Louros', color: '#0a1428', tier: 'lendario', rarity: 'lendario' },
+    { id: 'epico-garoto', emoji: '🧑', label: 'Garoto da Moeda Rara', color: '#170d24', tier: 'lendario', rarity: 'lendario' },
+    { id: 'epico-garota', emoji: '👩', label: 'Garota da Moeda Rara', color: '#240a38', tier: 'lendario', rarity: 'lendario' },
     { id: 'lendario-raposa', emoji: '🦊', label: 'Raposa de Olhos Dourados', color: '#2b060a', tier: 'lendario', rarity: 'lendario' },
     // Títulos da escada
     { id: 'cerebro-ouro', emoji: '🧠', label: 'Cérebro de Ouro',
@@ -1101,6 +1105,55 @@
   function nickKey(name) {
     return String(name == null ? '' : name)
       .replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Troca de nick: 1x a cada 30 dias, ou crédito de anúncios premiados  */
+  /* ------------------------------------------------------------------ */
+
+  // Regra do Shi (22/12/2026): a primeira escolha do nick é livre e
+  // começa a contagem. Depois, trocar só 1 vez a cada 30 dias — ou na
+  // hora, com 1 crédito, e cada crédito = ADS_NEEDED anúncios
+  // premiados assistidos INTEIROS (crédito só nasce da confirmação do
+  // provedor de anúncio premiado; ver js/anuncios.js — clique não vale).
+  // Espelho do trigger tq_guard_nick_change em schema-perfil.sql.
+  var NICK_CHANGE_CONFIG = { cooldownDays: 30, adsNeeded: 2 };
+
+  // nickChangeState(profile, nowMs) -> estado puro da troca.
+  // profile: { nick_locked, nick_changed_at (ISO|null),
+  //            nick_change_credits, nick_ads_progress }
+  function nickChangeState(profile, nowMs) {
+    var p = profile || {};
+    var cfg = NICK_CHANGE_CONFIG;
+    var credits = Math.max(0, Math.floor(Number(p.nick_change_credits) || 0));
+    var adsProgress = Math.min(cfg.adsNeeded,
+      Math.max(0, Math.floor(Number(p.nick_ads_progress) || 0)));
+    var base = {
+      hasNick: !!p.nick_locked,
+      credits: credits,
+      adsProgress: adsProgress,
+      adsNeeded: cfg.adsNeeded,
+      cooldownDays: cfg.cooldownDays,
+      nextChangeAt: null,
+      daysLeft: 0
+    };
+    if (!p.nick_locked) {
+      // Ainda não escolheu: a primeira escolha é livre.
+      return Object.assign(base, { canChange: true, reason: 'first-choice' });
+    }
+    var changedAt = p.nick_changed_at ? Date.parse(p.nick_changed_at) : NaN;
+    var nextAt = isNaN(changedAt) ? 0
+      : changedAt + cfg.cooldownDays * 24 * 60 * 60 * 1000;
+    var now = typeof nowMs === 'number' ? nowMs : Date.now();
+    base.nextChangeAt = nextAt ? new Date(nextAt).toISOString() : null;
+    if (credits > 0) {
+      return Object.assign(base, { canChange: true, reason: 'credit' });
+    }
+    if (!nextAt || now >= nextAt) {
+      return Object.assign(base, { canChange: true, reason: 'cooldown-elapsed' });
+    }
+    base.daysLeft = Math.ceil((nextAt - now) / (24 * 60 * 60 * 1000));
+    return Object.assign(base, { canChange: false, reason: 'cooldown' });
   }
 
   // Sugestões quando o nick já existe: variações curtas do próprio
@@ -1379,6 +1432,8 @@
     newlyUnlockedIcons: newlyUnlockedIcons,
     nickKey: nickKey,
     nickSuggestions: nickSuggestions,
+    NICK_CHANGE_CONFIG: NICK_CHANGE_CONFIG,
+    nickChangeState: nickChangeState,
     streakPanelData: streakPanelData,
     nextMatchAction: nextMatchAction,
     flashWinner: flashWinner,

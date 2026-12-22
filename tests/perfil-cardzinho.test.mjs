@@ -77,37 +77,43 @@ test("dono (is_owner): TODOS os especiais liberados, sem requisito", () => {
   assert.match(sql, /set is_owner = true/);
 });
 
-test("nick permanente: front trava, painel vira só leitura com cadeado", () => {
-  // auth: primeira escolha grava nick_locked=true; travado nem tenta.
-  assert.match(auth, /profile\.nick_locked\) throw nickPermanentError\(\)/);
+test("nick escolhido: front aplica 30 dias/crédito, painel mostra estado da troca", () => {
+  // auth: primeira escolha grava nick_locked=true; troca em espera
+  // nem tenta (erro nick-cooldown com o estado junto).
+  assert.match(auth, /if\(!firstChoice && !state\.canChange\) throw nickCooldownError\(state\)/);
   assert.match(auth, /nick_locked:true, updated_at/);
-  assert.match(auth, /err\.code = "nick-permanent"/);
-  assert.match(auth, /select\("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked"\)/);
-  // Painel completo: quem travou vê nick + cadeado, sem campo/salvar.
+  assert.match(auth, /err\.code = "nick-cooldown"/);
+  assert.match(auth, /select\("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked,nick_changed_at,nick_change_credits,nick_ads_progress"\)/);
+  // Painel completo: quem escolheu vê nick + cadeado e o estado da
+  // troca (botão "Trocar nick" ou contagem de dias + anúncios).
   assert.match(modos, /const nickLocked = !!\(logged && TQ_AUTH\.profile && TQ_AUTH\.profile\.nick_locked\)/);
   assert.match(modos, /profile-nick-locked/);
-  assert.match(modos, /Nick permanente: você escolheu esse nome/);
+  assert.match(modos, /Troca de nick disponível em/);
+  assert.match(modos, /id="nick-change-start">Trocar nick<\/button>/);
   assert.match(modos, /nickLocked \? nickLockedBlock : nickForm/);
-  // Quem ainda não escolheu é avisado ANTES: salvar trava pra sempre.
-  assert.match(modos, /o nick é único e PERMANENTE/);
-  // Cardzinho mostra o cadeado junto do nick travado.
+  // Quem ainda não escolheu é avisado ANTES da regra da troca.
+  assert.match(modos, /trocar só 1x a cada 30 dias/);
+  // Cardzinho mostra o cadeado junto do nick escolhido.
   assert.match(perfil, /popNickLocked\(\)/);
-  assert.match(perfil, /aria-label="Nick permanente">🔒/);
-  // Form de nick trata o erro permanente sem oferecer sugestões.
-  assert.match(perfil, /err\.code === "nick-permanent"/);
-  assert.match(perfil, /Seu nick é permanente e não pode ser trocado/);
+  assert.match(perfil, /aria-label="Nick único">🔒/);
+  // Form de nick trata o erro de espera sem oferecer sugestões.
+  assert.match(perfil, /err\.code === "nick-cooldown"/);
+  assert.match(perfil, /Troca em espera: 1x a cada 30 dias/);
 });
 
-test("nick permanente no banco: coluna, migração e trigger que barra troca", () => {
+test("troca de nick no banco: colunas de controle e trigger da regra nova", () => {
   assert.match(sql, /add column if not exists nick_locked boolean not null default false/);
-  // Quem já tem nick fica travado; conta nova nasce destravada.
+  assert.match(sql, /add column if not exists nick_changed_at timestamptz/);
+  assert.match(sql, /add column if not exists nick_change_credits integer not null default 0/);
+  assert.match(sql, /add column if not exists nick_ads_progress integer not null default 0/);
+  // Quem já tem nick fica com ele escolhido; conta nova nasce livre.
   assert.match(sql, /set nick_locked = true\s*\nwhere display_name is not null/);
-  assert.match(sql, /create or replace function public\.tq_guard_nick_permanente\(\)/);
-  assert.match(sql, /old\.nick_locked, false\)\s*\n\s*and new\.display_name is distinct from old\.display_name/);
-  assert.match(sql, /raise exception 'nick permanente: esse nick nao pode ser trocado'/);
-  assert.match(sql, /create trigger tq_profiles_nick_permanente\s*\n\s*before update on public\.profiles/);
+  // Trigger novo substitui o do "nick permanente".
+  assert.match(sql, /create or replace function public\.tq_guard_nick_change\(\)/);
+  assert.match(sql, /drop trigger if exists tq_profiles_nick_permanente on public\.profiles/);
+  assert.match(sql, /create trigger tq_profiles_nick_change\s*\n\s*before update on public\.profiles/);
   // Destravar pela API não pode: true -> false é revertido no trigger.
   assert.match(sql, /new\.nick_locked := true/);
   // Correção manual preservada: service_role/postgres passam.
-  assert.match(sql, /tq_guard_nick_permanente\(\)[\s\S]*?service_role/);
+  assert.match(sql, /tq_guard_nick_change\(\)[\s\S]*?service_role/);
 });

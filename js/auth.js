@@ -97,8 +97,14 @@
       }
       // avatar_icon pode não existir ainda (schema-perfil.sql não rodado):
       // tenta com a coluna e cai pra leitura sem ela, sem quebrar o login.
+      // nick_changed_at/nick_change_credits/nick_ads_progress idem:
+      // sem as colunas, a troca de nick degrada pra sessão (front).
       let { data, error } = await client.from("profiles")
-        .select("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked").eq("id", user.id).maybeSingle();
+        .select("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked,nick_changed_at,nick_change_credits,nick_ads_progress").eq("id", user.id).maybeSingle();
+      if(error){
+        ({ data, error } = await client.from("profiles")
+          .select("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked").eq("id", user.id).maybeSingle());
+      }
       if(error){
         ({ data, error } = await client.from("profiles")
           .select("id,display_name,avatar_url,avatar_icon").eq("id", user.id).maybeSingle());
@@ -143,12 +149,15 @@
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
   }
 
-  /* ---------- Nick único e PERMANENTE ----------
+  /* ---------- Nick único, troca a cada 30 dias ou com anúncio -------
      Ninguém com o mesmo nick (case-insensitive): índice único em
      lower(display_name) no banco (schema-perfil.sql) + checagem aqui
      antes de salvar, pra mensagem ser clara e vir com sugestões.
-     E é permanente: a primeira escolha grava nick_locked=true e o
-     trigger no banco recusa qualquer troca depois (igual jogo online).
+     Primeira escolha é livre e grava nick_locked=true + o começo da
+     contagem. Trocar depois: 1x a cada 30 dias, ou gastando 1 crédito
+     (2 anúncios premiados assistidos inteiros = 1 crédito). A regra
+     mora no trigger tq_guard_nick_change (banco) e em
+     TQ_MODOS.nickChangeState (front) — os dois contam igual.
      Convidado/duelo com nome livre não passa por aqui — só a conta. */
   const nickKey = v => (window.TQ_MODOS && TQ_MODOS.nickKey)
     ? TQ_MODOS.nickKey(v)
@@ -191,29 +200,48 @@
     return err;
   }
 
-  function nickPermanentError(){
-    const err = new Error("Seu nick é permanente e não pode ser trocado.");
-    err.code = "nick-permanent";
+  function nickChangeState(){
+    if(window.TQ_MODOS && TQ_MODOS.nickChangeState)
+      return TQ_MODOS.nickChangeState(profile);
+    return { canChange: !(profile && profile.nick_locked),
+             reason: profile && profile.nick_locked ? "cooldown" : "first-choice",
+             credits:0, adsProgress:0, adsNeeded:2, daysLeft:0, nextChangeAt:null };
+  }
+  function nickCooldownError(state){
+    const days = state && state.daysLeft ? state.daysLeft : 30;
+    const err = new Error(
+      `Você já trocou de nick há pouco. A próxima troca libera em ${days} ${days===1?"dia":"dias"} — ou assistindo anúncios premiados.`);
+    err.code = "nick-cooldown";
+    err.state = state || nickChangeState();
     return err;
   }
   async function rename(name){
     name = cleanName(name);
     if(!name) throw new Error("Nome vazio");
     if(!client || !user) return null;
-    // Nick PERMANENTE (estilo jogo online): escolheu uma vez, travou.
-    // Quem já travou não renomeia — nem por chamada direta. O banco
-    // reforça com trigger (schema-perfil.sql: tq_guard_nick_permanente).
-    if(profile && profile.nick_locked) throw nickPermanentError();
     if(profile && profile.display_name === name) return profile;
+    // Troca de nick (não é a primeira escolha): só a cada 30 dias ou
+    // com crédito de anúncio premiado. O banco reforça com trigger
+    // (schema-perfil.sql: tq_guard_nick_change) — aqui é a mensagem.
+    const firstChoice = !(profile && profile.nick_locked);
+    const state = nickChangeState();
+    if(!firstChoice && !state.canChange) throw nickCooldownError(state);
     if(await nickAvailable(name) === false) throw await nickTakenError(name);
     // Primeira escolha grava display_name + nick_locked=true juntos:
-    // a partir daí o banco recusa qualquer troca de display_name.
+    // a partir daí valem os 30 dias (o trigger marca nick_changed_at).
+    // Troca: manda só o nome — quem marca a data e consome o crédito
+    // é o trigger, nunca o front.
     let { data, error } = await client.from("profiles")
       .update({ display_name:name, nick_locked:true, updated_at:new Date().toISOString() })
-      .eq("id", user.id).select("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked").single();
+      .eq("id", user.id).select("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked,nick_changed_at,nick_change_credits,nick_ads_progress").single();
     if(error && !isNickTakenError(error)){
-      // Coluna nick_locked ainda não existe (SQL não rodado): salva o
-      // nick sem travar no banco — o front trava na sessão assim mesmo.
+      // Colunas novas ainda não existem (SQL não rodado): salva sem
+      // elas — o front aplica a regra na sessão assim mesmo.
+      ({ data, error } = await client.from("profiles")
+        .update({ display_name:name, nick_locked:true, updated_at:new Date().toISOString() })
+        .eq("id", user.id).select("id,display_name,avatar_url,avatar_icon,is_owner,nick_locked").single());
+    }
+    if(error && !isNickTakenError(error)){
       ({ data, error } = await client.from("profiles")
         .update({ display_name:name, updated_at:new Date().toISOString() })
         .eq("id", user.id).select("id,display_name,avatar_url").single());
@@ -221,13 +249,39 @@
     // Corrida: alguém pegou o nick entre a checagem e o salvar —
     // o índice único barra e a mensagem continua a mesma.
     if(isNickTakenError(error)) throw await nickTakenError(name);
-    // Banco já travado (front desatualizado): trigger recusou a troca.
-    if(error && /nick permanente|nick_permanente/i.test(String(error.message || "")))
-      throw nickPermanentError();
+    // Banco em espera (front desatualizado): trigger recusou a troca.
+    if(error && /nick em espera/i.test(String(error.message || "")))
+      throw nickCooldownError(nickChangeState());
     if(error) throw error;
-    profile = { ...(profile||{}), ...data, nick_locked:true }; emit();
+    // Espelha no front o que o trigger fez: nova data de troca e,
+    // se a troca foi com crédito, um crédito a menos.
+    const nowIso = new Date().toISOString();
+    const spentCredit = !firstChoice && state.reason === "credit";
+    profile = { ...(profile||{}), ...data, nick_locked:true,
+      nick_changed_at: (data && data.nick_changed_at) || nowIso,
+      nick_change_credits: (data && typeof data.nick_change_credits === "number")
+        ? data.nick_change_credits
+        : Math.max(0, (state.credits || 0) - (spentCredit ? 1 : 0)) };
+    emit();
     if(window.TQ_refreshRanking) window.TQ_refreshRanking();
     return profile;
+  }
+
+  /* Crédito de anúncio premiado: registra UMA exibição completa já
+     CONFIRMADA pelo provedor (quem chama é js/anuncios.js, dentro do
+     onRewarded — nunca clique). O servidor conta: a cada 2 exibições,
+     +1 crédito de troca de nick. Devolve o jsonb da RPC ou null. */
+  async function registerRewardedNickAd(){
+    if(!client || !user) return null;
+    const { data, error } = await client.rpc("tq_register_rewarded_nick_ad");
+    if(error) return null;
+    if(data && profile){
+      profile = { ...profile,
+        nick_ads_progress: data.ads_progress,
+        nick_change_credits: data.credits };
+      emit();
+    }
+    return data;
   }
 
   /* Ícone de perfil (bichinho) na conta: id da grade ou 'google'.
@@ -359,7 +413,7 @@
     displayName(){ return profile ? profile.display_name : ""; },
     accessToken(){ return null; }, // supabase-js cuida do token nas chamadas dele
     onChange(fn){ listeners.push(fn); },
-    signIn, signOut, rename, refreshBar:renderBar, hasCompletedDaily, nickAvailable, setAvatarIcon, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
+    signIn, signOut, rename, refreshBar:renderBar, hasCompletedDaily, nickAvailable, nickChangeState, registerRewardedNickAd, setAvatarIcon, saveDaily, fetchRanking, getClient, fetchMyStats, saveMyStats, saveWeekly, fetchWeekly, myWeekly, accountTotals
   };
   document.addEventListener("DOMContentLoaded", renderBar);
 })();

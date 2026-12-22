@@ -392,6 +392,10 @@
     }catch(e){}
     const streak = streakData();
     const locked = popNickLocked();
+    // Troca de nick no cardzinho: só o resumo — a troca em si (form,
+    // anúncios) mora no painel completo ("Ver tudo").
+    const changeState = (logged && window.TQ_AUTH && TQ_AUTH.nickChangeState)
+      ? TQ_AUTH.nickChangeState() : null;
     card.innerHTML = `
       <div class="pop-view" id="pop-view-card">
         <button type="button" class="pop-close" id="pop-close"
@@ -404,7 +408,7 @@
             aria-label="Trocar ícone de perfil" title="Trocar ícone">✏️</button>
         </div>
         <div class="pop-nick">${esc(nick)}${locked
-          ? ` <span class="nick-lock" title="Nick permanente" aria-label="Nick permanente">🔒</span>` : ""}</div>
+          ? ` <span class="nick-lock" title="Nick único — troca a cada 30 dias ou com anúncio premiado" aria-label="Nick único">🔒</span>` : ""}</div>
         <div class="pop-title">${esc(lv.icon || "🎯")} ${esc(lv.title)} · Nível ${lv.level}</div>
         <div class="pop-stats">
           <button type="button" class="pop-stat" id="pop-streak"
@@ -419,8 +423,14 @@
           </div>
         </div>
         ${logged && !locked
-          ? `<p class="pop-hint">Você ainda não escolheu seu nick — e ele é <strong>permanente</strong>.
+          ? `<p class="pop-hint">Você ainda não escolheu seu nick — ele é <strong>único</strong>, só seu.
                <button type="button" class="pop-link" id="pop-set-nick">Escolher nick</button></p>`
+          : ""}
+        ${logged && locked && changeState
+          ? (changeState.canChange
+            ? `<p class="pop-hint">Troca de nick liberada.
+                 <button type="button" class="pop-link" id="pop-change-nick">Trocar nick</button></p>`
+            : `<p class="pop-hint">🔒 Troca de nick em ${changeState.daysLeft} ${changeState.daysLeft===1?"dia":"dias"} — ou com ${changeState.adsNeeded} anúncios premiados (em breve).</p>`)
           : ""}
         <button type="button" class="btn secondary pop-see-all" id="pop-see-all">Ver tudo</button>
         ${logged
@@ -454,6 +464,13 @@
     if(setNick) setNick.onclick = ()=>{
       closeProfilePop({noFocus:true}); openProfile();
       setTimeout(()=>{ const i = document.querySelector("#nick-input");
+        if(i) i.focus(); }, 80); };
+    const changeNick = card.querySelector("#pop-change-nick");
+    if(changeNick) changeNick.onclick = ()=>{
+      closeProfilePop({noFocus:true}); openProfile();
+      setTimeout(()=>{ const b = document.querySelector("#nick-change-start");
+        if(b) b.click();
+        const i = document.querySelector("#nick-input");
         if(i) i.focus(); }, 80); };
     const signin = card.querySelector("#pop-signin");
     if(signin) signin.onclick = ()=>{
@@ -579,8 +596,10 @@
           fresh.className = "small nick-ok"; }
         if(window.TQ_refreshRanking) TQ_refreshRanking();
       }catch(err){
-        if(err && err.code === "nick-permanent"){
-          say("Seu nick é permanente e não pode ser trocado. 🔒", "nick-erro");
+        if(err && (err.code === "nick-cooldown" || err.code === "nick-permanent")){
+          say(err.code === "nick-cooldown"
+            ? "Troca em espera: 1x a cada 30 dias — ou com crédito de anúncio premiado. 🔒"
+            : "Seu nick ainda não pode ser trocado. 🔒", "nick-erro");
           showSuggestions([]);
           if(window.TQ_renderProfile) await TQ_renderProfile();
         }else if(err && err.code === "nick-taken"){

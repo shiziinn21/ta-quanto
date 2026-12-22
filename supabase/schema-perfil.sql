@@ -273,12 +273,22 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- =====================================================================
--- Nick PERMANENTE (estilo jogo online) — decisão do Shi, 22/12/2026
+-- Troca de nick: 1x a cada 30 dias, ou com crédito de anúncio premiado
+-- (decisão do Shi, 22/12/2026 — substitui o "nick permanente")
 -- =====================================================================
--- A pessoa escolhe o nick UMA vez (único, ver índice acima) e depois
--- NÃO troca mais: profiles.nick_locked vira true na primeira escolha
--- (o front grava display_name + nick_locked=true no mesmo update) e o
--- trigger abaixo recusa qualquer update de display_name a partir daí.
+-- A pessoa escolhe o nick (único, ver índice acima) e a primeira
+-- escolha é livre: profiles.nick_locked vira true (o front grava
+-- display_name + nick_locked=true no mesmo update) e nick_changed_at
+-- marca o começo da contagem. Depois disso, trocar de nick só:
+--   (a) passados 30 dias da última troca, OU
+--   (b) gastando 1 crédito de troca (nick_change_credits > 0).
+-- Crédito nasce de anúncio premiado assistido INTEIRO: a cada 2
+-- exibições completas confirmadas, +1 crédito (ver a função
+-- tq_register_rewarded_nick_ad abaixo). Clique NÃO gera crédito e o
+-- front nunca credita sozinho — só a confirmação do provedor de
+-- anúncio premiado chama o registro (js/anuncios.js). Enquanto o
+-- formato não é aprovado (AdSense em revisão, sem H5 Games Ads),
+-- ninguém ganha crédito: o botão no front fica "em breve".
 -- Conta nova nasce com nick_locked=false (o nome inicial vem do
 -- Google e ainda não é "a escolha" — a escolha é o primeiro Salvar).
 -- Visitante sem login não passa por aqui: nome livre no aparelho.
@@ -286,13 +296,30 @@ create trigger on_auth_user_created
 alter table public.profiles
   add column if not exists nick_locked boolean not null default false;
 
--- Quem JÁ tem nick fica com ele travado (regra do Shi: "quem já tem
--- nick fica com ele travado"). Só marca; não muda nome de ninguém.
+-- Controle da troca (22/12/2026):
+--   nick_changed_at      última escolha/troca (começo da contagem)
+--   nick_change_credits  trocas liberadas por anúncio premiado
+--   nick_ads_progress    anúncios completos rumo ao próximo crédito (0..1)
+--   nick_last_ad_at      trava anti-robô do registro de anúncio
+alter table public.profiles
+  add column if not exists nick_changed_at timestamptz;
+alter table public.profiles
+  add column if not exists nick_change_credits integer not null default 0;
+alter table public.profiles
+  add column if not exists nick_ads_progress integer not null default 0;
+alter table public.profiles
+  add column if not exists nick_last_ad_at timestamptz;
+
+-- Quem JÁ tem nick fica com ele escolhido (não muda nome de ninguém)
+-- e a contagem dos 30 dias começa na rodada desta migração.
 update public.profiles
 set nick_locked = true
 where display_name is not null and btrim(display_name) <> '';
+update public.profiles
+set nick_changed_at = now()
+where nick_locked and nick_changed_at is null;
 
-create or replace function public.tq_guard_nick_permanente()
+create or replace function public.tq_guard_nick_change()
 returns trigger language plpgsql as $$
 begin
   -- Correção manual continua possível: service_role / SQL Editor.
@@ -301,23 +328,102 @@ begin
     return new;
   end if;
   if tg_op = 'UPDATE' then
-    if coalesce(old.nick_locked, false)
-       and new.display_name is distinct from old.display_name then
-      raise exception 'nick permanente: esse nick nao pode ser trocado';
-    end if;
-    -- Ninguém destrava o próprio nick pela API (true -> false volta).
+    -- As colunas de controle são do sistema (trigger/RPC), nunca da
+    -- API: o que o jogador mandar nelas é ignorado/preservado.
+    new.nick_change_credits := coalesce(old.nick_change_credits, 0);
+    new.nick_ads_progress := coalesce(old.nick_ads_progress, 0);
+    new.nick_last_ad_at := old.nick_last_ad_at;
+    -- Ninguém "destrava" o próprio nick pela API (true -> false volta).
     if coalesce(old.nick_locked, false)
        and not coalesce(new.nick_locked, false) then
       new.nick_locked := true;
+    end if;
+    if new.display_name is distinct from old.display_name then
+      if not coalesce(old.nick_locked, false) then
+        -- Primeira escolha: livre. Travar junto começa a contagem.
+        if coalesce(new.nick_locked, false) then
+          new.nick_changed_at := now();
+        end if;
+      elsif coalesce(old.nick_change_credits, 0) > 0 then
+        -- Troca com crédito de anúncio premiado: consome 1 e reinicia
+        -- a contagem dos 30 dias.
+        new.nick_change_credits := old.nick_change_credits - 1;
+        new.nick_changed_at := now();
+      elsif old.nick_changed_at is null
+         or old.nick_changed_at <= now() - interval '30 days' then
+        -- Troca pelo tempo: 30 dias desde a última.
+        new.nick_changed_at := now();
+      else
+        raise exception 'nick em espera: troca liberada a cada 30 dias ou com credito de anuncio premiado';
+      end if;
     end if;
   end if;
   return new;
 end $$;
 
+-- Trigger antigo do "nick permanente" sai; entra o da regra nova.
 drop trigger if exists tq_profiles_nick_permanente on public.profiles;
-create trigger tq_profiles_nick_permanente
+drop function if exists public.tq_guard_nick_permanente();
+drop trigger if exists tq_profiles_nick_change on public.profiles;
+create trigger tq_profiles_nick_change
   before update on public.profiles
-  for each row execute function public.tq_guard_nick_permanente();
+  for each row execute function public.tq_guard_nick_change();
+
+-- ---------------------------------------------------------------------
+-- Crédito de troca por anúncio premiado (assistir INTEIRO)
+-- ---------------------------------------------------------------------
+-- A CADA 2 exibições completas confirmadas, +1 crédito de troca.
+-- Quem chama: SOMENTE o gancho do provedor de anúncio premiado depois
+-- da confirmação de exibição completa (js/anuncios.js ->
+-- TQ_AUTH.registerRewardedNickAd). Clique, abertura ou abandono NÃO
+-- chamam esta função. Sem provedor aprovado, ninguém chama — e o
+-- front mostra o botão como "em breve", desabilitado.
+-- Trava anti-robô: mínimo de 20s entre registros (anúncio premiado
+-- dura mais que isso; script chamando em rajada não credita).
+create or replace function public.tq_register_rewarded_nick_ad()
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  uid uuid := auth.uid();
+  prof public.profiles%rowtype;
+  prog integer;
+  cred integer;
+begin
+  if uid is null then
+    raise exception 'precisa estar logado pra creditar anuncio premiado';
+  end if;
+  select * into prof from public.profiles where id = uid;
+  if not found then
+    raise exception 'perfil nao encontrado';
+  end if;
+  if prof.nick_last_ad_at is not null
+     and prof.nick_last_ad_at > now() - interval '20 seconds' then
+    return jsonb_build_object(
+      'ok', false, 'reason', 'too-fast',
+      'ads_progress', coalesce(prof.nick_ads_progress, 0),
+      'ads_needed', 2,
+      'credits', coalesce(prof.nick_change_credits, 0));
+  end if;
+  prog := coalesce(prof.nick_ads_progress, 0) + 1;
+  cred := coalesce(prof.nick_change_credits, 0);
+  if prog >= 2 then
+    prog := prog - 2;
+    cred := cred + 1;
+  end if;
+  update public.profiles
+  set nick_ads_progress = prog,
+      nick_change_credits = cred,
+      nick_last_ad_at = now()
+  where id = uid;
+  return jsonb_build_object(
+    'ok', true, 'reason', 'credited',
+    'ads_progress', prog,
+    'ads_needed', 2,
+    'credits', cred);
+end $$;
+
+revoke all on function public.tq_register_rewarded_nick_ad() from public, anon;
+grant execute on function public.tq_register_rewarded_nick_ad()
+  to authenticated, service_role;
 
 -- =====================================================================
 -- DONO/DESENVOLVEDOR — as duas contas do Shi com is_owner = true

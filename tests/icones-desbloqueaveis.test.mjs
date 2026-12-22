@@ -126,21 +126,32 @@ test("SQL: check com todos os ids, is_owner, trigger e marcação comentada", ()
 
 test("raridade por progresso: metas na constante, libera na meta certa", () => {
   assert.equal(M.RARITY_CONFIG.raro.goal, 50);
+  assert.equal(M.RARITY_CONFIG.raro.metric, "matchesPlayed");
   assert.equal(M.RARITY_CONFIG.epico.goal, 150);
+  assert.equal(M.RARITY_CONFIG.epico.metric, "matchesPlayed");
   assert.equal(M.RARITY_CONFIG.lendario.goal, 10);
-  for (const id of ["raro-panda","raro-dino","raro-fantasma"]) {
-    assert.equal(state(id,{matchesPlayed:49}).unlocked,false,id);
-    assert.equal(state(id,{matchesPlayed:50}).unlocked,true,id);
-  }
-  for (const id of ["epico-pinguim","epico-garoto","epico-garota"]) {
-    assert.equal(state(id,{matchesPlayed:149}).unlocked,false,id);
+  assert.equal(M.RARITY_CONFIG.lendario.metric, "exactGuesses");
+  // Régua do Shi (22/12/2026): Panda = Raro, 50 partidas.
+  assert.equal(byId("raro-panda").rarity, "raro");
+  assert.equal(state("raro-panda",{matchesPlayed:49}).unlocked,false);
+  assert.equal(state("raro-panda",{matchesPlayed:50}).unlocked,true);
+  // Dino e Fantasma = Épico, 150 partidas (partida sozinha não basta
+  // pra lendário, e cravada não adianta aqui).
+  for (const id of ["raro-dino","raro-fantasma"]) {
+    assert.equal(byId(id).rarity, "epico", id);
+    assert.equal(state(id,{matchesPlayed:149,exactGuesses:99}).unlocked,false,id);
     assert.equal(state(id,{matchesPlayed:150}).unlocked,true,id);
   }
-  assert.equal(state("lendario-raposa",{exactGuesses:9,matchesPlayed:9999}).unlocked,false);
-  assert.equal(state("lendario-raposa",{exactGuesses:10}).unlocked,true);
-  const peek = state("epico-garota",{matchesPlayed:75});
+  // Pinguim, Garoto raro, Garota rara e Raposa = Lendário, 10 exatos
+  // (partida não libera: só preço cravado).
+  for (const id of ["epico-pinguim","epico-garoto","epico-garota","lendario-raposa"]) {
+    assert.equal(byId(id).rarity, "lendario", id);
+    assert.equal(state(id,{exactGuesses:9,matchesPlayed:9999}).unlocked,false,id);
+    assert.equal(state(id,{exactGuesses:10}).unlocked,true,id);
+  }
+  const peek = state("epico-garota",{exactGuesses:5});
   assert.equal(peek.progress0a1, 0.5);
-  assert.match(peek.requirement, /Épico/);
+  assert.match(peek.requirement, /Lendário/);
   // Persistência: desbloqueio derivado das stats da conta — sair/entrar
   // relê as mesmas stats e continua liberado; newlyUnlocked não repete.
   const stats = { matchesPlayed:150, exactGuesses:10 };
