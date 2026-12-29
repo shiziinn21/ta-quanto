@@ -178,6 +178,27 @@ precisar, nunca commite o `.env` e nunca coloque a
   conta. Domínio próprio (pendência abaixo) tende a ajudar na
   aprovação e na receita.
 
+## Privacidade, cookies e conformidade (29/12/2026)
+
+- `privacidade.html` — política completa (LGPD): dados por finalidade,
+  direitos do titular (acesso, correção, exclusão de conta/dados pelo
+  e-mail oficial, resposta em até 15 dias), botão que apaga os dados
+  guardados no aparelho e inventário de terceiros (Vercel, Supabase,
+  Google). Sem Google Analytics nem pixel de rede social.
+- `termos.html` — declara que o jogo é 100% gratuito, sem vendas:
+  não há compra para reembolsar; pontos não valem dinheiro (sem
+  aposta/prêmio); imagens e marcas são das lojas, com fonte e canal
+  de remoção.
+- `js/cookies.js` + `css/cookies.css` — aviso de consentimento:
+  cookie de publicidade (AdSense) só carrega após o aceite;
+  `initAds` (js/app.js) respeita `TQ_CONSENT.allowsAds()`. A escolha
+  muda pelo botão **Cookies** no rodapé de todas as páginas.
+- Acessibilidade: fotos de produto com `alt` descritivo (nome do
+  produto), contraste AA conferido na paleta Lima 4, navegação por
+  teclado com foco visível e diálogos com armadilha de foco.
+- Testes: `tests/conformidade.test.mjs` cobre os itens acima e a
+  presença de fonte/loja/data/imagem em 100% do catálogo.
+
 ## Cache e headers (`vercel.json`)
 
 - `img/` — cache de 1 ano `immutable`. Como os nomes não têm hash,
