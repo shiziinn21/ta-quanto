@@ -325,6 +325,7 @@
           <button type="button" class="btn" id="nick-save">Salvar</button>
         </div>
         <p class="muted small" id="nick-status" role="status" aria-live="polite">${hint}</p>
+        <p class="muted small">Seu nick aparece publicamente no ranking e nas partidas — evite nome completo ou dado pessoal.</p>
         <div class="nick-suggestions" id="nick-suggestions"></div>`;
     const nickForm = `<div class="profile-nick-form">
         <label class="f" for="nick-input" style="margin-top:0">Seu nick${logged?" (único — só você usa)":""}</label>
@@ -697,7 +698,7 @@
     const {item, origin, target} = picks[i];
     $("#screen").innerHTML = `<div class="card"><div class="muted small">🕰️ História do preço · produto ${i+1} de ${picks.length}</div>
       ${dotsHtml(picks.length,i)}
-      <div class="p-head">${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">`:""}<div class="p-info"><div class="cat">${esc(item.category||"História")}</div>
+      <div class="p-head">${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="Foto de ${esc(item.name||"produto")}" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">`:""}<div class="p-info"><div class="cat">${esc(item.category||"História")}</div>
       <div class="pname${[...item.name].length>64?" pname-long":""}">${esc(item.name)}</div>
       ${item.note?`<p class="source">${esc(item.note)}</p>`:""}</div></div>
       <div class="history-then"><div class="muted small">Em ${origin.year} custava</div>

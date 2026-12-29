@@ -300,7 +300,7 @@ function dotsHtml(total, done){
 }
 function productCard(p, cur=currency, opts={}){
   const imgUrl = safeUrl(p.imageUrl);
-  const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">` : "";
+  const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="Foto de ${esc(p.name||"produto")}" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">` : "";
   const badgeLabel = typeof opts==="string" ? opts : opts.difficultyLabel;
   return `<div class="p-head">${img}<div class="p-info"><div class="cat-row"><span class="cat">${esc(p.category)}</span>${difficultyBadgeHtml(p, badgeLabel)}</div><div class="pname${[...p.name].length>64?" pname-long":""}">${esc(p.name)}</div>
     ${p.priceNote?`<p class="source">Detalhe que muda o preço: <strong style="color:#fff">${esc(p.priceNote)}</strong></p>`:""}
@@ -994,6 +994,7 @@ function renderDuelSetup(){
     <p class="muted">Você cria o duelo e recebe um <strong style="color:#fff">código</strong>. Manda o código (ou o link) pro seu amigo: <strong style="color:#fff">o jogo só começa quando ele entrar</strong>. Vocês jogam os mesmos produtos — quem chegar mais perto ganha a rodada e no final sai o campeão.</p>
     <label class="f" for="duel-my-name">Seu nome no duelo</label>
     <input type="text" id="duel-my-name" maxlength="24" placeholder="Ex.: ChuteCerto" style="font-size:20px" value="${esc(player().name||"")}">
+    <p class="muted small">Esse nome aparece pra quem jogar o duelo com você. Evite seu nome completo.</p>
     <div class="f" id="duel-cat-label">Categorias do duelo</div>
     <p class="muted small">Só produtos fáceis e médios no duelo — absurdo fica pro modo livre. O número é quantos podem cair.</p>
     <div class="chips" role="group" aria-labelledby="duel-cat-label"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all" aria-pressed="${duelCats.size===0}">Todas</button>
@@ -1559,6 +1560,11 @@ function finishDuelWait(duel, role, products){
 
 /* ---------- Anúncios ---------- */
 function initAds(){
+  /* LGPD: sem aceite de cookies de publicidade (js/cookies.js),
+     o AdSense nem carrega — os slots ficam escondidos. */
+  if(window.TQ_CONSENT && !TQ_CONSENT.allowsAds()){
+    document.body.classList.remove("ads-ready"); return;
+  }
   if(!/^ca-pub-\d{10,}$/.test(String(CFG.ADSENSE_CLIENT||""))) return; // slots ficam "Publicidade"
   const __t=(document.querySelector("#screen")||{}).innerText||""; const __ok=__t.length>40&&!["Carregando","Não consegui","não foi possível","Ninguém","Sem produtos","Sem resultado","Aguardando","Esperando","tente de novo","offline"].some(function(w){return __t.indexOf(w)>-1}); document.body.classList.toggle("ads-ready",__ok); if(!__ok) return; if(!document.querySelector('script[data-adsense]')){
     const s = document.createElement("script");
@@ -1572,6 +1578,10 @@ function initAds(){
     try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
   });
 }
+
+/* Aceite de cookies dado depois do carregamento: tenta ligar os
+   anúncios na hora (initAds revalida conteúdo renderizado). */
+window.addEventListener("tq:consent", ()=>{ try{ initAds(); }catch(e){} });
 
 /* ---------- Navegação / boot ---------- */
 function syncTabs(){

@@ -68,7 +68,7 @@
     } else {
       bar.innerHTML = `<div class="auth-user">
         <button class="auth-btn google" id="auth-signin"><span class="g" aria-hidden="true">G</span> Entrar com Google</button>
-        <span class="muted small">Salva seu foguinho, seu nick único e sua pontuação na conta. Sem entrar, dá pra jogar normal.</span></div>`;
+        <span class="muted small">Salva seu foguinho, seu nick único e sua pontuação na conta. Sem entrar, dá pra jogar normal. Ao entrar, vale a <a href="privacidade.html">Política de Privacidade</a>.</span></div>`;
       $("#auth-signin").onclick = signIn;
     }
   }
