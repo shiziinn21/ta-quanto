@@ -107,7 +107,7 @@ test("CLS: reserva da barra de login, banner fixo, imagem com dimensões", () =>
     const s = read(f);
     for (const img of s.matchAll(/<img class="pimg"[^>]*>/g)) {
       assert.match(img[0], /width="\d+" height="\d+"/, `${f} pimg com dimensões`);
-      assert.match(img[0], /alt=""/, `${f} pimg decorativa (nome ao lado)`);
+      assert.match(img[0], /alt="Foto de /, `${f} pimg com alt descritivo (nome do produto)`);
       assert.match(img[0], /decoding="async"/, f);
     }
   }
