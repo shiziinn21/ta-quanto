@@ -38,7 +38,7 @@
      Placeholder de VISITANTE (sem ícone, sem foto, sem conta) não é
      letra: é a logo do site, o "?" lima no círculo (pedido do Shi). */
   function guestLogoHtml(cls, style, size){
-    return `<span class="${cls} tq-avatar-logo" style="${style}" role="img" aria-label="Visitante"><span aria-hidden="true">?</span></span>`;
+    return `<span class="${cls} tq-avatar-logo" style="${style}" role="img" aria-label="Visitante"><svg viewBox="0 0 24 24" width="66%" height="66%" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.4"/><path d="M3.5 21c.6-4.6 4.1-7 8.5-7s7.9 2.4 8.5 7z"/></svg></span>`;
   }
   function avatarHtml(opts){
     opts = opts || {};

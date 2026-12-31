@@ -88,21 +88,18 @@ const MASK_SEP = {
 function maskGroup(intPart, sep){
   return intPart.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 }
-function formatMaskDigits(digits, cur=currency){
+/* O número digitado é o valor em moeda: "60" = 60,00. Centavos só quando
+   a pessoa digita o separador decimal. O milhar entra sozinho. */
+function maskTyped(raw, cur=currency){
   const sep = MASK_SEP[cur] || MASK_SEP.BRL;
-  if(CUR[cur].decimals===0){
-    const intPart = digits.replace(/^0+(?=\d)/,"") || "0";
-    return maskGroup(intPart, sep.group);
-  }
-  const padded = digits.padStart(3,"0");
-  const intPart = padded.slice(0,-2).replace(/^0+(?=\d)/,"") || "0";
-  return maskGroup(intPart, sep.group) + sep.dec + padded.slice(-2);
-}
-function maskCentsFromDigits(digits, cur=currency){
-  if(!digits) return 0;
-  const n = parseInt(digits,10);
-  if(!isFinite(n)) return 0;
-  return CUR[cur].decimals===0 ? n*100 : n;
+  const parts = String(raw||"").replace(/[^\d.,]/g,"").split(sep.group).join("").split(sep.dec);
+  const hasDec = CUR[cur].decimals!==0 && parts.length>1;
+  const frac = hasDec ? parts.slice(1).join("").slice(0,2) : "";
+  let int = parts[0].replace(/^0+(?=\d)/,"").slice(0,9);
+  if(!int && !hasDec) return {text:"", cents:0};
+  int = int || "0";
+  return { text: maskGroup(int, sep.group) + (hasDec ? sep.dec+frac : ""),
+    cents: Number(int)*100 + Number((frac+"00").slice(0,2)) };
 }
 function scoreFor(guessCents, priceCents){
   guessCents = Number(guessCents); priceCents = Number(priceCents);
@@ -198,8 +195,14 @@ function whatsappDailyUrl(saved, products){
   const lines = ["Tá Quanto? — rodada de hoje 📅",
     dailySquares(saved.guesses, products),
     `${saved.score.toLocaleString("pt-BR")} / 5.000 pts${p.streak?` · 🔥 ${p.streak} ${p.streak===1?"dia":"dias"}`:""}`,
-    "Consegue passar de mim? " + SITE_URL];
+    "Consegue passar de mim? " + siteUrl()];
   return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+}
+
+/* Um erro no texto de compartilhar nunca pode esconder o resultado. */
+function safeWhats(saved, products){
+  try{ return whatsappDailyUrl(saved, products); }
+  catch(e){ console.error(e); return "https://wa.me/"; }
 }
 
 async function loadCatalog(cur){
@@ -300,25 +303,48 @@ function dotsHtml(total, done){
 }
 function productCard(p, cur=currency, opts={}){
   const imgUrl = safeUrl(p.imageUrl);
-  const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="Foto de ${esc(p.name||"produto")}" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">` : "";
+  const img = imgUrl ? `<img class="pimg" src="${esc(imgUrl)}" alt="Foto de ${esc(displayName(p.name)||"produto")}" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">` : "";
   const badgeLabel = typeof opts==="string" ? opts : opts.difficultyLabel;
-  return `<div class="p-head">${img}<div class="p-info"><div class="cat-row"><span class="cat">${esc(p.category)}</span>${difficultyBadgeHtml(p, badgeLabel)}</div><div class="pname${[...p.name].length>64?" pname-long":""}">${esc(p.name)}</div>
+  return `<p class="tq-how">Veja o produto e chute o preço. Quanto mais perto, mais pontos.</p><div class="p-head">${img}<div class="p-info"><div class="cat-row"><span class="cat">${esc(p.category)}</span>${difficultyBadgeHtml(p, badgeLabel)}</div><div class="pname${[...displayName(p.name)].length>64?" pname-long":""}">${esc(displayName(p.name))}</div>
     ${p.priceNote?`<p class="source">Detalhe que muda o preço: <strong style="color:#fff">${esc(p.priceNote)}</strong></p>`:""}
     ${sourceSealHtml(p)}</div></div>
     <div class="bigq">${(CUR[cur]||CUR.BRL).symbol} ?</div>`;
 }
+function diffText(guessCents, priceCents){
+  const d = Math.round(Math.abs(guessCents-priceCents)/priceCents*100);
+  if(guessCents===priceCents) return "Na mosca: preço exato!";
+  if(!d) return "Menos de <b>1%</b> de diferença";
+  return `Você chutou <b>${d.toLocaleString("pt-BR")}% ${guessCents>priceCents?"acima":"abaixo"}</b> do preço`;
+}
+function revealPhoto(p){
+  const u = safeUrl(p.imageUrl);
+  return u ? `<img class="rv-img" src="${esc(u)}" alt="Foto de ${esc(displayName(p.name)||"produto")}" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">` : "";
+}
 function revealHtml(p, guessCents, cur=currency){
   const pts = scoreFor(guessCents, p.priceCents);
   const src = safeUrl(p.sourceUrl);
-  return `<div class="reveal" role="status" aria-live="polite"><div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div>
-    <div class="price">${fmt(p.priceCents,cur)}</div>
-    <p class="source">Seu chute: ${fmt(guessCents,cur)} · ${esc(p.store)} · conferido em ${fmtDate(p.collectedAt)}${p.priceNote?` · ${esc(p.priceNote)}`:""}
+  return `<div class="reveal" role="status" aria-live="polite">${revealPhoto(p)}<div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div>
+    <div class="rv-nums"><div><span class="rv-label">Seu chute</span><span class="rv-guess">${fmt(guessCents,cur)}</span></div>
+    <div><span class="rv-label">Preço real</span><span class="price">${fmt(p.priceCents,cur)}</span></div></div>
+    <p class="rv-diff">${diffText(guessCents,p.priceCents)}</p>
+    <p class="source">${esc(p.store)} · conferido em ${fmtDate(p.collectedAt)}${p.priceNote?` · ${esc(p.priceNote)}`:""}
     ${src?` · <a href="${esc(src)}" target="_blank" rel="noopener noreferrer nofollow">Ver fonte</a>`:""}</p></div>`;
 }
+/* Tira código de estoque do nome exibido (o modelo do produto fica). */
+function displayName(n){
+  return String(n||"")
+    .replace(/\s*\([A-Z]{2}\d{4}\)/g,"")
+    .replace(/\s*-\s*NT\d{6,}[A-Z]*/g,"")
+    .replace(/\s*-\s*[A-Z]{2}\d{4}\b(?:\s*-\s*\p{L}+)*$/u,"")
+    .replace(/\s*-\s*([A-Z]{3}\d{3})\s+\1\b/g,"")
+    .replace(/\s+[A-Z][a-z]\d{2,3}\.[A-Z]\d{2,}(?:\.[A-Z0-9]+)?\b/g,"")
+    .replace(/\s+-\s+\d{7,}\b/g,"")
+    .trim();
+}
 function guessFormHtml(btnLabel, cur=currency){
-  const ph = CUR[cur].decimals===0 ? "0" : "0" + MASK_SEP[cur].dec + "00";
+  const dec = CUR[cur].decimals!==0;
   return `<div class="guess-box"><label class="f" for="guess">Seu chute em ${CUR[cur].symbol}</label>
-    <input type="text" inputmode="numeric" id="guess" placeholder="${ph}" autocomplete="off" enterkeyhint="go" aria-describedby="guess-hint">
+    <input type="text" inputmode="${dec?"decimal":"numeric"}" id="guess" placeholder="0" autocomplete="off" enterkeyhint="go" aria-describedby="guess-hint">
     <p class="muted small" id="guess-hint" role="status" aria-live="polite"></p>
     <button class="btn" id="guess-btn">${btnLabel}</button></div>`;
 }
@@ -333,7 +359,7 @@ function bindGuess(onGuess, opts={}){
       const hint = $("#guess-hint");
       if(hint) hint.textContent = input.value
         ? "O chute precisa ser maior que zero."
-        : "Digita um valor pra chutar — só os números, a vírgula entra sozinha.";
+        : "Digita um valor pra chutar. Ex.: 60 é sessenta.";
       input.setAttribute("aria-invalid","true");
       try{ input.focus({preventScroll:true}); }catch(e){ input.focus(); }
       return;
@@ -345,7 +371,11 @@ function bindGuess(onGuess, opts={}){
     input.disabled = true;
     if(opts && opts.priceCents && window.TQ_recordGuess)
       TQ_recordGuess(g, opts.priceCents, opts.context || mode);
-    onGuess(g);
+    /* Botão vira barra de progresso antes da revelação. */
+    if(btn && opts.priceCents && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      btn.classList.add("tq-busy");
+      setTimeout(()=>{ if(input.isConnected) onGuess(g); }, 420);
+    } else onGuess(g);
   };
   $("#guess-btn").onclick = go;
   /* Modo digitando no mobile: ao focar o chute (teclado abre), o CSS
@@ -433,12 +463,18 @@ function bindGuess(onGuess, opts={}){
     });
   }
   if(guessBtn) guessBtn.addEventListener("pointerdown", e=>e.preventDefault());
-  input.addEventListener("input", ()=>{
+  input.addEventListener("input", e=>{
     input.removeAttribute("aria-invalid");
     const hint = $("#guess-hint"); if(hint) hint.textContent = "";
-    const digits = String(input.value||"").replace(/\D/g,"").slice(0,12);
-    input.dataset.cents = String(maskCentsFromDigits(digits, cur));
-    input.value = digits ? formatMaskDigits(digits, cur) : "";
+    const sep = MASK_SEP[cur] || MASK_SEP.BRL;
+    let raw = String(input.value||"");
+    /* "." digitado numa moeda de vírgula (ou o inverso) vira decimal. */
+    if(e && e.data===sep.group) raw = raw.slice(0,-1) + sep.dec;
+    else if(e && /paste|drop/i.test(e.inputType||""))
+      raw = raw.trim().replace(new RegExp("\\"+sep.group+"(\\d{1,2})$"), sep.dec+"$1");
+    const m = maskTyped(raw, cur);
+    input.dataset.cents = String(m.cents);
+    input.value = m.text;
     try{ input.setSelectionRange(input.value.length, input.value.length); }catch(e){}
   });
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
@@ -595,6 +631,11 @@ function dedupeRankingRows(rows){
     return true;
   });
 }
+function withTimeout(promise, ms=8000){
+  let t;
+  return Promise.race([promise, new Promise((_,no)=>{ t=setTimeout(()=>no(new Error("tempo esgotado")),ms); })])
+    .finally(()=>clearTimeout(t));
+}
 let dailySubmitBusy = false;
 async function submitDailyToRanking(score, dayKey=todayStr()){
   /* Idempotente: terminar a rodada grava UMA vez por dia/moeda.
@@ -611,7 +652,7 @@ async function submitDailyToRanking(score, dayKey=todayStr()){
     const p = player();
     if(window.TQ_AUTH && TQ_AUTH.loggedIn){
       // Logado: pontuação fica na conta do Google (uma linha por dia/moeda).
-      await TQ_AUTH.saveDaily(score, currency, dayKey);
+      await withTimeout(TQ_AUTH.saveDaily(score, currency, dayKey));
     } else if(sbOn()){
       await sb("daily_results",{method:"POST",body:JSON.stringify({
         player_name:p.name||"Jogador anônimo", currency, play_date:dayKey, score })});
@@ -656,10 +697,10 @@ async function renderRanking(){
   // esperava duas idas ao servidor em fila).
   const geralPromise = (!geral && window.TQ_MODOS &&
       window.TQ_AUTH && TQ_AUTH.fetchRanking)
-    ? TQ_AUTH.fetchRanking(cur, day, true).catch(()=>null) : null;
+    ? withTimeout(TQ_AUTH.fetchRanking(cur, day, true)).catch(()=>null) : null;
   // Ranking por conta: nome lido do profiles (renomeou, mudou aqui).
   if(window.TQ_AUTH && TQ_AUTH.fetchRanking){
-    try{ rows = await TQ_AUTH.fetchRanking(cur, day, geral); }catch(e){}
+    try{ rows = await withTimeout(TQ_AUTH.fetchRanking(cur, day, geral)); }catch(e){}
   }
   let rankingError = false;
   if(!rows && sbOn() && !geral){
@@ -692,7 +733,7 @@ async function renderRanking(){
     el.innerHTML = '<p class="muted small">' + (rankingError
       ? (navigator.onLine===false
           ? "Ranking indisponível offline — o jogo continua normal."
-          : "Não consegui atualizar o ranking agora — confere a internet. O jogo continua normal.")
+          : "Ranking indisponível agora — o jogo continua normal.")
       : "Ninguém no ranking de hoje ainda. Seja o primeiro!") + '</p>';
     return;
   }
@@ -733,7 +774,7 @@ function renderDaily(){
       <p class="muted">Você fez <strong style="color:var(--lime)">${saved.score.toLocaleString("pt-BR")} pts</strong> de 5.000.</p>
       <div class="next-countdown"><span aria-hidden="true">⏳</span><span class="cd-time" id="next-countdown-time" role="timer" aria-label="Tempo até a próxima rodada">--:--:--</span><span class="cd-label">pra próxima rodada do dia<br>volta amanhã e mantém o foguinho 🔥</span></div>
       <div class="next-steps">
-      <a class="btn whats-share" id="share-whats" target="_blank" rel="noopener" href="${esc(whatsappDailyUrl(saved, products))}">Desafiar no WhatsApp (sem spoiler)</a>
+      <a class="btn whats-share" id="share-whats" target="_blank" rel="noopener" href="${esc(safeWhats(saved, products))}">Desafiar no WhatsApp (sem spoiler)</a>
       <button class="btn secondary" id="share-daily">Compartilhar resultado</button>
       <button class="btn secondary" id="go-duel">Desafiar um amigo no duelo ⚔️</button>
       <button class="btn secondary" id="go-free">Jogar modo livre</button></div>
@@ -801,7 +842,7 @@ function renderDaily(){
       guesses.push(g); i++;
       store.set(key,{done:false,guesses});
       $("#screen").innerHTML = `<div class="card"><div class="muted small">Produto ${i} de 5</div>${dotsHtml(5,i)}
-        <div class="cat">${esc(p.category)}</div><div class="pname">${esc(p.name)}</div>${revealHtml(p,g)}
+        <div class="cat">${esc(p.category)}</div><div class="pname">${esc(displayName(p.name))}</div>${revealHtml(p,g)}
         <button class="btn" id="next">${i>=5?"Ver resultado":"Próximo produto"}</button></div>
         <div class="ad-slot" data-ad-slot="daily-reveal">Publicidade</div>`;
       $("#next").onclick = step; initAds();
@@ -821,7 +862,7 @@ const FREE_DIFF_OPTIONS = [
   {key:"dificil",  label:"Difícil",  desc:"médios e difíceis"},
   {key:"absurdos", label:"Absurdos", desc:"só os difíceis/absurdos"}
 ];
-let freeCats = new Set(), freeSeen = [], freeScore = 0, freeCount = 0;
+let freeCats = new Set(), freeSeen = [], freeScore = 0, freeCount = 0, freeCatsOpen = false;
 let freeDifficulty = (()=>{ const core = tqCore();
   const saved = store.get("free_difficulty","normal");
   return core && core.normalizeFreeDifficulty
@@ -863,15 +904,16 @@ function renderFreeSetup(message){
     <div class="chips" role="group" aria-labelledby="free-diff-label">${FREE_DIFF_OPTIONS.map(o=>
       `<button class="chip ${o.key===freeDifficulty?"on":""}" data-diff="${o.key}" aria-pressed="${o.key===freeDifficulty}">${o.label}</button>`).join("")}</div>
     <p class="muted small">${opt.label}: ${opt.desc}.</p>
-    <div class="f" id="free-cat-label">Categorias</div>
+    <details class="cats" ${freeCatsOpen?"open":""}><summary id="free-cat-label">Categorias <span>${freeCats.size===0?"todas":freeCats.size===1?"1 marcada":freeCats.size+" marcadas"}</span></summary>
     <div class="chips" role="group" aria-labelledby="free-cat-label"><button class="chip ${freeCats.size===0?"on":""}" data-cat="__all" aria-pressed="${freeCats.size===0}">Todas (${inDiff.length})</button>
-    ${categories.map(c=>`<button class="chip ${freeCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${freeCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
+    ${categories.filter(c=>counts[c]>0||freeCats.has(c)).map(c=>`<button class="chip ${freeCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${freeCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div></details>
     ${empty
       ? `<p class="setup-warn" role="alert">Nenhum produto ${esc(opt.desc)} ${freeCats.size?"nas categorias marcadas":"nesta moeda"} — nessa combinação não tem o que sortear. Troca a dificuldade ou as categorias, ou usa um atalho:</p>
          ${canNormal?`<button class="btn secondary" id="free-fallback-normal">Jogar no Normal${freeCats.size?" nessas categorias":""}</button>`:""}
          ${canAllCats?`<button class="btn secondary" id="free-fallback-all">Ver todas as categorias em ${opt.label}</button>`:""}`
       : `<p class="muted small">${pool.length} ${pool.length===1?"produto":"produtos"} nessa combinação.</p>`}
-    <button class="btn" id="free-start" ${empty?"disabled":""}>Começar</button></div>`;
+    <div class="free-go"><button class="btn" id="free-start" ${empty?"disabled":""}>Começar</button></div></div>`;
+  const det = $("#screen .cats"); if(det) det.ontoggle = ()=>{ freeCatsOpen = det.open; };
   document.querySelectorAll("[data-diff]").forEach(ch=>ch.onclick=()=>{
     freeDifficulty = ch.dataset.diff;
     store.set("free_difficulty", freeDifficulty);
@@ -907,7 +949,7 @@ function renderFreeNext(){
   bindGuess(g=>{
     const pts = scoreFor(g,p.priceCents); freeScore+=pts; freeCount++;
     const pl = player(); pl.freePoints=(pl.freePoints||0)+pts; pl.totalPoints=(pl.totalPoints||0)+pts; savePlayer(pl);
-    $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(p.name)}</div>
+    $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(displayName(p.name))}</div>
       ${revealHtml(p,g)}<button class="btn" id="next">Próximo produto</button>
       <button class="btn secondary" id="change-cats">Trocar categorias/dificuldade</button></div>
       <div class="ad-slot" data-ad-slot="free-reveal">Publicidade</div>`;
@@ -998,7 +1040,7 @@ function renderDuelSetup(){
     <div class="f" id="duel-cat-label">Categorias do duelo</div>
     <p class="muted small">Só produtos fáceis e médios no duelo — absurdo fica pro modo livre. O número é quantos podem cair.</p>
     <div class="chips" role="group" aria-labelledby="duel-cat-label"><button class="chip ${duelCats.size===0?"on":""}" data-cat="__all" aria-pressed="${duelCats.size===0}">Todas</button>
-    ${categories.map(c=>`<button class="chip ${duelCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${duelCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
+    ${categories.filter(c=>counts[c]>0||duelCats.has(c)).map(c=>`<button class="chip ${duelCats.has(c)?"on":""}" data-cat="${esc(c)}" aria-pressed="${duelCats.has(c)}">${esc(c)} (${counts[c]})</button>`).join("")}</div>
     <div class="f" id="duel-size-label">Quantos produtos?</div>
     <div class="chips" role="group" aria-labelledby="duel-size-label">
       <button class="chip ${duelSize===5?"on":""}" data-size="5" aria-pressed="${duelSize===5}">5 produtos</button>
@@ -1234,7 +1276,7 @@ function playDuel(duel, role, products){
     bindGuess(g=>{
       guesses.push(g); i++;
       store.set(progKey, guesses);
-      $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(p.name)}</div>
+      $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(displayName(p.name))}</div>
         ${revealHtml(p,g,duel.currency)}<button class="btn" id="next">${i>=products.length?"Fechar duelo":"Próximo"}</button></div>`;
       $("#next").onclick = step;
     }, {cur:duel.currency, priceCents:p.priceCents, context:"duel"});
@@ -1612,7 +1654,7 @@ async function setMode(m, opts={}){
     const url = location.pathname + (m==="daily" ? "" : "?modo="+m);
     history.pushState({modo:m}, "", url);
   }
-  $("#screen").innerHTML = '<div class="card"><p class="muted" role="status">Carregando produtos…</p></div>';
+  $("#screen").innerHTML = '<div class="card tq-skeleton"><p class="muted" role="status">Carregando produtos…</p><div class="sk sk-img" aria-hidden="true"></div><div class="sk sk-line" aria-hidden="true"></div><div class="sk sk-line short" aria-hidden="true"></div></div>';
   try{ catalog = await loadCatalog(currency); }
   catch(e){
     if(seq!==navSeq) return;
@@ -1621,12 +1663,19 @@ async function setMode(m, opts={}){
       : "Não consegui carregar o catálogo. Confere a internet e tenta de novo."}</p><button class="btn" id="retry-load">Tentar de novo</button></div>`;
     const rb = $("#retry-load"); if(rb) rb.onclick = ()=>setMode(m); return; }
   if(seq!==navSeq) return; // clique rápido em outra aba/moeda: descarta
-  $("#hero-sub").textContent = `${catalog.length} produtos reais de ${CUR[currency].label}, preços com loja e fonte. Chute perto e faça pontos.`;
-  if(m==="daily") renderDaily();
-  else if(m==="free") renderFreeSetup();
-  else if(m==="duel") renderDuelSetup();
-  else if(window.TQ_MODOS_UI) TQ_MODOS_UI.render(m);
-  else renderDaily();
+  const from = {BRL:"do Brasil",USD:"dos Estados Unidos",JPY:"do Japão",EUR:"de Portugal",GBP:"do Reino Unido"}[currency];
+  $("#hero-sub").textContent = `${catalog.length} produtos reais ${from}, preços com loja e fonte. Chute perto e faça pontos.`;
+  try{
+    if(m==="daily") renderDaily();
+    else if(m==="free") renderFreeSetup();
+    else if(m==="duel") renderDuelSetup();
+    else if(window.TQ_MODOS_UI) TQ_MODOS_UI.render(m);
+    else renderDaily();
+  }catch(e){
+    console.error(e);
+    $("#screen").innerHTML = `<div class="card" role="alert"><p>Essa tela não abriu. Tenta de novo.</p><button class="btn" id="retry-load">Tentar de novo</button></div>`;
+    const rb = $("#retry-load"); if(rb) rb.onclick = ()=>setMode(m);
+  }
   renderRanking();
 }
 async function boot(){

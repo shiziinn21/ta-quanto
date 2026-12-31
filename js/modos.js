@@ -698,8 +698,8 @@
     const {item, origin, target} = picks[i];
     $("#screen").innerHTML = `<div class="card"><div class="muted small">🕰️ História do preço · produto ${i+1} de ${picks.length}</div>
       ${dotsHtml(picks.length,i)}
-      <div class="p-head">${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="Foto de ${esc(item.name||"produto")}" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">`:""}<div class="p-info"><div class="cat">${esc(item.category||"História")}</div>
-      <div class="pname${[...item.name].length>64?" pname-long":""}">${esc(item.name)}</div>
+      <div class="p-head">${safeUrl(item.imageUrl)?`<img class="pimg" src="${esc(safeUrl(item.imageUrl))}" alt="Foto de ${esc(displayName(item.name)||"produto")}" width="560" height="560" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r=1'}">`:""}<div class="p-info"><div class="cat">${esc(item.category||"História")}</div>
+      <div class="pname${[...displayName(item.name)].length>64?" pname-long":""}">${esc(displayName(item.name))}</div>
       ${item.note?`<p class="source">${esc(item.note)}</p>`:""}</div></div>
       <div class="history-then"><div class="muted small">Em ${origin.year} custava</div>
         <div class="then-price">${fmt(origin.priceCents,"BRL")}</div>
@@ -712,13 +712,13 @@
       const pts = scoreFor(g, target.priceCents);
       const ordered = [origin,target].sort((a,b)=>a.year-b.year);
       $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(item.category||"História")}</div>
-        <div class="pname">${esc(item.name)}</div>
-        <div class="reveal" role="status" aria-live="polite"><div class="band">${bandFor(g,target.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div></div>
+        <div class="pname">${esc(displayName(item.name))}</div>
+        <div class="reveal" role="status" aria-live="polite">${revealPhoto(item)}<div class="band">${bandFor(g,target.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div></div>
         <div class="history-reveal-grid">
           ${historyPriceBox("Em "+ordered[0].year, ordered[0])}
           ${historyPriceBox("Em "+ordered[1].year, ordered[1])}
         </div>
-        <p class="source">Seu chute para ${target.year}: ${fmt(g,"BRL")}</p>
+        <p class="source">Seu chute para ${target.year}: ${fmt(g,"BRL")}</p><p class="rv-diff">${diffText(g,target.priceCents)}</p>
         <button class="btn" id="next">${i+1>=picks.length?"Ver resultado":"Próximo produto"}</button></div>
         <div class="ad-slot" data-ad-slot="history-reveal">Publicidade</div>`;
       document.getElementById("next").onclick = ()=>playHistory(picks, i+1, guesses);
