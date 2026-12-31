@@ -1,0 +1,126 @@
+/* Tá Quanto? — acabamentos (carrega por último). */
+.mode-abbr{display:none}
+.tq-how{display:none}
+
+/* Aba deslizante */
+nav.modes.has-ind{position:relative}
+nav.modes .mode-ind{position:absolute;left:0;top:0;border-radius:16px;background:var(--lime);pointer-events:none;z-index:0;
+  transition:transform .45s cubic-bezier(.34,1.45,.64,1),width .3s ease,height .2s ease}
+nav.modes.has-ind:not(#_) button{position:relative;z-index:1}
+nav.modes.has-ind:not(#_) button.active{background:transparent;border-color:transparent;color:var(--lime-dark);box-shadow:none}
+
+/* Navbar que recolhe */
+header.top{position:sticky;top:0;z-index:40;transition:transform .25s ease,background-color .2s ease}
+header.top.tq-stuck{background:rgba(0,0,0,.94)}
+header.top.tq-hide{transform:translateY(-120%)}
+header.top:focus-within{transform:none}
+body:has(#screen .guess-box) header.top{position:static;transform:none}
+@media(min-width:1024px){ #ranking-card{top:84px} }
+
+/* Scrollbar fina */
+@media(hover:hover){
+  html{scrollbar-width:thin;scrollbar-color:#333 transparent}
+  html:hover{scrollbar-color:#4a5a22 transparent}
+}
+
+/* Entrada suave das telas (só opacidade: não mexe na âncora) */
+#screen>.card{animation:tq-fade .28s ease both}
+@keyframes tq-fade{from{opacity:.25}to{opacity:1}}
+
+/* Shimmer */
+.sk{border-radius:14px;margin-top:12px;height:14px}
+.sk-img{height:180px}.sk-line.short{width:55%}
+.sk,img.tq-loading:not(#_){background:linear-gradient(100deg,#1a1a1a 35%,#2b2b2b 50%,#1a1a1a 65%) 0 0/300% 100%;animation:tq-shimmer 1.2s linear infinite}
+@keyframes tq-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+
+/* Botão vira progresso */
+.btn.tq-busy:not(#_),.btn.tq-busy:disabled{opacity:1;background:linear-gradient(var(--lime),var(--lime)) 0 0/0 100% no-repeat,#2c3d0c;color:#fff;text-shadow:0 1px 2px #000;animation:tq-fill .42s ease-out forwards}
+@keyframes tq-fill{to{background-size:100% 100%}}
+
+/* Revelação */
+.reveal .rv-img{display:block;width:100%;height:clamp(96px,21svh,240px);object-fit:contain;background:#fff;border-radius:16px;padding:8px;margin:4px 0 10px}
+.reveal .band{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;font-size:26px}
+.reveal .band span{white-space:nowrap}
+.reveal .tq-termo-rotulo{display:none}
+.rv-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rv-nums>div{border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-width:0}
+.rv-nums>div+div{border-color:var(--lime)}
+.rv-label{display:block;color:var(--muted);font-size:12px}
+.rv-guess,.reveal .rv-nums .price{display:block;margin:2px 0 0;font-size:clamp(20px,6.2vw,30px)!important;font-weight:900;line-height:1.15;letter-spacing:-.5px;overflow-wrap:anywhere}
+.rv-diff{margin:8px 0 4px;font-size:15px}
+.rv-diff b{color:var(--lime)}
+
+/* Modo livre */
+.cats{border:1px solid var(--line);border-radius:14px;padding:0 12px;margin:14px 0 6px}
+.cats summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.cats summary span{color:var(--lime);font-weight:700;font-size:13px;margin-left:auto}
+.cats summary::after{content:"▾"}
+.cats[open] summary::after{content:"▴"}
+.free-go{position:sticky;bottom:0;padding:8px 0;margin-top:10px;background:var(--panel);z-index:2}
+.free-go .btn{margin-top:0}
+
+/* Como jogar */
+.steps{list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));counter-reset:s}
+.steps li{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--panel)}
+.steps li>span{display:block;font-size:28px;margin-bottom:6px}
+.prose .steps p{margin:4px 0 0;font-size:14px}
+.modes-help{margin-top:12px}
+.modes-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--lime);font-weight:700}
+
+/* Rodapé */
+.footer-big{font-weight:900;letter-spacing:-.06em;line-height:.9;color:#fff;font-size:clamp(52px,17vw,170px);text-align:center;white-space:nowrap;margin:28px 0 6px;user-select:none}
+.footer-big b{color:var(--lime)}
+.footer-col a{transition:color .18s ease}
+.footer-col a:hover,#pill-streak:hover{color:var(--lime)}
+
+/* Celular: barrinha flutuante de vidro (só aqui há vidro) */
+@media(max-width:699px) and (min-height:501px){
+  .tq-how{display:block;font-size:13px;line-height:1.3;color:var(--muted);margin:0 0 6px}
+  .wrap{padding-bottom:104px}
+  nav.modes.modes:not(#_):not(#__){position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0;padding:5px;overflow:visible;
+    border-radius:26px;border:1px solid rgba(255,255,255,.16);background:rgba(34,34,34,.62);
+    -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.55)}
+  nav.modes.modes:not(#_):not(#__) button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;grid-column:auto;
+    min-width:0;min-height:50px;padding:4px 0;font-size:10.5px;line-height:1.1;background:transparent;border-color:transparent;border-radius:21px;white-space:nowrap}
+  nav.modes.modes:not(#_):not(#__) button:not(.active){color:#fff}
+  nav.modes.modes:not(#_):not(#__) button.active{color:var(--lime-dark)}
+  nav.modes.modes:not(#_):not(#__) .mode-ico{display:block;font-size:18px;margin:0}
+  nav.modes:not(#_) .mode-sub{display:none!important}
+  nav.modes:not(#_) .mode-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  nav.modes:not(#_) .mode-abbr{display:block}
+  nav.modes .mode-ind{border-radius:21px}
+  body.tq-typing nav.modes.modes:not(#_):not(#__){display:none}
+  body:has(#screen .guess-box) .wrap{padding-bottom:80px}
+  body:not(.tq-typing) #screen .card:has(.guess-box){max-height:calc(100svh - 132px)}
+  body:not(.tq-typing) #screen .card:has(.reveal){max-height:none;overflow:visible}
+  #screen .card:has(.reveal) #next{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:3}
+  .free-go{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .tq-toast:not(#_),.icon-unlock-toast:not(#_){bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:699px) and (max-height:700px){
+  .tq-how{font-size:12px;margin-bottom:4px}
+  .reveal .rv-img{height:clamp(80px,17svh,130px)}
+}
+@media(max-width:699px) and (max-height:600px){ .tq-how{display:none} }
+body.tq-typing .tq-how{display:none}
+
+@media(min-width:700px){
+  nav.modes .mode-name{display:inline}
+  body:has(#screen .guess-box) .col-main nav.modes:not(#_){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:6px}
+  body:has(#screen .guess-box) .col-main nav.modes:not(#_) button{grid-column:auto;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:6px 2px;font-size:12px;white-space:normal;border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  nav.modes .mode-ind,header.top{transition:none}
+  #screen>.card,.sk,img.tq-loading:not(#_){animation:none}
+}
+
+.logo{white-space:nowrap;flex:none}
+@media(max-width:380px){ header.top{gap:6px} header.top .pills{gap:5px;flex-wrap:nowrap} #pill-streak{padding:6px 9px} }
+@media(min-width:700px){ .reveal .rv-img{height:clamp(90px,19svh,200px)} }
+@media(min-width:1024px) and (min-height:501px){
+  #screen .card:has(.reveal) .reveal{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:20px;align-content:start}
+  #screen .card:has(.reveal) .reveal>*{grid-column:2;min-width:0}
+  #screen .card:has(.reveal) .reveal>.rv-img{grid-column:1;grid-row:1/span 6;height:auto;aspect-ratio:1/1;max-height:42svh;margin:0;align-self:start}
+}
