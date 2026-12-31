@@ -7,6 +7,7 @@
 <meta name="description" content="Jogue o Tá Quanto?: adivinhe o preço real de produtos de verdade, com loja e fonte. Rodada diária, modo livre, duelo com amigos e ranking. Sem cadastro.">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://ta-quanto-inky.vercel.app/">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -38,6 +39,7 @@
 <link rel="stylesheet" href="css/evolucao.css">
 <link rel="stylesheet" href="css/rodada.css">
 <link rel="stylesheet" href="css/cookies.css">
+  <link rel="stylesheet" href="css/acabamento.css">
 </head>
 <body>
 <a class="skip-link" href="#screen">Pular para o jogo</a>
@@ -87,12 +89,12 @@
   <div id="auth-bar"></div>
 
   <nav class="modes" aria-label="Modos de jogo">
-    <button id="tab-daily" aria-pressed="true" class="active mode-daily-hero"><span class="mode-ico" aria-hidden="true">📅</span>Rodada do dia<span class="mode-sub">jogo de hoje · 5 produtos · todo mundo joga os mesmos</span></button>
-    <button id="tab-weekly" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🏆</span>Desafio da semana<span class="mode-sub">tema fechado</span></button>
-    <button id="tab-free" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🎲</span>Modo livre<span class="mode-sub">você escolhe</span></button>
-    <button id="tab-duel" aria-pressed="false"><span class="mode-ico" aria-hidden="true">⚔️</span>Duelo<span class="mode-sub">com código</span></button>
-    <button id="tab-flash" aria-pressed="false"><span class="mode-ico" aria-hidden="true">⚡</span>Relâmpago<span class="mode-sub">pessoa aleatória</span></button>
-    <button id="tab-history" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🕰️</span>História do preço<span class="mode-sub">quanto custava?</span></button>
+    <button id="tab-daily" aria-pressed="true" class="active mode-daily-hero"><span class="mode-ico" aria-hidden="true">📅</span><span class="mode-name">Rodada do dia</span><span class="mode-abbr" aria-hidden="true">Dia</span><span class="mode-sub">jogo de hoje · 5 produtos · todo mundo joga os mesmos</span></button>
+    <button id="tab-weekly" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🏆</span><span class="mode-name">Desafio da semana</span><span class="mode-abbr" aria-hidden="true">Semana</span><span class="mode-sub">tema fechado</span></button>
+    <button id="tab-free" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🎲</span><span class="mode-name">Modo livre</span><span class="mode-abbr" aria-hidden="true">Livre</span><span class="mode-sub">você escolhe</span></button>
+    <button id="tab-duel" aria-pressed="false"><span class="mode-ico" aria-hidden="true">⚔️</span><span class="mode-name">Duelo</span><span class="mode-abbr" aria-hidden="true">Duelo</span><span class="mode-sub">com código</span></button>
+    <button id="tab-flash" aria-pressed="false"><span class="mode-ico" aria-hidden="true">⚡</span><span class="mode-name">Relâmpago</span><span class="mode-abbr" aria-hidden="true">Relâmp.</span><span class="mode-sub">pessoa aleatória</span></button>
+    <button id="tab-history" aria-pressed="false"><span class="mode-ico" aria-hidden="true">🕰️</span><span class="mode-name">História do preço</span><span class="mode-abbr" aria-hidden="true">História</span><span class="mode-sub">quanto custava?</span></button>
   </nav>
 
   <main id="screen" tabindex="-1"><div class="card"><p class="muted" role="status">Carregando produtos…</p></div></main>
@@ -103,8 +105,14 @@
 
   <section class="prose">
     <h2>Como jogar</h2>
-    <p>Todo dia entram 5 produtos reais e famosos, um de cada área — tecnologia, mercado, bebida, beleza, casa e mais — 3 fáceis e 2 médios, sem item absurdo. Você vê o produto, a loja de onde o valor foi tirado e a data da conferência, mas não o preço. Chute quanto custa: quanto mais perto do preço real, mais pontos (até 1.000 por produto).</p>
+    <ol class="steps">
+      <li><span aria-hidden="true">👀</span><strong>Veja o produto</strong><p>5 produtos reais por dia, com loja e data da conferência. O preço fica escondido.</p></li>
+      <li><span aria-hidden="true">💬</span><strong>Chute o preço</strong><p>Digite o valor. 60 é sessenta; centavos, só com vírgula.</p></li>
+      <li><span aria-hidden="true">🎯</span><strong>Faça pontos</strong><p>Quanto mais perto, mais pontos: até 1.000 por produto.</p></li>
+    </ol>
+    <details class="modes-help"><summary>Como funciona cada modo</summary>
     <p>No modo livre você escolhe as categorias e a dificuldade — Fácil, Normal, Difícil ou Absurdos, para quem quer os itens nichados. No desafio da semana, o tema é fechado, vale ranking próprio e até metade pode ser difícil. No duelo, você manda o código para um amigo; no relâmpago, enfrenta uma pessoa aleatória em um produto só — nos dois, só produtos fáceis e médios. Na História do preço, você chuta quanto um produto custava em outro ano — ou quanto custa hoje. Troque a moeda para jogar com produtos e preços dos Estados Unidos, do Japão, de Portugal e do Reino Unido.</p>
+    </details>
   </section>
 
   <div class="ad-slot" data-ad-slot="footer">Publicidade</div>
@@ -130,6 +138,7 @@
       </div>
       <div class="footer-seal"><b>tá quanto<i>?</i></b>um jogo diário de chutar preços</div>
     </div>
+    <div class="footer-big" aria-hidden="true">tá quanto<b>?</b></div>
     <div class="footer-bottom">
       <span>© 2026 Tá Quanto? · feito no Brasil <span aria-hidden="true">🇧🇷</span></span>
       <span>Preços coletados nas lojas indicadas, na data de cada produto — podem mudar depois da coleta.</span>
@@ -147,5 +156,6 @@
 <script defer src="js/perfil.js"></script>
 <script defer src="js/polish.js"></script>
 <script defer src="js/termometro.js"></script>
+<script defer src="js/acabamento.js"></script>
 </body>
 </html>
