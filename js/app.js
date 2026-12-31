@@ -444,6 +444,12 @@ function bindGuess(onGuess, opts={}){
       else if(vv.height > vvFullH) vvFullH = vv.height;
       const el = document.getElementById("guess");
       if(!el || document.activeElement !== el) return;
+      /* Teclado fechado pelo "voltar" do Android: o campo segue com
+         foco, então desfaz o modo digitando aqui. */
+      if(vv.height > vvFullH * 0.9){ clearTimeout(vvTimer);
+        document.body.classList.remove("tq-typing");
+        document.documentElement.style.removeProperty("--tq-vvh");
+        return; }
       /* Teclado abriu sem toque no campo (focus programático):
          a área visível encolheu — compacta do mesmo jeito. */
       if(vv.height < vvFullH * 0.82)
