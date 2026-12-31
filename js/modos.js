@@ -713,7 +713,7 @@
       const ordered = [origin,target].sort((a,b)=>a.year-b.year);
       $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(item.category||"História")}</div>
         <div class="pname">${esc(displayName(item.name))}</div>
-        <div class="reveal" role="status" aria-live="polite">${revealPhoto(item)}<div class="band">${bandFor(g,target.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div></div>
+        <div class="reveal" role="status" aria-live="polite" data-g="${g}" data-p="${target.priceCents}">${revealPhoto(item)}<div class="band">${bandFor(g,target.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div></div>
         <div class="history-reveal-grid">
           ${historyPriceBox("Em "+ordered[0].year, ordered[0])}
           ${historyPriceBox("Em "+ordered[1].year, ordered[1])}
@@ -1141,7 +1141,7 @@
     const title = winner==="tie" ? "Empate! 🤝" : winner===role ? "🏆 Você ganhou o relâmpago!" : `⚡ ${esc(rivalName)} ganhou dessa vez`;
     $("#screen").innerHTML = `<div class="card"><h2 style="margin-top:0">${title}</h2>
       <div class="cat">${esc(product.category)}</div><div class="pname">${esc(product.name)}</div>
-      <div class="reveal" role="status" aria-live="polite"><div class="price">${fmt(match.price_cents, match.currency)}</div>
+      <div class="reveal" role="status" aria-live="polite" data-g="${Number(myGuess)||0}" data-p="${Number(match.price_cents)||0}"><div class="price">${fmt(match.price_cents, match.currency)}</div>
       <div class="source-seal"><span class="seal-tag" aria-hidden="true">🏷️</span><span>Valor tirado de: <strong>${esc(product.store||"")}</strong>${product.collectedAt?` <span class="seal-date">· conferido em ${fmtDate(product.collectedAt)}</span>`:""}</span></div></div>
       <table class="rank"><tr><th scope="col">Jogador</th><th scope="col">Chute</th><th scope="col">Pontos</th></tr>
       <tr class="me"><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:myNameNow,icon:role==="a"?match.player_a_icon:match.player_b_icon,size:26}):""}${esc(myNameNow)} <span class="you">você</span></td><td>${fmt(myGuess,match.currency)}</td><td>${scoreFor(myGuess,match.price_cents)}</td></tr>

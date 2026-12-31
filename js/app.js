@@ -323,7 +323,7 @@ function revealPhoto(p){
 function revealHtml(p, guessCents, cur=currency){
   const pts = scoreFor(guessCents, p.priceCents);
   const src = safeUrl(p.sourceUrl);
-  return `<div class="reveal" role="status" aria-live="polite">${revealPhoto(p)}<div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div>
+  return `<div class="reveal" role="status" aria-live="polite" data-g="${Number(guessCents)}" data-p="${Number(p.priceCents)}">${revealPhoto(p)}<div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div>
     <div class="rv-nums"><div><span class="rv-label">Seu chute</span><span class="rv-guess">${fmt(guessCents,cur)}</span></div>
     <div><span class="rv-label">Preço real</span><span class="price">${fmt(p.priceCents,cur)}</span></div></div>
     <p class="rv-diff">${diffText(guessCents,p.priceCents)}</p>
@@ -371,6 +371,7 @@ function bindGuess(onGuess, opts={}){
     input.disabled = true;
     if(opts && opts.priceCents && window.TQ_recordGuess)
       TQ_recordGuess(g, opts.priceCents, opts.context || mode);
+    if(window.TQ_som) TQ_som.chute();
     /* Botão vira barra de progresso antes da revelação. */
     if(btn && opts.priceCents && !matchMedia("(prefers-reduced-motion: reduce)").matches){
       btn.classList.add("tq-busy");
