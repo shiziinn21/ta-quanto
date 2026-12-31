@@ -437,6 +437,38 @@ function bindGuess(onGuess, opts={}){
     window.__tqVvBound = true;
     let vvTimer = null, vvFullH = window.visualViewport.height,
         vvFullW = window.visualViewport.width;
+    /* Teclado fechado = falta pouco pra altura cheia. A folga cobre a
+       barra de endereços (Android), que volta junto e come ~8–15% da
+       tela: um teclado é bem maior que isso. kbH (menor altura vista
+       digitando) pega também o caso da altura cheia estar inflada. */
+    let kbH = null, typingSince = 0;
+    const kbClosed = ()=>{
+      const h = window.visualViewport.height;
+      const limit = Math.min(150, vvFullH * 0.3);
+      return vvFullH - h < limit || (kbH !== null && h - kbH >= limit);
+    };
+    const exitTyping = ()=>{
+      clearTimeout(vvTimer); kbH = null;
+      document.body.classList.remove("tq-typing");
+      document.documentElement.style.removeProperty("--tq-vvh");
+    };
+    /* Rede de segurança: rolar ou tocar fora do card com o teclado já
+       fechado desliga o modo digitando (mesmo sem evento de resize). */
+    const safety = e=>{
+      if(!document.body.classList.contains("tq-typing")) return;
+      const el = document.getElementById("guess");
+      const card = el && el.closest(".card");
+      if(e.type==="pointerdown" && card && card.contains(e.target)) return;
+      /* logo após o toque no campo o teclado ainda está subindo */
+      if(Date.now() - typingSince < 700) return;
+      if(kbClosed()) exitTyping();
+    };
+    document.addEventListener("pointerdown", safety, {passive:true});
+    document.addEventListener("touchmove", safety, {passive:true});
+    document.addEventListener("focusin", e=>{
+      if(e.target.id==="guess") typingSince = Date.now(); });
+    document.addEventListener("pointerdown", e=>{
+      if(e.target.id==="guess") typingSince = Date.now(); }, {passive:true});
     window.visualViewport.addEventListener("resize", ()=>{
       const vv = window.visualViewport;
       if(Math.abs(vv.width - vvFullW) > 40){ vvFullW = vv.width;
@@ -446,15 +478,13 @@ function bindGuess(onGuess, opts={}){
       if(!el || document.activeElement !== el) return;
       /* Teclado fechado pelo "voltar" do Android: o campo segue com
          foco, então desfaz o modo digitando aqui. */
-      if(vv.height > vvFullH * 0.9){ clearTimeout(vvTimer);
-        document.body.classList.remove("tq-typing");
-        document.documentElement.style.removeProperty("--tq-vvh");
-        return; }
+      if(kbClosed()){ exitTyping(); return; }
       /* Teclado abriu sem toque no campo (focus programático):
          a área visível encolheu — compacta do mesmo jeito. */
       if(vv.height < vvFullH * 0.82)
         document.body.classList.add("tq-typing");
       if(!document.body.classList.contains("tq-typing")) return;
+      kbH = kbH === null ? vv.height : Math.min(kbH, vv.height);
       document.documentElement.style.setProperty(
         "--tq-vvh", Math.round(vv.height) + "px");
       clearTimeout(vvTimer);
