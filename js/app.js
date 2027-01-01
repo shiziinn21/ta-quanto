@@ -346,8 +346,79 @@ function guessFormHtml(btnLabel, cur=currency){
   return `<div class="guess-box"><label class="f" for="guess">Seu chute em ${CUR[cur].symbol}</label>
     <input type="text" inputmode="${dec?"decimal":"numeric"}" id="guess" placeholder="0" autocomplete="off" enterkeyhint="go" aria-describedby="guess-hint">
     <p class="muted small" id="guess-hint" role="status" aria-live="polite"></p>
-    <button class="btn" id="guess-btn">${btnLabel}</button></div>`;
+    <button class="btn" id="guess-btn">${btnLabel}</button>
+    <button type="button" class="tq-done">✓ Pronto</button></div>`;
 }
+/* ---------- Saída do modo digitando (body.tq-typing) ----------
+   Há aparelho em que fechar o teclado pelo "voltar" não avisa a
+   página (sem resize, sem blur). Então a saída tem camadas: timer,
+   toque fora, rolagem e o botão "✓ Pronto". Toda saída tira o foco. */
+let tqKb = null; /* sessão: {since, base, min, timer} */
+function tqExitTyping(){
+  if(tqKb){ clearInterval(tqKb.timer); tqKb = null; }
+  document.body.classList.remove("tq-typing");
+  document.documentElement.style.removeProperty("--tq-vvh");
+  const el = document.getElementById("guess");
+  if(el && document.activeElement === el) el.blur();
+}
+/* Só vale se o teclado foi VISTO aberto nesta sessão e a altura
+   voltou pra perto da de antes dele (folga = barra de endereços). */
+function tqKbClosed(){
+  const vv = window.visualViewport;
+  if(!tqKb || !vv) return false;
+  tqKb.min = Math.min(tqKb.min, vv.height);
+  return tqKb.base - tqKb.min > 120 && vv.height - tqKb.min > 80 &&
+    tqKb.base - vv.height < Math.min(150, tqKb.base * 0.3);
+}
+function tqEnterTyping(base){
+  document.body.classList.add("tq-typing");
+  if(tqKb) return;
+  const vv = window.visualViewport;
+  const h = vv ? vv.height : window.innerHeight;
+  tqKb = {since: Date.now(), base: base || h, min: h};
+  tqKb.timer = setInterval(()=>{
+    const el = document.getElementById("guess");
+    if(!el || !document.body.classList.contains("tq-typing"))
+      return tqExitTyping();
+    const a = document.activeElement;
+    const semFoco = a !== el && !(a && a.id === "guess-btn");
+    if((semFoco && Date.now() - tqKb.since > 700) || tqKbClosed())
+      tqExitTyping();
+  }, 300);
+}
+/* Toque fora do campo/Chutar, ou arrastar a tela: sai sempre. O toque
+   só age ao soltar, pra o alvo não fugir de baixo do dedo. */
+(function(){
+  if(typeof document.addEventListener !== "function") return;
+  const typing = ()=> !!document.body &&
+    document.body.classList.contains("tq-typing");
+  let armed = null, startX = 0, startY = 0;
+  document.addEventListener("pointerdown", e=>{
+    const t = e.target;
+    const dentro = t && t.closest &&
+      t.closest('#guess, #guess-btn, label[for="guess"], .tq-done');
+    armed = typing() && !dentro ? document.getElementById("guess") : null;
+  }, true);
+  const solta = ()=>{
+    const el = armed; armed = null;
+    if(el) setTimeout(()=>{
+      if(document.getElementById("guess") === el) tqExitTyping();
+    }, 50);
+  };
+  document.addEventListener("pointerup", solta, true);
+  document.addEventListener("pointercancel", solta, true);
+  document.addEventListener("touchstart", e=>{
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, {passive:true, capture:true});
+  document.addEventListener("touchmove", e=>{
+    if(!typing()) return;
+    if(Math.hypot(e.touches[0].clientX - startX,
+                  e.touches[0].clientY - startY) > 24) tqExitTyping();
+  }, {passive:true, capture:true});
+  document.addEventListener("click", e=>{
+    if(e.target.closest && e.target.closest(".tq-done")) tqExitTyping();
+  });
+})();
 function bindGuess(onGuess, opts={}){
   const cur = typeof opts==="string" ? opts : (opts.cur || currency);
   const input = $("#guess");
@@ -365,8 +436,7 @@ function bindGuess(onGuess, opts={}){
       return;
     }
     sent = true;
-    document.body.classList.remove("tq-typing");
-    document.documentElement.style.removeProperty("--tq-vvh");
+    tqExitTyping();
     const btn = $("#guess-btn"); if(btn) btn.disabled = true;
     input.disabled = true;
     if(opts && opts.priceCents && window.TQ_recordGuess)
@@ -393,8 +463,8 @@ function bindGuess(onGuess, opts={}){
       "--tq-vvh", Math.round(vv.height) + "px");
   };
   const clearTyping = ()=>{
-    document.body.classList.remove("tq-typing");
-    document.documentElement.style.removeProperty("--tq-vvh");
+    if(document.activeElement !== document.getElementById("guess"))
+      tqExitTyping();
   };
   const alignGuessCard = ()=>{
     if(!window.matchMedia("(max-width:1023px)").matches) return;
@@ -411,7 +481,7 @@ function bindGuess(onGuess, opts={}){
   };
   const setTyping = on=>{
     clearTimeout(typingTimer);
-    if(on){ syncVvVar(); document.body.classList.add("tq-typing");
+    if(on){ syncVvVar(); tqEnterTyping();
       alignGuessCard(); }
     else typingTimer = setTimeout(clearTyping, 350);
   };
@@ -437,38 +507,6 @@ function bindGuess(onGuess, opts={}){
     window.__tqVvBound = true;
     let vvTimer = null, vvFullH = window.visualViewport.height,
         vvFullW = window.visualViewport.width;
-    /* Teclado fechado = falta pouco pra altura cheia. A folga cobre a
-       barra de endereços (Android), que volta junto e come ~8–15% da
-       tela: um teclado é bem maior que isso. kbH (menor altura vista
-       digitando) pega também o caso da altura cheia estar inflada. */
-    let kbH = null, typingSince = 0;
-    const kbClosed = ()=>{
-      const h = window.visualViewport.height;
-      const limit = Math.min(150, vvFullH * 0.3);
-      return vvFullH - h < limit || (kbH !== null && h - kbH >= limit);
-    };
-    const exitTyping = ()=>{
-      clearTimeout(vvTimer); kbH = null;
-      document.body.classList.remove("tq-typing");
-      document.documentElement.style.removeProperty("--tq-vvh");
-    };
-    /* Rede de segurança: rolar ou tocar fora do card com o teclado já
-       fechado desliga o modo digitando (mesmo sem evento de resize). */
-    const safety = e=>{
-      if(!document.body.classList.contains("tq-typing")) return;
-      const el = document.getElementById("guess");
-      const card = el && el.closest(".card");
-      if(e.type==="pointerdown" && card && card.contains(e.target)) return;
-      /* logo após o toque no campo o teclado ainda está subindo */
-      if(Date.now() - typingSince < 700) return;
-      if(kbClosed()) exitTyping();
-    };
-    document.addEventListener("pointerdown", safety, {passive:true});
-    document.addEventListener("touchmove", safety, {passive:true});
-    document.addEventListener("focusin", e=>{
-      if(e.target.id==="guess") typingSince = Date.now(); });
-    document.addEventListener("pointerdown", e=>{
-      if(e.target.id==="guess") typingSince = Date.now(); }, {passive:true});
     window.visualViewport.addEventListener("resize", ()=>{
       const vv = window.visualViewport;
       if(Math.abs(vv.width - vvFullW) > 40){ vvFullW = vv.width;
@@ -478,13 +516,12 @@ function bindGuess(onGuess, opts={}){
       if(!el || document.activeElement !== el) return;
       /* Teclado fechado pelo "voltar" do Android: o campo segue com
          foco, então desfaz o modo digitando aqui. */
-      if(kbClosed()){ exitTyping(); return; }
+      if(tqKbClosed()){ clearTimeout(vvTimer); tqExitTyping(); return; }
       /* Teclado abriu sem toque no campo (focus programático):
          a área visível encolheu — compacta do mesmo jeito. */
       if(vv.height < vvFullH * 0.82)
-        document.body.classList.add("tq-typing");
+        tqEnterTyping(vvFullH);
       if(!document.body.classList.contains("tq-typing")) return;
-      kbH = kbH === null ? vv.height : Math.min(kbH, vv.height);
       document.documentElement.style.setProperty(
         "--tq-vvh", Math.round(vv.height) + "px");
       clearTimeout(vvTimer);
@@ -500,6 +537,8 @@ function bindGuess(onGuess, opts={}){
     });
   }
   if(guessBtn) guessBtn.addEventListener("pointerdown", e=>e.preventDefault());
+  const done = $(".tq-done");
+  if(done) done.addEventListener("pointerdown", e=>e.preventDefault());
   input.addEventListener("input", e=>{
     input.removeAttribute("aria-invalid");
     const hint = $("#guess-hint"); if(hint) hint.textContent = "";
