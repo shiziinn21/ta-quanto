@@ -182,3 +182,13 @@ body.tq-typing .curio{display:none}
 @media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:1023px){
   body #screen .card:has(.guess-box) .p-head img.pimg:not(#_){width:auto;max-width:100%;height:clamp(64px,calc(100svh - 260px),170px);max-height:170px;aspect-ratio:1/1}
 }
+
+/* Saída manual do modo digitando (funciona em qualquer aparelho). */
+.tq-done{display:none}
+@media(max-width:1023px){
+  body.tq-typing #screen .guess-box{position:relative}
+  body.tq-typing #screen .card:has(.tq-done) .guess-box{padding-top:18px}
+  body.tq-typing #screen .guess-box .tq-done{display:block;position:absolute;top:-4px;right:0;z-index:2;
+    margin:0;width:auto;min-height:0;padding:4px 11px;font:600 12px/1.3 inherit;font-family:inherit;
+    color:var(--lime);background:var(--panel);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+}
