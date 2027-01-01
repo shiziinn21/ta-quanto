@@ -354,23 +354,33 @@ function guessFormHtml(btnLabel, cur=currency){
    página (sem resize, sem blur). Então a saída tem camadas: timer,
    toque fora, rolagem e o botão "✓ Pronto". Toda saída tira o foco. */
 let tqKb = null; /* sessão: {since, base, min, timer} */
+/* Regra de ouro: compacto só com o campo focado. Depois de sair, o
+   mesmo campo só volta a compactar com um NOVO toque nele (_tqSaiu). */
+let tqAlignUntil = 0; /* rolagem de alinhamento em curso */
 function tqExitTyping(){
+  const campo = document.getElementById("guess");
+  if(campo && (tqKb || document.body.classList.contains("tq-typing")))
+    campo._tqSaiu = true;
   if(tqKb){ clearInterval(tqKb.timer); tqKb = null; }
   document.body.classList.remove("tq-typing");
   document.documentElement.style.removeProperty("--tq-vvh");
   const el = document.getElementById("guess");
   if(el && document.activeElement === el) el.blur();
 }
-/* Só vale se o teclado foi VISTO aberto nesta sessão e a altura
-   voltou pra perto da de antes dele (folga = barra de endereços). */
+/* Teclado fechando: foi VISTO aberto nesta sessão e a altura já
+   recuperou boa parte dele. Sai no primeiro aviso, sem esperar a
+   altura voltar toda; a barra de endereços (≤100px) não chega lá. */
 function tqKbClosed(){
   const vv = window.visualViewport;
   if(!tqKb || !vv) return false;
   tqKb.min = Math.min(tqKb.min, vv.height);
-  return tqKb.base - tqKb.min > 120 && vv.height - tqKb.min > 80 &&
-    tqKb.base - vv.height < Math.min(150, tqKb.base * 0.3);
+  const teclado = tqKb.base - tqKb.min;
+  return teclado > 120 &&
+    vv.height - tqKb.min > Math.max(100, teclado * 0.4);
 }
 function tqEnterTyping(base){
+  const campo = document.getElementById("guess");
+  if(!campo || campo._tqSaiu || document.activeElement !== campo) return;
   document.body.classList.add("tq-typing");
   if(tqKb) return;
   const vv = window.visualViewport;
@@ -382,9 +392,9 @@ function tqEnterTyping(base){
       return tqExitTyping();
     const a = document.activeElement;
     const semFoco = a !== el && !(a && a.id === "guess-btn");
-    if((semFoco && Date.now() - tqKb.since > 700) || tqKbClosed())
+    if(semFoco || tqKbClosed())
       tqExitTyping();
-  }, 300);
+  }, 150);
 }
 /* Toque fora do campo/Chutar, ou arrastar a tela: sai sempre. O toque
    só age ao soltar, pra o alvo não fugir de baixo do dedo. */
@@ -476,31 +486,36 @@ function bindGuess(onGuess, opts={}){
          viewport (iOS rola o layout ao abrir o teclado). */
       const delta = card.getBoundingClientRect().top
         - (vv ? vv.offsetTop : 0) - 6;
+      tqAlignUntil = Date.now() + 500;
       if(Math.abs(delta) > 1) tqScrollToInstant(window.scrollY + delta);
     });
   };
   const setTyping = on=>{
     clearTimeout(typingTimer);
     if(on){ syncVvVar(); tqEnterTyping();
-      alignGuessCard(); }
-    else typingTimer = setTimeout(clearTyping, 350);
+      if(document.body.classList.contains("tq-typing")) alignGuessCard(); }
+    else typingTimer = setTimeout(clearTyping, 100);
   };
-  /* Compacta no toque do usuário e também quando o foco veio de um
-     gesto (ex.: tocou "Próximo produto" e o focus() abriu o teclado
-     sozinho). O focus() automático ao abrir a rodada, sem gesto, não
-     esconde topo/abas antes de ele decidir jogar. */
+  /* Compacta quando o campo GANHA FOCO por toque. Nunca no
+     pointerdown: o layout mudava antes do toque terminar, o campo
+     saía de baixo do dedo, ficava sem foco e a tela piscava.
+     Foco programático (ex.: "Próximo produto") só compacta se o
+     teclado abrir de verdade (resize, abaixo). */
   let userTouchedGuess = false;
   input.addEventListener("pointerdown",
-    ()=>{ userTouchedGuess = true; setTyping(true); });
+    ()=>{ userTouchedGuess = true; input._tqSaiu = false; });
   input.addEventListener("focus", ()=>{
-    if(userTouchedGuess ||
-       (navigator.userActivation && navigator.userActivation.isActive))
-      setTyping(true);
+    if(userTouchedGuess) setTyping(true);
+  });
+  /* toque num campo que já estava focado não gera "focus" */
+  input.addEventListener("click", ()=>{
+    userTouchedGuess = true; setTyping(true);
   });
   const guessBtn = $("#guess-btn");
   input.addEventListener("blur", e=>{
     /* Tab/teclado pro Chutar: não descompacta embaixo do foco. */
     if(e.relatedTarget && e.relatedTarget === guessBtn) return;
+    userTouchedGuess = false;
     setTyping(false);
   });
   if(window.visualViewport && !window.__tqVvBound){
@@ -519,8 +534,8 @@ function bindGuess(onGuess, opts={}){
       if(tqKbClosed()){ clearTimeout(vvTimer); tqExitTyping(); return; }
       /* Teclado abriu sem toque no campo (focus programático):
          a área visível encolheu — compacta do mesmo jeito. */
-      if(vv.height < vvFullH * 0.82)
-        tqEnterTyping(vvFullH);
+      if(vv.height < vvFullH * 0.82 && Date.now() > tqAlignUntil)
+        tqEnterTyping(vvFullH); /* recusa se já saiu deste campo */
       if(!document.body.classList.contains("tq-typing")) return;
       document.documentElement.style.setProperty(
         "--tq-vvh", Math.round(vv.height) + "px");
@@ -531,7 +546,8 @@ function bindGuess(onGuess, opts={}){
         if(card && document.activeElement === cur){
           const delta = card.getBoundingClientRect().top
             - vv.offsetTop - 6;
-          if(Math.abs(delta) > 1) tqScrollToInstant(window.scrollY + delta);
+          if(Math.abs(delta) > 1){ tqAlignUntil = Date.now() + 500;
+            tqScrollToInstant(window.scrollY + delta); }
         }
       }, 60);
     });
