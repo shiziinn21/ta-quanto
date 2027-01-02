@@ -27,8 +27,8 @@ const historia = (() => {
 
 /* ---------- invariantes ---------- */
 
-test('viewport: teclado redimensiona o conteúdo (interactive-widget)', () => {
-  assert.match(index, /interactive-widget=resizes-content/);
+test('viewport: teclado não redimensiona o layout (interactive-widget)', () => {
+  assert.match(index, /interactive-widget=resizes-visual/);
 });
 
 test('sem texto cortado: nenhum line-clamp/ellipsis no mobile', () => {
@@ -59,8 +59,8 @@ test('digitando: teto é a altura acima do teclado (--tq-vvh)', () => {
   assert.match(mobile, /grid-template-areas:"label label" "input btn" "hint hint"/);
 });
 
-test('teclado sem toque no campo também compacta (focus de gesto/vv)', () => {
-  assert.match(app, /navigator\.userActivation/);
+test('teclado sem toque no campo também compacta (resize do teclado)', () => {
+  assert.match(app, /tqEnterTyping\(vvFullH\)/);
   assert.match(app, /vv\.height < vvFullH \* 0\.82/);
   assert.match(app, /focus\(\{preventScroll:true\}\)/);
   assert.match(app, /e\.relatedTarget === guessBtn/);
@@ -68,7 +68,7 @@ test('teclado sem toque no campo também compacta (focus de gesto/vv)', () => {
 
 test('paisagem baixa tem layout próprio até 1023px (celular deitado)', () => {
   assert.match(mobile,
-    /@media\(orientation:landscape\) and \(max-height:500px\) and \(max-width:1023px\)/);
+    /@media\(orientation:landscape\) and \(max-height:500px\) and \(min-width:560px\) and \(max-width:1023px\)/);
   assert.match(mobile, /\.p-head\{float:left;width:52%/);
 });
 
@@ -357,4 +357,28 @@ test('paisagem baixa: duas colunas cabem, inclusive digitando', t => {
           `card ${card.toFixed(0)} > disponível ${avail}`);
       }
   t.diagnostic(`folga mínima paisagem: ${minSlack.toFixed(0)}px (${where})`);
+});
+
+test('celular em pé: nenhum layout escolhido por faixa de altura', () => {
+  for (const f of ['css/mobile.css', 'css/acabamento.css']) {
+    const medias = read(f).match(/@media[^{]*/g) || [];
+    for (const m of medias.filter(m => /height/.test(m)))
+      assert.ok(/min-width:(560|700|1024)px/.test(m), `${f}: ${m}`);
+  }
+});
+
+test('modo digitando: saída em camadas (timer, toque fora, arrasto, botão)', () => {
+  const app = read('js/app.js');
+  assert.match(app, /setInterval\([\s\S]*?tqKbClosed\(\)[\s\S]*?\}, 150\)/);
+  assert.match(app, /addEventListener\("pointercancel", solta/);
+  assert.match(app, /addEventListener\("touchmove"/);
+  assert.match(app, /class="tq-done"/);
+  assert.match(app, /el\.blur\(\)/);
+});
+
+test('modo digitando: só entra com foco, e não reentra depois de sair', () => {
+  const app = read('js/app.js');
+  assert.match(app, /campo\._tqSaiu \|\| document\.activeElement !== campo\) return/);
+  assert.match(app, /\(\)=>\{ userTouchedGuess = true; input\._tqSaiu = false; \}/);
+  assert.doesNotMatch(app, /userActivation\.isActive\)\)\s*setTyping/);
 });
