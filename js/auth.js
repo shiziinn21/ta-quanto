@@ -120,7 +120,10 @@
   }
 
   let signingIn = false;
-  async function signIn(){
+  /* opts.silencioso: quem chamou mostra o próprio aviso (convite de
+     login); sem toast, e a falha volta como false. */
+  async function signIn(opts){
+    const quieto = !!(opts && opts.silencioso);
     if(signingIn) return;
     signingIn = true;
     const btn = $("#auth-signin");
@@ -128,6 +131,7 @@
     if(!configured || !client){
       signingIn = false;
       if(btn){ btn.disabled = false; btn.removeAttribute("aria-busy"); }
+      if(quieto) return false;
       (window.TQ_toast||alert)("Login com Google ainda não foi configurado neste endereço. O jogo funciona sem login por enquanto.");
       return;
     }
@@ -136,6 +140,7 @@
       options:{ redirectTo: location.origin + location.pathname + location.search }
     });
     if(error){ signingIn = false; if(btn){ btn.disabled = false; btn.removeAttribute("aria-busy"); }
+      if(quieto) return false;
       (window.TQ_toast||alert)(navigator.onLine===false
         ? "Você está offline. Confere a conexão e tenta entrar de novo."
         : "Não consegui abrir o login do Google agora. Tenta de novo em instantes — o jogo funciona sem login."); }
