@@ -1,6 +1,8 @@
 // Gera as páginas estáticas de conteúdo. Uso: node scripts/gerar-paginas.mjs
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { HISTORIA, ARTIGOS, MESES } from "./textos.mjs";
+import { BLOG } from "./textos-blog.mjs";
+import { MODOS, EXTRA_HISTORIA, EXTRA_CURIOS, EXTRA_JOGAR, EXTRA_CONFERIR, TRIMESTRES } from "./textos-extra.mjs";
 
 const raiz = new URL("../", import.meta.url);
 const ler = f => readFileSync(new URL(f, raiz), "utf8");
@@ -40,7 +42,9 @@ function referencia(item, p, cfg) {
 }
 
 /* ---------- molde ---------- */
-const LINKS = [["/", "Jogar"], ["/historia-do-preco/", "História do preço"], ["/preco-de-cada-mes/", "Preço de cada mês"], ["/curiosidades/", "Curiosidades"], ["/como-jogar/", "Como jogar"], ["/como-conferimos-os-precos/", "Como conferimos os preços"]];
+export const AVISO = "Os preços mostrados foram conferidos nas lojas e fontes indicadas, nas datas de cada item, e podem variar; o Tá Quanto? é um jogo e não vende produtos.";
+const LINKS_MODOS = [["/", "Jogar"], ...[["/modo-diario/", "Modo diário"], ["/modo-livre/", "Modo livre"], ["/modo-duelo/", "Duelo"], ["/modo-historia-do-preco/", "Modo História do preço"]]];
+const LINKS = [["/blog/", "Blog"], ["/historia-do-preco/", "História do preço"], ["/preco-de-cada-mes/", "Preço de cada mês"], ["/curiosidades/", "Curiosidades"], ["/como-jogar/", "Como jogar"], ["/como-conferimos-os-precos/", "Como conferimos os preços"]];
 export const rodape = (atual, relativo = false) => {
   /* páginas antigas usam link relativo; as novas, a partir da raiz */
   const u = h => !relativo ? h : h === "/" ? "./" : h.slice(1);
@@ -52,6 +56,8 @@ export const rodape = (atual, relativo = false) => {
       </div>
       <nav class="footer-col" aria-label="Páginas do site">
         <h2>O jogo</h2>
+        ${LINKS_MODOS.map(([h, t]) => `<a href="${u(h)}"${h === atual ? ' aria-current="page"' : ""}>${t}</a>`).join("\n        ")}
+        <h2>Para ler</h2>
         ${[...LINKS, ["/sobre.html", "Sobre"], ["/contato.html", "Contato"], ["/privacidade.html", "Privacidade"], ["/termos.html", "Termos"]].map(([h, t]) => `<a href="${u(h)}"${h === atual ? ' aria-current="page"' : ""}>${t}</a>`).join("\n        ")}
         <button type="button" class="footer-cookie-btn" data-cookie-prefs>Cookies</button>
       </nav>
@@ -66,7 +72,7 @@ export const rodape = (atual, relativo = false) => {
     </div>
     <div class="footer-bottom">
       <span>© 2026 Tá Quanto? · feito no Brasil <span aria-hidden="true">🇧🇷</span></span>
-      <span>Preços coletados nas lojas indicadas, na data de cada produto — podem mudar depois da coleta.</span>
+      <span>Preços de referência, conferidos nas lojas e fontes indicadas nas datas de cada item; podem variar. O Tá Quanto? é um jogo e não vende produtos.</span>
     </div>
   </footer>`;
 };
@@ -103,6 +109,89 @@ ${rodape(caminho)}
 <script defer src="/js/cookies.js"></script>
 ${script}</body></html>
 `);
+}
+
+/* ---------- texto com marcação simples + tabelas calculadas dos dados ---------- */
+const tab = (cab, linhas, legenda) => `<div class="pg-tab"><table><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>
+${linhas.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join("")}</tr>`).join("\n")}
+</tbody></table></div>${legenda ? `<p class="pg-nota">${legenda}</p>` : ""}`;
+const REF_PROCON = { 2015: "2015-12", 2018: "2018-12", 2019: "2019-12", 2022: "2022-12", 2025: "2025-12", 2026: "2026-10" };
+const doItem = id => historia.find(i => i.id === id);
+const refDe = (item, p) => /Procon/.test(item.prices[0].source) ? REF_PROCON[p.year] : referencia(item, p, HISTORIA[item.id] || {});
+const NOMES = { "cafe-em-po-500g": "Café em pó 500 g", "creme-dental-90g": "Creme dental 90 g", "margarina-250g": "Margarina 250 g", "oleo-de-soja-900ml": "Óleo de soja 900 ml", "cesta-basica-sp": "Cesta básica (SP)", "queijo-mucarela-kg": "Muçarela 1 kg", "carne-de-primeira-kg": "Carne de primeira 1 kg", "leite-em-po-400g": "Leite em pó 400 g", "glp-botijao-13kg": "Botijão de gás 13 kg", "sabao-em-po-1kg": "Sabão em pó 1 kg", "ovos-brancos-duzia": "Ovos, dúzia", "papel-higienico-4un": "Papel higiênico 4 un.", "feijao-carioquinha-1kg": "Feijão 1 kg", "arroz-5kg": "Arroz 5 kg", "frango-inteiro-kg": "Frango inteiro 1 kg", "macarrao-com-ovos-500g": "Macarrão 500 g", "batata-kg": "Batata 1 kg", "acucar-refinado-5kg": "Açúcar 5 kg", "onibus-municipal-sp": "Ônibus em São Paulo" };
+const comparados = Object.keys(NOMES).map(id => {
+  const it = doItem(id), a = it.prices.find(p => p.year === 2015), z = it.prices.find(p => p.year === 2026);
+  const infl = indice[refDe(it, z)] / indice[refDe(it, a)];
+  return { nome: NOMES[id], a: a.priceCents, z: z.priceCents, alta: z.priceCents / a.priceCents - 1, real: z.priceCents / a.priceCents / infl - 1,
+    ua: minimoEm(refDe(it, a)) * 100 / a.priceCents, uz: minimoEm(refDe(it, z)) * 100 / z.priceCents };
+});
+const pct = x => `${x >= 0 ? "+" : ""}${num(x * 100, 0)}%`;
+const serie = id => { const it = doItem(id); return it.prices.map(p => ({ c: p.priceCents, ref: refDe(it, p), ano: p.year, src: p.source, url: p.sourceUrl })); };
+const tabSerie = (id, unidades) => { const r = serie(id); return tab(["Quando", "Preço", "Variação", unidades + " por mínimo"],
+  r.map((p, i) => [mesAno(p.ref), `<b>${brl(p.c)}</b>`, i ? pct(p.c / r[i - 1].c - 1) : "—", num(minimoEm(p.ref) * 100 / p.c)]),
+  `Fonte de cada ponto na <a href="/historia-do-preco/${HISTORIA[id].slug}/">ficha do produto</a>.`); };
+const catalogo = json("data/catalog-BRL.json");
+const porCategoria = Object.entries(catalogo.reduce((o, p) => ((o[p.category] ||= []).push(p.priceCents), o), {})).sort((a, b) => b[1].length - a[1].length).slice(0, 10);
+const quartil = (a, f) => a[Math.floor((a.length - 1) * f)];
+const pontosDe = r => Math.max(0, Math.round(1000 * (1 - Math.abs(Math.log(r)) / Math.log(4))));
+const TABELAS = {
+  ranking: () => tab(["Produto", "2015 → 2026", "Alta", "Real"], [...comparados].sort((a, b) => b.alta - a.alta).map(c => [c.nome, `${brl(c.a)} → ${brl(c.z)}`, pct(c.alta), pct(c.real)]), "Alta: variação na etiqueta. Real: descontado o IPCA entre os meses de referência."),
+  salario: () => tab(["Produto", "2015", "2026"], [...comparados].sort((a, b) => a.uz / a.ua - b.uz / b.ua).map(c => [c.nome, num(c.ua), num(c.uz)]), "Unidades que um salário mínimo bruto do mês pagava. Do que mais perdeu ao que mais ganhou."),
+  cesta: () => tabSerie("cesta-basica-sp", "Cestas"),
+  cafe: () => tabSerie("cafe-em-po-500g", "Pacotes"),
+  glp: () => tabSerie("glp-botijao-13kg", "Botijões"),
+  gasolina: () => { const g = serie("gasolina-comum-litro"), e = serie("etanol-hidratado-litro"), d = serie("diesel-comum-litro"); return tab(["Quando", "Gasolina", "Etanol", "Diesel"], g.map((p, i) => [mesAno(p.ref), brl(p.c), brl(e[i].c), brl(d[i].c)]), "Preço médio nacional por litro, série da ANP consultada pelo site Brasil Medido."); },
+  cinema: () => { const r = serie("ingresso-cinema"); return tab(["Ano", "Preço médio", "Variação", "Ingressos por mínimo"], r.map((p, i) => [p.ano, `<b>${brl(p.c)}</b>`, i ? pct(p.c / r[i - 1].c - 1) : "—", num(minimoEm(p.ano + "-12") * 100 / p.c)]), "ANCINE, preço médio do ingresso (PMI)."); },
+  ipca: () => tab(["Ano", "IPCA"], [...Array(11)].map((_, i) => 2015 + i).map(y => [y, num((indice[`${y}-12`] / indice[`${y - 1}-12`] - 1) * 100, 2) + "%"]), "IBGE, calculado a partir das variações mensais (série 433 do Banco Central)."),
+  pontos: () => tab(["Preço real R$\u00a0100, chute", "Pontos"], [100, 110, 90, 125, 150, 200, 50, 400].map(v => [brl(v * 100), num(pontosDe(v / 100), 0)])),
+  categorias: () => tab(["Categoria", "Itens", "Valor central", "Metade fica entre"], porCategoria.map(([c, a]) => { a.sort((x, y) => x - y); return [c, a.length, brl(quartil(a, .5)), `${brl(quartil(a, .25))} e ${brl(quartil(a, .75))}`]; }), "Catálogo brasileiro, preços conferidos nas datas mostradas no jogo."),
+  faixas: () => { const f = [["Até R$\u00a010", 0, 1000], ["De R$\u00a010 a 50", 1000, 5000], ["De R$\u00a050 a 200", 5000, 20000], ["De R$\u00a0200 a 1.000", 20000, 100000], ["Acima de R$\u00a01.000", 100000, Infinity]]; return tab(["Faixa de preço", "Produtos"], f.map(([n, a, z]) => [n, catalogo.filter(p => p.priceCents > a && p.priceCents <= z).length])); },
+  meses: () => tab(["Mês", "Costuma subir", "Costuma descer"], MESES.map(([m, s, d]) => [m, s.map(x => x[0]).join(", "), d.map(x => x[0]).join(", ")]), "Padrões típicos de cada época; não são preços medidos."),
+  metodologia: () => tab(["País", "Produtos", "Lojas e fontes", "Conferidos entre"], moedasInfo().map(m => [m.n, num(m.total, 0), num(m.lojas, 0), `${m.de} e ${m.ate}`])),
+};
+const emLinha = t => esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+function md(texto, extraH) {
+  return texto.trim().split(/\n{2,}/).map(b => {
+    b = b.trim();
+    if (b.startsWith("## ")) return `<h2>${emLinha(b.slice(3))}</h2>`;
+    const t = b.match(/^\{\{(\w+)\}\}$/);
+    if (t) return TABELAS[t[1]]();
+    if (b.startsWith("- ")) return `<ul>${b.split("\n").map(l => `<li>${emLinha(l.slice(2).replace(/[;]$/, ";"))}</li>`).join("")}</ul>`;
+    return `<p>${emLinha(b)}</p>`;
+  }).join("\n");
+}
+function moedasInfo() {
+  return [["BRL", "Brasil"], ["USD", "Estados Unidos"], ["JPY", "Japão"], ["EUR", "Portugal"], ["GBP", "Reino Unido"]].map(([c, n]) => {
+    const l = json(`data/catalog-${c}.json`), datas = l.map(p => p.collectedAt).sort();
+    const dt = s => s.split("-").reverse().join("/");
+    return { n, total: l.length, lojas: new Set(l.map(p => p.store)).size, de: dt(datas[0]), ate: dt(datas.at(-1)) };
+  });
+}
+const BLOG_DE = { "arroz": "produtos-que-mais-subiram", "feijao": "salario-minimo-e-precos", "cafe": "preco-do-cafe", "leite": "salario-minimo-e-precos", "ovos": "como-a-inflacao-muda-os-precos", "carne": "produtos-que-mais-subiram", "pao-frances": "como-a-inflacao-muda-os-precos", "gasolina": "preco-da-gasolina-desde-2001", "botijao-de-gas": "preco-do-botijao-de-gas", "onibus-sao-paulo": "salario-minimo-e-precos", "cesta-basica": "cesta-basica-ao-longo-dos-anos", "ingresso-de-cinema": "preco-do-ingresso-de-cinema" };
+const noBlog = slug => { const a = BLOG.find(x => x.slug === slug); return `<a href="/blog/${a.slug}/">${esc(a.titulo)}</a>`; };
+
+const UNIDADE = { "arroz": "Pacotes de 5 kg", "feijao": "Quilos", "cafe": "Pacotes de 500 g", "leite": "Litros", "ovos": "Dúzias", "carne": "Quilos", "pao-frances": "Quilos", "gasolina": "Litros", "botijao-de-gas": "Botijões", "onibus-sao-paulo": "Passagens", "cesta-basica": "Cestas", "ingresso-de-cinema": "Ingressos" };
+const COLETA = [
+  [/Procon/, "Os pontos deste produto vêm das pesquisas de preços do Procon-SP em parceria com o DIEESE, feitas na cidade de São Paulo. O valor é uma média de estabelecimentos pesquisados, não a etiqueta de uma loja específica, e marca, bairro e promoção podem levar o preço para cima ou para baixo."],
+  [/ANP|Brasil Medido/, "Os pontos vêm do levantamento de preços da ANP, consultado pela série mensal organizada no site Brasil Medido. É uma média nacional de revenda: o valor na sua cidade pode ficar acima ou abaixo, e cada ponto representa o mês indicado, não o ano inteiro."],
+  [/DIEESE/, "Os pontos vêm do cálculo mensal do DIEESE para a cidade de São Paulo, que soma os preços dos alimentos nas quantidades definidas pela metodologia. Cada valor representa o mês indicado, e outras capitais têm resultados próprios."],
+  [/ANCINE/, "Os valores são o preço médio do ingresso calculado pela ANCINE, a agência que acompanha o cinema no Brasil. Como é uma média anual de tudo o que foi vendido, ele não corresponde à bilheteria de um cinema em particular."],
+  [/./, "Cada ponto é a tarifa ou o preço registrado na fonte indicada no fim da página, no período mostrado na tabela. Não há estimativas para os anos intermediários."],
+];
+function reguas(cfg, rows, quando) {
+  const a = rows[0], z = rows.at(-1);
+  const inf = cfg.anual ? indiceAno(z.ano) / indiceAno(a.ano) : indice[z.ref] / indice[a.ref];
+  const sm = r => minimoEm(r.ref || `${r.ano}-12`);
+  const fonte = historia.find(i => (HISTORIA[i.id] || {}).slug === cfg.slug).prices[0].source;
+  return `<h2>Quanto R$\u00a0100 compravam</h2>
+<p>Outra forma de sentir a mudança é fixar o dinheiro e contar o que ele leva. A tabela abaixo usa os mesmos preços da série, sem nenhuma correção.</p>
+${tab(["Quando", UNIDADE[cfg.slug] + " com R$\u00a0100"], rows.map(r => [quando(r), num(10000 / r.c)]))}
+<h2>Três réguas para o mesmo intervalo</h2>
+<p>Comparar só o preço antigo com o novo exagera a sensação de alta. Vale colocar ao lado a inflação oficial e o salário mínimo entre ${quando(a)} e ${quando(z)}.</p>
+${tab(["Régua", "Variação"], [["Este preço", pct(z.c / a.c - 1)], ["IPCA", pct(inf - 1)], ["Salário mínimo", pct(sm(z) / sm(a) - 1)]])}
+<p>Se o preço sobe mais que o IPCA, o item encareceu em relação à média. Se sobe menos que o salário mínimo, quem ganha o piso passou a levar mais dele, ainda que a etiqueta assuste.</p>
+<h2>De onde vêm estes números</h2>
+<p>${COLETA.find(([r]) => r.test(fonte))[1]}</p>`;
 }
 
 /* ---------- História do preço ---------- */
@@ -149,6 +238,12 @@ ${cfg.texto.map(p => `<p>${esc(p)}</p>`).join("\n")}
 <div class="pg-tab"><table><thead><tr><th>Quando</th><th>Preço</th><th>Salário mínimo</th><th>${esc(varios[0].toUpperCase() + varios.slice(1))} por mínimo</th></tr></thead><tbody>
 ${rows.map(r => `<tr><td>${quando(r)}</td><td><b>${brl(r.c)}</b></td><td>${brl(r.sm * 100)}</td><td>${num(r.sm * 100 / r.c)}</td></tr>`).join("\n")}
 </tbody></table></div>
+<h2>Variação em cada período</h2>
+${tab(["Período", "Preço", cfg.anual ? "IPCA (média anual)" : "IPCA"], rows.slice(1).map((r, i) => { const o = rows[i]; const inf = cfg.anual ? indiceAno(r.ano) / indiceAno(o.ano) : indice[r.ref] / indice[o.ref]; return [`${quando(o)} a ${quando(r)}`, pct(r.c / o.c - 1), pct(inf - 1)]; }))}
+${md(EXTRA_HISTORIA[cfg.slug])}
+${reguas(cfg, rows, quando)}
+<h2>Leia também</h2>
+<ul><li>${noBlog(BLOG_DE[cfg.slug])}</li><li><a href="/preco-de-cada-mes/">Preço de cada mês</a></li><li><a href="/curiosidades/">Curiosidades sobre preços</a></li><li><a href="/modo-historia-do-preco/">Como funciona o modo História do preço</a></li></ul>
 <h2>Fontes</h2>
 <ul class="pg-fontes">${rows.map(r => `<li>${quando(r)}: <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(r.src)}</a></li>`).join("")}</ul>
 <h2>Comparando com a inflação</h2>
@@ -173,6 +268,7 @@ for (const art of ARTIGOS) {
     corpo: `<p class="pg-trilha"><a href="/curiosidades/">Curiosidades</a></p><h1>${esc(art.titulo)}</h1>
 ${art.intro.map(p => `<p>${esc(p)}</p>`).join("\n")}
 ${art.blocos.map(([h, ids]) => `<h2>${esc(h)}</h2>\n` + ids.map(i => { const c = curiosidades[i]; return `<h3>${esc(c.titulo)}</h3><p>${esc(c.texto)} <small>Fonte: ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(c.fonte)}</a>` : esc(c.fonte)}.</small></p>`; }).join("\n")).join("\n")}
+${md(EXTRA_CURIOS[art.slug])}
 <h2>Para fechar</h2><p>${esc(art.fim)}</p>
 <p><a class="pg-btn" href="/">Testar seu olho para preço</a></p>`,
   });
@@ -191,6 +287,9 @@ pagina("/preco-de-cada-mes/", {
 <p>Toque num mês para ver o que costuma subir e o que costuma descer. São <strong>padrões típicos de cada época do ano</strong> no varejo brasileiro, não preços medidos pelo jogo: cidade, loja e promoção podem mudar o quadro.</p>
 <nav class="pg-meses" aria-label="Meses">${MESES.map(([m], i) => `<a href="#mes-${i + 1}" data-m="${i + 1}">${m.slice(0, 3)}</a>`).join("")}</nav>
 ${MESES.map(([m, sobe, desce], i) => `<section class="pg-mes" id="mes-${i + 1}"><h2>${m}</h2><div class="pg-duas">${lista(sobe, "sobe", "⬆ Sobe")}${lista(desce, "desce", "⬇ Desce")}</div></section>`).join("\n")}
+<h2>O ano por trimestre</h2>
+${TRIMESTRES.map(([h, t]) => `<h3>${h}</h3><p>${esc(t)}</p>`).join("\n")}
+<p>A versão em texto corrido está no <a href="/blog/guia-da-sazonalidade/">guia da sazonalidade</a>. Para outra forma de ver preços mudando, veja a <a href="/historia-do-preco/">História do preço</a> e as <a href="/curiosidades/">curiosidades</a>.</p>
 <p>Antes de aproveitar uma "oferta da época", compare com o preço de algumas semanas antes. A sazonalidade mostra a tendência, mas quem confirma é a etiqueta.</p>
 <p><a class="pg-btn" href="/">Jogar a rodada de hoje</a></p>`,
   script: `<script defer src="/js/meses.js"></script>\n`,
@@ -203,7 +302,7 @@ const FAQ = [
   ["Como a pontuação é calculada?", "Pela distância entre o seu chute e o preço real: quanto mais perto, mais pontos, até 1.000 por produto."],
   ["O preço vale para a minha cidade?", "Não necessariamente. É o preço da loja indicada, na data mostrada. Loja física, frete, cidade e promoção podem mudar o valor."],
   ["Como digito centavos?", "Use a vírgula em reais e euros. Digitar 60 quer dizer sessenta, não sessenta centavos."],
-  ["Posso jogar sem internet?", "O que já carregou continua funcionando. Ranking, duelo e relâmpago precisam de conexão."],
+  ["Posso jogar sem internet?", "O que já carregou continua funcionando. Ranking, duelo e relâmpago precisam de conexão e do servidor, que está pausado no momento."],
   ["Achei um preço errado. E agora?", "Escreva para taquanto.jogo@gmail.com com o nome do produto e, se puder, o link de onde você viu o outro valor."],
   ["O jogo é de aposta?", "Não. Não há dinheiro, prêmio ou pagamento envolvido: é um jogo de adivinhar."],
 ];
@@ -217,10 +316,11 @@ ${passos([["Veja o produto", "Foto, nome, categoria e dificuldade. Leia os detal
 <h3>Rodada do dia</h3><p>Cinco produtos iguais para todo mundo, misturando fáceis e médios.</p>
 <h3>Desafio da semana</h3><p>Um tema fechado, com ranking próprio. Até metade dos itens pode ser difícil.</p>
 <h3>Modo livre</h3><p>Você escolhe categorias e dificuldade, inclusive os itens "Absurdos", para quem quer os nichados.</p>
-<h3>Duelo</h3><p>Você manda um código para um amigo e os dois chutam os mesmos produtos.</p>
-<h3>Relâmpago</h3><p>Um produto só, contra uma pessoa de verdade que esteja procurando partida.</p>
+<h3>Duelo</h3><p>Você manda um código para um amigo e os dois chutam os mesmos produtos. Depende do servidor, que está pausado: volta em breve.</p>
+<h3>Relâmpago</h3><p>Um produto só, contra uma pessoa de verdade que esteja procurando partida. Também volta com o servidor.</p>
 <h3>História do preço</h3><p>Você vê quanto algo custava em um ano e chuta o valor em outro. As histórias completas estão em <a href="/historia-do-preco/">História do preço</a>.</p>
 <h2>Dicas para chegar perto</h2><p>Comece por uma referência que você conhece e ajuste pelo tamanho. Compare o preço por quilo ou por litro. Em eletrônicos e perfumes, a marca pesa tanto quanto a especificação.</p>
+${md(EXTRA_JOGAR)}
 <h2>Perguntas frequentes</h2>
 ${FAQ.map(([q, r]) => `<h3>${q}</h3><p>${r}</p>`).join("\n")}
 <p><a class="pg-btn" href="/">Jogar</a></p>`,
@@ -249,8 +349,45 @@ ${passos([
 <p>Os valores antigos vêm de levantamentos publicados, entre eles Procon-SP com DIEESE, ANCINE, SPTrans e a série de preços da ANP (consultada pelo site Brasil Medido, que a republica). Alguns itens usam catálogos, lojas ou sites especializados. Cada ponto mostra a sua fonte, e preços de épocas diferentes podem ter sido medidos de formas diferentes.</p>
 <h2>Achou um erro?</h2>
 ${passos([["Anote o produto", "Nome como aparece no jogo e o país (moeda)."], ["Mande a prova", "Se puder, o link ou uma foto de onde viu o outro valor."], ["Escreva", '<a href="mailto:taquanto.jogo@gmail.com?subject=Pre%C3%A7o%20errado">taquanto.jogo@gmail.com</a>, com o assunto "Preço errado".']])}
-<p class="pg-nota">O Tá Quanto? não vende nada e os links para lojas não são uma recomendação de compra.</p>`,
+${md(EXTRA_CONFERIR)}
+<h2>Aviso sobre os preços</h2>
+<p><strong>${AVISO}</strong></p>`,
 });
+
+/* ---------- Blog ---------- */
+for (const art of BLOG) {
+  pagina(`/blog/${art.slug}/`, {
+    titulo: art.titulo, descricao: art.resumo,
+    corpo: `<p class="pg-trilha"><a href="/blog/">Blog</a></p>
+<h1>${esc(art.titulo)}</h1>
+<p class="pg-sub">Publicado em <time datetime="${HOJE}">2 de janeiro de 2027</time></p>
+${md(art.corpo)}
+<h2>Relacionado</h2>
+<ul>${art.relacionado.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul>
+<p class="pg-nota">${AVISO}</p>
+<p><a class="pg-btn" href="/">Jogar</a></p>`,
+  });
+}
+pagina("/blog/", {
+  titulo: "Blog: preços, inflação e o jogo", descricao: "Artigos sobre preços no Brasil, inflação, salário mínimo e como jogar o Tá Quanto?.",
+  corpo: `<h1>Blog do Tá Quanto?</h1>
+<p>Textos sobre quanto as coisas custam e custavam, sempre a partir dos dados do próprio jogo, com fontes e datas.</p>
+<div class="pg-lista">${BLOG.map(a => `<a href="/blog/${a.slug}/"><span><b>${esc(a.titulo)}</b><small>${esc(a.resumo)}</small></span></a>`).join("")}</div>
+<p><a class="pg-btn" href="/">Jogar</a></p>`,
+});
+
+/* ---------- Páginas dos modos ---------- */
+for (const m of MODOS) {
+  pagina(`/${m.slug}/`, {
+    titulo: m.titulo, descricao: m.resumo,
+    corpo: `<p class="pg-trilha"><a href="/como-jogar/">Como jogar</a></p>
+<h1>${esc(m.titulo)}</h1>
+${md(m.corpo)}
+<h2>Outros modos</h2>
+<ul>${MODOS.filter(o => o !== m).map(o => `<li><a href="/${o.slug}/">${esc(o.titulo)}</a></li>`).join("")}</ul>
+<p><a class="pg-btn" href="${m.link}">${m.botao}</a></p>`,
+  });
+}
 
 /* ---------- rodapé das páginas antigas + sitemap ---------- */
 for (const f of ["index.html", "sobre.html", "contato.html", "privacidade.html", "termos.html", "404.html"]) {
