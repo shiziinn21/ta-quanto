@@ -40,6 +40,7 @@
 <link rel="stylesheet" href="css/rodada.css">
 <link rel="stylesheet" href="css/cookies.css">
   <link rel="stylesheet" href="css/acabamento.css">
+  <link rel="stylesheet" href="css/paginas.css">
 </head>
 <body>
 <a class="skip-link" href="#screen">Pular para o jogo</a>
@@ -99,11 +100,24 @@
 
   <main id="screen" tabindex="-1"><div class="card"><p class="muted" role="status">Carregando produtos…</p></div></main>
 
-  <div class="ad-slot ad-home" data-ad-slot="home">Publicidade</div>
   </div>
   </div>
 
-  <section class="prose">
+  <section class="prose home-sobre">
+    <nav class="home-atalhos" aria-label="Para ler">
+      <a href="/historia-do-preco/">🕰️ História do preço</a>
+      <a href="/preco-de-cada-mes/">📆 Preço de cada mês</a>
+      <a href="/curiosidades/">💡 Curiosidades</a>
+      <a href="/como-jogar/">❓ Como jogar</a>
+    </nav>
+    <h2>Um jogo sobre o preço das coisas</h2>
+    <p>O Tá Quanto? é um jogo diário e gratuito: aparece um produto de verdade e você chuta quanto ele custa. Tem item de mercado, eletrônico, perfume, coisa de pet e até carro, com catálogos do Brasil, dos Estados Unidos, do Japão, de Portugal e do Reino Unido.</p>
+    <p>Cada preço vem com a loja ou a fonte e a data em que foi conferido, e depois do chute dá para abrir a página de origem. As regras estão em <a href="/como-conferimos-os-precos/">Como conferimos os preços</a>.</p>
+    <p>Para além do chute, a <a href="/historia-do-preco/">História do preço</a> mostra quanto arroz, café, gasolina e passagem custavam anos atrás, com fontes, e compara cada um com o salário mínimo e a inflação.</p>
+    <!-- ATIVAR SÓ QUANDO O CATÁLOGO TIVER 5.000+ PRODUTOS (flag catalogo-5000):
+         apague esta linha e a linha "FIM catalogo-5000" abaixo.
+    <p class="home-5000">Mais de 5.000 produtos reais pra você chutar e conhecer.</p>
+         FIM catalogo-5000 -->
     <h2>Como jogar</h2>
     <ol class="steps">
       <li><span aria-hidden="true">👀</span><strong>Veja o produto</strong><p>5 produtos reais por dia, com loja e data da conferência. O preço fica escondido.</p></li>
@@ -115,7 +129,6 @@
     </details>
   </section>
 
-  <div class="ad-slot" data-ad-slot="footer">Publicidade</div>
 
   <footer class="site-footer">
     <div class="footer-grid">
@@ -125,20 +138,27 @@
       </div>
       <nav class="footer-col" aria-label="Páginas do site">
         <h2>O jogo</h2>
+        <a href="./">Jogar</a>
+        <a href="historia-do-preco/">História do preço</a>
+        <a href="preco-de-cada-mes/">Preço de cada mês</a>
+        <a href="curiosidades/">Curiosidades</a>
+        <a href="como-jogar/">Como jogar</a>
+        <a href="como-conferimos-os-precos/">Como conferimos os preços</a>
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
-        <a href="mailto:taquanto.jogo@gmail.com">taquanto.jogo@gmail.com</a>
         <a href="privacidade.html">Privacidade</a>
         <a href="termos.html">Termos</a>
         <button type="button" class="footer-cookie-btn" data-cookie-prefs>Cookies</button>
       </nav>
       <div class="footer-col">
+        <h2>Patrocínios e parcerias</h2>
+        <p>Quer apoiar o jogo ou propor uma parceria? Escreva pra gente.</p>
+        <a href="mailto:taquanto.jogo@gmail.com">taquanto.jogo@gmail.com</a>
         <h2>Moedas / países</h2>
         <p class="footer-countries"><span aria-hidden="true">🇧🇷</span> Brasil · R$<br><span aria-hidden="true">🇺🇸</span> Estados Unidos · US$<br><span aria-hidden="true">🇯🇵</span> Japão · ¥<br><span aria-hidden="true">🇵🇹</span> Portugal · €<br><span aria-hidden="true">🇬🇧</span> Reino Unido · £</p>
       </div>
       <div class="footer-seal"><b>tá quanto<i>?</i></b>um jogo diário de chutar preços</div>
     </div>
-    <div class="footer-big" aria-hidden="true">tá quanto<b>?</b></div>
     <div class="footer-bottom">
       <span>© 2026 Tá Quanto? · feito no Brasil <span aria-hidden="true">🇧🇷</span></span>
       <span>Preços coletados nas lojas indicadas, na data de cada produto — podem mudar depois da coleta.</span>
