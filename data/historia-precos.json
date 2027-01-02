@@ -1108,13 +1108,13 @@
         "year": 2015,
         "priceCents": 41212,
         "source": "DIEESE — cesta básica de alimentos, São Paulo (dez/2015)",
-        "sourceUrl": "https://pagliacci.dieese.org.br/analisecestabasica/2015/201512cestabasica.pdf"
+        "sourceUrl": "https://www.dieese.org.br/analisecestabasica/2015/201512cestabasica.pdf"
       },
       {
         "year": 2019,
         "priceCents": 50650,
         "source": "DIEESE — cesta básica de alimentos, São Paulo (dez/2019)",
-        "sourceUrl": "https://staging.dieese.org.br/analisecestabasica/2019/201912cestabasica.pdf"
+        "sourceUrl": "https://www.dieese.org.br/analisecestabasica/2019/201912cestabasica.pdf"
       },
       {
         "year": 2022,
@@ -1174,7 +1174,7 @@
     "name": "Coca-Cola Original 2 litros",
     "category": "Bebida",
     "imageUrl": "img/brl-coca-2l.webp",
-    "note": "2014: preço de tabloide de supermercado; 2015: média levantada por blog; 2026: catálogo do jogo (Assaí).",
+    "note": "2014: preço de tabloide de supermercado; 2015: média levantada por blog; 2027: preço na loja online Supernosso.",
     "prices": [
       {
         "year": 2014,
@@ -1189,10 +1189,10 @@
         "sourceUrl": "https://somentenobrasil.blogspot.com/2015/09/preco-da-coca-cola-coke-prices-2015.html"
       },
       {
-        "year": 2026,
-        "priceCents": 1149,
-        "source": "Assaí Atacadista",
-        "sourceUrl": "https://dev.shopping.assai.pr.gov.br/produto/6"
+        "year": 2027,
+        "priceCents": 1169,
+        "source": "Supernosso (conferido em 02/01/2027)",
+        "sourceUrl": "https://www.supernosso.com/215399-refrigerante-cocacola-original-garrafa-2l/p"
       }
     ]
   },
