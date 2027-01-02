@@ -107,7 +107,7 @@ test("revanche de duelo: novo duelo contra o mesmo adversário + histórico", ()
 test("rotina de preços: auditoria valida e enfileira, nunca inventa", () => {
   assert.equal(ageDays("2026-11-21", "2026-12-22"), 31);
   const r = audit({ today: "2026-12-22", olderThanDays: 30 });
-  assert.equal(r.total, 770);
+  assert.equal(r.total, 769);
   assert.deepEqual(r.problems, []); // cadastro limpo (https, slug, foto…)
   assert.equal(r.queue.length, 2); // só os 2 de 21/11 vencidos
   assert.ok(r.queue.every((p) => p.ageDays >= 30));

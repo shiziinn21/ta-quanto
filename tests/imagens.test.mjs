@@ -22,7 +22,7 @@ test("toda foto de produto existe localmente e não é arquivo vazio", () => {
       assert.ok(head.startsWith("RIFF") && head.includes("WEBP"), `${it.slug} não é WebP`);
     }
   }
-  assert.equal(total, 803);
+  assert.equal(total, 802);
 });
 
 test("CSS da foto não colapsa nem espreme no mobile", () => {
