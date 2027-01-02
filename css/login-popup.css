@@ -1,0 +1,20 @@
+/* Convite de login: cartão central, sem película sobre o jogo. */
+.tq-convite{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:75;
+  width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;
+  background:var(--panel,#111);color:#fff;border:1px solid var(--line,#2a2a2a);border-radius:20px;
+  padding:22px 18px 14px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.8),0 0 0 1px rgba(180,255,57,.25)}
+.tq-convite h2{margin:0 28px 8px;font-size:21px;line-height:1.2}
+.tq-convite p{margin:0 0 16px;font-size:14.5px;line-height:1.5;color:var(--muted,#9a9a9a)}
+.tq-convite button{font-family:inherit;cursor:pointer}
+.tq-convite button:focus-visible{outline:3px solid var(--lime,#b4ff39);outline-offset:2px}
+.tq-convite-x{position:absolute;right:4px;top:4px;width:44px;height:44px;background:none;border:0;color:var(--muted,#9a9a9a);font-size:26px}
+.tq-convite-google{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--lime,#b4ff39);color:var(--lime-dark,#0d1a00);border:0;border-radius:999px;font-size:16px;font-weight:800}
+.tq-convite-google svg{background:#fff;border-radius:50%;padding:3px;box-sizing:content-box;width:18px;height:18px}
+.tq-convite-google:disabled{opacity:.6;cursor:default}
+.tq-convite-nao{min-height:44px;width:100%;background:none;border:0;color:var(--muted,#9a9a9a);font-size:14px;font-weight:700;margin-top:4px}
+.tq-convite .tq-convite-legal{font-size:11.5px;margin:2px 0 0}
+.tq-convite-legal a{color:inherit;text-decoration:underline}
+.tq-convite .tq-convite-aviso:empty{display:none}
+.tq-convite.falhou .tq-convite-google,.tq-convite.falhou .tq-convite-nao,.tq-convite.falhou .tq-convite-legal,.tq-convite.falhou #tq-convite-texto{display:none}
+.tq-convite .tq-convite-aviso{color:#fff;font-size:15px;margin:4px 0 8px}
