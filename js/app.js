@@ -207,7 +207,8 @@ function safeWhats(saved, products){
 
 async function loadCatalog(cur){
   if(catalogCache[cur]) return catalogCache[cur];
-  const r = await fetchTimeout(`data/catalog-${cur}.json`);
+  /* catálogo grande (±5.000 itens, ~2,5 MB) precisa de mais folga em 3G */
+  const r = await fetchTimeout(`data/catalog-${cur}.json`, {}, 45000);
   if(!r.ok) throw new Error("catálogo "+cur+" não encontrado");
   const data = await r.json();
   if(!Array.isArray(data) || !data.length) throw new Error("catálogo "+cur+" vazio");
@@ -323,12 +324,15 @@ function revealPhoto(p){
 function revealHtml(p, guessCents, cur=currency){
   const pts = scoreFor(guessCents, p.priceCents);
   const src = safeUrl(p.sourceUrl);
-  return `<div class="reveal" role="status" aria-live="polite" data-g="${Number(guessCents)}" data-p="${Number(p.priceCents)}">${revealPhoto(p)}<div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div>
+  /* Foto e loja levam à página do produto, em outra aba (a partida fica). */
+  const abre = src ? `href="${esc(src)}" target="_blank" rel="noopener noreferrer nofollow"` : "";
+  const foto = revealPhoto(p);
+  const quando = `conferido em ${fmtDate(p.collectedAt)}${p.priceNote?` · ${esc(p.priceNote)}`:""}`;
+  return `<div class="reveal" role="status" aria-live="polite" data-g="${Number(guessCents)}" data-p="${Number(p.priceCents)}">${src && foto ? `<a class="rv-foto" ${abre} aria-label="Ver ${esc(displayName(p.name))} na loja (abre em nova aba)">${foto}<span class="rv-selo" aria-hidden="true">Ver na loja ↗</span></a>` : foto}<div class="band">${bandFor(guessCents,p.priceCents)} <span style="color:var(--lime)" aria-hidden="true">+${pts} pts</span><span class="sr-only">mais ${pts} pontos</span></div>
     <div class="rv-nums"><div><span class="rv-label">Seu chute</span><span class="rv-guess">${fmt(guessCents,cur)}</span></div>
     <div><span class="rv-label">Preço real</span><span class="price">${fmt(p.priceCents,cur)}</span></div></div>
     <p class="rv-diff">${diffText(guessCents,p.priceCents)}</p>
-    <p class="source">${esc(p.store)} · conferido em ${fmtDate(p.collectedAt)}${p.priceNote?` · ${esc(p.priceNote)}`:""}
-    ${src?` · <a href="${esc(src)}" target="_blank" rel="noopener noreferrer nofollow">Ver fonte</a>`:""}</p></div>`;
+    <p class="source">${src ? `<a class="rv-loja" ${abre} aria-label="${esc(p.store)}: ver o produto na loja (abre em nova aba)"><u>${esc(p.store)} ↗</u> · ${quando}</a>` : `${esc(p.store)} · ${quando}`}</p></div>`;
 }
 /* Tira código de estoque do nome exibido (o modelo do produto fica). */
 function displayName(n){
@@ -873,8 +877,7 @@ function renderDaily(){
       ${guest?`<div class="login-save"><strong>Salva seu foguinho 🔥</strong>
         <p class="small">Entra com o Google que já tá logado no seu aparelho — sem cadastro, sem senha nova. Seu foguinho, nick único e pontuação ficam salvos na conta.</p>
         <button class="btn" id="daily-login"><span aria-hidden="true">G</span> Entrar com Google</button></div>`:""}
-      </div>
-      <div class="ad-slot" data-ad-slot="result">Publicidade</div>`;
+      </div>`;
     const shareDaily = async (btn, downloadOnly)=>{
       if(btn.disabled) return;
       const label = btn.textContent;
@@ -935,8 +938,7 @@ function renderDaily(){
       store.set(key,{done:false,guesses});
       $("#screen").innerHTML = `<div class="card"><div class="muted small">Produto ${i} de 5</div>${dotsHtml(5,i)}
         <div class="cat">${esc(p.category)}</div><div class="pname">${esc(displayName(p.name))}</div>${revealHtml(p,g)}
-        <button class="btn" id="next">${i>=5?"Ver resultado":"Próximo produto"}</button></div>
-        <div class="ad-slot" data-ad-slot="daily-reveal">Publicidade</div>`;
+        <button class="btn" id="next">${i>=5?"Ver resultado":"Próximo produto"}</button></div>`;
       $("#next").onclick = step; initAds();
     }, {priceCents:p.priceCents, context:"daily"});
   };
@@ -1043,8 +1045,7 @@ function renderFreeNext(){
     const pl = player(); pl.freePoints=(pl.freePoints||0)+pts; pl.totalPoints=(pl.totalPoints||0)+pts; savePlayer(pl);
     $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(displayName(p.name))}</div>
       ${revealHtml(p,g)}<button class="btn" id="next">Próximo produto</button>
-      <button class="btn secondary" id="change-cats">Trocar categorias/dificuldade</button></div>
-      <div class="ad-slot" data-ad-slot="free-reveal">Publicidade</div>`;
+      <button class="btn secondary" id="change-cats">Trocar categorias/dificuldade</button></div>`;
     $("#next").onclick = renderFreeNext;
     $("#change-cats").onclick = ()=>renderFreeSetup();
     initAds();
@@ -1276,8 +1277,7 @@ function renderDuelWaiting(duel, role, products){
       : "⏳ Aguardando seu adversário entrar… o jogo só começa com os dois na sala."}</p>
     <p class="muted small" id="duel-net" role="status" style="text-align:center"></p>
     <button class="btn" id="duel-start" ${bothIn?"":"disabled"}>${bothIn?"Começar duelo":"Aguardando adversário…"}</button>
-    <button class="btn secondary" id="duel-leave">Voltar</button></div>
-    <div class="ad-slot" data-ad-slot="duel-waiting">Publicidade</div>`;
+    <button class="btn secondary" id="duel-leave">Voltar</button></div>`;
   initAds();
   if(focusId && ["duel-copy-code","duel-copy-link","duel-whats","duel-leave"].includes(focusId)){
     const again = document.getElementById(focusId);
@@ -1406,8 +1406,7 @@ async function finishDuel(duel, role, products, guesses){
       <p class="muted">Você fez <strong style="color:var(--lime)">${myScore.toLocaleString("pt-BR")} pts</strong> nos ${products.length} produtos.</p>
       <div class="codebox">${esc(duel.code)}</div>
       <p class="duel-status" role="status" aria-live="polite">⏳ Aguardando ${esc(otherName)} terminar de jogar… o placar aparece aqui sozinho.</p>
-      <button class="btn secondary" id="duel-leave">Voltar</button></div>
-      <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
+      <button class="btn secondary" id="duel-leave">Voltar</button></div>`;
     initAds();
     $("#duel-leave").onclick = ()=>{ stopDuelPoll(); history.replaceState(null,"",location.pathname); setMode("duel"); };
     const gen = duelPollGen, waitSince = Date.now();
@@ -1440,8 +1439,7 @@ async function finishDuel(duel, role, products, guesses){
       <div class="codebox code-hero">${esc(duel.code)}</div>
       <a class="btn duel-whats" target="_blank" rel="noopener"
          href="https://wa.me/?text=${encodeURIComponent(`Te desafio no Tá Quanto? ⚔️ Código ${duel.code} — entra e tenta ganhar de mim: ${link}`)}">Mandar no WhatsApp</a>
-      <button class="btn secondary" id="duel-copy">Copiar link</button></div>
-      <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
+      <button class="btn secondary" id="duel-copy">Copiar link</button></div>`;
     $("#duel-copy").onclick = ()=>copyText(link, "Link copiado!");
     initAds(); return;
   }
@@ -1531,8 +1529,7 @@ function renderDuelResult(duel, products){
     ${histHtml}
     <button class="btn" id="duel-rematch">🔁 Revanche contra ${esc(oppName)}</button>
     <button class="btn secondary" id="duel-new">Criar outro duelo</button>
-    <button class="btn secondary" id="duel-share-result">Compartilhar resultado</button></div>
-    <div class="ad-slot" data-ad-slot="duel-result">Publicidade</div>`;
+    <button class="btn secondary" id="duel-share-result">Compartilhar resultado</button></div>`;
   $("#duel-rematch").onclick = ()=>startRematch(duel, products);
   $("#duel-new").onclick = ()=>{ history.replaceState(null,"",location.pathname); setMode("duel"); };
   $("#duel-share-result").onclick = ()=>{
@@ -1699,7 +1696,7 @@ function initAds(){
   if(window.TQ_CONSENT && !TQ_CONSENT.allowsAds()){
     document.body.classList.remove("ads-ready"); return;
   }
-  if(!/^ca-pub-\d{10,}$/.test(String(CFG.ADSENSE_CLIENT||""))) return; // slots ficam "Publicidade"
+  if(!/^ca-pub-\d{10,}$/.test(String(CFG.ADSENSE_CLIENT||""))) return; // sem cliente válido, nada carrega
   const __t=(document.querySelector("#screen")||{}).innerText||""; const __ok=__t.length>40&&!["Carregando","Não consegui","não foi possível","Ninguém","Sem produtos","Sem resultado","Aguardando","Esperando","tente de novo","offline"].some(function(w){return __t.indexOf(w)>-1}); document.body.classList.toggle("ads-ready",__ok); if(!__ok) return; if(!document.querySelector('script[data-adsense]')){
     const s = document.createElement("script");
     s.async = true; s.dataset.adsense = "1";

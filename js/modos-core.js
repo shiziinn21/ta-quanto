@@ -423,8 +423,17 @@
       .replace(/[úùû]/g, 'u').replace(/ç/g, 'c');
   }
 
+  /* Catálogo grande: a resposta por produto é guardada, pra rodada do
+     dia não renormalizar milhares de nomes a cada troca de aba. */
+  var iconicCache = typeof WeakMap === 'function' ? new WeakMap() : null;
   function isIconic(product) {
     if (!product) return false;
+    if (!iconicCache || typeof product !== 'object') return computeIconic(product);
+    var hit = iconicCache.get(product);
+    if (hit === undefined) { hit = computeIconic(product); iconicCache.set(product, hit); }
+    return hit;
+  }
+  function computeIconic(product) {
     if (product.iconic === true) return true;
     var name = plainText(product.name) + ' ' + plainText(product.slug)
       .replace(/-/g, ' ');

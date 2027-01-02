@@ -556,8 +556,7 @@
         <button class="btn secondary" id="weekly-train">Treinar sem valer</button>`
       :`<button class="btn" id="weekly-start">${(store.get("weekly_progress_"+cur+"_"+wk.weekKey,null)||[]).length?"Continuar valendo":"Jogar valendo"}</button>
         <button class="btn secondary" id="weekly-train">Treinar antes (sem valer)</button>`}
-      ${rankHtml}</div></div>
-      <div class="ad-slot" data-ad-slot="weekly">Publicidade</div>`;
+      ${rankHtml}</div></div>`;
     initAds();
     if(done) bindShareButtons("weekly", {modeLabel:`Desafio da semana · ${wk.theme}`,
       score:done.score, max:products.length*1000,
@@ -588,8 +587,7 @@
         guesses.push(g); i++;
         if(scoring) store.set(progKey, guesses);
         $("#screen").innerHTML = `<div class="card"><div class="cat">${esc(p.category)}</div><div class="pname">${esc(p.name)}</div>
-          ${revealHtml(p,g)}<button class="btn" id="next">${i>=products.length?"Ver resultado":"Próximo produto"}</button></div>
-          <div class="ad-slot" data-ad-slot="weekly-reveal">Publicidade</div>`;
+          ${revealHtml(p,g)}<button class="btn" id="next">${i>=products.length?"Ver resultado":"Próximo produto"}</button></div>`;
         document.getElementById("next").onclick = step; initAds();
       }, {priceCents:p.priceCents, context:"weekly"});
     };
@@ -613,8 +611,7 @@
       <div class="bigq">${score.toLocaleString("pt-BR")} pts</div>
       <p class="muted">de ${(products.length*1000).toLocaleString("pt-BR")} possíveis${scoring?"":" · treino não conta no ranking"}</p></div>
       ${shareButtonsHtml("weekly")}
-      <button class="btn secondary" id="weekly-back">Voltar ao desafio</button></div>
-      <div class="ad-slot" data-ad-slot="weekly-result">Publicidade</div>`;
+      <button class="btn secondary" id="weekly-back">Voltar ao desafio</button></div>`;
     initAds();
     bindShareButtons("weekly", {modeLabel:`Desafio da semana · ${wk.theme}`, score,
       max:products.length*1000,
@@ -667,8 +664,7 @@
     $("#screen").innerHTML = `<div class="card"><div class="mode-hero"><div class="mode-big">🕰️</div>
       <h2>História do preço</h2>
       <p class="muted">${items.length} produtos brasileiros, ${points} preços reais de ${Math.min(...years)} a ${Math.max(...years)}, todos com fonte. Cai um produto e dois anos: um aparece com o preço, o outro — <strong style="color:#fff">ano aleatório</strong> — é o seu chute. Mesmo produto, mesma grama/tamanho. Rodada de 5, em reais.</p>
-      <button class="btn" id="history-start">Começar rodada</button></div></div>
-      <div class="ad-slot" data-ad-slot="history">Publicidade</div>`;
+      <button class="btn" id="history-start">Começar rodada</button></div></div>`;
     initAds();
     document.getElementById("history-start").onclick = ()=>{
       playHistory(pickHistoryRound(items,5), 0, []);
@@ -687,8 +683,7 @@
         <h2>História do preço feita!</h2><div class="bigq">${score.toLocaleString("pt-BR")} pts</div>
         <p class="muted">de ${(picks.length*1000).toLocaleString("pt-BR")} possíveis</p></div>
         ${shareButtonsHtml("history")}
-        <button class="btn secondary" id="history-again">Jogar outra rodada</button></div>
-        <div class="ad-slot" data-ad-slot="history-result">Publicidade</div>`;
+        <button class="btn secondary" id="history-again">Jogar outra rodada</button></div>`;
       initAds();
       bindShareButtons("history", {modeLabel:"História do preço 🕰️", score, max:picks.length*1000,
         text:`Fiz ${score.toLocaleString("pt-BR")} pts na História do preço do Tá Quanto?`});
@@ -719,8 +714,7 @@
           ${historyPriceBox("Em "+ordered[1].year, ordered[1])}
         </div>
         <p class="source">Seu chute para ${target.year}: ${fmt(g,"BRL")}</p><p class="rv-diff">${diffText(g,target.priceCents)}</p>
-        <button class="btn" id="next">${i+1>=picks.length?"Ver resultado":"Próximo produto"}</button></div>
-        <div class="ad-slot" data-ad-slot="history-reveal">Publicidade</div>`;
+        <button class="btn" id="next">${i+1>=picks.length?"Ver resultado":"Próximo produto"}</button></div>`;
       document.getElementById("next").onclick = ()=>playHistory(picks, i+1, guesses);
       initAds();
     }, {cur:"BRL", priceCents:target.priceCents, context:"history"});
@@ -780,8 +774,7 @@
       <label class="f" for="flash-name">Seu nome no relâmpago</label>
       <input type="text" id="flash-name" maxlength="24" placeholder="Ex.: ChuteCerto" style="font-size:20px" value="${esc(myName())}">
       <button class="btn" id="flash-go">⚡ Procurar adversário</button>
-      <p class="muted small" id="flash-error" role="alert" style="color:#ff7a7a">${message?esc(message):""}</p></div>
-      <div class="ad-slot" data-ad-slot="flash">Publicidade</div>`;
+      <p class="muted small" id="flash-error" role="alert" style="color:#ff7a7a">${message?esc(message):""}</p></div>`;
     initAds();
     document.getElementById("flash-go").onclick = startFlashSearch;
     // Voltou da fila (cancelar/erro): foco no botão, não no body —
@@ -1148,8 +1141,7 @@
       <tr><td>${window.TQ_avatarHtml?TQ_avatarHtml({name:rivalName,icon:role==="a"?match.player_b_icon:match.player_a_icon,size:26}):""}${esc(rivalName)}</td><td>${rivalWo?"não chutou (W.O.)":fmt(rivalGuess,match.currency)}</td><td>${scoreFor(rivalGuess,match.price_cents)}</td></tr></table>
       ${shareButtonsHtml("flash")}
       <button class="btn" id="flash-again">⚡ Buscar outro adversário</button>
-      <button class="btn secondary" id="flash-back">Voltar</button></div>
-      <div class="ad-slot" data-ad-slot="flash-result">Publicidade</div>`;
+      <button class="btn secondary" id="flash-back">Voltar</button></div>`;
     initAds();
     bindShareButtons("flash", {modeLabel:"Duelo relâmpago ⚡",
       score:scoreFor(myGuess,match.price_cents), max:1000,
